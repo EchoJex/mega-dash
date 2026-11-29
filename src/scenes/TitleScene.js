@@ -1,12 +1,13 @@
 import Phaser from 'phaser';
 import { VIEW_H, viewWidthOf } from '../config/display.js';
 import { fitCamera, label, plate } from '../systems/text.js';
-import { save, fullReset, saveWiped, SAVE_BREAK } from '../systems/save.js';
+import { save, persist, fullReset, saveWiped, SAVE_BREAK } from '../systems/save.js';
 import { checkForUpdate, pickChannel, canUpdate, onUpdateMessage } from '../systems/updater.js';
 import { DEV } from '../config/dev.js';
 import { playMusic, TRACK } from '../systems/music.js';
 
 const LONG_PRESS_MS = 500;
+const LAB_HINT_CHIPS = 50;   // the one-time spend-your-chips pop-up (owner, build 1263)
 
 /**
  * Title + results. Doubles as the game-over screen (pass { died, run }).
@@ -85,8 +86,10 @@ export default class TitleScene extends Phaser.Scene {
     cr.rect.on('pointerdown', () => this.scene.launch('Credits', { back: track }));
     playMusic(track);
 
-    this.btn(cx, 136, this.won ? 'PLAY AGAIN' : this.died ? 'TRY AGAIN' : 'START',
-      () => this.scene.start('Game'));
+    this.btn(cx, 136, this.won ? 'PLAY AGAIN' : this.died ? 'TRY AGAIN' : 'START', () => {
+      if (this.died && !this.won && !save.labHint && save.chips >= LAB_HINT_CHIPS) this.labHint(w);
+      else this.scene.start('Game');
+    });
     this.btn(cx, 158, `HUB   (${save.chips} chips)`, () => this.scene.start('Hub'));
     this.updateBtn(cx, 176);
 
@@ -151,6 +154,29 @@ export default class TitleScene extends Phaser.Scene {
   /** Native builds report via toasts; the browser has nowhere else to put this. */
   say(msg) {
     this.note?.setText(msg);
+  }
+
+  /**
+   * ONCE EVER: "a single time, once at least 50 chips have been obtained, popup
+   * after game over screen, when trying to click try again, suggesting to spend
+   * chips on upgrades" (owner, build 1263). Chips in hand, so it is always
+   * affordable. Marked shown the moment it opens, so closing the app cannot
+   * bring it back.
+   */
+  labHint(w) {
+    save.labHint = true; persist();
+    // A full-screen veil that swallows taps, so nothing behind it can be pressed.
+    this.add.rectangle(0, 0, w, VIEW_H, 0x000000, 0.75).setOrigin(0).setInteractive().setDepth(50);
+    const cx = w / 2;
+    this.add.rectangle(cx, 104, Math.min(w - 16, 300), 76, 0x0d1420).setStrokeStyle(1, 0xF5D328).setDepth(51);
+    label(this, cx, 80, `YOU HAVE ${save.chips} CHIPS.`, { color: '#F5D328', origin: 0.5, depth: 52 });
+    label(this, cx, 92, 'SPEND THEM ON UPGRADES?', { origin: 0.5, depth: 52 });
+    for (const [x, text, fn] of [[cx - 52, 'GO TO LAB', () => this.scene.start('Hub')],
+      [cx + 52, 'TRY AGAIN', () => this.scene.start('Game')]]) {
+      const b = plate(this, x, 120, text, { color: '#5CADD5', padX: 8, padY: 4, stroke: 0x5CADD5 });
+      b.rect.setDepth(52); b.txt.setDepth(53);
+      b.rect.on('pointerdown', fn);
+    }
   }
 
   btn(x, y, text, fn, colour = '#5CADD5') {

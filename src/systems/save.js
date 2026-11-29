@@ -69,6 +69,7 @@ const BLANK = {
   bossKills: {},
   chips: 0,
   upgrades: {},
+  labHint: false,   // the one-time "spend your chips" pop-up has been shown
 };
 
 /**

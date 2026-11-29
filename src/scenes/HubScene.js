@@ -37,8 +37,10 @@ export default class HubScene extends Phaser.Scene {
      */
     const TOP = 38, BOTTOM = VIEW_H - 28, LEFT = 6, GUTTER = 8;
 
-    const main = UPGRADES.filter((u) => !u.mastery);
-    const mastery = UPGRADES.filter((u) => u.mastery);
+    // Cheapest first in each column (owner, build 1263).
+    const byCost = (x, y) => x.cost - y.cost;
+    const main = UPGRADES.filter((u) => !u.mastery).sort(byCost);
+    const mastery = UPGRADES.filter((u) => u.mastery).sort(byCost);
 
     this.rows = [];
     const addRow = (u, short) => {

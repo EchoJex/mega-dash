@@ -12,17 +12,24 @@
 
 import { FEEL } from '../config/feel.js';
 
+/**
+ * THE SEVEN MINOR UPGRADES COST TWO THIRDS OF THEIR OLD STARTING PRICE (owner,
+ * build 1263): "all minor meta upgrades (base health, base damage, item magnet,
+ * combo duration, base fire rate, base chip multiplier, base exp multiplier)
+ * need to be cheaper, with all upgrades sorted by their initial chip cost."
+ * The Lab sorts by `cost`; the order of this list is not what the player sees.
+ */
 export const UPGRADES = [
-  { id: 'energy_tank',  name: 'ENERGY TANK',  color: '#E11416', maxLv: 4, cost: 120, mult: 1.7,
+  { id: 'energy_tank',  name: 'ENERGY TANK',  color: '#E11416', maxLv: 4, cost: 80, mult: 1.7,
     desc: (l) => `+${l} max energy pip${l === 1 ? '' : 's'} every run`,
     apply: (r, l) => { r.hpBonus = l; } },
-  { id: 'quick_charge', name: 'QUICK CHARGE', color: '#4A90D9', maxLv: 5, cost: 150, mult: 1.6,
+  { id: 'quick_charge', name: 'QUICK CHARGE', color: '#4A90D9', maxLv: 5, cost: 100, mult: 1.6,
     desc: (l) => `Weapon cooldowns -${l * 8}%`,
     apply: (r, l) => { r.cdMult = 1 - l * 0.08; } },
-  { id: 'combo_chip',   name: 'COMBO CHIP',   color: '#F5D328', maxLv: 4, cost: 140, mult: 1.55,
+  { id: 'combo_chip',   name: 'COMBO CHIP',   color: '#F5D328', maxLv: 4, cost: 93, mult: 1.55,
     desc: (l) => `Combo lasts +${l * 25}% longer`,
     apply: (r, l) => { r.comboDecayMult = 1 + l * 0.25; } },
-  { id: 'magnet',       name: 'ITEM MAGNET',  color: '#A0EFE7', maxLv: 3, cost: 100, mult: 1.6,
+  { id: 'magnet',       name: 'ITEM MAGNET',  color: '#A0EFE7', maxLv: 3, cost: 67, mult: 1.6,
     desc: (l) => `Pickup range +${l * 35}%`,
     apply: (r, l) => { r.magnetMult = 1 + l * 0.35; } },
   { id: 'starter_arsenal', name: 'STARTER ARSENAL', color: '#2AAB1C', maxLv: 1, cost: 600, mult: 1,
@@ -31,7 +38,7 @@ export const UPGRADES = [
   { id: 'rush_rescue',  name: 'RUSH RESCUE',  color: '#A68CD8', maxLv: 3, cost: 900, mult: 2.0,
     desc: (l) => `Survive ${l} fatal hit${l === 1 ? '' : 's'} per run at 3 energy`,
     apply: (r, l) => { r.revives = l; } },
-  { id: 'might_core',   name: 'MIGHT CORE',   color: '#EA6A34', maxLv: 6, cost: 160, mult: 1.45,
+  { id: 'might_core',   name: 'MIGHT CORE',   color: '#EA6A34', maxLv: 6, cost: 107, mult: 1.45,
     desc: (l) => `All weapon damage +${l * 10}%`,
     apply: (r, l) => { r.dmgMult = 1 + l * 0.10; } },
   { id: 'overclock',    name: 'OVERCLOCK',    color: '#EA43BD', maxLv: 4, cost: 170, mult: 1.5,
@@ -49,7 +56,7 @@ export const UPGRADES = [
   { id: 'greed',        name: 'GREED CIRCUIT', color: '#F5D328', maxLv: 5, cost: 130, mult: 1.5,
     desc: (l) => `Score gain +${l * 12}%`,
     apply: (r, l) => { r.scoreMult = 1 + l * 0.12; } },
-  { id: 'growth',       name: 'GROWTH MODULE', color: '#B8DC28', maxLv: 5, cost: 150, mult: 1.5,
+  { id: 'growth',       name: 'GROWTH MODULE', color: '#B8DC28', maxLv: 5, cost: 100, mult: 1.5,
     desc: (l) => `Chips earned per run +${l * 15}%`,
     apply: (r, l) => { r.chipGainMult = 1 + l * 0.15; } },
   { id: 'luck',         name: 'LUCK CHIP',    color: '#5CADD5', maxLv: 4, cost: 140, mult: 1.5,
@@ -66,7 +73,7 @@ export const UPGRADES = [
    */
   // VS's own *Growth*, which is EXP — not GROWTH MODULE below, which is Chips.
   // The names collide and the mechanics do not; see the note on that row.
-  { id: 'cont_integration', name: 'CONT. INTEGRATION', color: '#7FD4C1', maxLv: 5, cost: 150, mult: 1.55,
+  { id: 'cont_integration', name: 'CONT. INTEGRATION', color: '#7FD4C1', maxLv: 5, cost: 100, mult: 1.55,
     desc: (l) => `EXP collected +${l * 15}%`,
     apply: (r, l) => { r.expMult = 1 + l * 0.15; } },
   // NOT armor_plate. That buys i-frames — time in which nothing can touch you.
