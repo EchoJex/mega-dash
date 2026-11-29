@@ -1,0 +1,49 @@
+# The player, redrawn — brief for Claude Design
+
+**Step 1 of 2: variants to pick from.** Nothing here goes into the game until the owner picks.
+By the owner's call (29 Nov 2026), the player's sprite is redrawn by Claude Design, starting
+from **six variants on one canvas: three based on the white robot in the Lab picture and three
+based on today's player.** The owner picks one in its comment thread. Step 2, after the pick, is
+the full sheet: today's 22 frames drawn better, smoother run and idle, and three new poses
+(hurt flinch, ledge grab, beam in and out).
+
+## What to read
+
+| | where |
+|---|---|
+| today's player, the sheet every sprite in the game follows | `design/sprites/player.sprite` (source), `public/sprites/player.png` (22 frames, 528 × 24) |
+| the white robot, the other starting point | `design/lab-art/robot-reference.jpg`: use its left half, the white shell |
+| the look and the limits | `design/DESIGN-BRIEF.md` and the MEGA DASH design system |
+
+## Fixed, whatever the variant
+
+- **24 × 24 pixels**, feet on the bottom row. His hit box (12 × 22 standing, 16 × 11 sliding) does
+  not change, so the drawing may sit a little wider than it, never shift away from it.
+- **Up to 15 colours plus see-through.** A **white suit with the `#3CBCFC` accent on the visor and
+  the helmet fin**; he is never tinted. The robot's deeper blue bands may use the accent's darker
+  shades (today's sheet already has `#1C74C8` and `#103C70`).
+- **No arm cannon**: his front arm ends in a hand. Weapons are drawn on him by the game.
+- He must stay readable on every room: dark ones, busy ones, and the menu grid.
+- Draw facing right; the game mirrors him.
+
+## On the canvas, for each variant
+
+1. Its idle, two run frames, the jump's top pose and the slide, at true size and at 4×.
+2. The same, next to today's player, a boss (Strike Man's sheet) and a minion, at true size, so
+   the scale can be judged.
+3. Both on a dark boss room and on the menu grid.
+
+Label them A to F: A–C from the robot, D–F from today's player. Ask the owner one or two
+questions per variant in its thread (for example, how round the helmet should be, or whether
+the visor should glow).
+
+## Prompt to paste into Claude Design
+
+> Using the MEGA DASH design system, make a canvas called "Player Variants". Read
+> `design/player-art/README.md` in the repository first; it has the rules. Draw six variants
+> of the 24 × 24 player sprite: A, B and C based on the white robot's shell in
+> `design/lab-art/robot-reference.jpg`, and D, E and F improving today's player in
+> `design/sprites/player.sprite`. Keep the white suit with the #3CBCFC visor and helmet fin,
+> no arm cannon, up to 15 colours. For each, show idle, two run frames, the jump's top pose
+> and the slide at true size and at 4×, beside today's player, Strike Man and a Spiglet, on a
+> dark room and on the menu grid. Ask me a question or two in each variant's thread.
