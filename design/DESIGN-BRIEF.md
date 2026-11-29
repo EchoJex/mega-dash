@@ -197,6 +197,10 @@ fixed rule**: by the owner's call (17 Oct 2026), draw order follows ordinary 2D 
 
 ## 8. Text and menus
 
+- **Every menu screen stands on the owner's grid** (29 Nov 2026): a near-black navy with a faint
+  single-pixel line every 7 game pixels and a brighter one every 14, crossing at the centre, lifting to
+  a soft dithered glow in the middle (`src/systems/menu-backdrop.js`; its colours are the `menu-`
+  tokens in the design system). Draw menu mockups on it.
 - **One 5×7 pixel font, capitals only.** It has A–Z, 0–9, space and
   `. , : ; - + / \ ( ) [ ] ! ? ' " < > = % * # _ | · × → ◀ ▶ ◸ ◹`. Lower case becomes upper
   case; anything else (`@`, `&`, `$`…) shows as `?`.

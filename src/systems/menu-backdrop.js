@@ -12,10 +12,15 @@
 import { VIEW_H } from '../config/display.js';
 import { Raster, ramp, pick } from './arena-art/pixels.js';
 
-const BG = ramp(['#040814', '#060B1A', '#080D20']);
-const MINOR = ramp(['#141826', '#1E2436', '#262C42']);
-const MAJOR = ramp(['#2C3242', '#3A4458', '#434E66']);
-const STEP = 7;   // a faint line every STEP pixels, a bright one every 2 * STEP
+/** Each colour runs from the screen's edge (first) to the glow in the middle (last). */
+export const MENU_GRID = {
+  ground: ['#040814', '#060B1A', '#080D20'],
+  line: ['#141826', '#1E2436', '#262C42'],
+  major: ['#2C3242', '#3A4458', '#434E66'],
+  step: 7,   // a faint line every `step` pixels, a bright one every 2 * step
+};
+const BG = ramp(MENU_GRID.ground), MINOR = ramp(MENU_GRID.line), MAJOR = ramp(MENU_GRID.major);
+const STEP = MENU_GRID.step;
 
 function paint(w) {
   const r = new Raster(w, VIEW_H);

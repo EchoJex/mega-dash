@@ -31,6 +31,7 @@ import { BOSSES } from '../src/data/bosses.js';
 import { MINIONS, ELITE_OUTLINE } from '../src/data/minions.js';
 import { WEAPONS } from '../src/data/weapons.js';
 import { PICKUP_STYLE } from '../src/systems/pickups.js';
+import { MENU_GRID } from '../src/systems/menu-backdrop.js';
 import { DEPTH, VIEW_H, SPRITE_CLASS, FIXED_DT, computeViewWidth } from '../src/config/display.js';
 import { FEEL } from '../src/config/feel.js';
 import { themeFor, ARENA_WARP, BEAT_LEN } from '../src/systems/arena.js';
@@ -81,7 +82,12 @@ function colours() {
   // The HUD and menus (src/scenes/UIScene.js).
   const UI = 'src/scenes/UIScene.js';
   c('ui-text', lit('src/systems/font.js', /ctx\.fillStyle = '(#[0-9a-fA-F]{6})'/, 'the font\'s ink'), 'HUD and menu lettering, on ui-panel, ui-pad and every room.');
-  c('ui-panel', n(lit(UI, /this\.pausePanel\.add\(this\.add\.rectangle\(0, 0, this\.w, VIEW_H, (0x[0-9a-fA-F]{6})/, 'the pause panel')), 'The ground of the pause menu, the level-up cards and the exit question, laid over the game at about 90% opacity; the title screen\'s ground.');
+  c('ui-panel', n(lit('src/systems/text.js', /bg = (0x[0-9a-fA-F]{6})/, "a plate's fill")), 'The fill of every button and panel plate on the menus and the HUD.');
+  // The menus' grid (owner, 29 Nov 2026), from src/systems/menu-backdrop.js.
+  c('menu-ground', MENU_GRID.ground[0], `Every menu screen's ground: the grid's navy at the screen edge, lifting to menu-glow in the middle by ordered dithering. Laid over the game at about 90% on the pause menu, the level-up cards and the exit question.`);
+  c('menu-glow', MENU_GRID.ground.at(-1), "The grid's ground at the centre of the screen, where its soft glow peaks.");
+  c('menu-line', MENU_GRID.line[0], `The grid's faint lines, one every ${MENU_GRID.step} game pixels, single-pixel wide; brighter toward the centre.`);
+  c('menu-line-major', MENU_GRID.major[0], `The grid's brighter lines, one every ${MENU_GRID.step * 2} game pixels, crossing at the centre of the screen.`);
   c('ui-pad', n(lit(UI, /mkPad\(b, glyph\) \{\s*const r = this\.add\.rectangle\(b\.x, b\.y, b\.w, b\.h, (0x[0-9a-fA-F]{6})/, "the touch pads' fill")), "The touch pads' fill, now fully see-through (17 Oct 2026); also the ground of the dev menu's pop-up.");
   c('ui-cyan', n(lit(UI, /const CYAN = (0x[0-9a-fA-F]{6})/, 'CYAN')), 'Live and aimed markers, health pips and wheel highlights. A cyan border means a module is running its weapon; a solid cyan bar across its top means the fire button is aimed at it.');
   c('ui-gold', n(lit(UI, /const GOLD = (0x[0-9a-fA-F]{6})/, 'GOLD')), 'The NEW halo on a weapon a boss just dropped, and nothing else that means new; slots that would take what you hold, and the thin border round each touch pad (at 70%).');
