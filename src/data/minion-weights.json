@@ -1,0 +1,88 @@
+{
+  "_note": "GENERATED from the BESTIARY in design/TRACKER.md by npm run sync. Do not edit.",
+  "proto": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "blaze": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "tempest": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "volt": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "thorn": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "frost": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "strike": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "venom": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "quake": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "gale": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "psi": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "swarm": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "granite": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "wraith": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "drake": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "eclipse": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  },
+  "alloy": {
+    "spiglet": 1,
+    "pixie": 1,
+    "gunner": 1
+  }
+}

@@ -19,6 +19,7 @@
 
 import { FEEL } from '../config/feel.js';
 import { MINIONS, minionFor } from '../data/minions.js';
+import WEIGHTS from '../data/minion-weights.json' with { type: 'json' };
 import { isOverGround } from './physics.js';
 import * as Attr from './attributes.js';
 
@@ -26,9 +27,59 @@ import * as Attr from './attributes.js';
 export const difficultyStep = (frames) =>
   Math.floor(frames / 60 / FEEL.rampSeconds);
 
-/** Spawn cadence, shortening as the run wears on. */
-export const spawnIntervalFrames = (step) =>
-  Math.max(18, Math.round((FEEL.spawnIntervalSeconds * 60) / (1 + step * FEEL.rampEnemyCount)));
+/**
+ * WEIGHTED SPAWNING (owner, build 1263): "spawning is too erratic. solve with
+ * weighted minion spawn, scaled with the duration/difficulty ramp. individual
+ * weights should be applied to the bestiary, with a default of 1.0 each.
+ * realtime total spawn needs a 10 second hysteresis and the total should be a
+ * part of feels for realtime tuning. starting total spawn should be 10. elites
+ * should be double the weight of their base minion."
+ *
+ * The TOTAL is how much weight may be alive at once; a minion uses its weight
+ * from the bestiary, an elite twice that. The total grows with the ramp.
+ */
+export const spawnTotal = (frames, base = FEEL.spawnTotal) =>
+  base * (1 + difficultyStep(frames) * FEEL.rampEnemyCount);
+
+/** The weight of everything alive. */
+export const aliveWeight = (list) => list.reduce((sum, m) => sum + (m.hp > 0 ? m.weight ?? 1 : 0), 0);
+
+/**
+ * THE THREE REFILL RULES, the owner's "10 second hysteresis" three ways, picked
+ * in the dev menu (a playtester gets `average`):
+ *   refill   the weight missing since the screen was last full comes back
+ *            spread evenly over the window
+ *   wait     nothing spawns until the screen has been short for the whole
+ *            window, then it refills
+ *   average  spawn while the alive weight AVERAGED over the window is at least
+ *            one minion short, so a quick dip is refilled late and a long one
+ *            at once
+ * The caller still never lets the alive weight pass the total.
+ */
+export function makeSpawner(windowSteps = FEEL.spawnWindowSeconds * 60, gapSteps = Math.round(FEEL.spawnGapSeconds * 60)) {
+  return { win: windowSteps, gapSteps, cool: 0, credit: 0, gap0: 0, short: 0, ring: new Float32Array(windowSteps), i: 0, sum: 0 };
+}
+
+/** Advance the spawner one step. True when a minion may be tried this step. */
+export function spawnReady(sp, rule, alive, total) {
+  // The window's running sum, kept by every rule so a switch mid-run is clean.
+  sp.sum += alive - sp.ring[sp.i]; sp.ring[sp.i] = alive; sp.i = (sp.i + 1) % sp.win;
+  const gap = total - alive;
+  if (sp.cool > 0) sp.cool--;
+  if (gap <= 0) { sp.credit = 0; sp.gap0 = 0; sp.short = 0; return false; }
+  let ready;
+  if (rule === 'wait') ready = ++sp.short >= sp.win;
+  else if (rule === 'refill') {
+    sp.gap0 = Math.max(sp.gap0, gap);
+    sp.credit += sp.gap0 / sp.win;
+    ready = sp.credit >= 1;
+  } else ready = total - sp.sum / sp.win >= 1;   // average
+  // Never two in quick succession: they would arrive stacked on one spot.
+  return ready && sp.cool === 0;
+}
+
+/** A minion of weight `w` was placed: the refill rule pays for it, and the gap starts. */
+export function spawned(sp, w) { sp.credit -= w; sp.cool = sp.gapSteps; }
 
 const eliteChance = (step) =>
   Math.min(FEEL.eliteChanceMax, FEEL.eliteChanceBase + step * FEEL.rampEliteChance);
@@ -88,8 +139,11 @@ function pickOf(kind) {
  */
 function makeMinion(def, x, y, step = 0, elite = false) {
   const hp = hpFor(def.hp, step) * (elite ? FEEL.eliteHpMult : 1);
+  // Its slice's bestiary weight (Typeless for the originals), doubled for an elite.
+  const base = WEIGHTS[def.slice || 'proto']?.[def.id.split('_')[0]] ?? 1;
   return {
     def, id: def.id, elite,
+    weight: base * (elite ? FEEL.eliteWeightMult : 1),
     x, y, w: def.w, h: def.h,
     vx: -def.speed,
     vy: 0,

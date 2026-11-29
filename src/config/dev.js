@@ -179,6 +179,10 @@ export const DEV = {
 
   /** Boss id the next run's first door leads to, or null for the shuffle bag. */
   startBoss: null,
+
+  /** Weighted spawning (owner, build 1263): the total and refill rule for a dev run; null is FEEL's. */
+  spawnTotal: null,
+  spawnRule: null,
 };
 
 /**
@@ -189,7 +193,7 @@ export const DEV = {
 const PERSISTED = [
   'hpFloor', 'unlockAnyWeapon', 'cardsFromAllWeapons', 'startUnlocked',
   'maxMastery', 'bossSelect', 'cycleLayers', 'debugHud',
-  'nextLayer', 'startLevel', 'offRank', 'defRank', 'wheelMode',
+  'nextLayer', 'startLevel', 'offRank', 'defRank', 'wheelMode', 'spawnTotal', 'spawnRule',
 ];
 
 /**

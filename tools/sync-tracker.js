@@ -113,3 +113,10 @@ for (const item of slices.items) {
 
 writeFileSync(OUT, `${JSON.stringify(out, null, 2)}\n`);
 console.log(`boss-data.json: ${Object.keys(out.bosses).length} bosses from TRACKER.md`);
+
+// The bestiary's spawn weights, for the game itself (tools/bestiary.mjs).
+const { weightsFromTracker } = await import('./bestiary.mjs');
+const weights = weightsFromTracker(readFileSync(SRC, 'utf8'));
+writeFileSync(new URL('../src/data/minion-weights.json', import.meta.url),
+  `${JSON.stringify({ _note: 'GENERATED from the BESTIARY in design/TRACKER.md by npm run sync. Do not edit.', ...weights }, null, 2)}\n`);
+console.log(`minion-weights.json: ${Object.keys(weights).length} slices from TRACKER.md`);

@@ -309,6 +309,13 @@ export default class DevMenuScene extends Phaser.Scene {
       // is a playtest note that gets misread as balance data.
       this.flag('DEBUG HUD', 'debugHud',
         'ON: A LINE UNDER THE SCORE SHOWS THE BUILD, THE WORLD SEED AND SCREEN SHARPNESS. THE DEV MARKER STAYS ON EITHER WAY.'),
+      // Weighted spawning (owner, build 1263): "Develop all 3, with a selector in the Dev menu".
+      this.wheel('SPAWN RULE', 'spawnRule',
+        [[null, 'AUTO'], ['average', '10S AVG'], ['refill', 'REFILL'], ['wait', 'WAIT']],
+        'HOW MINIONS REFILL. 10S AVG: WHEN THE LAST 10 S WERE SHORT. REFILL: GAPS FILL OVER 10 S. WAIT: AFTER 10 S SHORT. AUTO IS 10S AVG.'),
+      this.wheel('SPAWN TOTAL', 'spawnTotal',
+        [[null, 'AUTO'], [5, '5'], [8, '8'], [12, '12'], [15, '15'], [20, '20'], [30, '30']],
+        `HOW MUCH MINION WEIGHT MAY BE ALIVE AT ONCE, BEFORE THE RAMP GROWS IT. EACH MINION WEIGHS 1, AN ELITE 2. AUTO IS ${FEEL.spawnTotal}.`),
       this.row('', null, null, { head: true }),
       this.row('META  SAVE', null, null, { head: true }),
       this.row('CHIPS +250',

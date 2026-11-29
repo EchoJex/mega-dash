@@ -225,11 +225,17 @@ export const FEEL = {
   // told apart by a gold rim. There is no eliteScale.
 
   // ── Minions ──────────────────────────────────────────────────────────
-  // Spawned off the right edge, pruned behind. The interval shortens with the
-  // difficulty step; the cap exists so a long run cannot degenerate into a wall
-  // of bodies the player physically cannot shoot through.
-  spawnIntervalSeconds: 2.5,
-  maxMinions: 12,
+  // Spawned off the right edge, pruned behind. WEIGHTED (owner, build 1263):
+  // `spawnTotal` is how much bestiary weight may be alive at once, grown by the
+  // ramp (rampEnemyCount); an elite weighs eliteWeightMult times its base
+  // minion; `spawnRule` is how gaps refill, over `spawnWindowSeconds`
+  // (systems/minions.js, spawnReady). The dev menu can override the total and
+  // the rule for a dev run.
+  spawnTotal: 10,
+  spawnWindowSeconds: 10,
+  spawnRule: 'average',     // 'average' | 'refill' | 'wait'
+  eliteWeightMult: 2,
+  spawnGapSeconds: 0.5,     // the least time between two spawns, so they never arrive stacked
   scoreMinion: 20,
   scoreElite: 90,
   scoreComboStep: 10,       // extra score per combo tier on a minion kill
@@ -338,7 +344,7 @@ export const FEEL_GROUPS = {
   Combat: ['invulnFrames', 'flinchFrames', 'knockbackSpeed', 'chargeFullMs'],
   Camera: ['camDeadzone', 'camLerp'],
   Difficulty: ['rampSeconds', 'rampEnemyHp', 'rampEnemyCount', 'rampEliteChance'],
-  Minions: ['spawnIntervalSeconds', 'maxMinions', 'eliteChanceBase', 'eliteHpMult'],
+  Minions: ['spawnTotal', 'spawnWindowSeconds', 'spawnGapSeconds', 'eliteWeightMult', 'eliteChanceBase', 'eliteHpMult'],
   // `pickupExp` used to be listed here and has never existed in FEEL — a dead
   // key the overlay would have silently rendered as undefined.
   Pickups: ['pickupChance', 'expDropChance', 'pickupHeal', 'pickupMagnetRange', 'pickupMagnetSpeed'],

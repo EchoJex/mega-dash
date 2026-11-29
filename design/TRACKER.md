@@ -709,9 +709,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Proto Mk0 — Typeless
 
-- **bad minion · Typeless Spiglet** `[ready]` The original Spiglet, unchanged. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Typeless Pixie** `[ready]` The original Pixie, unchanged. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Typeless Gunner** `[ready]` The original Gunner, unchanged. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Typeless Spiglet** `[ready]` The original Spiglet, unchanged. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Typeless Pixie** `[ready]` The original Pixie, unchanged. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Typeless Gunner** `[ready]` The original Gunner, unchanged. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -720,9 +720,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Blaze Man — Fire
 
-- **bad minion · Fire Spiglet** `[ready]` The Spiglet with its most common colour turned to Blaze Man's primary, #E11416. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Fire Pixie** `[ready]` The Pixie with its most common colour turned to Blaze Man's primary, #E11416. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Fire Gunner** `[ready]` The Gunner with its most common colour turned to Blaze Man's primary, #E11416. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Its eye is black.
+- **bad minion · Fire Spiglet** `[ready]` The Spiglet with its most common colour turned to Blaze Man's primary, #E11416. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Fire Pixie** `[ready]` The Pixie with its most common colour turned to Blaze Man's primary, #E11416. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Fire Gunner** `[ready]` The Gunner with its most common colour turned to Blaze Man's primary, #E11416. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Its eye is black. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -731,9 +731,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Tempest Man — Water
 
-- **bad minion · Water Spiglet** `[ready]` The Spiglet with its most common colour turned to Tempest Man's primary, #145DBD. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Water Pixie** `[ready]` The Pixie with its most common colour turned to Tempest Man's primary, #145DBD. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Water Gunner** `[ready]` The Gunner with its most common colour turned to Tempest Man's primary, #145DBD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Water Spiglet** `[ready]` The Spiglet with its most common colour turned to Tempest Man's primary, #145DBD. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Water Pixie** `[ready]` The Pixie with its most common colour turned to Tempest Man's primary, #145DBD. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Water Gunner** `[ready]` The Gunner with its most common colour turned to Tempest Man's primary, #145DBD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -742,9 +742,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Volt Man — Electric
 
-- **bad minion · Electric Spiglet** `[ready]` The Spiglet with its most common colour turned to Volt Man's primary, #F5D328. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Electric Pixie** `[ready]` The Pixie with its most common colour turned to Volt Man's primary, #F5D328. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Electric Gunner** `[ready]` The Gunner with its most common colour turned to Volt Man's primary, #F5D328. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Electric Spiglet** `[ready]` The Spiglet with its most common colour turned to Volt Man's primary, #F5D328. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Electric Pixie** `[ready]` The Pixie with its most common colour turned to Volt Man's primary, #F5D328. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Electric Gunner** `[ready]` The Gunner with its most common colour turned to Volt Man's primary, #F5D328. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -753,9 +753,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Thorn Man — Grass
 
-- **bad minion · Grass Spiglet** `[ready]` The Spiglet with its most common colour turned to Thorn Man's primary, #2AAB1C. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Grass Pixie** `[ready]` The Pixie with its most common colour turned to Thorn Man's primary, #2AAB1C. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Grass Gunner** `[ready]` The Gunner with its most common colour turned to Thorn Man's primary, #2AAB1C. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Grass Spiglet** `[ready]` The Spiglet with its most common colour turned to Thorn Man's primary, #2AAB1C. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Grass Pixie** `[ready]` The Pixie with its most common colour turned to Thorn Man's primary, #2AAB1C. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Grass Gunner** `[ready]` The Gunner with its most common colour turned to Thorn Man's primary, #2AAB1C. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -764,9 +764,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Frost Man — Ice
 
-- **bad minion · Ice Spiglet** `[ready]` The Spiglet with its most common colour turned to Frost Man's primary, #A0EFE7. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Ice Pixie** `[ready]` The Pixie with its most common colour turned to Frost Man's primary, #A0EFE7. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Ice Gunner** `[ready]` The Gunner with its most common colour turned to Frost Man's primary, #A0EFE7. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Ice Spiglet** `[ready]` The Spiglet with its most common colour turned to Frost Man's primary, #A0EFE7. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Ice Pixie** `[ready]` The Pixie with its most common colour turned to Frost Man's primary, #A0EFE7. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Ice Gunner** `[ready]` The Gunner with its most common colour turned to Frost Man's primary, #A0EFE7. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -775,9 +775,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Strike Man — Fighting
 
-- **bad minion · Fighting Spiglet** `[ready]` The Spiglet with its most common colour turned to Strike Man's primary, #EA6A34. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Fighting Pixie** `[ready]` The Pixie with its most common colour turned to Strike Man's primary, #EA6A34. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Fighting Gunner** `[ready]` The Gunner with its most common colour turned to Strike Man's primary, #EA6A34. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Fighting Spiglet** `[ready]` The Spiglet with its most common colour turned to Strike Man's primary, #EA6A34. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Fighting Pixie** `[ready]` The Pixie with its most common colour turned to Strike Man's primary, #EA6A34. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Fighting Gunner** `[ready]` The Gunner with its most common colour turned to Strike Man's primary, #EA6A34. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -786,9 +786,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Venom Man — Poison
 
-- **bad minion · Poison Spiglet** `[ready]` The Spiglet with its most common colour turned to Venom Man's primary, #A926D9. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Poison Pixie** `[ready]` The Pixie with its most common colour turned to Venom Man's primary, #A926D9. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Poison Gunner** `[ready]` The Gunner with its most common colour turned to Venom Man's primary, #A926D9. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Poison Spiglet** `[ready]` The Spiglet with its most common colour turned to Venom Man's primary, #A926D9. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Poison Pixie** `[ready]` The Pixie with its most common colour turned to Venom Man's primary, #A926D9. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Poison Gunner** `[ready]` The Gunner with its most common colour turned to Venom Man's primary, #A926D9. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -797,9 +797,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Quake Man — Ground
 
-- **bad minion · Ground Spiglet** `[ready]` The Spiglet with its most common colour turned to Quake Man's primary, #A76625. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Ground Pixie** `[ready]` The Pixie with its most common colour turned to Quake Man's primary, #A76625. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Ground Gunner** `[ready]` The Gunner with its most common colour turned to Quake Man's primary, #A76625. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Ground Spiglet** `[ready]` The Spiglet with its most common colour turned to Quake Man's primary, #A76625. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Ground Pixie** `[ready]` The Pixie with its most common colour turned to Quake Man's primary, #A76625. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Ground Gunner** `[ready]` The Gunner with its most common colour turned to Quake Man's primary, #A76625. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -808,9 +808,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Gale Man — Flying
 
-- **bad minion · Flying Spiglet** `[ready]` The Spiglet with its most common colour turned to Gale Man's primary, #5CADD5. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Flying Pixie** `[ready]` The Pixie with its most common colour turned to Gale Man's primary, #5CADD5. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Flying Gunner** `[ready]` The Gunner with its most common colour turned to Gale Man's primary, #5CADD5. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Flying Spiglet** `[ready]` The Spiglet with its most common colour turned to Gale Man's primary, #5CADD5. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Flying Pixie** `[ready]` The Pixie with its most common colour turned to Gale Man's primary, #5CADD5. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Flying Gunner** `[ready]` The Gunner with its most common colour turned to Gale Man's primary, #5CADD5. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -819,9 +819,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Psi Man — Psychic
 
-- **bad minion · Psychic Spiglet** `[ready]` The Spiglet with its most common colour turned to Psi Man's primary, #EA43BD. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Psychic Pixie** `[ready]` The Pixie with its most common colour turned to Psi Man's primary, #EA43BD. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Psychic Gunner** `[ready]` The Gunner with its most common colour turned to Psi Man's primary, #EA43BD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Psychic Spiglet** `[ready]` The Spiglet with its most common colour turned to Psi Man's primary, #EA43BD. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Psychic Pixie** `[ready]` The Pixie with its most common colour turned to Psi Man's primary, #EA43BD. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Psychic Gunner** `[ready]` The Gunner with its most common colour turned to Psi Man's primary, #EA43BD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -830,9 +830,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Swarm Man — Bug
 
-- **bad minion · Bug Spiglet** `[ready]` The Spiglet with its most common colour turned to Swarm Man's primary, #B8DC28. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Bug Pixie** `[ready]` The Pixie with its most common colour turned to Swarm Man's primary, #B8DC28. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Bug Gunner** `[ready]` The Gunner with its most common colour turned to Swarm Man's primary, #B8DC28. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Bug Spiglet** `[ready]` The Spiglet with its most common colour turned to Swarm Man's primary, #B8DC28. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Bug Pixie** `[ready]` The Pixie with its most common colour turned to Swarm Man's primary, #B8DC28. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Bug Gunner** `[ready]` The Gunner with its most common colour turned to Swarm Man's primary, #B8DC28. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -841,9 +841,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Granite Man — Rock
 
-- **bad minion · Rock Spiglet** `[ready]` The Spiglet with its most common colour turned to Granite Man's primary, #5F443A. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Rock Pixie** `[ready]` The Pixie with its most common colour turned to Granite Man's primary, #5F443A. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Rock Gunner** `[ready]` The Gunner with its most common colour turned to Granite Man's primary, #5F443A. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Rock Spiglet** `[ready]` The Spiglet with its most common colour turned to Granite Man's primary, #5F443A. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Rock Pixie** `[ready]` The Pixie with its most common colour turned to Granite Man's primary, #5F443A. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Rock Gunner** `[ready]` The Gunner with its most common colour turned to Granite Man's primary, #5F443A. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -852,9 +852,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Wraith Man — Ghost
 
-- **bad minion · Ghost Spiglet** `[ready]` The Spiglet with its most common colour turned to Wraith Man's primary, #A68DD8. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Ghost Pixie** `[ready]` The Pixie with its most common colour turned to Wraith Man's primary, #A68DD8. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Ghost Gunner** `[ready]` The Gunner with its most common colour turned to Wraith Man's primary, #A68DD8. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Ghost Spiglet** `[ready]` The Spiglet with its most common colour turned to Wraith Man's primary, #A68DD8. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Ghost Pixie** `[ready]` The Pixie with its most common colour turned to Wraith Man's primary, #A68DD8. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Ghost Gunner** `[ready]` The Gunner with its most common colour turned to Wraith Man's primary, #A68DD8. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -863,9 +863,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Drake Man — Dragon
 
-- **bad minion · Dragon Spiglet** `[ready]` The Spiglet with its most common colour turned to Drake Man's primary, #C3225D. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Dragon Pixie** `[ready]` The Pixie with its most common colour turned to Drake Man's primary, #C3225D. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Dragon Gunner** `[ready]` The Gunner with its most common colour turned to Drake Man's primary, #C3225D. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Dragon Spiglet** `[ready]` The Spiglet with its most common colour turned to Drake Man's primary, #C3225D. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Dragon Pixie** `[ready]` The Pixie with its most common colour turned to Drake Man's primary, #C3225D. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Dragon Gunner** `[ready]` The Gunner with its most common colour turned to Drake Man's primary, #C3225D. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -874,9 +874,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Eclipse Man — Dark
 
-- **bad minion · Dark Spiglet** `[ready]` The Spiglet with its most common colour turned to Eclipse Man's primary, #2A273F. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Dark Pixie** `[ready]` The Pixie with its most common colour turned to Eclipse Man's primary, #2A273F. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Dark Gunner** `[ready]` The Gunner with its most common colour turned to Eclipse Man's primary, #2A273F. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Dark Spiglet** `[ready]` The Spiglet with its most common colour turned to Eclipse Man's primary, #2A273F. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Dark Pixie** `[ready]` The Pixie with its most common colour turned to Eclipse Man's primary, #2A273F. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Dark Gunner** `[ready]` The Gunner with its most common colour turned to Eclipse Man's primary, #2A273F. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -885,9 +885,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Alloy Man — Steel
 
-- **bad minion · Steel Spiglet** `[ready]` The Spiglet with its most common colour turned to Alloy Man's primary, #B2BABD. SPIGLET walks its span and turns at pit edges.
-- **bad minion · Steel Pixie** `[ready]` The Pixie with its most common colour turned to Alloy Man's primary, #B2BABD. PIXIE drifts left while tracking the player's altitude.
-- **bad minion · Steel Gunner** `[ready]` The Gunner with its most common colour turned to Alloy Man's primary, #B2BABD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it.
+- **bad minion · Steel Spiglet** `[ready]` The Spiglet with its most common colour turned to Alloy Man's primary, #B2BABD. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Steel Pixie** `[ready]` The Pixie with its most common colour turned to Alloy Man's primary, #B2BABD. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Steel Gunner** `[ready]` The Gunner with its most common colour turned to Alloy Man's primary, #B2BABD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -990,7 +990,7 @@ other field, and it becomes a thing to build rather than a thing to read.
   
   ~~Leave the following note in the Dev Tracker>Systems>Minions>Roster:~~ Some passive and good become enraged when damaged by the player.
 - **elites** `[ready]` The same size as their base minion — same grid, same silhouette — told apart by a gold outline. Size would be a weak tell once the ramp has been running, and sharing the grid means one piece of art covers both forms.
-- **spawn ramp** `[ready]` Cadence and HP scale off elapsed SIM time, not distance. Slow motion slows the ramp too, which is intended. No ambient minions inside a boss arena. Boss may summon based on description within boss attack layer.
+- **spawn ramp** `[ready]` Cadence and HP scale off elapsed SIM time, not distance. Slow motion slows the ramp too, which is intended. No ambient minions inside a boss arena. Boss may summon based on description within boss attack layer. Build 1263: spawning is too erratic. solve with weighted minion spawn, scaled with the duration/difficulty ramp. individual weights should be applied to the bestiary, with a default of 1.0 each. realtime total spawn needs a 10 second hysteresis and the total should be a part of feels for realtime tuning. starting total spawn should be 10. elites should be double the weight of their base minion. 29 Nov 2026: Develop all 3, with a selector in the Dev menu. Done 29 Nov 2026: the total is how much weight may be alive at once (each bestiary entry's Weight, doubled for an elite), grown by the ramp. The three refill rules are SPAWN RULE in the dev menu (a playtester gets the 10-second average) and the total is SPAWN TOTAL; two spawns are always at least half a second apart so they never arrive stacked. A Weight changed in the BESTIARY reaches the game when the next Claude session runs npm run sync.
 
 ## HUD and controls
 
@@ -1005,6 +1005,8 @@ other field, and it becomes a thing to build rather than a thing to read.
 ## Meta progression
 
 - **chips** `[ready]` Earned from score and boss kills at run end, spent on Upgrades. Score alone earns Chips, so a run that never reaches a boss still buys something.
+- **spend chips pop-up** `[ready]` Build 1263: a single time, once at least 50 chips have been obtained, popup after game over screen, when trying to click try again, suggesting to spend chips on upgrades. 29 Nov 2026: chips in hand; GO TO LAB / TRY AGAIN. Done 29 Nov 2026.
+- **upgrade prices** `[ready]` Build 1263: all minor meta upgrades (base health, base damage, item magnet, combo duration, base fire rate, base chip multiplier, base exp multiplier) need to be cheaper, with all upgrades sorted by their initial chip cost. 29 Nov 2026: Two thirds. Done 29 Nov 2026: Energy Tank, Might Core, Item Magnet, Combo Chip, Quick Charge, Growth Module and Cont. Integration start at two thirds of their old price, and the Lab lists cheapest first.
 - **upgrades** `[wip]` Twenty-five permanent stat boosts bought with Chips in the Hub, split into 21 ordinary percentage upgrades and the 4 MASTERY ladders that unlock abilities. A ramp-difficulty-for-reward upgrade (Vampire Survivors' Curse) was considered and rejected — this game does not want one.
 - **boss layers** `[ready]` Per boss, 1 to 3, earned by lifetime clears of that boss. A layer-2 boss uses layer-2 hazards AND layer-2 attacks. Game over once lifetime kill of all bosses at level 1-3 is >0
 - **run progression** `[ready]` Weapons are earned by killing the boss that carries them. EXP is COLLECTED from enemy drops and never granted; distance grants nothing. A level is a flat 100 EXP and pauses for a card screen.
@@ -1021,6 +1023,7 @@ other field, and it becomes a thing to build rather than a thing to read.
 ## Look
 
 - **art direction** `[ready]` 16-bit, SNES-era pixel art, by the owner's call on 29 Sep 2026. A visual upgrade, not a resolution or feel change: the 224-pixel playfield, the sprite grids and the movement stay exactly as they were. Each sprite may use up to 15 colours plus see-through. ~~Shaded in ramps of 3 to 5 tones per material, with the shared near-black outline (#0A0A12) round the outside.~~ Identity colours rule: the player stays white with the #3CBCFC accent and is never tinted, and a boss's shades are built from his own primary and secondary. ~~Placeholders keep their plain look until art replaces them.~~ The player's sheet and the drawn boss rooms are the examples to follow. 17 Oct 2026: Shading and outlines are Claude Design's problem now.
+- **menu background** `[ready]` 29 Nov 2026: The blank grid image attached should be the background for all of the main menu interface. All menu screens, replacing the bland dark blue background that is currently in place. Done 29 Nov 2026: redrawn in code in crisp game pixels, on the title, the Lab, launch, audio, credits, the dev menu, pause, the leave-the-room screen and the level-up cards.
 - **boss rooms** `[ready]` A drawn boss room paints itself while it builds behind the warp's black: backdrop, furniture and the hazards it knows. Everything that moves in it is drawn ahead of time, so during a fight the phone only picks and places finished pictures. ~~The pictures never change how a fight plays.~~ Six rooms were drawn in Claude Design and approved on 4 Oct 2026; which rooms are drawn is each slice's `sprite sheet` line, and a room without art keeps the placeholder look.
 - **readable shots** `[ready]` A boss's shots must show against his own room. Proto Mk0's shots and his turrets' are the bunker's warning red (#FF4A32) with a one-pixel near-black rim, because grey shots vanished into the grey bunker. A new room is checked with its boss's own shots across it before it is approved.
 - **blackout** `[ready]` When a room loses power, as Volt Man's does, the room darkens and everything in it that gives off light keeps glowing. The bodies in the room — the boss and any minions — darken too but stay in front, so Volt Man walking in front of the lamp blocks its light. The player and the shots in the air are never darkened.

@@ -508,7 +508,7 @@ export default class GameScene extends Phaser.Scene {
     this.bullets = [];
     this.minions = [];
     this.pickups = [];
-    this.spawnTimer = 0;
+    this.spawner = Minions.makeSpawner();
     this.boss = null;
     this.ending = null;     // his room winding down after he falls (stepEnding)
     this.arena = null;
@@ -2075,13 +2075,15 @@ export default class GameScene extends Phaser.Scene {
     // switched off movement, collision and pruning — so a boss-summoned minion
     // stood frozen and intangible in the middle of its own fight. What a fight
     // must not have is the AMBIENT stream, not minions.
-    if (!this.boss && --this.spawnTimer <= 0) {
-      // Spawn cadence tightens with the difficulty step, which is keyed to
-      // elapsed time — camping does not slow this down.
-      this.spawnTimer = Minions.spawnIntervalFrames(Minions.difficultyStep(r.frame));
-      if (this.minions.length < FEEL.maxMinions) {
+    if (!this.boss) {
+      // The weighted total, grown by the ramp, which is keyed to elapsed time —
+      // camping does not slow it down. See Minions.spawnReady for the rules.
+      const total = Minions.spawnTotal(r.frame, (DEV.enabled && DEV.spawnTotal) || FEEL.spawnTotal);
+      const alive = Minions.aliveWeight(this.minions);
+      const rule = (DEV.enabled && DEV.spawnRule) || FEEL.spawnRule;
+      if (Minions.spawnReady(this.spawner, rule, alive, total)) {
         const m = Minions.trySpawn(this.world, this.cam.x, this.viewW, r.frame, GROUND_Y, this.upcoming, this.cam.y || 0);
-        if (m) this.minions.push(m);
+        if (m && alive + m.weight <= total) { this.minions.push(m); Minions.spawned(this.spawner, m.weight); }
       }
     }
 
