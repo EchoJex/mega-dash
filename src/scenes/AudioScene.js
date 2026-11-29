@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { VIEW_H, viewWidthOf } from '../config/display.js';
 import { fitCamera, label, plate } from '../systems/text.js';
 import { mix, setMix, sfx } from '../systems/sfx.js';
+import { menuBackdrop } from '../systems/menu-backdrop.js';
 
 /**
  * AUDIO — master, music and effects. One overlay, opened from the title screen
@@ -36,7 +37,7 @@ export default class AudioScene extends Phaser.Scene {
     const w = viewWidthOf(this.scale), cx = w / 2;
     this.cx = cx;
     fitCamera(this, w);
-    this.add.rectangle(0, 0, w, VIEW_H, 0x060614, 1).setOrigin(0).setInteractive();
+    menuBackdrop(this, w).setInteractive();
     label(this, cx, 28, 'AUDIO', { scale: 2, color: '#5CADD5', origin: 0.5 });
 
     this.rows = [];

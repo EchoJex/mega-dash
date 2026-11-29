@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { VIEW_H, viewWidthOf, BUILD } from '../config/display.js';
 import { fitCamera, label, plate } from '../systems/text.js';
 import { DEV, setDevMode, loadDevSettings } from '../config/dev.js';
+import { menuBackdrop } from '../systems/menu-backdrop.js';
 
 /**
  * THE LAUNCH DIALOG — which game are you playing today?
@@ -33,7 +34,7 @@ export default class LaunchScene extends Phaser.Scene {
   create() {
     const w = viewWidthOf(this.scale), cx = w / 2;
     fitCamera(this, w);
-    this.add.rectangle(0, 0, w, VIEW_H, 0x060614).setOrigin(0);
+    menuBackdrop(this, w);
 
     label(this, cx, 34, 'MEGA DASH', { scale: 3, color: '#5CADD5', origin: 0.5 });
     label(this, cx, 58, 'HOW ARE YOU PLAYING', { color: '#3A6A8A', origin: 0.5 });

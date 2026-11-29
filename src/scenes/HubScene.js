@@ -5,6 +5,7 @@ import { UPGRADES, upgradeLevel, upgradeCost } from '../data/upgrades.js';
 import { save, persist } from '../systems/save.js';
 import { hexNum } from '../systems/assets.js';
 import { playMusic, TRACK } from '../systems/music.js';
+import { menuBackdrop } from '../systems/menu-backdrop.js';
 
 /** Dr. Light's Lab — spend Chips on permanent Upgrades. */
 export default class HubScene extends Phaser.Scene {
@@ -14,7 +15,7 @@ export default class HubScene extends Phaser.Scene {
     playMusic(TRACK.menu);   // same track as the title: carries on, never restarts
     const w = viewWidthOf(this.scale);
     fitCamera(this, w);
-    this.add.rectangle(0, 0, w, VIEW_H, 0x060614).setOrigin(0);
+    menuBackdrop(this, w);
     label(this, w / 2, 8, "DR. LIGHT'S LAB", { scale: 2, color: '#F5D328', origin: 0.5 });
     this.chipText = label(this, w / 2, 26, '', { color: '#E0F0FF', origin: 0.5 });
 

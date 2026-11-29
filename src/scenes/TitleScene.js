@@ -5,6 +5,7 @@ import { save, persist, fullReset, saveWiped, SAVE_BREAK } from '../systems/save
 import { checkForUpdate, pickChannel, canUpdate, onUpdateMessage } from '../systems/updater.js';
 import { DEV } from '../config/dev.js';
 import { playMusic, TRACK } from '../systems/music.js';
+import { menuBackdrop } from '../systems/menu-backdrop.js';
 
 const LONG_PRESS_MS = 500;
 const LAB_HINT_CHIPS = 50;   // the one-time spend-your-chips pop-up (owner, build 1263)
@@ -20,7 +21,7 @@ export default class TitleScene extends Phaser.Scene {
   create() {
     const w = viewWidthOf(this.scale), cx = w / 2;
     fitCamera(this, w);
-    this.add.rectangle(0, 0, w, VIEW_H, 0x060614).setOrigin(0);
+    menuBackdrop(this, w);
 
     /**
      * THREE STATES, NOT TWO. A run that finished the game reads its own words

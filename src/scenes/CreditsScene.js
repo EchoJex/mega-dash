@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { VIEW_H, viewWidthOf } from '../config/display.js';
 import { fitCamera, label, plate } from '../systems/text.js';
 import { playMusic, TRACK } from '../systems/music.js';
+import { menuBackdrop } from '../systems/menu-backdrop.js';
 
 /**
  * CREDITS — who made what the game borrows, opened from the title screen.
@@ -35,7 +36,7 @@ export default class CreditsScene extends Phaser.Scene {
   create() {
     const w = viewWidthOf(this.scale), cx = w / 2;
     fitCamera(this, w);
-    this.add.rectangle(0, 0, w, VIEW_H, 0x060614, 1).setOrigin(0).setInteractive();
+    menuBackdrop(this, w).setInteractive();
     label(this, cx, 18, 'CREDITS', { scale: 2, color: '#5CADD5', origin: 0.5 });
     LINES.forEach((l, i) => l && label(this, cx, 44 + i * 12, l[0], { color: l[1], origin: 0.5 }));
     playMusic(TRACK.credits);

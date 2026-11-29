@@ -133,6 +133,7 @@ import { hexNum, MANIFEST } from '../systems/assets.js';
 import { clipOf, cellAt } from '../systems/frame-data.js';
 import { sfx, unlockAudio } from '../systems/sfx.js';
 import { installDevTools } from './devTools.js';
+import { menuBackdrop } from '../systems/menu-backdrop.js';
 
 const SLIDE_DEADZONE = 14; // virtual px of downward drag before a slide fires
 const SWIPE_DEADZONE = 10; // virtual px of travel before a re-quip tap becomes a swipe
@@ -685,7 +686,7 @@ export default class UIScene extends Phaser.Scene {
     parkMusic(TRACK.menu);   // the menu's track; the fight's waits where it stopped
     const cx = this.w / 2;
     this.pausePanel = this.add.container(0, 0).setDepth(60);
-    this.pausePanel.add(this.add.rectangle(0, 0, this.w, VIEW_H, 0x060614, 0.9)
+    this.pausePanel.add(menuBackdrop(this, this.w, 0.9)
       .setOrigin(0).setInteractive());
     this.pausePanel.add(label(this, cx, 34, 'PAUSED', { scale: 2, color: '#5CADD5', origin: 0.5 }));
 
@@ -1794,7 +1795,7 @@ export default class UIScene extends Phaser.Scene {
   openExitConfirm() {
     const r = this.game_.run, cx = this.w / 2;
     this.exitPanel = this.add.container(0, 0).setDepth(80);
-    this.exitPanel.add(this.add.rectangle(0, 0, this.w, VIEW_H, 0x060614, 0.92)
+    this.exitPanel.add(menuBackdrop(this, this.w, 0.92)
       .setOrigin(0).setInteractive());
     this.exitPanel.add(label(this, cx, 26, 'LEAVE WITH THIS LOADOUT', {
       color: '#F5D328', origin: 0.5,
@@ -2172,7 +2173,7 @@ export default class UIScene extends Phaser.Scene {
 
   buildCardPanel(cards, level) {
     this.cards = this.add.container(0, 0).setDepth(50);
-    this.cards.add(this.add.rectangle(0, 0, this.w, VIEW_H, 0x060614, 0.93).setOrigin(0)
+    this.cards.add(menuBackdrop(this, this.w, 0.93)
       .setInteractive());
     this.cards.add(label(this, this.w / 2, 12, `LEVEL ${level}`,
       { scale: 2, color: '#F5D328', origin: 0.5 }));

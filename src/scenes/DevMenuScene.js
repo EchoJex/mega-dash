@@ -10,6 +10,7 @@ import { MAX_RANK } from '../systems/loadout.js';
 import { hexNum } from '../systems/assets.js';
 import { sfx } from '../systems/sfx.js';
 import { playMusic, TRACK } from '../systems/music.js';
+import { menuBackdrop } from '../systems/menu-backdrop.js';
 
 /**
  * THE DEV MENU — every dev control in the game, in one place, off the title
@@ -52,7 +53,7 @@ export default class DevMenuScene extends Phaser.Scene {
     const w = viewWidthOf(this.scale);
     fitCamera(this, w);
     this.w = w;
-    this.add.rectangle(0, 0, w, VIEW_H, 0x060614).setOrigin(0);
+    menuBackdrop(this, w);
     label(this, w / 2, 11, 'DEV MENU', { scale: 2, color: '#F5D328', origin: 0.5 });
 
     this.rows = [];
@@ -359,7 +360,7 @@ export default class DevMenuScene extends Phaser.Scene {
     if (this.picker || !dev('bossSelect')) return;
     const cx = this.w / 2;
     this.picker = this.add.container(0, 0).setDepth(20);
-    this.picker.add(this.add.rectangle(0, 0, this.w, VIEW_H, 0x060614, 1)
+    this.picker.add(menuBackdrop(this, this.w)
       .setOrigin(0).setInteractive());
     this.picker.add(label(this, cx, 8, 'START AT BOSS', { color: '#F5D328', origin: 0.5 }));
     this.picker.add(label(this, cx, 20, 'outside his door · number = layer',

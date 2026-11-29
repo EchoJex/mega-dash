@@ -1,0 +1,43 @@
+/**
+ * THE MENUS' GRID — the owner's blank grid picture (29 Nov 2026), redrawn in
+ * game pixels: "The blank grid image attached should be the background for all
+ * of the main menu interface", on every menu screen in place of the plain dark
+ * blue. Measured off the picture: a near-black navy, faint lines every 7 game
+ * pixels and a brighter one every 14, both lifting toward a soft glow in the
+ * middle. The glow is ordered dithering, like the boss rooms, never a blur.
+ *
+ * Painted once per screen width and kept, so every menu after the first costs
+ * nothing.
+ */
+import { VIEW_H } from '../config/display.js';
+import { Raster, ramp, pick } from './arena-art/pixels.js';
+
+const BG = ramp(['#040814', '#060B1A', '#080D20']);
+const MINOR = ramp(['#141826', '#1E2436', '#262C42']);
+const MAJOR = ramp(['#2C3242', '#3A4458', '#434E66']);
+const STEP = 7;   // a faint line every STEP pixels, a bright one every 2 * STEP
+
+function paint(w) {
+  const r = new Raster(w, VIEW_H);
+  const cx = w / 2, cy = VIEW_H / 2;
+  // Lines are counted from the middle, so the glow sits on a crossing at any width.
+  const ox = Math.round(cx), oy = Math.round(cy);
+  for (let y = 0; y < VIEW_H; y++) {
+    for (let x = 0; x < w; x++) {
+      const dx = (x - cx) / (w * 0.42), dy = (y - cy) / (VIEW_H * 0.55);
+      const t = Math.max(0, 1 - Math.hypot(dx, dy));
+      const gx = ((x - ox) % (2 * STEP) + 2 * STEP) % (2 * STEP);
+      const gy = ((y - oy) % (2 * STEP) + 2 * STEP) % (2 * STEP);
+      const rp = gx === 0 || gy === 0 ? MAJOR : gx === STEP || gy === STEP ? MINOR : BG;
+      r.set(x, y, pick(rp, t, x, y));
+    }
+  }
+  return r.flush();
+}
+
+/** The grid as a full-screen image at the back of `scene`. Chain `.setInteractive()` to swallow taps. */
+export function menuBackdrop(scene, w, alpha = 1) {
+  const key = `menu-grid-${w}`;
+  if (!scene.textures.exists(key)) scene.textures.addCanvas(key, paint(w));
+  return scene.add.image(0, 0, key).setOrigin(0).setAlpha(alpha);
+}
