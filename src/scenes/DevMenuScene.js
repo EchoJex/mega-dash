@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { VIEW_H, viewWidthOf } from '../config/display.js';
-import { fitCamera, label, plate, inkFor } from '../systems/text.js';
+import { fitCamera, label, plate, inkFor, popup } from '../systems/text.js';
 import { FEEL } from '../config/feel.js';
 import { DEV, dev, layerFor, saveDevSettings } from '../config/dev.js';
 import { BOSSES, bossLayer } from '../data/bosses.js';
@@ -155,25 +155,7 @@ export default class DevMenuScene extends Phaser.Scene {
    * a few seconds or on the next tap, and never blocks a row.
    */
   describe(r) {
-    this.popup?.destroy(true);
-    this.popup = null;
-    if (!r?.desc) return;
-    const words = r.desc.split(' '), lines = [''];
-    for (const wd of words) {
-      if ((lines[lines.length - 1] + ' ' + wd).trim().length > 40) lines.push('');
-      lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + wd).trim();
-    }
-    const colour = r.armed ? '#F5D328' : '#5CADD5';
-    const t = label(this, 0, 0, lines.join('\n'), { color: colour });
-    const bw = Math.min(this.w - 16, t.width + 14), bh = t.height + 12;
-    const x = Math.round((this.w - bw) / 2);
-    const y = r.t.y < VIEW_H / 2 ? VIEW_H - 26 - bh : 26;
-    const box = this.add.rectangle(x, y, bw, bh, 0x0d1420, 0.97).setOrigin(0)
-      .setStrokeStyle(1, hexNum(colour));
-    t.setPosition(x + 7, y + 6);
-    this.popup = this.add.container(0, 0, [box, t]).setDepth(10);
-    const mine = this.popup;
-    this.time.delayedCall(4500, () => { if (this.popup === mine) { mine.destroy(true); this.popup = null; } });
+    popup(this, this.w, r?.desc, r?.armed ? '#F5D328' : '#5CADD5', r?.t.y);
   }
 
   /** Put a built row on the page and give it a full-width touch target. */

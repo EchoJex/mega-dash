@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { VIEW_H, viewWidthOf } from '../config/display.js';
-import { fitCamera, label, plate } from '../systems/text.js';
+import { fitCamera, label, plate, popup } from '../systems/text.js';
 import { UPGRADES, upgradeLevel, upgradeCost } from '../data/upgrades.js';
 import { save, persist } from '../systems/save.js';
 import { hexNum } from '../systems/assets.js';
@@ -14,6 +14,10 @@ export default class HubScene extends Phaser.Scene {
   create() {
     playMusic(TRACK.menu);   // same track as the title: carries on, never restarts
     const w = viewWidthOf(this.scale);
+    this.w = w;
+    // Per visit: Phaser reuses the scene, so a row picked last time must not stay picked.
+    this.picked = null;
+    this.popup = null;
     fitCamera(this, w);
     menuBackdrop(this, w);
     label(this, w / 2, 8, "DR. LIGHT'S LAB", { scale: 2, color: '#F5D328', origin: 0.5 });
@@ -47,7 +51,7 @@ export default class HubScene extends Phaser.Scene {
     const addRow = (u, short) => {
       const t = label(this, LEFT, 0, '', { color: '#E0F0FF' });
       t.setInteractive({ useHandCursor: true });
-      t.on('pointerdown', () => this.buy(u));
+      t.on('pointerdown', () => this.tap(u, t));
       // PAD COMES FROM THE LONGEST NAME IN ITS OWN COLUMN, not a constant. It
       // was 16, and CONT. INTEGRATION is 17 — so the row silently rendered as
       // "CONT. INTEGRATIO". The shrink loop below still trims when the two
@@ -147,6 +151,18 @@ export default class HubScene extends Phaser.Scene {
       .rect.on('pointerdown', () => this.scene.start('Title'));
   }
 
+  /**
+   * READ, THEN BUY (owner, 30 Nov 2026). The first tap on a row picks it and
+   * shows its description; a second tap on the same row buys a rank. A tap on
+   * another row picks that one instead, so a look never costs Chips.
+   */
+  tap(u, t) {
+    if (this.picked === u) this.buy(u);
+    this.picked = u;
+    this.refresh();
+    popup(this, this.w, u.desc(upgradeLevel(save, u.id)), u.color, t.y);
+  }
+
   buy(u) {
     const lv = upgradeLevel(save, u.id);
     if (lv >= u.maxLv) return;
@@ -170,7 +186,8 @@ export default class HubScene extends Phaser.Scene {
       // narrow screen until the two columns clear each other.
       const name = short ? u.name.replace(/ ?MASTERY$/, '') : u.name;
       t.setText(`${name.slice(0, row.pad).padEnd(row.pad)} ${lv}/${u.maxLv}  ${maxed ? 'MAX' : cost + 'c'}`);
-      t.setTint(hexNum(maxed ? '#2AAB1C' : save.chips >= cost ? u.color : '#555555'));
+      t.setTint(hexNum(u === this.picked ? '#FFFFFF'
+        : maxed ? '#2AAB1C' : save.chips >= cost ? u.color : '#555555'));
     }
   }
 }

@@ -112,3 +112,29 @@ export function fitCamera(scene, viewW) {
   cam.setZoom(RENDER_SCALE);
   cam.centerOn(viewW / 2, VIEW_H / 2);
 }
+
+/**
+ * A sentence in a box, wrapped at 40 characters, on the half of the screen
+ * `rowY` is NOT in, so it never covers what was just tapped. It goes after a
+ * few seconds or when the scene shows the next one, and never blocks a tap.
+ * The dev menu and the Lab both use it; the scene keeps it as `scene.popup`.
+ */
+export function popup(scene, w, text, colour, rowY) {
+  scene.popup?.destroy(true);
+  scene.popup = null;
+  if (!text) return;
+  const lines = [''];
+  for (const wd of text.split(' ')) {
+    if ((lines[lines.length - 1] + ' ' + wd).trim().length > 40) lines.push('');
+    lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + wd).trim();
+  }
+  const t = label(scene, 0, 0, lines.join('\n'), { color: colour });
+  const bw = Math.min(w - 16, t.width + 14), bh = t.height + 12;
+  const x = Math.round((w - bw) / 2);
+  const y = rowY < VIEW_H / 2 ? VIEW_H - 26 - bh : 26;
+  const box = scene.add.rectangle(x, y, bw, bh, 0x0d1420, 0.97).setOrigin(0)
+    .setStrokeStyle(1, hexNum(colour));
+  t.setPosition(x + 7, y + 6);
+  const mine = scene.popup = scene.add.container(0, 0, [box, t]).setDepth(10);
+  scene.time.delayedCall(4500, () => { if (scene.popup === mine) { mine.destroy(true); scene.popup = null; } });
+}

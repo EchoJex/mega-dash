@@ -13,6 +13,14 @@
 import { FEEL } from '../config/feel.js';
 
 /**
+ * THE DESCRIPTION FORMAT (owner, 30 Nov 2026): one fixed sentence saying what a
+ * level does, then the total at the rank you own — "(now +20%)" — once you own
+ * one. Single-rank upgrades and the MASTERY ladders have no total to show; the
+ * Lab's row already says the rank. Only glyphs the bitmap font has (no dashes).
+ */
+const now = (l, total) => (l > 0 ? ` (now ${total})` : '');
+
+/**
  * THE SEVEN MINOR UPGRADES COST TWO THIRDS OF THEIR OLD STARTING PRICE (owner,
  * build 1263): "all minor meta upgrades (base health, base damage, item magnet,
  * combo duration, base fire rate, base chip multiplier, base exp multiplier)
@@ -21,43 +29,43 @@ import { FEEL } from '../config/feel.js';
  */
 export const UPGRADES = [
   { id: 'energy_tank', zone: 'core',  name: 'ENERGY TANK',  color: '#E11416', maxLv: 4, cost: 80, mult: 1.7,
-    desc: (l) => `+${l} max energy pip${l === 1 ? '' : 's'} every run`,
+    desc: (l) => `Increases max energy by 1 pip per level${now(l, `+${l}`)}`,
     apply: (r, l) => { r.hpBonus = l; } },
   { id: 'quick_charge', zone: 'arms', name: 'QUICK CHARGE', color: '#4A90D9', maxLv: 5, cost: 100, mult: 1.6,
-    desc: (l) => `Weapon cooldowns -${l * 8}%`,
+    desc: (l) => `Decreases weapon cooldowns, charge and refill times by 8% per level${now(l, `-${l * 8}%`)}`,
     apply: (r, l) => { r.cdMult = 1 - l * 0.08; } },
   { id: 'combo_chip', zone: 'head',   name: 'COMBO CHIP',   color: '#F5D328', maxLv: 4, cost: 93, mult: 1.55,
-    desc: (l) => `Combo lasts +${l * 25}% longer`,
+    desc: (l) => `Increases combo duration by 25% per level${now(l, `+${l * 25}%`)}`,
     apply: (r, l) => { r.comboDecayMult = 1 + l * 0.25; } },
   { id: 'magnet', zone: 'legs',       name: 'ITEM MAGNET',  color: '#A0EFE7', maxLv: 3, cost: 67, mult: 1.6,
-    desc: (l) => `Pickup range +${l * 10}%`,
+    desc: (l) => `Increases pickup range by 10% per level${now(l, `+${l * 10}%`)}`,
     apply: (r, l) => { r.magnetMult = 1 + l * 0.10; } },
   { id: 'starter_arsenal', zone: 'arms', name: 'STARTER ARSENAL', color: '#2AAB1C', maxLv: 1, cost: 600, mult: 1,
-    desc: () => 'Begin each run with a random boss weapon already unlocked',
+    desc: () => 'Begins each run with a random boss weapon unlocked',
     apply: (r, l) => { r.starterArsenal = l > 0; } },
   { id: 'rush_rescue', zone: null,  name: 'RUSH RESCUE',  color: '#A68CD8', maxLv: 3, cost: 900, mult: 2.0,
-    desc: (l) => `Survive ${l} fatal hit${l === 1 ? '' : 's'} per run at 3 energy`,
+    desc: (l) => `Survives 1 more fatal hit per run at 3 energy per level${now(l, l)}`,
     apply: (r, l) => { r.revives = l; } },
   { id: 'might_core', zone: 'arms',   name: 'MIGHT CORE',   color: '#EA6A34', maxLv: 6, cost: 107, mult: 1.45,
-    desc: (l) => `All weapon damage +${l * 10}%`,
+    desc: (l) => `Increases all weapon damage by 10% per level${now(l, `+${l * 10}%`)}`,
     apply: (r, l) => { r.dmgMult = 1 + l * 0.10; } },
   { id: 'overclock', zone: 'arms',    name: 'OVERCLOCK',    color: '#EA43BD', maxLv: 4, cost: 170, mult: 1.5,
-    desc: (l) => `Projectile speed +${l * 5}%`,
+    desc: (l) => `Increases projectile speed by 5% per level${now(l, `+${l * 5}%`)}`,
     apply: (r, l) => { r.projSpeedMult = 1 + l * 0.05; } },
   { id: 'payload', zone: 'arms',      name: 'PAYLOAD FRAME', color: '#A76625', maxLv: 10, cost: 180, mult: 1.2,
-    desc: (l) => `Projectile size +${l * 5}%`,
+    desc: (l) => `Increases projectile size by 5% per level${now(l, `+${l * 5}%`)}`,
     apply: (r, l) => { r.bulletSizeMult = 1 + l * 0.05; } },
   { id: 'duplicator', zone: 'arms',   name: 'DUPLICATOR',   color: '#A926D9', maxLv: 2, cost: 800, mult: 2.2,
-    desc: (l) => `Offensive weapons repeat each attack ${l} more time${l === 1 ? '' : 's'}`,
+    desc: (l) => `Repeats every offensive weapon attack 1 more time per level${now(l, l)}`,
     apply: (r, l) => { r.extraShots = l; } },
   { id: 'armor_plate', zone: 'core',  name: 'ARMOR PLATE',  color: '#687380', maxLv: 4, cost: 130, mult: 1.5,
-    desc: (l) => `+${l * 15} bonus invulnerability frames per hit`,
+    desc: (l) => `Increases invulnerability after a hit by 15 frames per level${now(l, `+${l * 15}`)}`,
     apply: (r, l) => { r.armorBonus = l * 15; } },
   { id: 'growth', zone: 'head',       name: 'GROWTH MODULE', color: '#B8DC28', maxLv: 5, cost: 100, mult: 1.5,
-    desc: (l) => `Chips earned per run +${l * 15}%`,
+    desc: (l) => `Increases Chips earned per run by 15% per level${now(l, `+${l * 15}%`)}`,
     apply: (r, l) => { r.chipGainMult = 1 + l * 0.15; } },
   { id: 'luck', zone: 'head',         name: 'LUCK CHIP',    color: '#5CADD5', maxLv: 4, cost: 140, mult: 1.5,
-    desc: (l) => `Pickup drop rate +${l * 5}%`,
+    desc: (l) => `Increases pickup drop rate by 5% per level${now(l, `+${l * 5}%`)}`,
     apply: (r, l) => { r.luckMult = 1 + l * 0.05; } },
   /**
    * THE SECOND WAVE, chosen by the owner from a shortlist and named by them.
@@ -71,15 +79,15 @@ export const UPGRADES = [
   // VS's own *Growth*, which is EXP — not GROWTH MODULE below, which is Chips.
   // The names collide and the mechanics do not; see the note on that row.
   { id: 'cont_integration', zone: 'head', name: 'CONT. INTEGRATION', color: '#7FD4C1', maxLv: 5, cost: 100, mult: 1.55,
-    desc: (l) => `EXP collected +${l * 15}%`,
+    desc: (l) => `Increases EXP collected by 15% per level${now(l, `+${l * 15}%`)}`,
     apply: (r, l) => { r.expMult = 1 + l * 0.15; } },
   // NOT armor_plate. That buys i-frames — time in which nothing can touch you.
   // This reduces the size of a hit that does land. Two different currencies.
   { id: 'harden', zone: 'core',       name: 'HARDEN',       color: '#9FB4C7', maxLv: 4, cost: 190, mult: 1.6,
-    desc: (l) => `Damage from hits -${l * 8}%`,
+    desc: (l) => `Decreases damage from hits by 8% per level${now(l, `-${l * 8}%`)}`,
     apply: (r, l) => { r.damageReduce = l * 0.08; } },
   { id: 'vib_dampeners', zone: 'legs', name: 'VIB. DAMPENERS', color: '#9AD8F0', maxLv: 3, cost: 170, mult: 1.6,
-    desc: (l) => `Pit and spike damage -${l * 20}%`,
+    desc: (l) => `Decreases pit and spike damage by 20% per level${now(l, `-${l * 20}%`)}`,
     apply: (r, l) => { r.hazardMult = 1 - l * 0.20; } },
   /**
    * ENVIRONMENTAL SHIELD — damage over time (Burn, Poisoned), which skips hurt()
@@ -87,21 +95,21 @@ export const UPGRADES = [
    * the last point of energy; each rank after takes 20% off it.
    */
   { id: 'env_shield', zone: null, name: 'ENV. SHIELD', color: '#D98E4A', maxLv: 3, cost: 150, mult: 1.6,
-    desc: (l) => (l <= 1 ? 'Damage over time can no longer kill you'
-      : `Damage over time -${(l - 1) * 20}%, and it cannot kill you`),
+    // The owner's own words (30 Nov 2026).
+    desc: (l) => `Decreases player damage-over-time by 20% per level (rank 1: DOT can't kill)${now(l, `-${(l - 1) * 20}%`)}`,
     apply: (r, l) => { r.dotSafe = l > 0; r.dotReduce = Math.max(0, l - 1) * 0.20; } },
   // Gold, because the thing it is about is told by a gold outline.
   { id: 'elite_hunter', zone: 'head', name: 'ELITE HUNTER', color: '#F5D328', maxLv: 1, cost: 700, mult: 1,
-    desc: () => 'Elites drop double EXP',
+    desc: () => 'Makes elites drop double EXP',
     apply: (r, l) => { r.eliteExpMult = l > 0 ? 2 : 1; } },
   { id: 'satnav', zone: 'head',       name: 'SATNAV',       color: '#5CADD5', maxLv: 3, cost: 210, mult: 1.7,
-    desc: (l) => `Boss doors arrive ${l * 10}% sooner`,
+    desc: (l) => `Decreases the time to each boss door by 10% per level${now(l, `-${l * 10}%`)}`,
     apply: (r, l) => { r.doorMult = 1 - l * 0.10; } },
   { id: 'salvage', zone: 'head',      name: 'SALVAGE',      color: '#B8DC28', maxLv: 3, cost: 240, mult: 1.8,
-    desc: (l) => `Reroll a level-up hand ${l} time${l === 1 ? '' : 's'} per run`,
+    desc: (l) => `Adds 1 level-up card reroll per run per level${now(l, l)}`,
     apply: (r, l) => { r.rerolls = l; } },
   { id: 'twin_arsenal', zone: 'arms', name: 'TWIN ARSENAL', color: '#2AAB1C', maxLv: 1, cost: 1400, mult: 1,
-    desc: () => 'Begin each run with TWO random boss weapons unlocked',
+    desc: () => 'Begins each run with TWO random boss weapons unlocked',
     apply: (r, l) => { r.twinArsenal = l > 0; } },
   /**
    * SLIDE MASTERY — the slide is not a starting ability, it is meta progression.
@@ -118,8 +126,7 @@ export const UPGRADES = [
    * Rank 1 is priced low on purpose; the later ranks are where the cost is.
    */
   { id: 'slide_mastery', zone: 'legs', name: 'SLIDE MASTERY', color: '#A0EFE7', mastery: true, maxLv: 3, cost: 80, mult: 2.2,
-    desc: (l) => ['No slide — rank 1 unlocks it', 'Slide unlocked',
-      'Slide +50% duration and +15% speed', 'Slide grants 24 invulnerable frames'][l],
+    desc: () => 'Rank 1 unlocks the slide; rank 2 makes it 50% longer and 15% faster; rank 3 makes its first 24 frames invulnerable',
     apply: (r, l) => {
       r.slideRank = l;
       r.slideDurMult = l >= 2 ? 1.5 : 1;
@@ -141,10 +148,7 @@ export const UPGRADES = [
    * height, plus that pause.
    */
   { id: 'cliff_mastery', zone: 'legs', name: 'CLIFF EDGE MASTERY', color: '#5CADD5', mastery: true, maxLv: 3, cost: 110, mult: 2.0,
-    desc: (l) => ['Walk off a ledge and you fall — no recovery',
-      'Catch a ledge from a third of a body below',
-      'Catch a ledge from two thirds of a body below',
-      'Catch a ledge from a full body below'][l],
+    desc: () => 'Catches a ledge you fall past, from a third of a body below per level',
     apply: (r, l) => {
       r.cliffRank = l;
       r.cliffGrab = FEEL.cliffGrabDepth[l];
@@ -170,10 +174,7 @@ export const UPGRADES = [
    * where you are buying convenience rather than access.
    */
   { id: 'offensive_mastery', zone: 'arms', name: 'OFFENSIVE MASTERY', color: '#E11416', mastery: true, maxLv: 3, cost: 25, mult: 3.4,
-    desc: (l) => ['Side arm only — rank 1 opens an offensive slot',
-      'One offensive slot; it or the side arm, not both',
-      'Offensive slot and side arm both live at once',
-      'Two free offensive slots — trade the side arm away'][l],
+    desc: () => 'Rank 1 opens an offensive slot (it or the side arm); rank 2 runs both at once; rank 3 frees the side arm slot too',
     apply: (r, l) => { r.offRank = l; } },
   /**
    * DEFENSIVE MASTERY — the same ladder without a sidearm to work around.
@@ -184,10 +185,7 @@ export const UPGRADES = [
    * additive, which is the thing the slot cap exists to prevent.
    */
   { id: 'defensive_mastery', zone: 'core', name: 'DEFENSIVE MASTERY', color: '#A0EFE7', mastery: true, maxLv: 3, cost: 25, mult: 3.4,
-    desc: (l) => ['No defensive slots — rank 1 opens one',
-      'One defensive slot',
-      'Two defensive slots; only one may run',
-      'Both defensive slots run at once'][l],
+    desc: () => 'Rank 1 opens a defensive slot; rank 2 adds a second, one running at a time; rank 3 runs both at once',
     apply: (r, l) => { r.defRank = l; } },
 ];
 

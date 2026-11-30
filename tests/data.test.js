@@ -129,6 +129,15 @@ test('ENV. SHIELD: from rank 1 damage over time never takes the last point', () 
   assert.equal(run.hp, 1, 'still 1');
 });
 
+test('every upgrade description uses only glyphs the game font can draw', () => {
+  // The font shows '?' for anything it lacks (an em dash, for one).
+  for (const u of UPGRADES) {
+    for (let l = 0; l <= u.maxLv; l++) {
+      assert.match(u.desc(l), /^[A-Za-z0-9 .,:;'\-+/()%]+$/, `${u.id} rank ${l}: ${u.desc(l)}`);
+    }
+  }
+});
+
 test('every actor fits inside its class sprite grid', () => {
   // The grid is the authoring contract for art — anything that outgrows it
   // would have to be drawn outside its own frame.
