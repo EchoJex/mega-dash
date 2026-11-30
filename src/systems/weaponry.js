@@ -1858,7 +1858,7 @@ const swarm = {
     // Lv10: a standing swarm. Bugs are topped back up one at a time on a slow
     // timer instead of the whole group being re-summoned at once.
     if (L.shield) {
-      if (mine.length < L.count && --st.cool <= 0) {
+      if (mine.length < L.count && st.cool <= 0) {
         st.cool = coolOf(L.respawnFrames, ctx);
         ctx.allies.push(makeBug(lv, ctx, L, 'shield'));
       }
@@ -1904,7 +1904,7 @@ const swarm = {
     if (persist) {
       const earned = 1 + Math.floor((ctx.arena.bugRecedes || 0) / bugPrice(lv));
       const want = Math.min(earned, SWARM_PERSIST_CAP);
-      if (mine.length < want && --st.cool <= 0) {
+      if (mine.length < want && st.cool <= 0) {
         st.cool = coolOf(L.respawnFrames || 30, ctx);
         ctx.sfx('pickupExp', { pitch: 0.8 });
         ctx.allies.push(makeBug(lv, ctx, L, 'attack'));
@@ -1912,7 +1912,7 @@ const swarm = {
       return;
     }
 
-    if (mine.length === 0 && --st.cool <= 0) {
+    if (mine.length === 0 && st.cool <= 0) {
       st.cool = coolOf(L.recallFrames, ctx);
       ctx.sfx('pickupExp', { pitch: 0.8 });
       for (let i = 0; i < L.count; i++) {
@@ -2803,7 +2803,6 @@ const granite = {
       // out of it must land first (owner, 26 Oct 2026).
       if (st.formed) { st.formed = false; st.cool = coolOf(L.cooldown, ctx); }
       if (p.onGround) st.mustLand = false;
-      if (st.cool > 0) st.cool--;
       if (st.cool > 0 || st.mustLand) { st.idle = 0; return; }
       st.idle = r.inputActive ? 0 : st.idle + 1;
       if (!st.idle || (p.onGround && st.idle < L.groundIdle)) return;
