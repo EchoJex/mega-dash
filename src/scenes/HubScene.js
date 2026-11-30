@@ -106,7 +106,7 @@ export default class HubScene extends Phaser.Scene {
     const cap = Math.max(1, Math.floor((BOTTOM - TOP) / step) + 1);
     // THE RIGHT COLUMN'S LIST IS THE OWNER'S (30 Nov 2026), in this order,
     // so the left column ends clear of the description box at the bottom.
-    const RIGHT = ['duplicator', 'rush_rescue', 'twin_arsenal',
+    const RIGHT = ['duplicator', 'rush_rescue',
       'elite_hunter', 'starter_arsenal', 'satnav', 'combo_chip'];
     const left = mainRows.filter((r) => !RIGHT.includes(r.u.id));
     const colA = left.slice(0, cap);

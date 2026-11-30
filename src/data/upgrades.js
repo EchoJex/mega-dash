@@ -40,9 +40,11 @@ export const UPGRADES = [
   { id: 'magnet', zone: 'legs',       name: 'ITEM MAGNET',  color: '#A0EFE7', maxLv: 3, cost: 67, mult: 1.6,
     desc: (l) => `Increases pickup range by 10% per level${now(l, `+${l * 10}%`)}`,
     apply: (r, l) => { r.magnetMult = 1 + l * 0.10; } },
-  { id: 'starter_arsenal', zone: 'arms', name: 'STARTER ARSENAL', color: '#2AAB1C', maxLv: 1, cost: 600, mult: 1,
-    desc: () => 'Begins each run with a random boss weapon unlocked',
-    apply: (r, l) => { r.starterArsenal = l > 0; } },
+  { id: 'starter_arsenal', zone: 'arms', name: 'STARTER ARSENAL', color: '#2AAB1C', maxLv: 2, cost: 600, mult: 7 / 3,
+    // Rank 2 is the old TWIN ARSENAL, folded in by the owner (30 Nov 2026) at
+    // its old 1400-Chip price.
+    desc: (l) => `Begins each run with 1 random boss weapon unlocked per level${now(l, l)}`,
+    apply: (r, l) => { r.headStart = l; } },
   { id: 'rush_rescue', zone: null,  name: 'RUSH RESCUE',  color: '#A68CD8', maxLv: 3, cost: 900, mult: 2.0,
     desc: (l) => `Survives 1 more fatal hit per run at 3 energy per level${now(l, l)}`,
     apply: (r, l) => { r.revives = l; } },
@@ -108,9 +110,6 @@ export const UPGRADES = [
   { id: 'salvage', zone: 'head',      name: 'SALVAGE',      color: '#B8DC28', maxLv: 3, cost: 240, mult: 1.8,
     desc: (l) => `Adds 1 level-up card reroll per run per level${now(l, l)}`,
     apply: (r, l) => { r.rerolls = l; } },
-  { id: 'twin_arsenal', zone: 'arms', name: 'TWIN ARSENAL', color: '#2AAB1C', maxLv: 1, cost: 1400, mult: 1,
-    desc: () => 'Begins each run with TWO random boss weapons unlocked',
-    apply: (r, l) => { r.twinArsenal = l > 0; } },
   /**
    * SLIDE MASTERY — the slide is not a starting ability, it is meta progression.
    *

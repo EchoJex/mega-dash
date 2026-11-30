@@ -1149,8 +1149,8 @@ not yet earned, no modules past your mastery rank. Dev mode is the exception.
 ### Earning weapons
 
 **Weapons are earned.** You start with the sidearm only. A special unlocks by killing the
-boss that carries it (`BOSSES[].dropWeapon`). `starter_arsenal` / `twin_arsenal` are the
-only head start: they unlock 1 / 2 random laddered specials at run start and slot them
+boss that carries it (`BOSSES[].dropWeapon`). `starter_arsenal` is the
+only head start: it unlocks 1 random laddered special per rank (2 ranks) at run start and slots them
 where Loadout Mastery leaves room.
 
 **Beating a boss whose weapon you already carry moves it up a tier**, by the owner's call

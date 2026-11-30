@@ -362,7 +362,7 @@ export default class GameScene extends Phaser.Scene {
       expMult: 1, damageReduce: 0, hazardMult: 1, eliteExpMult: 1, doorMult: 1,
       dotSafe: false, dotReduce: 0,
       rerolls: 0, rerollsLeft: 0,
-      starterArsenal: false, twinArsenal: false,
+      headStart: 0,
       // slide is meta-gated: rank 0 means the player cannot slide at all
       slideRank: 0, slideDurMult: 1, slideSpeedBonus: 1, slideIframes: 0,
       // Cliff Edge Mastery is meta-gated the same way the slide is: rank 0
@@ -469,7 +469,7 @@ export default class GameScene extends Phaser.Scene {
      * that carries it, and a boss who can be reached is a boss who fights.
      */
     const grantable = DEV.enabled ? specials : specials.filter((w) => hasLadder(w.id));
-    const headStart = run.twinArsenal ? 2 : run.starterArsenal ? 1 : 0;
+    const headStart = run.headStart;
     for (const w of shuffled(grantable).slice(0, headStart)) {
       run.unlocked.add(w.id);
       run.wpLevels[w.id] = 1;
