@@ -126,9 +126,41 @@ export function shoot(ctx, spec, echo = false) {
   for (let v = 1; v <= (r.extraShots || 0); v++) {
     // Its own roll: a Blaze Wheel's is spent as it travels, and a shared one
     // would let one echo use up the other's.
-    ctx.spawn({ ...shot, y: shot.y + (v % 2 ? -1 : 1) * Math.ceil(v / 2) * gap,
+    ctx.spawn({ ...shot, y: shot.y + echoOffset(v, gap),
       ...(shot.roll ? { roll: { ...shot.roll } } : {}) });
   }
+}
+
+/** Where DUPLICATOR's echo `v` sits: above, below, two above, two below... */
+export const echoOffset = (v, gap) => (v % 2 ? -1 : 1) * Math.ceil(v / 2) * gap;
+
+/**
+ * DUPLICATOR on a melee blow (Strike Gauntlet, Quake Hammer, Simon's Whip):
+ * the blow lands again on the same enemy `ECHO_GAP` steps later, once per
+ * rank, for the same damage but no knockback, with a faint flash. It follows
+ * the enemy rather than the spot, because the first blow knocks it away.
+ */
+const ECHO_GAP = 8;
+export function echoHit(ctx, e, dmg, from) {
+  for (let v = 1; v <= (ctx.run.extraShots || 0); v++) {
+    (ctx.run.echoes ||= []).push({ t: v * ECHO_GAP, e, dmg, from, id: ctx.weaponId });
+  }
+}
+
+function stepEchoes(ctx) {
+  const list = ctx.run.echoes;
+  if (!list?.length) return;
+  for (let i = list.length - 1; i >= 0; i--) {
+    const q = list[i];
+    if (--q.t > 0) continue;
+    list.splice(i, 1);
+    if (q.e.hp <= 0) continue;
+    ctx.weaponId = q.id;
+    ctx.hitEnemy(q.e, q.dmg, { from: q.from });
+    const c = centreOf(q.e);
+    ctx.puff({ x: c.x, y: c.y, w: q.e.w, life: 6, color: 0xF8FAFC });
+  }
+  ctx.weaponId = null;
 }
 
 /**
@@ -403,7 +435,7 @@ const torrent = {
 
     // "Rapidly self refilling ... when not producing weapon affects."
     if (++st.idle > 10 && st.tank < L.tank) {
-      st.tank = Math.min(L.tank, st.tank + L.refill);
+      st.tank = Math.min(L.tank, st.tank + L.refill / (ctx.run.cdMult ?? 1));   // QUICK CHARGE
     }
   },
 
@@ -558,6 +590,11 @@ const volt = {
     const zap = { L, lv, prev: st.lastHits || new Set(), hits: new Set(), bolts: st.bolts || (st.bolts = []) };
     st.lastHits = zap.hits;
     zap.bolts.push(newBolt(ctx, zap, x0, y0, null, 0, p.facing));
+    // DUPLICATOR: more bolts above and below, sharing the zap, so one zap still
+    // never touches the same enemy twice.
+    for (let v = 1; v <= (ctx.run.extraShots || 0); v++) {
+      zap.bolts.push(newBolt(ctx, zap, x0, y0 + echoOffset(v, 10), null, 0, p.facing));
+    }
     return true;
   },
 };
@@ -806,7 +843,9 @@ const strike = {
     if (held >= LONG_PRESS_FRAMES) return finisher(st, lv, ctx, L);
 
     st.anim = L.jabFrames;
-    st.chain = (st.chain % L.jabChain) + 1;
+    // QUICK CHARGE: fewer jabs to the one that knocks back (never under 1).
+    const chainN = Math.max(1, Math.round(L.jabChain * (ctx.run.cdMult ?? 1)));
+    st.chain = (st.chain % chainN) + 1;
     st.chainTimer = L.chainWindow;
     ctx.sfx('shoot', { pitch: 1.2 + st.chain * 0.1 });
 
@@ -815,11 +854,11 @@ const strike = {
     const box = punchBox(p, L.jabReach);
     ctx.puff({ x: box.x + box.w / 2, y: box.y + 8, w: box.w, life: 6, color: 0xEA6A34 });
     // Only the LAST jab of the chain flinches and knocks back, per Lv3.
-    const capper = st.chain === L.jabChain;
+    const capper = st.chain === chainN;
     for (const e of enemiesIn(ctx, box)) {
-      ctx.hitEnemy(e, dmgOf('strike_gauntlet', lv, ctx) * L.jabDmgMult, {
-        knockback: capper ? L.jabKnock : 0, from: p.x + 12,
-      });
+      const dmg = dmgOf('strike_gauntlet', lv, ctx) * L.jabDmgMult;
+      ctx.hitEnemy(e, dmg, { knockback: capper ? L.jabKnock : 0, from: p.x + 12 });
+      echoHit(ctx, e, dmg, p.x + 12);
     }
     return true;
   },
@@ -864,6 +903,7 @@ function stepLunge(st, lv, ctx) {
     ctx.hitEnemy(e, dmgOf('strike_gauntlet', lv, ctx) * L.finDmgMult, {
       knockback: L.finKnock, from: p.x + 12, launch: L.finLaunch,
     });
+    echoHit(ctx, e, dmgOf('strike_gauntlet', lv, ctx) * L.finDmgMult, p.x + 12);
     if (lunge.passed.size >= lunge.stopAfter) { st.lunge = null; return; }
   }
   if (lunge.left <= 0) st.lunge = null;
@@ -1139,6 +1179,7 @@ function jabHit(L, lv, ctx, a) {
   const struck = enemiesIn(ctx, areaAt(clip.hits[0], g.x, g.y, p.facing));
   for (const e of struck) {
     ctx.hitEnemy(e, base * words(j.dmg), { knockback: j.knock, launch: j.launch || 0, from: p.x + 12 });
+    echoHit(ctx, e, base * words(j.dmg), p.x + 12);
   }
   // From Lv3 the finisher always throws up the medium cloud (owner, 23 Oct 2026).
   const at = L.cloud && a.n === L.jab.length - 1 && landing(clip, ctx, struck);
@@ -1195,6 +1236,7 @@ function swingHit(L, lv, ctx, a) {
       launch: a.full ? L.fullLaunch : 0,
       from: p.x + 12,
     });
+    echoHit(ctx, e, dmg, p.x + 12);
   }
 
   const at = landing(clip, ctx, struck);
@@ -1512,13 +1554,28 @@ const drake = {
   },
   reach: () => { const L = ladderAt('draco_blaster', 1); return L.speed * L.life; },
 
+  /**
+   * The ladder with QUICK CHARGE applied: every hold time (breath, fireball,
+   * beam) is cut by the same share, so each mode comes sooner in proportion.
+   */
+  L(lv, ctx) {
+    const L = ladderAt('draco_blaster', lv), k = ctx.run.cdMult ?? 1;
+    if (k === 1) return L;
+    const c = (f) => coolOf(f, ctx);
+    return {
+      ...L, windup: c(L.windup),
+      ...(L.blast ? { blast: { ...L.blast, charge: c(L.blast.charge) } } : {}),
+      ...(L.beam ? { beam: { ...L.beam, charge: c(L.beam.charge) } } : {}),
+    };
+  },
+
   init(st, lv) {
     st.fuel = ladderAt('draco_blaster', lv).fuel;
     st.down = false; st.holdSeen = false; st.heldF = 0; st.fx = [];
   },
 
   step(st, lv, ctx) {
-    const L = ladderAt('draco_blaster', lv), p = ctx.player;
+    const L = drake.L(lv, ctx), p = ctx.player;
     if (!st.holdSeen) { st.down = false; st.heldF = 0; }   // dropped, not released
     st.holdSeen = false;
     st.breathing = st.down && st.heldF > L.windup && st.fuel > 0;
@@ -1608,26 +1665,35 @@ const drake = {
     if (!st.down) { st.down = true; st.heldF = 0; ctx.sfx('select', { pitch: 0.5 }); }
     st.heldF++;
     ctx.run.moveScale = 0; ctx.run.planted = true; ctx.player.jumpBuffer = 0;
-    const L = ladderAt('draco_blaster', lv);
+    const L = drake.L(lv, ctx);
     if (L.blast && st.heldF === L.blast.charge) ctx.sfx('select', { pitch: 0.8 });
     if (L.beam && st.heldF === L.beam.charge) ctx.sfx('select', { pitch: 1.1 });
   },
 
   fire(st, lv, ctx, held) {
-    const L = ladderAt('draco_blaster', lv), p = ctx.player;
+    const L = drake.L(lv, ctx), p = ctx.player;
     const heldF = st.down ? st.heldF : held;
     st.down = false; st.heldF = 0;
     if (!L.wave) return true;
     const m = drakeMouth(p), cy = p.y + 10, dir = p.facing;
     // The wave's height — and the beam's, which matches it.
     const top = p.y - L.wave.above, bot = p.y + 24 + L.wave.below;
-    st.fx.push({ kind: 'wave', x: m.x, x0: m.x, dir, t: 0, top, bot, set: new Set(), ...L.wave });
+    // DUPLICATOR copies the wave and the fireball, above and below; the breath
+    // and the beam stay single.
+    const echoes = ctx.run.extraShots || 0;
+    for (let v = 0; v <= echoes; v++) {
+      const dy = echoOffset(v, 12);
+      st.fx.push({ kind: 'wave', x: m.x, x0: m.x, dir, t: 0, top: top + dy, bot: bot + dy, set: new Set(), ...L.wave });
+    }
     if (L.beam && heldF >= L.beam.charge) {
       st.fx.push({ kind: 'beam', x: m.x, y: cy, dir, t: 0, top, bot, streaks: [], ...L.beam });
       ctx.shake?.(2, 20);
       ctx.sfx('shootBig', { pitch: 0.5 });
     } else if (L.blast && heldF >= L.blast.charge) {
-      st.fx.push({ kind: 'blast', x: m.x, y: cy, dir, t: 0, set: new Set(), ...L.blast });
+      for (let v = 0; v <= echoes; v++) {
+        const dy = echoOffset(v, L.blast.r * 2 + 1);
+        st.fx.push({ kind: 'blast', x: m.x, y: cy + dy, dir, t: 0, set: new Set(), ...L.blast });
+      }
       ctx.sfx('shootBig', { pitch: 0.8 });
     } else ctx.sfx('shoot', { pitch: 0.7 });
     return true;
@@ -1762,7 +1828,7 @@ function drakePose(st, L, frame) {
 function drawDrakeArt(layers, sx, sy, ctx) {
   const st = ctx.run.wstate.draco_blaster;
   if (!st || !ctx.equipped.includes('draco_blaster')) return;
-  const p = ctx.player, L = ladderAt('draco_blaster', ctx.levelOf('draco_blaster')), fr = ctx.run.frame;
+  const p = ctx.player, L = drake.L(ctx.levelOf('draco_blaster'), ctx), fr = ctx.run.frame;
   const back = layers.effects;
   for (const e of st.fx) {
     if (e.kind === 'puff') {
@@ -2369,6 +2435,7 @@ function whipArc(la, lv, ctx, L, box) {
     if (la.hit.has(o)) continue;
     la.hit.add(o);
     ctx.hitEnemy(o, dmgOf('simons_whip', lv, ctx) * L.arcDmgMult, { from: la.ox });
+    echoHit(ctx, o, dmgOf('simons_whip', lv, ctx) * L.arcDmgMult, la.ox);
   }
 }
 
@@ -2478,6 +2545,7 @@ function thornProbe(st, lv, ctx, L, box) {
   if (e) {
     la.hit.add(e);
     ctx.hitEnemy(e, dmgOf('simons_whip', lv, ctx) * L.dmgMult, { from: la.ox });
+    echoHit(ctx, e, dmgOf('simons_whip', lv, ctx) * L.dmgMult, la.ox);
     if (e.isBoss) {
       // `step` is what makes constrict DO anything. applyStatus defaults it to
       // 1, and speedMult computes `1 ** stacks === 1` — so this one call site,
@@ -2512,6 +2580,7 @@ function thornProbe(st, lv, ctx, L, box) {
         if (la.hit.has(o)) continue;
         la.hit.add(o);
         ctx.hitEnemy(o, dmgOf('simons_whip', lv, ctx) * L.bodyDmgMult, { from: la.ox });
+        echoHit(ctx, o, dmgOf('simons_whip', lv, ctx) * L.bodyDmgMult, la.ox);
       }
     }
   }
@@ -3051,6 +3120,7 @@ export function stepWeapons(ctx, ids) {
     beh.step(stateFor(ctx.run.wstate, id, lv, ctx), lv, ctx);
   }
   ctx.weaponId = null;
+  stepEchoes(ctx);
   stepAllies(ctx);
 }
 
@@ -3367,7 +3437,7 @@ export function bodyArt(ctx) {
   // DRACO-BLASTER's stance, while the cannon is anything but at rest.
   const dk = ctx.equipped.includes('draco_blaster') && ctx.run.wstate.draco_blaster;
   if (dk) {
-    const p = ctx.player, pose = drakePose(dk, ladderAt('draco_blaster', ctx.levelOf('draco_blaster')), ctx.run.frame);
+    const p = ctx.player, pose = drakePose(dk, drake.L(ctx.levelOf('draco_blaster'), ctx), ctx.run.frame);
     if (pose.clip !== 'rest') return { id: D_BODY, x: p.x + 12, y: p.y + 24, facing: p.facing, cell: drakeCell(D_BODY, pose) };
   }
   const la = whipCracking(ctx);

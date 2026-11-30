@@ -48,7 +48,7 @@ export const UPGRADES = [
     desc: (l) => `Projectile size +${l * 5}%`,
     apply: (r, l) => { r.bulletSizeMult = 1 + l * 0.05; } },
   { id: 'duplicator', zone: 'arms',   name: 'DUPLICATOR',   color: '#A926D9', maxLv: 2, cost: 800, mult: 2.2,
-    desc: (l) => `Shooting weapons fire ${l} extra echo volley${l === 1 ? '' : 's'}`,
+    desc: (l) => `Offensive weapons repeat each attack ${l} more time${l === 1 ? '' : 's'}`,
     apply: (r, l) => { r.extraShots = l; } },
   { id: 'armor_plate', zone: 'core',  name: 'ARMOR PLATE',  color: '#687380', maxLv: 4, cost: 130, mult: 1.5,
     desc: (l) => `+${l * 15} bonus invulnerability frames per hit`,

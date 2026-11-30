@@ -792,3 +792,19 @@ test('the run upgrades reach a special weapon: cooldown, speed, size and echoes'
   assert.equal(h.run.wstate.blaze_wheel.cool,
     Math.round(plain.run.wstate.blaze_wheel.cool * 0.5));
 });
+
+test('a melee blow echoes on the same enemy with Duplicator, and Quick Charge shortens the jab chain', () => {
+  const h = harness('strike_gauntlet', 3);
+  Object.assign(h.run, { extraShots: 1, cdMult: 0.6 });
+  h.enemies[0].x = h.player.x + 16;   // in reach of a jab
+  Wpn.fireActive(h.ctx, 'strike_gauntlet', 1);
+  const first = h.hits.length;
+  assert.ok(first > 0, 'the jab lands');
+  for (let i = 0; i < 8; i++) { Wpn.coolWeapons(h.run.wstate); Wpn.stepWeapons(h.ctx, ['strike_gauntlet']); }
+  assert.equal(h.hits.length, first * 2, 'each struck enemy is hit once more');
+  assert.equal(h.hits[first].e, h.hits[0].e);
+  // Lv3's chain of 3 becomes 2 at 0.6: the second jab is the one that knocks back.
+  for (let i = 0; i < 20; i++) Wpn.stepWeapons(h.ctx, ['strike_gauntlet']);
+  Wpn.fireActive(h.ctx, 'strike_gauntlet', 1);
+  assert.ok(h.hits.at(-1).opts.knockback > 0);
+});
