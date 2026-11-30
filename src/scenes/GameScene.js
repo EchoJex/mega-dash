@@ -357,9 +357,10 @@ export default class GameScene extends Phaser.Scene {
       bossesDefeated: [],
       // meta-upgrade derived fields (applyUpgrades fills these)
       cdMult: 1, comboDecayMult: 1, magnetMult: 1, dmgMult: 1, projSpeedMult: 1,
-      bulletSizeMult: 1, extraShots: 0, armorBonus: 0, scoreMult: 1,
+      bulletSizeMult: 1, extraShots: 0, armorBonus: 0,
       chipGainMult: 1, luckMult: 1, revives: 0, revivesLeft: 0,
       expMult: 1, damageReduce: 0, hazardMult: 1, eliteExpMult: 1, doorMult: 1,
+      dotSafe: false, dotReduce: 0,
       rerolls: 0, rerollsLeft: 0,
       starterArsenal: false, twinArsenal: false,
       // slide is meta-gated: rank 0 means the player cannot slide at all
@@ -1436,7 +1437,8 @@ export default class GameScene extends Phaser.Scene {
     if (b && b.hp > 0) Attr.trailSmoke(b.status, b.x + b.w * 0.5, b.y + b.h * 0.6);
     const dot = Attr.stepStatus(this.status);
     if (dot > 0) {
-      r.hp -= dot;
+      // ENV. SHIELD: smaller, and from rank 1 it never takes the last point.
+      r.hp -= Attr.dotDamage(r, dot);
       if (dev('hpFloor')) r.hp = Math.max(1, r.hp);
       // `this.gameOver()` — which has never existed — used to be called here.
       // Burning to death threw a TypeError inside step(), so the one way an
@@ -2149,7 +2151,7 @@ export default class GameScene extends Phaser.Scene {
     r.maxCombo = Math.max(r.maxCombo, r.combo);
     r.comboTimer = Math.round(FEEL.comboDecayFrames * r.comboDecayMult);
     const base = e.elite ? FEEL.scoreElite : FEEL.scoreMinion;
-    r.score += Math.round((base + r.combo * FEEL.scoreComboStep) * r.scoreMult);
+    r.score += base + r.combo * FEEL.scoreComboStep;
     this.pickups.push(...Pickups.dropsFor(
       e.elite ? 'elite' : 'minion', e.x + e.w / 2 - 3, e.y + e.h / 2, r.luckMult,
       // ELITE HUNTER applies to elites and to nothing else, which is what makes
@@ -2428,7 +2430,7 @@ export default class GameScene extends Phaser.Scene {
     }
     this.shake = { mag: 2, dur: 24, t: 24 };
     this.run.kills++;
-    this.run.score += Math.round((500 + this.run.combo * 100) * this.run.scoreMult);
+    this.run.score += 500 + this.run.combo * 100;
     this.run.bossesDefeated.push(b.id);
     this.pickups.push(...Pickups.dropsFor(
       'boss', b.x + b.w / 2 - 3, b.y + b.h / 2, this.run.luckMult,
@@ -2559,10 +2561,12 @@ export default class GameScene extends Phaser.Scene {
     // so a reduction can never turn a real hit into a free one — armour should
     // make a trade survivable, not make you immune while mashing.
     if (r.meleeArmor > 0) amount = Math.max(1, Math.ceil(amount * (1 - r.meleeArmor)));
-    // HARDEN, and it obeys the same floor for the same reason: a reduction may
-    // make a trade survivable, never make a hit free. Applied after the melee
-    // window so the two stack multiplicatively rather than summing past 100%.
-    if (r.damageReduce > 0) amount = Math.max(1, Math.ceil(amount * (1 - r.damageReduce)));
+    // HARDEN. Applied after the melee window so the two stack multiplicatively
+    // rather than summing past 100%. The saved fractions are banked, so it
+    // shrinks the 1-energy hits most of the game deals: at 32% about one hit
+    // in three costs nothing (owner, 30 Nov 2026). That hit still lands in
+    // full — flinch, knockback, i-frames, combo reset — so it is never free.
+    amount = Attr.cutDamage(r, 'hardenBank', amount, r.damageReduce);
     // The Granite Form's statue: same floor, and the weapon is told so it can
     // knock a stone loose.
     const stone = r.stoneArmor > 0;

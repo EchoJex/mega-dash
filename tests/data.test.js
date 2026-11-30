@@ -11,6 +11,7 @@ import {
   BOSSES, bossLayer, allBossesMastered, MASTERY_CLEARS,
 } from '../src/data/bosses.js';
 import { UPGRADES } from '../src/data/upgrades.js';
+import { cutDamage, dotDamage } from '../src/systems/attributes.js';
 import {
   WEAPONS, NULL_WEAPON, weaponOf, WHEEL_ORDER,
   WEAPON_LADDERS, hasLadder, damageAtLevel, SIDEARM_ID,
@@ -99,6 +100,33 @@ test('every upgrade describes itself at every rank it can reach', () => {
       assert.equal(typeof u.desc(l), 'string', `${u.id} rank ${l}`);
     }
   }
+});
+
+test('every upgrade names a body zone, or none', () => {
+  for (const u of UPGRADES) {
+    assert.ok([null, 'head', 'core', 'arms', 'legs'].includes(u.zone), `${u.id} zone ${u.zone}`);
+  }
+});
+
+test('HARDEN shrinks 1-energy hits too, by banking what it saves', () => {
+  const run = {};
+  UPGRADES.find((u) => u.id === 'harden').apply(run, 4);   // 32%
+  let lost = 0;
+  for (let i = 0; i < 100; i++) lost += cutDamage(run, 'hardenBank', 1, run.damageReduce);
+  assert.ok(lost >= 67 && lost <= 69, `100 one-energy hits cost ${lost}`);
+});
+
+test('ENV. SHIELD: from rank 1 damage over time never takes the last point', () => {
+  const env = UPGRADES.find((u) => u.id === 'env_shield');
+  const bare = { hp: 2 };
+  env.apply(bare, 0);
+  assert.equal(dotDamage(bare, 3), 3, 'with no rank it can kill');
+  const run = { hp: 2 };
+  env.apply(run, 1);
+  run.hp -= dotDamage(run, 3);
+  assert.equal(run.hp, 1);
+  run.hp -= dotDamage(run, 1);
+  assert.equal(run.hp, 1, 'still 1');
 });
 
 test('every actor fits inside its class sprite grid', () => {

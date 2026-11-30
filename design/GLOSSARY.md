@@ -144,6 +144,8 @@ exactly the same speed as a 60Hz one, and that is Claude's job, not yours.
 | **weapon level** | Separate, per weapon, 1 to 10. What climbs a ladder. |
 | **Chips** | The currency that SURVIVES a run, earned from score and boss kills. Never called Bolts. |
 | **Upgrade** | A permanent boost bought with Chips in the Hub. Twenty-five of them. |
+| **zone** | The part of the player's body an Upgrade belongs to: head, core, arms or legs, or none. A label on each Upgrade for now; nothing on screen uses it yet. |
+| **damage over time** | Damage a status keeps dealing on its own, like Burn, rather than in one hit. It skips the hit rules (no flinch, no flicker), which is why HARDEN does not cut it and ENV. SHIELD does. |
 | **meta** | Anything that outlives a single run — Chips, Upgrades, boss layers. The opposite of *run-scoped*. |
 | **E-Tank** | A health refill. A pickup, and also one of the level-up cards. |
 

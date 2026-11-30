@@ -35,7 +35,7 @@ import { BACK_SHADE } from '../config/display.js';
 import { ladderAt, damageAtLevel, weaponOf, DAMAGE_WORDS, elementOf } from '../data/weapons.js';
 import * as Attr from './attributes.js';
 import { zigStart, zigStep } from './zigzag.js';
-import { hexNum } from './assets.js';
+import { hexNum, projectileHalfHeight } from './assets.js';
 import { clipOf, cellAt, frameAt, areaAt, pointAt, growStepsOf } from './frame-data.js';
 
 /** Frames of held fire that count as a long press. The tracker says 0.4s. */
@@ -96,6 +96,40 @@ const enemiesIn = (ctx, box) => {
 
 /** This weapon's damage at its current level, after the run's damage upgrades. */
 const dmgOf = (id, lv, ctx) => damageAtLevel(weaponOf(id), lv) * ctx.run.dmgMult;
+
+/**
+ * THE RUN'S WEAPON UPGRADES, IN ONE PLACE, so every weapon gets them the same
+ * way: QUICK CHARGE through `coolOf`, OVERCLOCK, PAYLOAD FRAME and DUPLICATOR
+ * through `shoot`. GameScene.fire() applies the same four to the plain shots.
+ */
+export const coolOf = (frames, ctx) => Math.max(1, Math.round(frames * (ctx.run.cdMult ?? 1)));
+
+/**
+ * Fire a player shot with OVERCLOCK (speed) and PAYLOAD FRAME (size). A lob
+ * (`gravity`) only goes faster across, so it flies 5% further per rank rather
+ * than squared. `echo` adds DUPLICATOR's copies, stacked above and below like
+ * the plain shots — only for weapons the player aims and fires.
+ */
+export function shoot(ctx, spec, echo = false) {
+  const r = ctx.run, k = r.projSpeedMult ?? 1, z = r.bulletSizeMult ?? 1;
+  const shot = {
+    ...spec,
+    vx: (spec.vx || 0) * k,
+    vy: spec.gravity ? spec.vy : (spec.vy || 0) * k,
+    radius: spec.radius * z,
+  };
+  for (const f of ['maxSpeed', 'splitSpeed']) if (shot[f]) shot[f] *= k;
+  if (shot.splitRadius) shot.splitRadius *= z;
+  ctx.spawn(shot);
+  if (!echo) return;
+  const gap = projectileHalfHeight(shot.shape, shot.radius) * 2 + 1;
+  for (let v = 1; v <= (r.extraShots || 0); v++) {
+    // Its own roll: a Blaze Wheel's is spent as it travels, and a shared one
+    // would let one echo use up the other's.
+    ctx.spawn({ ...shot, y: shot.y + (v % 2 ? -1 : 1) * Math.ceil(v / 2) * gap,
+      ...(shot.roll ? { roll: { ...shot.roll } } : {}) });
+  }
+}
 
 /**
  * The shoulder mount point — where a worn weapon sits on the player.
@@ -175,7 +209,7 @@ const drone = {
       st.burstGap = L.burstGap;
       st.burst--;
       droneShot(st, L, lv, ctx, target);
-      if (st.clip <= 0) { st.reload = L.reloadFrames; st.burst = 0; }
+      if (st.clip <= 0) { st.reload = coolOf(L.reloadFrames, ctx); st.burst = 0; }
       return;
     }
 
@@ -193,8 +227,8 @@ const drone = {
     // empties inside the burst above, which starts one. Recovering rather than
     // spinning matters anyway: without this the drone would sit at cool <= 0
     // firing a zero-length burst every frame and never reload itself.
-    if (st.clip <= 0) { st.reload = L.reloadFrames; return; }
-    st.cool = L.pullFrames;
+    if (st.clip <= 0) { st.reload = coolOf(L.reloadFrames, ctx); return; }
+    st.cool = coolOf(L.pullFrames, ctx);
     st.burst = Math.min(L.burst, st.clip);
     st.burstGap = 1;
   },
@@ -214,7 +248,7 @@ function droneShot(st, L, lv, ctx, target) {
     const ranked = enemiesByRange(ctx, m.x, m.y);
     const pick = ranked[st.skyIndex % Math.max(1, ranked.length)] || target;
     st.skyIndex = (st.skyIndex || 0) + 1;
-    ctx.spawn({
+    shoot(ctx, {
       x: m.x, y: m.y, vx: (Math.random() - 0.5) * 0.6, vy: -L.speed,
       radius: 2.5, damage: dmg, color: '#B8C0CC', shape: 'bolt',
       weapon: 'nullfire_drone', life: 260,
@@ -227,7 +261,7 @@ function droneShot(st, L, lv, ctx, target) {
   const c = centreOf(target);
   const dx = c.x - m.x, dy = c.y - m.y;
   const d = Math.hypot(dx, dy) || 1;
-  ctx.spawn({
+  shoot(ctx, {
     x: m.x, y: m.y,
     vx: (dx / d) * L.speed, vy: (dy / d) * L.speed,
     radius: 2.5, damage: dmg, color: '#B8C0CC', shape: 'bolt',
@@ -273,7 +307,7 @@ const blaze = {
     const live = ctx.bullets.filter((b) => b.weapon === 'blaze_wheel' && b.life > 0).length;
     if (live >= L.maxLive) return false;
     if (st.cool > 0) return false;
-    st.cool = L.cooldown;
+    st.cool = coolOf(L.cooldown, ctx);
     ctx.sfx('shootBig', { pitch: 0.85 });
 
     const m = mountPoint(ctx.player, 6, 0);
@@ -283,7 +317,7 @@ const blaze = {
     // the ground rather than doubling up on the same patch.
     const arcs = L.secondArc ? [1, L.secondArc] : [1];
     for (const k of arcs) {
-      ctx.spawn({
+      shoot(ctx, {
         x: m.x, y: m.y,
         vx: L.lobVx * k * ctx.player.facing,
         vy: L.lobVy * (k > 1 ? 1.18 : 1),
@@ -302,7 +336,7 @@ const blaze = {
         rollDmgMult: L.rollDmgMult,
         explodeR: L.explodeR,
         explodeBurn: L.explodeBurn,
-      });
+      }, true);
     }
     return true;
   },
@@ -516,7 +550,7 @@ const volt = {
   fire(st, lv, ctx) {
     if (st.cool > 0) return false;
     const L = ladderAt('volt_spark', lv);
-    st.cool = L.cooldown;
+    st.cool = coolOf(L.cooldown, ctx);
     ctx.sfx('shoot', { pitch: 1.8 });
 
     const p = ctx.player;
@@ -637,7 +671,7 @@ const frost = {
     // is a repair, not an outage.
     if (st.hits < L.hits && --st.chip <= 0) {
       st.hits++;
-      st.chip = L.chipFrames;
+      st.chip = coolOf(L.chipFrames, ctx);
     }
     // "Slowly bulks up" — the shield is only at full strength once it has had
     // time to form, so re-forming after a break is a real window.
@@ -673,10 +707,10 @@ const frost = {
       // it. Fired from the TOP EDGE of the shield as written, so they clear
       // the player's own head rather than raking along the floor.
       shatter(ctx, lv, L, st.box);
-      st.down = L.breakFrames;
+      st.down = coolOf(L.breakFrames, ctx);
       st.box = null;
     } else if (st.chip <= 0) {
-      st.chip = L.chipFrames;
+      st.chip = coolOf(L.chipFrames, ctx);
     }
   },
 };
@@ -695,7 +729,7 @@ function shatter(ctx, lv, L, box) {
   ctx.sfx('hurt', { pitch: 2.4 });
   for (const deg of L.shards) {
     const th = (deg * Math.PI) / 180;
-    ctx.spawn({
+    shoot(ctx, {
       x: box.x + box.w / 2, y: box.y,
       vx: Math.cos(th) * L.shardSpeed * dir,
       vy: -Math.sin(th) * L.shardSpeed,
@@ -1052,7 +1086,7 @@ function settle(st, L, lv, ctx) {
       deg: hammerDeg(a.move, t, a.hit), until: st.chain.until,
     };
     const big = a.full || a.n === L.jab.length - 1;
-    st.coolUntil = st.t + (big ? L.cool.big : L.cool.small);
+    st.coolUntil = st.t + coolOf(big ? L.cool.big : L.cool.small, ctx);
     if (q) startJab(st, L, ctx, 0, a.t - a.total);
   }
 }
@@ -1825,7 +1859,7 @@ const swarm = {
     // timer instead of the whole group being re-summoned at once.
     if (L.shield) {
       if (mine.length < L.count && --st.cool <= 0) {
-        st.cool = L.respawnFrames;
+        st.cool = coolOf(L.respawnFrames, ctx);
         ctx.allies.push(makeBug(lv, ctx, L, 'shield'));
       }
       // "3 bugs simultaneously converge on an enemy and kamikaze." Sent from
@@ -1871,7 +1905,7 @@ const swarm = {
       const earned = 1 + Math.floor((ctx.arena.bugRecedes || 0) / bugPrice(lv));
       const want = Math.min(earned, SWARM_PERSIST_CAP);
       if (mine.length < want && --st.cool <= 0) {
-        st.cool = L.respawnFrames || 30;
+        st.cool = coolOf(L.respawnFrames || 30, ctx);
         ctx.sfx('pickupExp', { pitch: 0.8 });
         ctx.allies.push(makeBug(lv, ctx, L, 'attack'));
       }
@@ -1879,7 +1913,7 @@ const swarm = {
     }
 
     if (mine.length === 0 && --st.cool <= 0) {
-      st.cool = L.recallFrames;
+      st.cool = coolOf(L.recallFrames, ctx);
       ctx.sfx('pickupExp', { pitch: 0.8 });
       for (let i = 0; i < L.count; i++) {
         // Lv6: "every other bug spawned will prioritize intercepting projectiles."
@@ -2140,7 +2174,7 @@ const psiOrb = {
         const target = nearestEnemy(ctx, o.x, o.y, new Set([o.job.it]));
         if (o.job.kind === 'shot' && L.throwShots && target) {
           const c = centreOf(target), d = Math.hypot(c.x - o.x, c.y - o.y) || 1;
-          ctx.spawn({
+          shoot(ctx, {
             x: o.x, y: o.y, vx: ((c.x - o.x) / d) * L.throwSpeed, vy: ((c.y - o.y) / d) * L.throwSpeed,
             radius: Math.max(3, o.held.r), damage: dmgOf('psi_orb', lv, ctx) * L.throwMult,
             color: '#9B4DFF', shape: 'orb', weapon: 'psi_orb', life: 120,
@@ -2168,7 +2202,7 @@ const psiOrb = {
       }
 
       // 'back'
-      if (fly(hx, hy)) { o.mode = 'orbit'; o.job = null; o.cool = L.coolFrames; }
+      if (fly(hx, hy)) { o.mode = 'orbit'; o.job = null; o.cool = coolOf(L.coolFrames, ctx); }
     });
     stepTossed(st, ctx);
   },
@@ -2311,7 +2345,7 @@ const thorn = {
   fire(st, lv, ctx) {
     if (st.lash || st.cool > 0) return false;
     const L = ladderAt('simons_whip', lv);
-    st.cool = L.cooldown;
+    st.cool = coolOf(L.cooldown, ctx);
     const p = ctx.player;
     ctx.sfx('shoot', { pitch: 0.7 });
     // "Affected by diagonal inputs" from Lv3. `diagInput` is the reserved
@@ -2767,7 +2801,7 @@ const granite = {
     if (!st.mode) {
       // EVERY FORM HAS A COOLDOWN once it ends, however it ends, and a jump
       // out of it must land first (owner, 26 Oct 2026).
-      if (st.formed) { st.formed = false; st.cool = L.cooldown; }
+      if (st.formed) { st.formed = false; st.cool = coolOf(L.cooldown, ctx); }
       if (p.onGround) st.mustLand = false;
       if (st.cool > 0) st.cool--;
       if (st.cool > 0 || st.mustLand) { st.idle = 0; return; }
@@ -2803,7 +2837,7 @@ const granite = {
       if (L.shards) {
         for (let i = 0; i < L.shards; i++) {
           const a = -Math.PI / 2 + (i * 2 * Math.PI) / L.shards;
-          ctx.spawn({
+          shoot(ctx, {
             x: p.x + 12, y: p.y + 12, vx: Math.cos(a) * L.shardSpeed, vy: Math.sin(a) * L.shardSpeed,
             radius: 3, damage: dmgOf('granite_form', lv, ctx) * DAMAGE_WORDS[L.shardDmg],
             color: '#A8A296', shape: 'rock', weapon: 'granite_form', stone: true, life: 40,
@@ -2947,12 +2981,12 @@ const alloy = {
   fire(st, lv, ctx) {
     if (st.cool > 0) return false;
     const L = ladderAt('alloy_blade', lv);
-    st.cool = L.cooldown;
+    st.cool = coolOf(L.cooldown, ctx);
     const p = ctx.player;
     ctx.sfx('shoot', { pitch: 1.25 });
-    ctx.spawn({
+    shoot(ctx, {
       x: p.x + 12 + 8 * p.facing, y: p.y + 12,
-      vx: L.speed * p.facing * ctx.run.projSpeedMult, vy: 0,
+      vx: L.speed * p.facing, vy: 0,
       radius: 3, damage: dmgOf('alloy_blade', lv, ctx) * L.dmgMult,
       color: '#B2BABD', shape: 'blade', weapon: 'alloy_blade',
       life: L.life, ricochet: L.bounces, pierce: L.pierce,
@@ -2961,7 +2995,7 @@ const alloy = {
       // there and dies on a wall it visibly grazed.
       cornerSafe: !!L.cornerSafe,
       bounceDmg: 1, bounceShrink: 1,
-    });
+    }, true);
     return true;
   },
 };

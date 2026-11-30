@@ -777,3 +777,18 @@ test('the Gale Vortex gives one puff a fall at Lv1 and three from Lv3', () => {
   assert.equal(ladderAt('gale_vortex', 3).puffs, 3);
   assert.equal(ladderAt('gale_vortex', 10).puffs, 3);
 });
+
+test('the run upgrades reach a special weapon: cooldown, speed, size and echoes', () => {
+  const plain = harness('blaze_wheel', 1);
+  Wpn.fireActive(plain.ctx, 'blaze_wheel', 1);
+  const h = harness('blaze_wheel', 1);
+  Object.assign(h.run, { cdMult: 0.5, projSpeedMult: 1.2, bulletSizeMult: 1.5, extraShots: 2 });
+  Wpn.fireActive(h.ctx, 'blaze_wheel', 1);
+  const [a, b] = [plain.bullets[0], h.bullets[0]];
+  assert.equal(h.bullets.length, 3 * plain.bullets.length, 'two echoes');
+  assert.ok(Math.abs(b.vx - a.vx * 1.2) < 1e-9 && b.vy === a.vy, 'a lob only goes faster across');
+  assert.equal(b.radius, a.radius * 1.5);
+  assert.notEqual(h.bullets[1].roll, b.roll, 'each echo rolls on its own');
+  assert.equal(h.run.wstate.blaze_wheel.cool,
+    Math.round(plain.run.wstate.blaze_wheel.cool * 0.5));
+});

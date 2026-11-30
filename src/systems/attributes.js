@@ -258,6 +258,29 @@ export function stepStatus(bag, out) {
 }
 
 /**
+ * Take `cut` (0-1) off a whole-number amount of damage, banking the fraction
+ * on the run under `key`. Energy is whole pips and most hits are 1, so rounding
+ * each hit on its own would make a cut do nothing; banking it means that a 25%
+ * cut on 1-energy hits makes every fourth one cost nothing.
+ */
+export function cutDamage(run, key, amount, cut) {
+  if (!(cut > 0)) return amount;
+  run[key] = (run[key] || 0) + amount * cut;
+  const saved = Math.min(amount, Math.floor(run[key]));
+  run[key] -= saved;
+  return amount - saved;
+}
+
+/**
+ * What one step's damage over time costs the player, after ENV. SHIELD: cut by
+ * `dotReduce`, and from rank 1 (`dotSafe`) it never takes the last point.
+ */
+export function dotDamage(run, dot) {
+  const n = cutDamage(run, 'dotBank', dot, run.dotReduce);
+  return run.dotSafe ? Math.min(n, Math.max(0, run.hp - 1)) : n;
+}
+
+/**
  * The tint to flash on an afflicted actor and how hard to flash it.
  *
  * ONE FUNCTION RETURNING BOTH, because the two answers have to come from the
