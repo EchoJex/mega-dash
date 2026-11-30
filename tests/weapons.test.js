@@ -593,7 +593,7 @@ test('the Volt Spark bolt grows to its target, hurts on arrival, stuns all it to
 test('Granite Form: slow on the ground, instant in the air, boulder by direction from Lv3, billiard stones', () => {
   const run = (lv) => {
     const h = harness('granite_form', lv);
-    const step = () => { h.run.stoneArmor = 0; h.run.moveScale = 1; h.run.planted = false; Wpn.stepWeapons(h.ctx, ['granite_form']); };
+    const step = () => { h.run.stoneArmor = 0; h.run.moveScale = 1; h.run.planted = false; Wpn.coolWeapons(h.run.wstate); Wpn.stepWeapons(h.ctx, ['granite_form']); };
     return { h, step, st: () => h.run.wstate.granite_form };
   };
   const { h, step, st } = run(3);
