@@ -51,7 +51,7 @@ export default class HubScene extends Phaser.Scene {
     const addRow = (u, short) => {
       const t = label(this, LEFT, 0, '', { color: '#E0F0FF' });
       t.setInteractive({ useHandCursor: true });
-      t.on('pointerdown', () => this.tap(u, t));
+      t.on('pointerdown', () => this.tap(u));
       // PAD COMES FROM THE LONGEST NAME IN ITS OWN COLUMN, not a constant. It
       // was 16, and CONT. INTEGRATION is 17 — so the row silently rendered as
       // "CONT. INTEGRATIO". The shrink loop below still trims when the two
@@ -156,11 +156,12 @@ export default class HubScene extends Phaser.Scene {
    * shows its description; a second tap on the same row buys a rank. A tap on
    * another row picks that one instead, so a look never costs Chips.
    */
-  tap(u, t) {
+  tap(u) {
     if (this.picked === u) this.buy(u);
     this.picked = u;
     this.refresh();
-    popup(this, this.w, u.desc(upgradeLevel(save, u.id)), u.color, t.y);
+    // Always at the bottom, so it never covers the Chips counter (owner, 30 Nov 2026).
+    popup(this, this.w, u.desc(upgradeLevel(save, u.id)), u.color, 0);
   }
 
   buy(u) {
