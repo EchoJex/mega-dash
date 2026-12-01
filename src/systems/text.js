@@ -25,7 +25,7 @@
  */
 
 import { VIEW_H, RENDER_SCALE } from '../config/display.js';
-import { FONT_KEY, GLYPH_H, fold } from './font.js';
+import { FONT_KEY, GLYPH_H, CELL_W, fold } from './font.js';
 import { hexNum } from './assets.js';
 
 /**
@@ -43,7 +43,11 @@ import { hexNum } from './assets.js';
 export function label(scene, x, y, str, opts = {}) {
   const { scale = 1, color = '#E0F0FF', origin = 0, depth } = opts;
   const t = scene.add.bitmapText(Math.round(x), Math.round(y), FONT_KEY, fold(str));
-  t.setFontSize(GLYPH_H * scale);
+  // TRUE SIZE. Phaser takes a letter cell's WIDTH (6) as this font's size, so
+  // asking for 7 drew every letter 7/6 too big: 6 x 8, a row and a column
+  // doubled, letters 7 apart. 6 x scale is the font at whole pixels: 5 x 7 ink,
+  // 6 apart (owner's pick, 1 Dec 2026).
+  t.setFontSize(CELL_W * scale);
   // The glyph box is exactly 7px with no built-in leading, so stacked lines
   // touch without this. 2px reads as a deliberate gap at every scale.
   t.setLineSpacing?.(2 * scale);

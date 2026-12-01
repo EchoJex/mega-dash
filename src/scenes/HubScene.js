@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { VIEW_H, viewWidthOf } from '../config/display.js';
 import { fitCamera, label, plate, popup } from '../systems/text.js';
+import { CELL_W } from '../systems/font.js';
 import { UPGRADES, ZONES, upgradesIn, upgradeLevel, upgradeCost } from '../data/upgrades.js';
 import { save, persist } from '../systems/save.js';
 import { hexNum } from '../systems/assets.js';
@@ -20,7 +21,7 @@ import { menuBackdrop } from '../systems/menu-backdrop.js';
  */
 const TOP = 40;          // the robot, the labels and the list window start here
 const ROW = 12;          // list row pitch: a 7px glyph and room for a thumb
-const ADV = 7;           // the font's advance per letter
+const ADV = CELL_W;      // the font's advance per letter
 
 export default class HubScene extends Phaser.Scene {
   constructor() { super('Hub'); }

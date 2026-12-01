@@ -121,6 +121,7 @@
 import Phaser from 'phaser';
 import { VIEW_H, viewWidthOf, DISPLAY_DIAG, BUILD } from '../config/display.js';
 import { fitCamera, label, plate, inkFor } from '../systems/text.js';
+import { CELL_W } from '../systems/font.js';
 import { FEEL } from '../config/feel.js';
 import { parkMusic, unparkMusic, dropParkedMusic, TRACK } from '../systems/music.js';
 import {
@@ -2191,8 +2192,16 @@ export default class UIScene extends Phaser.Scene {
         .setStrokeStyle(1, col, 1).setInteractive({ useHandCursor: true });
       box.on('pointerdown', () => { sfx('select'); c.take(); this.closeCards(); });
       this.cards.add(box);
-      this.cards.add(label(this, x + cw / 2, y + 26, c.title, { color: '#E0F0FF', origin: 0.5 }));
-      this.cards.add(label(this, x + cw / 2, y + 52, c.sub, { color: '#88AABB', origin: 0.5 }));
+      // Words wrap to the card's width, so no line runs into the next card
+      // (REFILL ENERGY was wider than a card at every screen width).
+      const fit = Math.max(4, Math.floor((cw - 4) / CELL_W));
+      const wrap = (t) => String(t).split(' ').reduce((ls, wd) => {
+        const last = ls[ls.length - 1];
+        if (last && (last + ' ' + wd).length <= fit) ls[ls.length - 1] = last + ' ' + wd; else ls.push(wd);
+        return ls;
+      }, []).join('\n');
+      this.cards.add(label(this, x + cw / 2, y + 26, wrap(c.title), { color: '#E0F0FF', origin: 0.5 }).setCenterAlign());
+      this.cards.add(label(this, x + cw / 2, y + 52, wrap(c.sub), { color: '#88AABB', origin: 0.5 }).setCenterAlign());
     });
 
     /**

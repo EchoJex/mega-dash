@@ -108,6 +108,8 @@ const GLYPH_W = 5;
 export const GLYPH_H = 7;
 /** One transparent column between glyphs; the font is drawn at 1:1, never scaled. */
 const TRACKING = 1;
+/** A letter's cell: 5 of ink and 1 of gap, so every letter sits 6 pixels after the last. */
+export const CELL_W = GLYPH_W + TRACKING;
 export const FONT_KEY = 'megafont';
 
 const FALLBACK = ['#####', '#...#', '#...#', '#...#', '#...#', '#...#', '#####'];

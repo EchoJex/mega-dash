@@ -1661,8 +1661,8 @@ is called from the scene, never added to it.
 ## Conventions
 
 - **Check anything visual by looking at it** — a screenshot, at both 320 and 480 wide for a
-  menu or the wheel — never by arithmetic. The font's advance is ~7px, not the 5px the glyph
-  suggests.
+  menu or the wheel — never by arithmetic. Letters are 5 x 7 ink, 6 pixels
+  apart (`CELL_W` in `systems/font.js`); until 1 Dec 2026 the game drew them 7/6 too big, 7 apart.
 - Boss/weapon ids are lowercase snake (`sinister_stare`); display names UPPERCASE.
 - Colours are `#RRGGBB` strings in data, converted with `hexNum()` at draw time.
 - Run `npm test` before committing, and `npm run smoke` after changing a fight, a weapon or
