@@ -28,8 +28,8 @@ const now = (l, total) => (l > 0 ? ` (now ${total})` : '');
  * The Lab sorts by `cost`; the order of this list is not what the player sees.
  */
 export const UPGRADES = [
-  // E-BANK, renamed from Energy Tank and raised from 4 ranks to 10 (owner, bugs of build 1274).
-  { id: 'e_bank', zone: 'core',       name: 'E-BANK',       color: '#E11416', maxLv: 10, cost: 80, mult: 1.7,
+  // E-BANK, renamed from Energy Tank and raised from 4 ranks to 10, each rank x1.2 (owner, bugs of build 1274; price climb 1 Dec 2026).
+  { id: 'e_bank', zone: 'core',       name: 'E-BANK',       color: '#E11416', maxLv: 10, cost: 80, mult: 1.2,
     desc: (l) => `Increases max energy by 1 pip per level${now(l, `+${l}`)}`,
     apply: (r, l) => { r.hpBonus = l; } },
   { id: 'quick_charge', zone: 'arms', name: 'QUICK CHARGE', color: '#4A90D9', maxLv: 5, cost: 100, mult: 1.6,
@@ -38,8 +38,8 @@ export const UPGRADES = [
   { id: 'combo_chip', zone: 'head',   name: 'COMBO CHIP',   color: '#F5D328', maxLv: 4, cost: 93, mult: 1.55,
     desc: (l) => `Increases combo duration by 25% per level${now(l, `+${l * 25}%`)}`,
     apply: (r, l) => { r.comboDecayMult = 1 + l * 0.25; } },
-  // 10 ranks, up from 3 (owner, bug of build 1274).
-  { id: 'magnet', zone: 'legs',       name: 'ITEM MAGNET',  color: '#A0EFE7', maxLv: 10, cost: 67, mult: 1.6,
+  // 10 ranks, up from 3, each rank x1.2 (owner, bug of build 1274; price climb 1 Dec 2026).
+  { id: 'magnet', zone: 'legs',       name: 'ITEM MAGNET',  color: '#A0EFE7', maxLv: 10, cost: 67, mult: 1.2,
     desc: (l) => `Increases pickup range by 10% per level${now(l, `+${l * 10}%`)}`,
     apply: (r, l) => { r.magnetMult = 1 + l * 0.10; } },
   { id: 'starter_arsenal', zone: 'arms', name: 'STARTER ARSENAL', color: '#2AAB1C', maxLv: 2, cost: 600, mult: 7 / 3,
