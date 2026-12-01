@@ -1087,8 +1087,9 @@ struck through, tells you what it fixed, then strikes them through
 | 1242 (main) | `[ready]` | ~~Enemies that make contact with the player can not stop inside the player. Pursuit is allowed, but after passing through the player the enemy must make a wide U-turn instead of instantly turning around~~ |
 | 1262 (main) | `[ready]` | ~~Town cabin waves move away too fast and to far. 1/4 the movement speed, and have the entire wave crash animation travel a max of 1/3 a screen width~~ |
 | 1262 (main) | `[ready]` | ~~All hazards regardless of source need to resolve after a bosses defeat. Third will be done organically, spawned things despawn, hazards complete their final cycle, projectiles time out etc.~~ |
-| 1274 (main) | `[draft]` | touch interface grid does not line up with cells in dr lights lab screen |
-| 1274 (main) | `[wip]` | not a bug but a feedback: rename energy tank to E-Bank, and increase from 4 to 10 max levels |
+| 1274 (main) | `[draft]` | right hand column touch interface grid does not line up with cells in dr lights lab screen |
+| 1274 (main) | `[draft]` | not a bug but a feedback: rename energy tank to E-Bank, and increase from 4 to 10 max levels |
+| 1274 (main) | `[wip]` |  |
 
 ## Archived bugs
 
