@@ -976,7 +976,7 @@ other field, and it becomes a thing to build rather than a thing to read.
 - **defensive mastery** `[ready]` Rank 0 is no defensive row at all. Rank 1 is one slot, rank 2 is two slots with only one live, rank 3 is two slots both live. The first weapon won of this class opens rank 1 for free, for good (owner, 11 Nov 2026).
 - **class split** `[wip]` Aiming for 9 offensive and 9 defensive
 - **weakness rule** `[draft]` Elemental weakness can be up to 2 offensive weapons, or at least 1 offensive, plus 1 defensive, and up to 1 secret (defensive only). This rule will balance player access to damage dealing moves. Where the chart offers a boss no offensive weapon at all (Fighting, Psychic, Ghost), two defensive weaknesses are allowed
-- **re-quip window** `[wip]` Slots may only be rearranged after the boss defeat animation resolves, and remains freely open to adjustments until contact with boss exit door, which generated a pop-up confirming the current loadout. Switching a slotted weapon on or off is NOT gated by this — toggling which slot is active or inactive can be done at any time
+- **re-quip window** `[wip]` Slots may only be rearranged after the boss defeat animation resolves, and remains freely open to adjustments until contact with boss exit door, which generates a pop-up confirming the current loadout. Switching a slotted weapon on or off is NOT gated by this — toggling which slot is active or inactive can be done at any time
 
 ## The re-quip wheel
 
