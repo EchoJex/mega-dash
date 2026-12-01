@@ -34,3 +34,5 @@ upgrades are bought (the owner's call).
 > pointer lines leaving the right edge for HEAD, CORE, ARMS and LEGS. Show it at true size and
 > at 4× in the Lab mockup at 320 and 480 wide, and hand it back as `public/lab/robot.png` with a
 > short HANDOFF.md.
+
+**On the canvas (1 Dec 2026).** At the owner's ask the robot was redrawn by hand in code by Claude, `robot.py`, as one drawing painted three ways (faithful, bold, dithered), and put on the "Player and Lab Robot Variants" canvas beside the player variants: https://claude.ai/artifact/LLMUHhyn9LeyGAeoBEmGyi, each also shown in the game's own Lab. The pick replaces `public/lab/robot.png`.

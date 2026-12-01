@@ -47,3 +47,5 @@ the visor should glow).
 > no arm cannon, up to 15 colours. For each, show idle, two run frames, the jump's top pose
 > and the slide at true size and at 4×, beside today's player, Strike Man and a Spiglet, on a
 > dark room and on the menu grid. Ask me a question or two in each variant's thread.
+
+**On the canvas (1 Dec 2026).** At the owner's ask the six variants were drawn by Claude here rather than in Claude Design, by `variants.py` (same poses as today, so they compare fairly), and put on the "Player and Lab Robot Variants" canvas: https://claude.ai/artifact/LLMUHhyn9LeyGAeoBEmGyi. The owner picks in each board's comment thread.
