@@ -639,7 +639,8 @@ by hand, its numbers (every token, the boss footprints card, the player's clips 
 parts' `parts/core/game.js` and their bundle `components/bundle.js`) written from the code by
 `npm run design:system`, which `tests/design-system.test.js` holds to the code. The menu inks with no
 token in the code are listed in `inks.json`, each held to the file that uses it. After
-changing the folder, publish it to the design system in Claude, each file at `project/<its path>`;
+changing the folder, publish it to "Mega Dash 12/01" in Claude
+(https://claude.ai/artifact/QRB7DHSmnsdyueUhTS6JkR), each file at `project/<its path>`;
 its index and its pictures (the room screenshots, the sprite sheets) live only in Claude.
 
 ### Music direction (SNES-era chiptune)
