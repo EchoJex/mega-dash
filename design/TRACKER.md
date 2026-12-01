@@ -905,7 +905,7 @@ interaction present on every hit.
 ## All attributes
 - **owner** `[ready]` An attribute never affects whoever applied it: a boss's never affects that boss, and a weapon's never affects the player. 17 Oct 2026: This goes for all attributes
 - **terrain duration** `[ready]` 17 Oct 2026: All ground, terrain, attributes last 5s unless reapplied or otherwise specified
-- **terrain width** `[wip]` 17 Oct 2026: Attributes applied to terrain shall be as wide as the circumference, not diameter, of the object that applied it unless otherwise specified
+- **terrain width** `[draft]` 17 Oct 2026: Attributes applied to terrain shall be as wide as the circumference, not diameter, of the object that applied it unless otherwise specified
 
 ## Hot
 - **shared** `[ready]` Environmental attribute: Faint red hue that gets more faint until the attribute subsides. Causes burn on contact
