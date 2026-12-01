@@ -1008,10 +1008,11 @@ other field, and it becomes a thing to build rather than a thing to read.
 - **spend chips pop-up** `[ready]` Build 1263: a single time, once at least 50 chips have been obtained, popup after game over screen, when trying to click try again, suggesting to spend chips on upgrades. 29 Nov 2026: chips in hand; GO TO LAB / TRY AGAIN. Done 29 Nov 2026.
 - **upgrade prices** `[ready]` Build 1263: all minor meta upgrades (base health, base damage, item magnet, combo duration, base fire rate, base chip multiplier, base exp multiplier) need to be cheaper, with all upgrades sorted by their initial chip cost. 29 Nov 2026: Two thirds. Done 29 Nov 2026: Energy Tank, Might Core, Item Magnet, Combo Chip, Quick Charge, Growth Module and Cont. Integration start at two thirds of their old price, and the Lab lists cheapest first.
 - **upgrades** `[wip]` Twenty-five permanent stat boosts bought with Chips in the Hub, split into 21 ordinary percentage upgrades and the 4 MASTERY ladders that unlock abilities. A ramp-difficulty-for-reward upgrade (Vampire Survivors' Curse) was considered and rejected — this game does not want one.
+- **lab** `[ready]` 1 Dec 2026: initial graphic will the body zone text fields are clickable, displaying the items that correspond to that body zone. Done 1 Dec 2026: the Lab shows the owner's robot (a stand-in cut from their picture until Claude Design's pixel art) with HEAD, CORE, ARMS and LEGS on its pointer lines, and OTHER for the upgrades with no zone (Rush Rescue, Env. Shield). Tapping a zone lists its upgrades cheapest first in the window on the left; tapping a row shows what it does, tapping it again buys a rank. The top line shows Chips, how much of the Lab is bought, and the longest run (BEST).
 - **upgrade offensive mastery** `[ready]` Zone: arms. 3 ranks, from 25 Chips, each rank x3.4 the last. Rank 1 opens an offensive slot (it or the side arm); rank 2 runs both at once; rank 3 frees the side arm slot too.
 - **upgrade defensive mastery** `[ready]` Zone: core. 3 ranks, from 25 Chips, each rank x3.4 the last. Rank 1 opens a defensive slot; rank 2 adds a second, one running at a time; rank 3 runs both at once.
-- **upgrade item magnet** `[ready]` Zone: legs. 3 ranks, from 67 Chips, each rank x1.6 the last. Increases pickup range by 10% per level.
-- **upgrade energy tank** `[ready]` Zone: core. 4 ranks, from 80 Chips, each rank x1.7 the last. Increases max energy by 1 pip per level.
+- **upgrade item magnet** `[ready]` Zone: legs. 10 ranks, from 67 Chips, each rank x1.6 the last. Increases pickup range by 10% per level.
+- **upgrade e-bank** `[ready]` Zone: core. 10 ranks, from 80 Chips, each rank x1.7 the last. Increases max energy by 1 pip per level.
 - **upgrade slide mastery** `[ready]` Zone: legs. 3 ranks, from 80 Chips, each rank x2.2 the last. Rank 1 unlocks the slide; rank 2 makes it 50% longer and 15% faster; rank 3 makes its first 24 frames invulnerable.
 - **upgrade combo chip** `[ready]` Zone: head. 4 ranks, from 93 Chips, each rank x1.55 the last. Increases combo duration by 25% per level.
 - **upgrade quick charge** `[ready]` Zone: arms. 5 ranks, from 100 Chips, each rank x1.6 the last. Decreases weapon cooldowns, charge and refill times by 8% per level. Its special cases: the Strike Gauntlet needs fewer jabs before the one that knocks back, the Torrent Cannon's tank refills faster, and the Draco-Blaster reaches each fire mode sooner (breath, wave, long-range ball, beam), all by the same share.
@@ -1025,7 +1026,7 @@ other field, and it becomes a thing to build rather than a thing to read.
 - **upgrade overclock** `[ready]` Zone: arms. 4 ranks, from 170 Chips, each rank x1.5 the last. Increases projectile speed by 5% per level.
 - **upgrade vib. dampeners** `[ready]` Zone: legs. 3 ranks, from 170 Chips, each rank x1.6 the last. Decreases pit and spike damage by 20% per level.
 - **upgrade payload frame** `[ready]` Zone: arms. 10 ranks, from 180 Chips, each rank x1.2 the last. Increases projectile size by 5% per level.
-- **upgrade harden** `[ready]` Zone: core. 4 ranks, from 190 Chips, each rank x1.6 the last. Decreases damage from hits by 8% per level. Its special cases: the Strike Gauntlet needs fewer jabs before the one that knocks back, the Torrent Cannon's tank refills faster, and the Draco-Blaster reaches each fire mode sooner (breath, wave, long-range ball, beam), all by the same share.
+- **upgrade harden** `[ready]` Zone: core. 4 ranks, from 190 Chips, each rank x1.6 the last. Decreases damage from hits by 8% per level.
 - **upgrade satnav** `[ready]` Zone: head. 3 ranks, from 210 Chips, each rank x1.7 the last. Decreases the time to each boss door by 10% per level.
 - **upgrade salvage** `[ready]` Zone: head. 3 ranks, from 240 Chips, each rank x1.8 the last. Adds 1 level-up card reroll per run per level.
 - **upgrade starter arsenal** `[ready]` Zone: arms. 2 ranks, 600 Chips then 1400 (rank 2 is the old Twin Arsenal, folded in 30 Nov 2026). Begins each run with 1 random boss weapon unlocked per level.
@@ -1087,9 +1088,9 @@ struck through, tells you what it fixed, then strikes them through
 | 1242 (main) | `[ready]` | ~~Enemies that make contact with the player can not stop inside the player. Pursuit is allowed, but after passing through the player the enemy must make a wide U-turn instead of instantly turning around~~ |
 | 1262 (main) | `[ready]` | ~~Town cabin waves move away too fast and to far. 1/4 the movement speed, and have the entire wave crash animation travel a max of 1/3 a screen width~~ |
 | 1262 (main) | `[ready]` | ~~All hazards regardless of source need to resolve after a bosses defeat. Third will be done organically, spawned things despawn, hazards complete their final cycle, projectiles time out etc.~~ |
-| 1274 (main) | `[draft]` | right hand column touch interface grid does not line up with cells in dr lights lab screen |
-| 1274 (main) | `[draft]` | not a bug but a feedback: rename energy tank to E-Bank, and increase from 4 to 10 max levels |
-| 1274 (main) | `[draft]` | feedback: increase item magnet max to 10 |
+| 1274 (main) | `[ready]` | ~~right hand column touch interface grid does not line up with cells in dr lights lab screen~~ |
+| 1274 (main) | `[ready]` | ~~not a bug but a feedback: rename energy tank to E-Bank, and increase from 4 to 10 max levels~~ |
+| 1274 (main) | `[ready]` | ~~feedback: increase item magnet max to 10~~ |
 | 1274 (main) | `[draft]` | grid style background in main menu has poor contrast with text.  |
 
 ## Archived bugs

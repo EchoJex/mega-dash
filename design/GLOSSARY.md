@@ -99,6 +99,7 @@ exactly the same speed as a 60Hz one, and that is Claude's job, not yours.
 |---|---|
 | **minion** | An ordinary enemy. There are exactly two, and they are weather rather than events: SPIGLET walks the ground, PIXIE floats. |
 | **elite** | A tougher version of a minion, same size and shape, told apart by a gold outline. |
+| **body zone** | Where an upgrade lives on the Lab's robot: HEAD, CORE, ARMS or LEGS, or OTHER for one with no zone. Tapping a zone's label lists its upgrades. Each upgrade's tracker field says its zone. |
 | **weight** | How much of the spawn total one minion uses up. Every bestiary entry has one, 1.0 unless changed; an elite counts double. |
 | **spawn total** | How much minion weight may be alive at once: 10 at the start of a run, growing with the difficulty ramp. |
 | **spawn rule** | How the gap refills after minions die, one of three, picked in the dev menu: **10s average** (refill when the last ten seconds were short on average), **refill** (spread the gap over ten seconds), **wait** (refill only after ten seconds short). |

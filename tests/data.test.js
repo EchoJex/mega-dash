@@ -10,7 +10,7 @@ import { MINIONS, ELITE_OUTLINE, minionFor } from '../src/data/minions.js';
 import {
   BOSSES, bossLayer, allBossesMastered, MASTERY_CLEARS,
 } from '../src/data/bosses.js';
-import { UPGRADES } from '../src/data/upgrades.js';
+import { UPGRADES, ZONES, upgradesIn } from '../src/data/upgrades.js';
 import { cutDamage, dotDamage } from '../src/systems/attributes.js';
 import {
   WEAPONS, NULL_WEAPON, weaponOf, WHEEL_ORDER,
@@ -406,4 +406,10 @@ test('the first weapon won of a class opens its first slot for free, once', asyn
   assert.ok(lo.rank.defensive >= 1 && lo.rank.offensive === 0);
   assert.equal(Loadout.giftFirstSlot(lo, bought, 'defensive'), false);   // already has it
   assert.equal(Loadout.giftFirstSlot(lo, { offensive_mastery: 2 }, 'offensive'), false);   // bought ranks are left alone
+});
+
+test('every upgrade can be bought from exactly one Lab zone label', () => {
+  const listed = ZONES.flatMap((z) => upgradesIn(z).map((u) => u.id));
+  assert.equal(new Set(listed).size, listed.length, 'an upgrade is listed under two zones');
+  assert.deepEqual([...listed].sort(), UPGRADES.map((u) => u.id).sort());
 });

@@ -2361,7 +2361,7 @@ export default class UIScene extends Phaser.Scene {
     g.clear();
     // Energy pips, one per point of max HP, with EXP as a yellow outline around
     // the whole bar. Tying EXP to the bar's perimeter means it rescales for free
-    // when an Energy Tank widens the bar.
+    // when an E-Bank rank widens the bar.
     const pipW = 4, pipH = 6, gap = 1, bx = 5, by = 5;
     for (let i = 0; i < maxHp; i++) {
       g.fillStyle(i < r.hp ? 0x5cadd5 : 0x14243a, 1);

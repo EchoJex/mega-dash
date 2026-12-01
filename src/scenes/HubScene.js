@@ -1,160 +1,109 @@
 import Phaser from 'phaser';
 import { VIEW_H, viewWidthOf } from '../config/display.js';
 import { fitCamera, label, plate, popup } from '../systems/text.js';
-import { UPGRADES, upgradeLevel, upgradeCost } from '../data/upgrades.js';
+import { UPGRADES, ZONES, upgradesIn, upgradeLevel, upgradeCost } from '../data/upgrades.js';
 import { save, persist } from '../systems/save.js';
 import { hexNum } from '../systems/assets.js';
 import { playMusic, TRACK } from '../systems/music.js';
 import { menuBackdrop } from '../systems/menu-backdrop.js';
 
-/** Dr. Light's Lab — spend Chips on permanent Upgrades. */
+/**
+ * Dr. Light's Lab — spend Chips on permanent Upgrades.
+ *
+ * THE ROBOT IS THE MENU (owner, 29 Nov and 1 Dec 2026): the owner's robot in the
+ * middle, a label for each body zone beside it, and a list window on the left.
+ * Tapping a zone label lists that zone's upgrades; tapping a row shows what it
+ * does, and tapping it again buys a rank. The robot is a stand-in cut from the
+ * owner's picture (`public/lab/robot.png`) until Claude Design's pixel-art
+ * version replaces that file; the labels are the game's, because their words
+ * follow the zones in `ZONES`.
+ */
+const TOP = 40;          // the robot, the labels and the list window start here
+const ROW = 12;          // list row pitch: a 7px glyph and room for a thumb
+const ADV = 7;           // the font's advance per letter
+
 export default class HubScene extends Phaser.Scene {
   constructor() { super('Hub'); }
+
+  preload() { this.load.image('lab-robot', 'lab/robot.png'); }
 
   create() {
     playMusic(TRACK.menu);   // same track as the title: carries on, never restarts
     const w = viewWidthOf(this.scale);
     this.w = w;
-    // Per visit: Phaser reuses the scene, so a row picked last time must not stay picked.
+    // Per visit: Phaser reuses the scene, so nothing picked last time stays picked.
     this.picked = null;
+    this.zone = null;
     this.popup = null;
+    this.rows = [];
     fitCamera(this, w);
     menuBackdrop(this, w);
     label(this, w / 2, 8, "DR. LIGHT'S LAB", { scale: 2, color: '#F5D328', origin: 0.5 });
-    this.chipText = label(this, w / 2, 26, '', { color: '#E0F0FF', origin: 0.5 });
 
-    /**
-     * TWO COLUMNS, SPLIT BY KIND — ordinary upgrades left, the MASTERY ladders
-     * right.
-     *
-     * The masteries are a different sort of purchase from everything else and
-     * mixing them into one list buried that. The others are percentages: a bit
-     * more damage, a bit more range, and skipping one costs you nothing you can
-     * name. A mastery rank unlocks an ABILITY — the slide, the ledge grab, a
-     * loadout slot — and skipping one means a part of the game stays closed.
-     * A player scanning the list should be able to see that split without
-     * reading every row.
-     *
-     * ROW PITCH IS DERIVED per column, not fixed. The list has grown twice and
-     * will grow again; a hard 10px step silently ran the last rows under the
-     * BACK plate when Loadout Mastery added two. The glyph is 7px tall, so 8 is
-     * the floor at which rows still read as separate lines.
-     */
-    const TOP = 38, BOTTOM = VIEW_H - 28, LEFT = 6, GUTTER = 8;
+    // The top line: Chips on the left, how much of the Lab is bought in the
+    // middle, the longest run on the right (the owner's picture's meter and timer).
+    this.chipText = label(this, 4, 26, '', { color: '#E0F0FF' });
+    this.meterText = label(this, 0, 26, '', { color: '#7FA0B8' });
+    this.meter = this.add.graphics();
+    const t = save.best || 0;
+    const hms = [t / 3600, (t / 60) % 60, t % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':');
+    const best = label(this, 0, 26, `BEST ${hms}`, { color: '#7FA0B8' });
+    best.x = w - 4 - best.width;
 
-    // Cheapest first in each column (owner, build 1263).
-    const byCost = (x, y) => x.cost - y.cost;
-    const main = UPGRADES.filter((u) => !u.mastery).sort(byCost);
-    const mastery = UPGRADES.filter((u) => u.mastery).sort(byCost);
+    // Robot in the middle, labels to its right, list window to its left; the
+    // whole group centred, the window as wide as the screen allows up to 200.
+    const robot = this.add.image(0, TOP, 'lab-robot').setOrigin(0);
+    const rw = robot.width, rh = robot.height;
+    const plates = ZONES.map((z) => plate(this, 0, 0, z.name, { color: z.colour, padX: 4, padY: 3, stroke: hexNum(z.colour) }));
+    const labelW = Math.max(...plates.map((p) => p.rect.width));
+    this.panelW = Math.min(200, w - 8 - 6 - rw - 4 - labelW);
+    const x0 = Math.round((w - (this.panelW + 6 + rw + 4 + labelW)) / 2);
+    this.panelX = x0;
+    robot.x = x0 + this.panelW + 6;
+    this.add.rectangle(robot.x - 1, TOP - 1, rw + 2, rh + 2).setOrigin(0).setStrokeStyle(1, 0x2C3242);
 
-    this.rows = [];
-    const addRow = (u, short) => {
-      const t = label(this, LEFT, 0, '', { color: '#E0F0FF' });
-      t.setInteractive({ useHandCursor: true });
-      t.on('pointerdown', () => this.tap(u));
-      // PAD COMES FROM THE LONGEST NAME IN ITS OWN COLUMN, not a constant. It
-      // was 16, and CONT. INTEGRATION is 17 — so the row silently rendered as
-      // "CONT. INTEGRATIO". The shrink loop below still trims when the two
-      // columns cannot both fit, which is the case the constant was guarding.
-      const row = { u, t, short, pad: short ? 10 : 16 };
-      this.rows.push(row);
-      return row;
-    };
-    const mainRows = main.map((u) => addRow(u, false));
-    const mastRows = mastery.map((u) => addRow(u, true));
-    const widestName = Math.max(...main.map((u) => u.name.length));
-    for (const r of mainRows) r.pad = Math.max(r.pad, widestName);
-    this.headTxt = label(this, LEFT, 0, 'MASTERY', { color: '#F5D328' });
+    this.plates = new Map(ZONES.map((z, i) => [z, plates[i]]));
+    const lines = this.add.graphics();
+    const lx = robot.x + rw + 4;
+    ZONES.forEach((z, i) => {
+      const p = plates[i];
+      // OTHER has no body part: it sits at the foot of the column.
+      const y = z.y === null ? TOP + rh - p.rect.height / 2 : Math.round(TOP + z.y * rh);
+      p.rect.setPosition(lx + p.rect.width / 2, y);
+      p.txt.setPosition(lx + p.rect.width / 2, y);
+      if (z.y !== null) {
+        lines.fillStyle(hexNum(z.colour), 1).fillRect(robot.x + rw, y, lx - robot.x - rw, 1);
+      }
+      p.rect.on('pointerdown', () => this.openZone(z));
+    });
 
-    /**
-     * EVERY MEASUREMENT HERE IS READ BACK OFF THE TEXT, NEVER ARITHMETIC.
-     *
-     * Two earlier attempts got this wrong in the same way. The first placed the
-     * second column at a constant derived from "5px glyph + 1px tracking" and
-     * the columns overlapped, because the real advance is wider than the cell.
-     * The second assumed an 8px row pitch would clear a 7px glyph and the rows
-     * overlapped, because the rendered line box is taller than the glyph. Text
-     * metrics are the only numbers that cannot disagree with what is drawn.
-     */
-    this.refresh();
-    const widest = (rows) => Math.max(...rows.map((r) => r.t.width));
-    const lineH = Math.max(...this.rows.map((r) => r.t.height));
-
-    /**
-     * TWO COLUMNS ALWAYS — and at the narrow end that is not a luxury, it is the
-     * only layout that fits. Nineteen rows at a legible pitch need more vertical
-     * space than the 224px screen has, so a single list overlaps itself before
-     * it ever runs out of width. Splitting 15 and 4 is what makes the page fit
-     * at all; the mastery grouping is the reason it is a good split rather than
-     * an arbitrary one.
-     *
-     * When the two columns are too WIDE — a 4:3 tablet drives the virtual width
-     * down to 320 — the left column's name field is trimmed a character at a
-     * time until they clear each other. Truncated names beat overlapping ones,
-     * and it only ever bites on the narrowest device.
-     */
-    /**
-     * THE SPLIT IS DECIDED BEFORE THE NAMES ARE TRIMMED, because it changes
-     * what the trim has to clear. While the right-hand column held only the
-     * four narrow mastery rows, "does the left column fit" was the whole
-     * question. Once main rows overflow into it, the right side needs a FULL
-     * row's width, and a loop still measuring against the mastery rows lets
-     * three upgrades run off the screen edge — which is exactly what happened
-     * at 320 and 398 virtual px before this was measured.
-     */
-    const step = lineH + 1;
-    const cap = Math.max(1, Math.floor((BOTTOM - TOP) / step) + 1);
-    // THE RIGHT COLUMN'S LIST IS THE OWNER'S (30 Nov 2026), in this order,
-    // so the left column ends clear of the description box at the bottom.
-    const RIGHT = ['duplicator', 'rush_rescue',
-      'elite_hunter', 'starter_arsenal', 'satnav', 'combo_chip'];
-    const left = mainRows.filter((r) => !RIGHT.includes(r.u.id));
-    const colA = left.slice(0, cap);
-    const colB = [...left.slice(cap),
-      ...RIGHT.map((id) => mainRows.find((r) => r.u.id === id)).filter(Boolean)];
-
-    const rightNeeds = () => Math.max(widest(mastRows), colB.length ? widest(colB) : 0);
-    const roomForNames = () => w - LEFT - GUTTER - rightNeeds() - LEFT;
-    while (widest(mainRows) > roomForNames() && mainRows[0].pad > 8) {
-      for (const r of mainRows) r.pad--;
-      this.refresh();
-    }
-
-    const col2 = LEFT + Math.max(widest(mainRows) + GUTTER, w * 0.5);
-    const pitch = (n, top) => Math.max(lineH + 1,
-      Math.min(11, Math.floor((BOTTOM - top) / Math.max(1, n - 1))));
-
-    /**
-     * THE LEFT COLUMN HAS A CAPACITY AND THE LIST OUTGREW IT.
-     *
-     * `pitch` cannot shrink past `lineH + 1` without rows overlapping, so once
-     * the main list needs more than that many rows it stops being a fit problem
-     * and starts being an overflow: the six upgrades added on 9 Sep pushed
-     * SALVAGE and TWIN ARSENAL under the BACK plate, where nothing can buy them.
-     *
-     * So the remainder wraps into the SECOND column, beneath the mastery block —
-     * which is four rows tall in a column that runs the full height, and was
-     * therefore mostly empty space the layout had already paid for. The split is
-     * still "mastery is its own group", it is just no longer the ONLY thing on
-     * that side. It stays derived, so the next upgrade does not need this note
-     * read again.
-     */
-    const p = pitch(colA.length, TOP);
-    colA.forEach((r, i) => r.t.setPosition(LEFT, TOP + i * p));
-    this.headTxt.setPosition(col2, TOP);
-    const q = pitch(mastRows.length, TOP + p);
-    mastRows.forEach((r, i) => r.t.setPosition(col2, TOP + p + i * q));
-
-    // The overflow starts a clear line below the last mastery row rather than
-    // continuing its pitch, so the two groups still read as two groups.
-    if (colB.length) {
-      const after = TOP + p + Math.max(1, mastRows.length) * q + step;
-      const rr = pitch(colB.length, after);
-      colB.forEach((r, i) => r.t.setPosition(col2, after + i * rr));
-    }
+    // The list window, in the place of the HUD window in the owner's picture.
+    this.add.rectangle(x0, TOP, this.panelW, rh, 0x0d1420, 0.92).setOrigin(0).setStrokeStyle(1, 0x4A6A8A);
+    this.head = label(this, x0 + 5, TOP + 4, '', { color: '#E0F0FF' });
+    this.add.rectangle(x0 + 1, TOP + 13, this.panelW - 2, 1, 0x4A6A8A).setOrigin(0);
+    this.hint = label(this, x0 + this.panelW / 2, TOP + rh / 2, 'TAP A ZONE\nTO SEE ITS\nUPGRADES', { color: '#7FA0B8', origin: 0.5 });
 
     plate(this, w / 2, VIEW_H - 10, 'BACK', { color: '#5CADD5', padX: 8, padY: 3 })
       .rect.on('pointerdown', () => this.scene.start('Title'));
+    this.refresh();
+  }
+
+  /** List a zone's upgrades, cheapest first, in the window. */
+  openZone(z) {
+    this.zone = z;
+    this.picked = null;
+    for (const r of this.rows) { r.t.destroy(); r.hit.destroy(); }
+    this.rows = upgradesIn(z).map((u, i) => {
+      const y = TOP + 17 + i * ROW;
+      const t = label(this, this.panelX + 5, y, '', { color: '#E0F0FF' });
+      // The tap area is a plain box over the whole row, so it always lines up
+      // with what is drawn (bug of build 1274: taps missed the right column's rows).
+      const hit = this.add.rectangle(this.panelX + 2, y - 2, this.panelW - 4, ROW - 1, 0x000000, 0.001)
+        .setOrigin(0).setInteractive({ useHandCursor: true });
+      hit.on('pointerdown', () => this.tap(u));
+      return { u, t, hit };
+    });
+    this.refresh();
   }
 
   /**
@@ -183,16 +132,34 @@ export default class HubScene extends Phaser.Scene {
 
   refresh() {
     this.chipText.setText(`CHIPS: ${save.chips}`);
-    for (const row of this.rows) {
-      const { u, t, short } = row;
+
+    // How much of the Lab is bought: ten segments, like the meter in the picture.
+    const all = UPGRADES.reduce((n, u) => n + u.maxLv, 0);
+    const own = UPGRADES.reduce((n, u) => n + Math.min(u.maxLv, upgradeLevel(save, u.id)), 0);
+    const share = all ? own / all : 0;
+    this.meterText.setText(`LAB ${Math.round(share * 100)}%`);
+    const mx = Math.round(this.w / 2 - (this.meterText.width + 4 + 50) / 2);
+    this.meterText.x = mx;
+    const g = this.meter.clear(), bx = mx + this.meterText.width + 4;
+    const RAMP = [0x2AAB1C, 0x2AAB1C, 0x5CC02A, 0x8CD028, 0xB8DC28, 0xD8D828, 0xF5D328, 0xF5A828, 0xEA6A34, 0xE11416];
+    for (let i = 0; i < 10; i++) {
+      g.fillStyle(i < Math.round(share * 10) ? RAMP[i] : 0x1E2436, 1).fillRect(bx + i * 5, 27, 4, 6);
+    }
+
+    for (const [z, p] of this.plates) p.rect.setFillStyle(z === this.zone ? 0x26304A : 0x0d1420, 1);
+    this.hint.setVisible(!this.zone);
+    this.head.setText(this.zone ? `${this.zone.name}  UPGRADES` : '');
+    if (this.zone) this.head.setTint(hexNum(this.zone.colour));
+
+    const chars = Math.floor((this.panelW - 10) / ADV);
+    for (const { u, t } of this.rows) {
       const lv = upgradeLevel(save, u.id);
       const maxed = lv >= u.maxLv;
       const cost = maxed ? 0 : upgradeCost(u, lv);
-      // The mastery column drops the trailing word its own heading already
-      // carries. `pad` is the name field's width, which the layout shrinks on a
-      // narrow screen until the two columns clear each other.
-      const name = short ? u.name.replace(/ ?MASTERY$/, '') : u.name;
-      t.setText(`${name.slice(0, row.pad).padEnd(row.pad)} ${lv}/${u.maxLv}  ${maxed ? 'MAX' : cost + 'c'}`);
+      const right = ` ${lv}/${u.maxLv} ${maxed ? 'MAX' : `${cost}C`}`;
+      // A mastery drops the word its name ends in; the rest is trimmed to fit.
+      const name = u.name.replace(/ MASTERY$/, '').slice(0, Math.max(4, chars - right.length));
+      t.setText(name.padEnd(chars - right.length) + right);
       t.setTint(hexNum(u === this.picked ? '#FFFFFF'
         : maxed ? '#2AAB1C' : save.chips >= cost ? u.color : '#555555'));
     }
