@@ -70,6 +70,7 @@ const BLANK = {
   chips: 0,
   upgrades: {},
   labHint: false,   // the one-time "spend your chips" pop-up has been shown
+  best: 0,          // the longest run, in seconds of game time (the Lab's BEST timer)
 };
 
 /**

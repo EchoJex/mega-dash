@@ -2732,6 +2732,7 @@ export default class GameScene extends Phaser.Scene {
     save.runs++;
     save.dist += Math.floor(this.run.dist);
     if (this.run.score > save.hi) save.hi = this.run.score;
+    save.best = Math.max(save.best || 0, Math.floor(this.run.frame / 60));
     // Itemised so the results screen can show the conversion rather than just
     // a number that appeared from nowhere.
     const earned = chipsBreakdown(
