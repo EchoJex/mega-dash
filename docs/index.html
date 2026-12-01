@@ -84,20 +84,57 @@
   /* DELETE IS A REAL BUTTON, AWAY FROM THE TEXT BOX. A dim 16px × sat right
      under the bug's text box on a phone — where the keyboard opens — and a
      thumb on it deleted two bugs on 22 Oct 2026 with nothing to undo it. */
+  /* A struck-through bug is fixed: it stays readable, dimmed. */
+  .bug.done{opacity:.5}
   .bug .del{background:none;border:1px solid #b5485a;border-radius:3px;color:#ff8a9a;
     font:inherit;font-size:12px;padding:0 12px;margin:4px 6px;min-height:36px;cursor:pointer}
   .free{padding:10px 12px;white-space:pre-wrap;outline:none;min-height:64px}
   .free:focus{box-shadow:inset 0 0 0 1px var(--ui)}
   .note{padding:8px 12px;font-size:11.5px;color:var(--dim);background:#0d1015;border-bottom:1px solid var(--grid)}
 
+  /* The marker dropdown wears its marker's colour, so a card reads at a glance. */
+  .f-ready .st select{color:var(--ready);border-color:var(--ready)}
+  .f-wip .st select{color:var(--wip);border-color:var(--wip)}
+  .f-draft .st select{color:var(--draft);border-color:var(--draft)}
+
+  /* THE BESTIARY is a picture gallery, after the Risk of Rain 2 wiki's monster
+     page (owner, 1 Dec 2026): a tile per creature grouped by kind, its sprite
+     shown three times bigger, its text on hover, the editor a tap away. */
+  .filters{display:flex;gap:4px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--grid)}
+  .filters button{padding:4px 8px;font-size:11px;display:inline-flex;gap:5px;align-items:center}
+  .filters button.on{background:var(--ink);color:#101318;font-weight:700}
+  .filters .dot{width:9px;height:9px}
+  .kind{padding:10px 12px 4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;padding:4px 12px 12px}
+  .tile{background:#0d1015;border:1px solid var(--grid);border-radius:3px;padding:8px 4px 6px;
+    display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;font:inherit;color:var(--ink)}
+  .tile:hover{filter:brightness(1.3)}
+  /* The sheet is a strip of frames; the box shows only the first. */
+  .pic{width:48px;height:48px;overflow:hidden;text-align:center;line-height:48px;
+    font-size:26px;color:var(--deferred)}
+  .pic img{display:block;height:48px;width:auto;max-width:none;image-rendering:pixelated}
+  .tile .nm{font-size:10.5px;text-align:center;line-height:1.25;text-transform:uppercase}
+  .tile.f-ready{border-bottom:3px solid var(--ready)} .tile.f-wip{border-bottom:3px solid var(--wip)}
+  .tile.f-draft{border-bottom:3px solid var(--draft)} .tile.f-deferred{border-bottom:3px solid var(--deferred);color:var(--deferred)}
+  .later{padding:0 12px 10px;font-size:11.5px;color:var(--dim)}
+  #beastDlg{width:min(620px,94vw);padding:0}
+  #beastDlg .dhead{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--grid)}
+  #beastDlg .dhead b{flex:1;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .arch{padding:6px 12px;border-top:1px solid var(--grid);font-size:12.5px;display:grid;grid-template-columns:110px 1fr;gap:10px}
+  .arch span{color:var(--dim)}
+
   dialog{background:var(--panel);color:var(--ink);border:1px solid var(--grid);max-width:520px;border-radius:4px}
   dialog input{width:100%;background:#0d1015;color:var(--ink);border:1px solid var(--grid);padding:8px;margin:8px 0}
   dialog p{font-size:12.5px;color:var(--dim);line-height:1.6}
   code{background:#0d1015;padding:1px 4px;border-radius:2px}
   @media (max-width:620px){
-    .field{grid-template-columns:1fr;}
-    .lbl{padding:6px 10px 0;background:none}
-    .st{background:none;padding:4px 10px}
+    /* Label and marker share one line, the text gets the full width under them:
+       two rows per field instead of three. */
+    .field{grid-template-columns:1fr 92px;}
+    .lbl{padding:8px 10px 2px;background:none;align-self:center}
+    .st{background:none;padding:4px 10px 0 0}
+    .field .txt{grid-column:1/-1}
+    .arch{grid-template-columns:1fr}
     .bug{grid-template-columns:1fr 1fr auto;}
     .bug .del{grid-row:1;grid-column:3;min-height:44px}
     .bug .note-in{grid-column:1/-1}
@@ -127,6 +164,8 @@
 </header>
 <main id="main"></main>
 </div>
+
+<dialog id="beastDlg"></dialog>
 
 <dialog id="tokenDlg">
   <h3 style="margin:0 0 4px;font-size:13px;letter-spacing:.1em;text-transform:uppercase">GitHub token</h3>
@@ -388,12 +427,15 @@ function render() {
     };
     nav.appendChild(btn);
 
+    if (/BESTIARY/i.test(sec.title)) { main.appendChild(bestiary(sec)); continue; }
+    // The live bugs come FIRST; the archive below them is a read-only record.
+    const bugs = /BUGS/i.test(sec.title);
+    if (bugs) main.appendChild(bugCard(sec));
     // The first item of a section is its untitled intro prose — not a card.
     for (const it of sec.items) {
       if (it.title === null) continue;
-      main.appendChild(card(sec, it));
+      main.appendChild(bugs && !fieldsOf(it).length ? archiveCard(sec, it) : card(sec, it));
     }
-    if (/BUGS/i.test(sec.title)) main.appendChild(bugCard(sec));
   }
   nav.firstChild?.click();
 }
@@ -573,6 +615,146 @@ function refreshBar(head, it) {
   head.querySelector('.bar').innerHTML = fieldsOf(it).map((f) => `<i class="f-${f.mark}"></i>`).join('');
 }
 
+// ── Bestiary ──────────────────────────────────────────────────────────
+// Sprites are read from `main` on GitHub: Pages serves docs/ only, so the
+// game's public/ folder is not on this site. A missing picture shows "?".
+const SPRITES = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/public/sprites/`;
+const KINDS = { 'bad minion': 'bad minions', 'good minion': 'good minions',
+  'neutral minion': 'neutral minions', 'mini-boss': 'mini-bosses', other: 'other' };
+let beastFilter = 'all';
+
+/** Each slice's id and primary colour, read from its SLICES card. */
+function sliceInfo() {
+  const out = new Map();
+  const sl = doc.sections.find((x) => /^SLICES/i.test(x.title));
+  for (const it of sl?.items || []) {
+    if (it.title === null) continue;
+    const id = (/`id`\s+(\w+)/.exec(rawOf(it).join(' ')) || [])[1];
+    const prim = fieldsOf(it).find((f) => f.label === 'palette primary');
+    out.set(it.title, { id, hex: HEX.test(prim?.text.trim() || '') ? prim.text.trim() : '#6b7686' });
+  }
+  return out;
+}
+
+function bestiary(sec) {
+  const el = document.createElement('section');
+  el.className = 'card'; el.dataset.group = sec.title;
+  const info = sliceInfo();
+  const slices = sec.items.filter((it) => it.title !== null);
+
+  const bar = document.createElement('div');
+  bar.className = 'filters';
+  const grid = document.createElement('div');
+  const chip = (key, text, hex) => {
+    const b = document.createElement('button');
+    b.innerHTML = (hex ? `<span class="dot" style="background:${hex}"></span>` : '') + esc(text);
+    b.classList.toggle('on', beastFilter === key);
+    b.onclick = () => { beastFilter = key; bar.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); draw(); };
+    bar.appendChild(b);
+  };
+  chip('all', 'All');
+  for (const it of slices) {
+    const el2 = it.title.split('—')[1]?.trim() || it.title;
+    chip(it.title, el2, info.get(it.title)?.hex);
+  }
+
+  const draw = () => {
+    grid.innerHTML = '';
+    const shown = beastFilter === 'all' ? slices : slices.filter((it) => it.title === beastFilter);
+    for (const [kind, plural] of Object.entries(KINDS)) {
+      const all = shown.flatMap((it) => fieldsOf(it)
+        .filter((f) => f.label.split('·')[0].trim().replace(/\s+\d+$/, '') === kind)
+        .map((f) => ({ it, f })));
+      if (!all.length) continue;
+      // Unmade entries are grey "?" tiles, as a bestiary shows creatures not yet
+      // met — but only for one element; across all 17 they become one line.
+      const made = all.filter((x) => x.f.mark !== 'deferred');
+      const tiles = beastFilter === 'all' ? made : all;
+      const h = document.createElement('div');
+      h.className = 'kind';
+      h.textContent = `${plural} · ${made.length}`;
+      grid.appendChild(h);
+      const box = document.createElement('div');
+      box.className = 'tiles';
+      for (const x of tiles) box.appendChild(tile(x.it, x.f, info.get(x.it.title)));
+      if (tiles.length) grid.appendChild(box);
+      const later = all.length - made.length;
+      if (beastFilter === 'all' && later) {
+        const n = document.createElement('div');
+        n.className = 'later';
+        n.textContent = `${later} not designed yet. Pick an element to see and write them.`;
+        grid.appendChild(n);
+      }
+    }
+  };
+  draw();
+  el.append(bar, grid);
+  return el;
+}
+
+function tile(it, f, slice) {
+  const t = document.createElement('button');
+  t.className = 'tile f-' + f.mark;
+  const name = f.label.includes('·') ? f.label.split('·')[1].trim() : f.label;
+  t.title = f.text || 'Not designed yet';
+  const creature = name.split(' ').pop().toLowerCase();
+  const pic = document.createElement('div');
+  pic.className = 'pic';
+  if (f.mark === 'deferred' || !slice?.id) {
+    pic.textContent = '?';
+  } else {
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = SPRITES + (slice.id === 'proto' ? creature : `${creature}_${slice.id}`) + '.png';
+    img.onerror = () => { pic.textContent = '?'; };
+    pic.appendChild(img);
+  }
+  const nm = document.createElement('div');
+  nm.className = 'nm'; nm.textContent = f.mark === 'deferred' ? `${name} · ${it.title.split('—')[1]?.trim() || ''}` : name;
+  t.append(pic, nm);
+  t.onclick = () => openBeast(it, f, () => { t.className = 'tile f-' + f.mark; t.title = f.text; });
+  return t;
+}
+
+/** One creature's field in a window, edited exactly as a card's row is. */
+function openBeast(it, f, after) {
+  const dlg = $('#beastDlg');
+  dlg.innerHTML = '';
+  const head = document.createElement('div');
+  head.className = 'dhead';
+  head.innerHTML = `<b>${esc(it.title)}</b><span class="bar" style="display:none"></span>`;
+  const close = document.createElement('button');
+  close.textContent = 'Close';
+  close.onclick = () => dlg.close();
+  head.appendChild(close);
+  dlg.append(head, fieldRow(f, head));
+  dlg.onclose = after;
+  dlg.showModal();
+}
+
+/** The archive: struck-through bugs, newest first, read-only, closed until tapped. */
+function archiveCard(sec, it) {
+  const el = document.createElement('section');
+  el.className = 'card'; el.dataset.group = sec.title;
+  const rows = rawOf(it).map((l) => /^\|\s*(.+?)\s*\|\s*`\[(\w+)\]`\s*\|\s*(.*?)\s*\|$/.exec(l)).filter(Boolean);
+  const head = document.createElement('div');
+  head.className = 'head';
+  head.innerHTML = `<h2>${esc(it.title)} · ${rows.length}</h2><span style="color:var(--dim)">tap to open</span>`;
+  const body = document.createElement('div');
+  body.className = 'body';
+  const note = rawOf(it).find((l) => l.trim() && !l.startsWith('|'));
+  if (note) body.innerHTML = `<div class="note">${esc(note)}</div>`;
+  for (const m of rows.reverse()) {
+    const r = document.createElement('div');
+    r.className = 'arch';
+    r.innerHTML = `<span>${esc(m[1])}</span><div>${esc(m[3].replace(/~~/g, ''))}</div>`;
+    body.appendChild(r);
+  }
+  head.onclick = () => body.classList.toggle('open');
+  el.append(head, body);
+  return el;
+}
+
 // ── Bugs ──────────────────────────────────────────────────────────────
 function bugCard(sec) {
   const el = document.createElement('section');
@@ -664,15 +846,17 @@ function writeBugs(sec, rows) {
 }
 function bugRow(b, onDel, onChange) {
   const row = document.createElement('div');
-  row.className = 'bug';
+  row.className = 'bug' + (/^~~/.test(b.note) ? ' done' : '');
   const sel = document.createElement('select');
-  for (const v of BUILDS) {
+  // A build no longer in the live list is shown as itself, not as the first option.
+  const opts = BUILDS.includes(b.build) ? BUILDS : [b.build, ...BUILDS];
+  for (const v of opts) {
     const o = document.createElement('option'); o.value = v; o.textContent = v;
     o.selected = v === b.build; sel.appendChild(o);
   }
   const free = document.createElement('input');
-  free.placeholder = 'build'; free.value = BUILDS.includes(b.build) ? '' : b.build;
-  free.style.display = b.build === 'other' || !BUILDS.includes(b.build) ? '' : 'none';
+  free.placeholder = 'build'; free.value = '';
+  free.style.display = b.build === 'other' ? '' : 'none';
   sel.onchange = () => {
     b.build = sel.value;
     free.style.display = sel.value === 'other' ? '' : 'none';
