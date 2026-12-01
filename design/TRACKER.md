@@ -1010,8 +1010,8 @@ other field, and it becomes a thing to build rather than a thing to read.
 - **upgrades** `[wip]` Twenty-five permanent stat boosts bought with Chips in the Hub, split into 21 ordinary percentage upgrades and the 4 MASTERY ladders that unlock abilities. A ramp-difficulty-for-reward upgrade (Vampire Survivors' Curse) was considered and rejected — this game does not want one.
 - **upgrade offensive mastery** `[ready]` Zone: arms. 3 ranks, from 25 Chips, each rank x3.4 the last. Rank 1 opens an offensive slot (it or the side arm); rank 2 runs both at once; rank 3 frees the side arm slot too.
 - **upgrade defensive mastery** `[ready]` Zone: core. 3 ranks, from 25 Chips, each rank x3.4 the last. Rank 1 opens a defensive slot; rank 2 adds a second, one running at a time; rank 3 runs both at once.
-- **upgrade item magnet** `[ready]` Zone: legs. 3 ranks, from 67 Chips, each rank x1.6 the last. Increases pickup range by 10% per level.
-- **upgrade energy tank** `[ready]` Zone: core. 4 ranks, from 80 Chips, each rank x1.7 the last. Increases max energy by 1 pip per level.
+- **upgrade item magnet** `[ready]` Zone: legs. 10 ranks (build 1274), from 67 Chips, each rank x1.6 the last. Increases pickup range by 10% per level.
+- **upgrade e-bank** `[ready]` Was ENERGY TANK, renamed E-BANK (build 1274). Zone: core. 10 ranks (build 1274), from 80 Chips, each rank x1.7 the last. Increases max energy by 1 pip per level.
 - **upgrade slide mastery** `[ready]` Zone: legs. 3 ranks, from 80 Chips, each rank x2.2 the last. Rank 1 unlocks the slide; rank 2 makes it 50% longer and 15% faster; rank 3 makes its first 24 frames invulnerable.
 - **upgrade combo chip** `[ready]` Zone: head. 4 ranks, from 93 Chips, each rank x1.55 the last. Increases combo duration by 25% per level.
 - **upgrade quick charge** `[ready]` Zone: arms. 5 ranks, from 100 Chips, each rank x1.6 the last. Decreases weapon cooldowns, charge and refill times by 8% per level. Its special cases: the Strike Gauntlet needs fewer jabs before the one that knocks back, the Torrent Cannon's tank refills faster, and the Draco-Blaster reaches each fire mode sooner (breath, wave, long-range ball, beam), all by the same share.
@@ -1087,10 +1087,10 @@ struck through, tells you what it fixed, then strikes them through
 | 1242 (main) | `[ready]` | ~~Enemies that make contact with the player can not stop inside the player. Pursuit is allowed, but after passing through the player the enemy must make a wide U-turn instead of instantly turning around~~ |
 | 1262 (main) | `[ready]` | ~~Town cabin waves move away too fast and to far. 1/4 the movement speed, and have the entire wave crash animation travel a max of 1/3 a screen width~~ |
 | 1262 (main) | `[ready]` | ~~All hazards regardless of source need to resolve after a bosses defeat. Third will be done organically, spawned things despawn, hazards complete their final cycle, projectiles time out etc.~~ |
-| 1274 (main) | `[draft]` | right hand column touch interface grid does not line up with cells in dr lights lab screen |
-| 1274 (main) | `[draft]` | not a bug but a feedback: rename energy tank to E-Bank, and increase from 4 to 10 max levels |
-| 1274 (main) | `[draft]` | feedback: increase item magnet max to 10 |
-| 1274 (main) | `[draft]` | grid style background in main menu has poor contrast with text.  |
+| 1274 (main) | `[ready]` | ~~right hand column touch interface grid does not line up with cells in dr lights lab screen~~ |
+| 1274 (main) | `[ready]` | ~~not a bug but a feedback: rename energy tank to E-Bank, and increase from 4 to 10 max levels~~ |
+| 1274 (main) | `[ready]` | ~~feedback: increase item magnet max to 10~~ |
+| 1274 (main) | `[ready]` | ~~grid style background in main menu has poor contrast with text.~~ |
 
 ## Archived bugs
 

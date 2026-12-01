@@ -15,8 +15,10 @@ import { Raster, ramp, pick } from './arena-art/pixels.js';
 /** Each colour runs from the screen's edge (first) to the glow in the middle (last). */
 export const MENU_GRID = {
   ground: ['#040814', '#060B1A', '#080D20'],
-  line: ['#141826', '#1E2436', '#262C42'],
-  major: ['#2C3242', '#3A4458', '#434E66'],
+  // The lines were toned down to about half their measured brightness (owner,
+  // bug of build 1274: the grid had poor contrast with the text over it).
+  line: ['#0B0F1C', '#0F1426', '#131A2E'],
+  major: ['#141A2A', '#1A2234', '#20283C'],
   step: 7,   // a faint line every `step` pixels, a bright one every 2 * step
 };
 const BG = ramp(MENU_GRID.ground), MINOR = ramp(MENU_GRID.line), MAJOR = ramp(MENU_GRID.major);

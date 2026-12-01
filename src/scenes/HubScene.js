@@ -50,7 +50,7 @@ export default class HubScene extends Phaser.Scene {
     this.rows = [];
     const addRow = (u, short) => {
       const t = label(this, LEFT, 0, '', { color: '#E0F0FF' });
-      t.setInteractive({ useHandCursor: true });
+      // The tap area is set after the layout (see `hit` below), not here.
       t.on('pointerdown', () => this.tap(u));
       // PAD COMES FROM THE LONGEST NAME IN ITS OWN COLUMN, not a constant. It
       // was 16, and CONT. INTEGRATION is 17 — so the row silently rendered as
@@ -147,11 +147,25 @@ export default class HubScene extends Phaser.Scene {
 
     // The overflow starts a clear line below the last mastery row rather than
     // continuing its pitch, so the two groups still read as two groups.
+    let rr = 0;
     if (colB.length) {
       const after = TOP + p + Math.max(1, mastRows.length) * q + step;
-      const rr = pitch(colB.length, after);
+      rr = pitch(colB.length, after);
       colB.forEach((r, i) => r.t.setPosition(col2, after + i * rr));
     }
+
+    /**
+     * EACH ROW'S TAP AREA IS ITS OWN CELL, set once the rows are placed (owner,
+     * bug of build 1274). Bitmap text made interactive while still empty takes
+     * the WHOLE FONT PICTURE as its tap area, so every row's box spread far past
+     * its row and the last-made box won any tap in the right-hand column.
+     */
+    const hit = (rows, wide, h) => rows.forEach((r) => r.t.setInteractive({
+      hitArea: new Phaser.Geom.Rectangle(0, 0, wide, h),
+      hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true }));
+    hit(colA, col2 - LEFT - 2, p);
+    hit(mastRows, w - col2, q);
+    hit(colB, w - col2, rr);
 
     plate(this, w / 2, VIEW_H - 10, 'BACK', { color: '#5CADD5', padX: 8, padY: 3 })
       .rect.on('pointerdown', () => this.scene.start('Title'));
