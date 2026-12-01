@@ -1090,7 +1090,7 @@ struck through, tells you what it fixed, then strikes them through
 | 1274 (main) | `[draft]` | right hand column touch interface grid does not line up with cells in dr lights lab screen |
 | 1274 (main) | `[draft]` | not a bug but a feedback: rename energy tank to E-Bank, and increase from 4 to 10 max levels |
 | 1274 (main) | `[draft]` | feedback: increase item magnet max to 10 |
-| 1274 (main) | `[wip]` | grid style background in main menu  |
+| 1274 (main) | `[wip]` | grid style background in main menu has poor contrast with text.  |
 
 ## Archived bugs
 
