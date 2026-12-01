@@ -167,7 +167,8 @@ exactly the same speed as a 60Hz one, and that is Claude's job, not yours.
 | **loop point** | Where a track goes back to when it reaches its end. Most tracks start again from the top; the game over track jumps back to 0:20.29, so its opening plays once as an intro, and the credits track plays once and stops. `LOOP_FROM` in the code. |
 | **Ogg (Vorbis)** | The kind of audio file every track is. Unlike an MP3, it records its exact length, so a loop joins with no hiccup. |
 | **CC0 / CC-BY-SA** | Licences that let anyone use a piece of work. CC0 asks for nothing. CC-BY-SA asks you to name the author, the work, where it came from and the licence, and to share anything you change from it under the same licence. The game does this on its CREDITS screen. |
-| **design brief** | `design/DESIGN-BRIEF.md`: the game's look and its limits on one page, for Claude Design to read before it draws anything for this game. |
+| **design brief** | `design/DESIGN-BRIEF.md`: once the game's look on one page; since 1 Dec 2026 a pointer to the design system, which holds every look rule. |
+| **design system** | **Mega Dash 12/01**, the one set of rules, colours, game parts and screen layouts for anything drawn for the game, published to Claude. Its source is `design/design-system/`; its numbers are written from the game's code. |
 | **design system** | Claude Design's reusable reference — a rules page, named colours, preview cards and images — read before every new design. MEGA DASH's is built from the design brief; its files are kept in `design/design-system/`, and `npm run design:system` writes its numbers from the game's code. |
 | **variant** | One of the two or three ways a thing is drawn on a canvas for the owner to choose from. |
 | **world pieces** | An area's backdrop, ground, platforms, spike beds and doors. Each slice's are picked from variants on a canvas, then drawn in the game by `src/systems/area-art/`. |

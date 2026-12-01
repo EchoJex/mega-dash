@@ -48,7 +48,7 @@ hits an enemy, and it explodes there.
 
 ## The look
 
-- SNES-era 16-bit (`design/DESIGN-BRIEF.md`): up to 15 colours a sheet, colour ramps, the
+- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours a sheet, colour ramps, the
   near-black outline `#0A0A12` round the outside.
 - Granite Man's colours: primary `#5F443A` (brown), secondary `#A8A296` (stone grey). Each
   statue is carved from that rock: a treasure chest made of stone, an 8-bit Mega Man

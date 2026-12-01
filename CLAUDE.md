@@ -474,8 +474,8 @@ pickup's collision is a flat 7×7 — the rest is room for a glow or a trail.
 **Draw order** — `DEPTH` in `config/display.js`, applied explicitly rather than by
 construction order. A weapon in his near hand (`held`) draws in front of him, one in his far hand (`heldBack`) behind him, a quarter darker (`BACK_SHADE`) — see *Hands* below; a
 weapon's dust and debris (`effects`) draw behind. **Draw order is not a fixed rule**, by the
-owner's call (17 Oct 2026): it follows ordinary 2D practice (`design/DESIGN-BRIEF.md`,
-section 6).
+owner's call (17 Oct 2026): it follows ordinary 2D practice (the design system's
+*Sizes and draw order*, `design/design-system/README.md`).
 
 **The player is a fixed white suit with a #3CBCFC accent** on the visor and the
 helmet fin. He has no arm cannon (owner, 18 Oct 2026): his front arm ends in a hand. His 12 colours are declared in `design/sprites/player.sprite`;
@@ -618,18 +618,27 @@ How it is shaded and outlined is Claude Design's job now; what this repo holds i
   bosses will have a common theme of a single 'eye'. This theme should be interpreted with
   very wide creativity." Strike Man's and Thorn Man's are the examples they liked (Thorn
   Man's is one glowing slit in his hood). Put it in every boss brief.
-- **Colours are free RGB.** `docs/nes-palette.js` keeps the NES table as a reference only.
-- **The references are the player's sheet and the six drawn rooms.**
+- **Every colour is an exact SNES colour** (owner, 1 Dec 2026): 5 bits a channel, each of R, G and B
+  one of 32 levels written in hex by bit replication (`c × 8 + floor(c ÷ 4)`, so white stays
+  `#FFFFFF`). **Rooms keep the SNES background limit**: 8 × 8 tiles, one palette of up to 15 colours
+  plus see-through per tile, at most 8 palettes a room; a row-by-row gradient may change one palette
+  colour or the backdrop per row (HDMA, confirmed by the owner). The game's code is not snapped yet:
+  that is its own step, after the design system (`design/handoffs/` keeps the SNES handoff).
+  `docs/nes-palette.js` keeps the NES table as a reference only.
+- **The references are the player's sheet and the seven drawn rooms.**
 - **A boss's shots must show against his own room** — see *The 16-bit boss rooms*.
 
-**`design/DESIGN-BRIEF.md` is the look and the screen on one page, for Claude Design** —
-and the MEGA DASH design system in Claude Design is built from it. The 16-bit glow-ups the
-owner approves are the new baseline. Change a rule here and change the brief in the same
-commit; the brief says which design system to update.
+**THE ONE DESIGN SYSTEM IS "Mega Dash 12/01"** (owner, 1 Dec 2026), and every rule for anything
+drawn lives in it and nowhere else: its source is `design/design-system/` (the rules page is its
+`README.md`). It replaced two older systems in Claude and the one-page brief, which is now a pointer
+(`design/DESIGN-BRIEF.md`). The rules above are the few the code itself needs; change a look rule in
+the design system, not here. The 16-bit glow-ups the owner approves are the new baseline.
 
 **The design system's own files live in `design/design-system/`** (owner, 5 Nov 2026): its words
-by hand, its numbers (every token, the boss footprints card, the player's clips card) written from
-the code by `npm run design:system`, which `tests/design-system.test.js` holds to the code. After
+by hand, its numbers (every token, the boss footprints card, the player's clips card, the game
+parts' `parts/core/game.js` and their bundle `components/bundle.js`) written from the code by
+`npm run design:system`, which `tests/design-system.test.js` holds to the code. The menu inks with no
+token in the code are listed in `inks.json`, each held to the file that uses it. After
 changing the folder, publish it to the design system in Claude, each file at `project/<its path>`;
 its index and its pictures (the room screenshots, the sprite sheets) live only in Claude.
 

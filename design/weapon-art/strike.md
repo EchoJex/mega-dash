@@ -50,7 +50,7 @@ art, so they follow his head as he leans; the game draws none of its own.
 
 ## The look
 
-- SNES-era 16-bit (`design/DESIGN-BRIEF.md`): up to 15 colours, colour ramps, the
+- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours, colour ramps, the
   near-black outline `#0A0A12` round the outside.
 - His colours: primary `#EA6A34` (orange), secondary `#7C2D12` (brown). Shades come from
   those two. Round red boxing gloves with white cuffs.

@@ -1,7 +1,7 @@
 # Weapon art: how to draw a weapon for MEGA DASH
 
 **Read this before drawing any weapon.** It is written for Claude Design, and for anyone
-else drawing for the game. The look itself is `design/DESIGN-BRIEF.md`; this page is how a
+else drawing for the game. The look itself is the Mega Dash 12/01 design system (`design/design-system/README.md`); this page is how a
 weapon's drawings plug into the game. Each weapon also has its own brief in this folder,
 named after it (`quake_hammer.md`), with every number for its sheets.
 
@@ -39,7 +39,7 @@ in your files ARE the game**. Change them on purpose, and say why in your note.
 | the weapon's sheets — what you redraw | `design/sprites/weapon-<weapon>-<sheet>.sprite` |
 | a boss's sheet — what you redraw | `design/sprites/boss-<boss>-body.sprite` |
 | the weapon's brief — what it is, every clip's numbers, the rules | `design/weapon-art/<weapon>.md` |
-| the game's look and limits | `design/DESIGN-BRIEF.md` |
+| the game's look and limits | the Mega Dash 12/01 design system, `design/design-system/README.md` |
 | the reference for 16-bit style and for scale | `design/sprites/player.sprite` (the player, 24×24) |
 | the words used here | `design/GLOSSARY.md` |
 | the format's reader and writer, and a kit for previews | `docs/sprite-fmt.js`, `docs/sprite-kit.js` (section 6) |
@@ -110,7 +110,7 @@ that breaks one is refused with the reason.
 
 ## 5. Drawing it
 
-- **16-bit, SNES era** (`design/DESIGN-BRIEF.md`, section 2): up to 15 colours a sheet.
+- **16-bit, SNES era** (`design/design-system/README.md`, The 16-bit look): up to 15 colours a sheet.
   How it is shaded and outlined is yours to decide.
 - **Draw facing right.** The game mirrors the sheet around its pivot for the other way.
 - **Nothing is ever rotated or scaled by the game.** Every angle a thing is seen at is a
@@ -119,8 +119,8 @@ that breaks one is refused with the reason.
   his left, and his hands stay his own as he turns. The NEAR hand's weapon (facing right,
   his right) is drawn in front of him; the FAR hand's is drawn behind him, a quarter
   darker — the game shades it, so draw every weapon at full colour. **Effects** (dust,
-  spikes, sand) are **behind him.** Layering follows ordinary 2D practice (`design/DESIGN-BRIEF.md`,
-  section 6) — keep the player readable.
+  spikes, sand) are **behind him.** Layering follows ordinary 2D practice (`design/design-system/README.md`,
+  Sizes and draw order) — keep the player readable.
 - **A hit area covers what you drew where the blow lands, plus a pixel.** The player's
   attacks are slightly generous; never smaller than the drawing. For a swing, cover the
   head where it is on the hit frame and where it was the frame before — the sweep the eye

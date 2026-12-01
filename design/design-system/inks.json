@@ -1,0 +1,32 @@
+{
+  "_note": "The menu and HUD inks the game draws with that have no token of their own in the code (owner, 1 Dec 2026: 'Listed, and checked'). Each one names the file that uses it; tests/design-system.test.js fails if that file stops containing the colour. npm run design:system adds them to tokens.json.",
+  "inks": [
+    { "name": "ui-ink", "value": "#E0F0FF", "file": "src/systems/text.js", "usage": "Every white-looking word in the game: label()'s default lettering." },
+    { "name": "ui-ink-dark", "value": "#0A0A12", "file": "src/systems/text.js", "usage": "Dark lettering on a bright fill (inkFor picks it when the fill's brightness is over 140)." },
+    { "name": "ui-ink-muted", "value": "#3A6A8A", "file": "src/scenes/TitleScene.js", "usage": "Subtitles, hints and the note line: FIND THE DOOR, HOW ARE YOU PLAYING, the UPDATE hint." },
+    { "name": "ui-ink-soft", "value": "#7FA0B8", "file": "src/scenes/HubScene.js", "usage": "Quiet readouts in the Lab: the LAB meter's words, BEST, the TAP A ZONE hint." },
+    { "name": "ui-ink-sub", "value": "#88AABB", "file": "src/scenes/UIScene.js", "usage": "Second lines: a wheel module's level, a level-up card's sub-line." },
+    { "name": "ui-gold-muted", "value": "#8A7A30", "file": "src/scenes/TitleScene.js", "usage": "The chips breakdown and the won-run subtitle on the results screen." },
+    { "name": "ui-go", "value": "#2AAB1C", "file": "src/scenes/LaunchScene.js", "usage": "Go and yes: PLAYTESTER, GO, ON, UPDATE on a phone, a maxed Lab row." },
+    { "name": "ui-danger", "value": "#C04040", "file": "src/scenes/UIScene.js", "usage": "Stop and no: ABORT RUN, OFF." },
+    { "name": "ui-danger-dim", "value": "#804040", "file": "src/scenes/TitleScene.js", "usage": "The full reset link." },
+    { "name": "ui-note", "value": "#6A6A5A", "file": "src/scenes/UIScene.js", "usage": "Class headings and footnotes on the leave-the-room screen." },
+    { "name": "ui-note-warm", "value": "#6A5A5A", "file": "src/scenes/UIScene.js", "usage": "The pause menu's 'ends the run and banks your Chips'." },
+    { "name": "ui-build", "value": "#2A3A4A", "file": "src/scenes/LaunchScene.js", "usage": "The BUILD number on the launch dialog." },
+    { "name": "ui-empty", "value": "#4A5A6A", "file": "src/scenes/UIScene.js", "usage": "EMPTY in a loadout list; a switched-off audio knob." },
+    { "name": "ui-off-text", "value": "#5A6A7A", "file": "src/scenes/UIScene.js", "usage": "A switched-off weapon on the leave-the-room screen." },
+    { "name": "ui-unaffordable", "value": "#555555", "file": "src/scenes/HubScene.js", "usage": "A Lab row you cannot pay for yet." },
+    { "name": "ui-window-edge", "value": "#4A6A8A", "file": "src/scenes/HubScene.js", "usage": "The Lab's list window: its border and divider." },
+    { "name": "ui-row-selected", "value": "#26304A", "file": "src/scenes/HubScene.js", "usage": "The fill of the Lab's open zone label." },
+    { "name": "ui-meter-off", "value": "#1E2436", "file": "src/scenes/HubScene.js", "usage": "An unlit segment of the Lab meter." },
+    { "name": "ui-picture-frame", "value": "#2C3242", "file": "src/scenes/HubScene.js", "usage": "The one-pixel frame round the Lab robot." },
+    { "name": "ui-cooldown", "value": "#05080E", "file": "src/scenes/UIScene.js", "usage": "The fire pad's draining cooldown, at 60%." },
+    { "name": "ui-exp-track", "value": "#33301A", "file": "src/scenes/UIScene.js", "usage": "The dim track of the EXP ring round the energy bar." },
+    { "name": "ui-slider-track", "value": "#1A2A3A", "file": "src/scenes/AudioScene.js", "usage": "An audio bar's track." },
+    { "name": "ui-slider-off", "value": "#2A3A4A", "file": "src/scenes/AudioScene.js", "usage": "An audio bar's fill while it is switched off." },
+    { "name": "ui-padlock", "value": "#C8CEDA", "file": "src/scenes/UIScene.js", "usage": "The padlock on a locked wheel slot (dev mode only)." },
+    { "name": "ui-reroll", "value": "#B8DC28", "file": "src/scenes/UIScene.js", "usage": "REROLL (n) under the level-up hand." },
+    { "name": "page-black", "value": "#060614", "file": "index.html", "usage": "The page round the game's picture on a screen of another shape." },
+    { "name": "sidearm-primary", "value": "#1565C0", "file": "src/data/weapons.js", "usage": "The side arm's disc on the re-quip wheel." }
+  ]
+}

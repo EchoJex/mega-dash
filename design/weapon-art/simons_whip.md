@@ -25,7 +25,7 @@ crack is **strongly modelled after Super Castlevania IV's Simon's whip animation
 
 ## The look
 
-- SNES-era 16-bit (`design/DESIGN-BRIEF.md`): up to 15 colours a sheet, colour ramps, the
+- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours a sheet, colour ramps, the
   near-black outline `#0A0A12` round the outside.
 - Thorn Man's colours: primary `#2AAB1C` (green), secondary `#5C4033` (brown). It is a
   **vine**, not leather: a green, segmented, barbed stem, with a glint on the tip while

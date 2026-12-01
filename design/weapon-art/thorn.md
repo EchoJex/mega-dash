@@ -49,7 +49,7 @@ dry leaves and a thin trunk for Poison. Neither is on this sheet.
 
 ## The look
 
-- SNES-era 16-bit (`design/DESIGN-BRIEF.md`): up to 15 colours, colour ramps, the
+- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours, colour ramps, the
   near-black outline `#0A0A12` round the outside.
 - His colours: primary `#2AAB1C` (green), secondary `#5C4033` (brown). Shades come from
   those two. Steel-grey shuriken.

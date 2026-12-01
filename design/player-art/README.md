@@ -13,7 +13,7 @@ the full sheet: today's 22 frames drawn better, smoother run and idle, and three
 |---|---|
 | today's player, the sheet every sprite in the game follows | `design/sprites/player.sprite` (source), `public/sprites/player.png` (22 frames, 528 × 24) |
 | the white robot, the other starting point | `design/lab-art/robot-reference.jpg`: use its left half, the white shell |
-| the look and the limits | `design/DESIGN-BRIEF.md` and the MEGA DASH design system |
+| the look and the limits | the Mega Dash 12/01 design system (`design/design-system/README.md`) |
 
 ## Fixed, whatever the variant
 

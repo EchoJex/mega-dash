@@ -1,4 +1,6 @@
-MEGA DASH is a phone game: a 16-bit side-scrolling platformer with Mega Man 2's movement and Vampire Survivors' levelling, built in Phaser and shipped as an Android app and a Windows app. Use this system for anything drawn for it — a boss room, a sprite, a menu, a mockup. **The game's repository wins over this page**: `CLAUDE.md` holds the rules, `design/DESIGN-BRIEF.md` the same rules on one page, `design/weapon-art/README.md` how a weapon's drawings plug in, `design/TRACKER.md` what the game should contain. If this page and the repository disagree, follow the repository and say which line differs. This page's own files are in the repository too, in `design/design-system/`: its words are written by hand, and its numbers (every token, the boss footprints, the player's clips) are written from the game's code by `npm run design:system`.
+**Mega Dash 12/01 is the one design system for MEGA DASH** (the owner, 1 Dec 2026). It replaces the two older ones, "MEGA DASH" and "MEGA DASH Design System", and the repository's one-page brief: every rule for anything drawn for the game lives here and nowhere else. Its source is `design/design-system/` in the game's repository.
+
+MEGA DASH is a phone game: a 16-bit side-scrolling platformer with Mega Man 2's movement and Vampire Survivors' levelling, built in Phaser and shipped as an Android app and a Windows app. Use this system for anything drawn for it — a boss room, a sprite, a menu, a mockup. **The game's code wins over this page's numbers**, and they are written from it: every token, the boss footprints, the player's clips and the game parts' numbers come from the code by `npm run design:system`, and a check fails while any of them is out of date. `design/TRACKER.md` says what the game should contain; `design/weapon-art/README.md` how a weapon's drawings plug in. If this page and the game disagree, say which line differs.
 
 ## The screen
 
@@ -10,9 +12,9 @@ MEGA DASH is a phone game: a 16-bit side-scrolling platformer with Mega Man 2's 
 ## The 16-bit look
 
 - **A sprite has up to 15 colours plus see-through.** How it is shaded and outlined is yours to decide (the owner's call, 17 Oct 2026); keep every character and bullet readable against a dark room.
-- Colours are free: snapping to the SNES's 32 levels per channel is optional.
+- **Every colour is an exact SNES colour** (owner, 1 Dec 2026). The SNES keeps 5 bits per channel, so each of R, G and B is one of 32 levels, written in hex by bit replication so white stays `#FFFFFF`: `00 08 10 18 21 29 31 39 42 4A 52 5A 63 6B 73 7B 84 8C 94 9C A5 AD B5 BD C6 CE D6 DE E7 EF F7 FF`. Snap a channel `v` with `c = round(v × 31 ÷ 255)`, then `c × 8 + floor(c ÷ 4)`; it moves 4 at most (`outline` `#0A0A12` becomes `#080810`). Screen effects the SNES itself could make (a brightness fade, mosaic, colour-math translucency) may show colours no palette holds; snap their results to the same levels. Until the game's code is snapped, the tokens on this page keep their old values: snap them as you use them, except `menu-line` with `menu-glow` and `ui-frame` with `ui-scrim`, which snap to the same colour and wait for the owner's pick.
 - **A boss room's pictures hint at the game its boss's weapon comes from; its music hints at the element** (owner, 22 Oct 2026). The weapon is named in the boss's tracker slice.
-- **Rooms are richer than sprites** and have no colour cap. The drawn rooms build their own ramps and use ordered dithering and row-by-row gradients, the way SNES backgrounds did. Their pictures are in the Rooms asset group.
+- **Rooms keep the SNES's background limit** (owner, 1 Dec 2026): a room is built from 8 × 8 tiles, each tile uses one palette of up to 15 colours plus see-through, and a room has at most 8 such palettes. Within that, rooms build their own ramps and use ordered dithering and row-by-row gradients, the way SNES backgrounds did; a row-by-row gradient may change one palette colour or the backdrop per row, as SNES games did. The seven drawn rooms came before this rule and stay as they are until the owner picks redrawn variants. Their pictures are in the Rooms asset group.
 - **Follow the player's sheet, the seven drawn boss rooms and the picked world pieces of the areas.** A `.sprite` file with no `palette` lines is the older three-colour kind and is not an example to follow.
 - It is a visual upgrade only: sizes, hit boxes and movement stay exactly as they are.
 
@@ -26,6 +28,7 @@ MEGA DASH is a phone game: a 16-bit side-scrolling platformer with Mega Man 2's 
 - Minions: `spiglet-primary` and `spiglet-secondary` walk the ground; `pixie-primary` and `pixie-secondary` float; the GUNNER (`gunner-primary`, `gunner-secondary`) flies, stops, and fires a three-shot fan every third stop. All three are drawn and in the game. **Elites swap `outline` for `elite-outline`** and change nothing else (the EliteMinion card); a drawn minion gets a one-pixel gold rim round its drawing. Each boss has his own copy of each minion: SPIGLET's and PIXIE's most common colour turns into his primary (Typeless keeps the originals), and the GUNNER, drawn in full colour, has its body shaded from his colour, with a black eye in the Fire area. Key `3` in a three-colour drawing is white in every copy (the Pixie's wings).
 - Pickups: the E-Tank is the owner's own heart drawing; EXP is a glow orb, and a drop worth 50 or more wears the big orb, 2.5 times the size.
 - **Every menu screen stands on the owner's grid** (29 Nov 2026): `menu-ground` at the edges lifting to `menu-glow` in the middle by ordered dithering, a single-pixel `menu-line` every 7 game pixels and a `menu-line-major` every 14, crossing at the centre. The game paints it in `src/systems/menu-backdrop.js`; draw menu mockups on it.
+- **Menu inks.** Every word is `ui-text` (#E0F0FF, what the game's lettering really is) unless it has a job: `ui-ink-muted` hints and subtitles, `ui-ink-soft` quiet readouts, `ui-ink-sub` second lines, `ui-go` go and yes, `ui-danger` stop and no, `ui-gold` new. Each of the game's other menu colours has its own `ui-` token with its job; never use a colour the list does not have.
 - Menus and HUD: `ui-text` on `ui-panel`, `ui-pad` or the room. `ui-cyan` fills health pips (`ui-pip-off` when empty) and marks what is running: **a cyan border means a module is running its weapon, a solid cyan bar across its top means the fire button is aimed at it, and white corners mark the selected module**. `ui-gold` means NEW and only new (the halo on a weapon a boss just dropped) and borders the touch pads. `ui-frame`, `ui-module` and `ui-locked` build the weapon wheel; `ui-scrim` veils the game behind it.
 
 ## Sizes and draw order
@@ -51,7 +54,7 @@ A run alternates between areas (an endless strip of ground, pits, spikes and pla
 
 ## Text
 
-- Set every word in `text-1x`: the game's own 5×7 capitals (`--font-pixel`). Use `text-2x` or `text-4x` for bigger text; only whole multiples of 7 pixels stay sharp.
+- Set every word in `text-1x`: the game's own 5×7 capitals (`--font-pixel`), **6 pixels per letter** with its gap, lines 9 apart. Use `text-2x` for headings, `text-3x` for the title, `text-4x` for reading letter detail; only whole multiples stay sharp. (Until 1 Dec 2026 the game drew its letters 7/6 too big; now game and font agree.)
 - The font has A–Z, 0–9, space and `. , : ; - + / \ ( ) [ ] ! ? ' " < > = % * # _ | · × → ◀ ▶ ◸ ◹`. Lower case is shown as capitals; anything else, such as `@` or `&`, shows as `?`.
 - **Check text and menus by drawing them** at 320 and 480 wide. Working spacing out from the letter size has put things on top of each other three times.
 - Names in the game are capitals: BLAZE MAN, SIDE ARM, RE-QUIP.
@@ -76,10 +79,34 @@ There is no icon set. The movement pads use the font's own arrows (`◀ ▶ ◸ 
 - **SpriteCook costs the owner's credits**: use it only when the owner explicitly asks (19 Nov 2026).
 - The music is SNES-era chiptune, to match the art.
 
+## Game parts
+
+The game's own interface, drawable in a design: the bundle `components/bundle.js` sets `window.MegaDash1201`. Mount a part with `<x-import component-from-global-scope="MegaDash1201.<Part>" …>`. Each part draws in game pixels, so put it inside a `Screen` (224 tall, 320 or 480 wide) and scale the whole screen by a whole number.
+
+- `Screen`, `PixelText` (with `FONT_CHARS`), `MenuGrid`, `Plate`, `Popup`, `VolumeSlider`, `LevelCard`
+- `Hud`, `EnergyBar`, `PauseButton`, `ThumbPads`, `TouchPad`, `RequipButton`
+- `RequipWheel`, `WheelModule`, `WeaponDisc`, `Sprite`
+
+The parts read their numbers (the font, the grid, the wheel's measurements, every boss and weapon) from the game's code, so they cannot drift from it. **Every screen of the game, measured from the code**, is in the Screens section: draw a menu from it rather than from memory.
+
 ## Weapons and handoffs
 
 - **Drawing a weapon**: the Weapons section. Its timing and hit areas live in the drawing itself.
 - **Handing work back to Claude Code**: the Handoff section. A handoff goes straight into the game when every check passes.
+
+## Where things live in the repository
+
+| what | where |
+|---|---|
+| this system's source: words, colours, parts | `design/design-system/` (`npm run design:system` writes the numbers) |
+| what the game should be | `design/TRACKER.md` |
+| the words | `design/GLOSSARY.md` |
+| sprite sources and built sheets | `design/sprites/*.sprite`, `public/sprites/*.png` |
+| how to draw a weapon, and each weapon's brief | `design/weapon-art/` |
+| world pieces, minions and pickups, the player, the Lab robot: briefs and picks | `design/world-art/`, `design/minion-art/`, `design/player-art/`, `design/lab-art/` |
+| the drawn rooms and their drawing kit | `src/systems/arena-art/` (rooms), `src/systems/area-art/` (areas) |
+| finished canvases, unpicked variants included | `design/archive/` |
+| past handoffs | `design/handoffs/` |
 
 ## Words
 

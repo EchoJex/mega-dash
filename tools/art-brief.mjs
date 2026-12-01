@@ -119,7 +119,7 @@ export function promptSection(weapon) {
     + 'with its timing and hit areas, and the rules the code holds the drawing to.',
     `3. ${todo.length === 1 ? 'The sheet' : 'The sheets'} to draw, already in the game and playing exactly as your art will:`,
     files,
-    `4. ${GITHUB}/design/DESIGN-BRIEF.md (the game's look and limits) and ${GITHUB}/design/sprites/player.sprite `
+    `4. ${GITHUB}/design/design-system/README.md (Mega Dash 12/01: the game's look and limits) and ${GITHUB}/design/sprites/player.sprite `
     + '(the 16-bit player: the reference for style and for scale).',
     '',
     'Redraw every frame of those sheets in the same files: same file names, same sheet sizes, same clip names, drawn facing right '

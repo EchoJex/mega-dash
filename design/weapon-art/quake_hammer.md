@@ -23,7 +23,7 @@ no jab one — the owner removed it on 22 Oct 2026 because it did not look or fe
 
 ## The look
 
-- SNES-era 16-bit (`design/DESIGN-BRIEF.md`): up to 15 colours a sheet, colour ramps, the
+- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours a sheet, colour ramps, the
   near-black outline `#0A0A12` round the outside.
 - Quake Man's colours: primary `#A76625` (brown), secondary `#D9B56A` (sand). A big,
   heavy, rock-headed hammer.

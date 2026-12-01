@@ -1,9 +1,9 @@
 /**
  * npm run design:system — rebuild the design system's NUMBERS from the game's code.
  *
- * WHAT IT IS FOR. The MEGA DASH design system in Claude (the page Claude Design
- * reads before it draws anything for this game; its link is at the bottom of
- * design/DESIGN-BRIEF.md) is kept as files in design/design-system/. Its WORDS are
+ * WHAT IT IS FOR. The Mega Dash 12/01 design system in Claude (the one system,
+ * owner 1 Dec 2026: the page Claude Design reads before it draws anything for this
+ * game) is kept as files in design/design-system/. Its WORDS are
  * written by hand: README.md, rooms.md, weapons.md, handoff.md, every card's
  * README. Its NUMBERS are not: every colour, size and timing in tokens.json, the
  * boss list in the BossFootprints card and the player's clips in the PlayerSprite
@@ -37,6 +37,8 @@ import { FEEL } from '../src/config/feel.js';
 import { themeFor, ARENA_WARP, BEAT_LEN } from '../src/systems/arena.js';
 import { maxPitWidth, maxPlatformHeight } from '../src/systems/terrain.js';
 import { parse, DEFAULT_HOLD } from '../docs/sprite-fmt.js';
+import { ARC_ORDER } from '../src/data/weapons.js';
+import { buildSync } from 'esbuild';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url));
 const OUT = 'design/design-system';
@@ -81,7 +83,7 @@ function colours() {
 
   // The HUD and menus (src/scenes/UIScene.js).
   const UI = 'src/scenes/UIScene.js';
-  c('ui-text', lit('src/systems/font.js', /ctx\.fillStyle = '(#[0-9a-fA-F]{6})'/, 'the font\'s ink'), 'HUD and menu lettering, on ui-panel, ui-pad and every room.');
+  c('ui-text', lit('src/systems/text.js', /color = '(#[0-9A-Fa-f]{6})', origin = 0/, "label()'s default ink"), 'HUD and menu lettering, on ui-panel, ui-pad and every room: what label() draws when no colour is given.');
   c('ui-panel', n(lit('src/systems/text.js', /bg = (0x[0-9a-fA-F]{6})/, "a plate's fill")), 'The fill of every button and panel plate on the menus and the HUD.');
   // The menus' grid (owner, 29 Nov 2026), from src/systems/menu-backdrop.js.
   c('menu-ground', MENU_GRID.ground[0], `Every menu screen's ground: the grid's navy at the screen edge, lifting to menu-glow in the middle by ordered dithering. Laid over the game at about 90% on the pause menu, the level-up cards and the exit question.`);
@@ -98,6 +100,9 @@ function colours() {
   c('ui-icon', n(lit(UI, /function drawPadlock[\s\S]*?lineStyle\([^,]+, (0x[0-9a-fA-F]{6})/, 'the icon line colour')), 'Small drawn icons on the controls.');
   const [scrim, scrimA] = lit(UI, /this\.scrim = this\.add\.rectangle\(0, 0, w, VIEW_H, (0x[0-9a-fA-F]{6}), ([0-9.]+)\)/, 'the wheel scrim');
   c('ui-scrim', n(scrim), `The veil behind the re-quip wheel, at ${Math.round(scrimA * 100)}%.`);
+  // The menu and HUD inks with no token in the code (design/design-system/inks.json,
+  // each held to the file that uses it by tests/design-system.test.js).
+  for (const k of JSON.parse(text(`${OUT}/inks.json`)).inks) if (k.name !== 'ui-ink') c(k.name, k.value, k.usage);
 
   // Pickups, as the game draws them today (systems/pickups.js, assets.js drawPickup).
   c('pickup-etank-primary', PICKUP_STYLE.etank.primary, "An E-Tank's body as the game draws it today: a 7x7 square in an outline shell.");
@@ -238,7 +243,8 @@ function type() {
   const F = 'src/systems/font.js';
   const h = n(lit(F, /export const GLYPH_H = (\d+)/, 'GLYPH_H'));
   const adv = n(lit(F, /const GLYPH_W = (\d+)/, 'GLYPH_W')) + n(lit(F, /const TRACKING = (\d+)/, 'TRACKING'));
-  const style = (k, sample, usage) => ({ name: `text-${k}x`, fontSize: px(h * k), lineHeight: px((h + 1) * k), fontWeight: 400, sample, usage });
+  // Lines stack 9 apart in the game: the 7-pixel glyph and label()'s 2 of leading.
+  const style = (k, sample, usage) => ({ name: `text-${k}x`, fontSize: px(h * k), lineHeight: px((h + 2) * k), fontWeight: 400, sample, usage });
   return {
     fonts: [{ family: 'Mega Dash 5x7', file: 'fonts/MegaDash5x7.woff', weight: '400' }],
     families: { pixel: '"Mega Dash 5x7", monospace' },
@@ -246,6 +252,7 @@ function type() {
       name: 'Game text', family: 'pixel', styles: [
         style(1, 'SC 000000 LV1', `Every word in the game: capitals ${h} pixels tall, ${adv} pixels per letter with its gap. Lower case is shown as capitals; a missing character shows as ?.`),
         style(2, 'RE-QUIP', `The same lettering at twice size. Only whole multiples of ${h}px stay sharp.`),
+        style(3, 'MEGA DASH', 'Three times size: the game\'s title (MEGA DASH, GAME OVER).'),
         style(4, 'MEGA DASH', 'Four times size, for titles in a design and for reading letter detail.'),
       ],
     }],
@@ -285,11 +292,59 @@ function playerCard() {
   ].join('\n'));
 }
 
+// ── The parts: the game's numbers, and the bundle ─────────────────────
+
+/** design/design-system/parts/core/game.js: what the parts read instead of copying it. */
+function gameJs() {
+  const F = 'src/systems/font.js', UI = 'src/scenes/UIScene.js';
+  const font = text(F);
+  const G = font.slice(font.indexOf('const G = {'), font.indexOf('\n};', font.indexOf('const G = {')));
+  const chars = [...G.matchAll(/^\s*(?:'((?:[^'\\]|\\.)*)'|"([^"]*)"|([A-Z0-9]))\s*:/gm)]
+    .map((m) => (m[1] !== undefined ? m[1].replace(/\\(.)/g, '$1') : m[2] ?? m[3]));
+  const cell = n(lit(F, /const GLYPH_W = (\d+)/, 'GLYPH_W')) + n(lit(F, /const TRACKING = (\d+)/, 'TRACKING'));
+  const [cy, rxMax, ry] = lit(UI, /const RING_CY = (\d+), RING_RX = (\d+), RING_RY = (\d+);/, 'the ring').map(n);
+  const [mod, gap] = lit(UI, /const MOD = (\d+), MOD_GAP = (\d+);/, 'the module size').map(n);
+  const arcEnd = n(lit(UI, /const ARC_END = ([0-9.]+);/, 'ARC_END'));
+  const t = JSON.parse(text('design/sprite-targets.json')).bosses;
+  const bosses = BOSSES.map((b) => ({ id: b.id, name: b.name, type: b.element, primary: b.primary, secondary: b.secondary, w: t[b.id].box.w, h: t[b.id].box.h }));
+  const weapons = WEAPONS.map((w) => ({ id: w.id, name: w.name, short: w.short, cls: w.cls, boss: w.boss || null, primary: w.color, outline: BOSSES[0].outline }));
+  const j = (v) => JSON.stringify(v);
+  return [
+    '// GENERATED by `npm run design:system` from the game\'s code. Do not edit: change the game.',
+    `export const FONT_CHARS = ${j(chars.join(''))};`,
+    `export const CELL_W = ${cell};      // a letter and its gap, src/systems/font.js`,
+    `export const LINE_PITCH = ${n(lit(F, /export const GLYPH_H = (\d+)/, 'GLYPH_H')) + 2};  // lines stack this far apart`,
+    `export const MENU_GRID = ${j(MENU_GRID)};`,
+    `export const WHEEL = ${j({ RING_CY: cy, RING_RX: rxMax, RING_RY: ry, MOD: mod, MOD_GAP: gap, ARC_END: arcEnd })};`,
+    `export const bossList = ${j(bosses)};`,
+    'export const bossById = Object.fromEntries(bossList.map((b) => [b.id, b]));',
+    `export const weaponList = ${j(weapons)};`,
+    'export const weaponById = Object.fromEntries(weaponList.map((w) => [w.id, w]));',
+    `export const arcOrder = ${j(ARC_ORDER)};`,
+    '',
+  ].join('\n');
+}
+
+/**
+ * components/bundle.js: every part, as one classic script setting window.MegaDash1201.
+ * Built from the parts on disk, game.js included, which is why the write below puts
+ * game.js down first; if game.js is out of date the check fails on it anyway.
+ */
+function bundleJs() {
+  const r = buildSync({
+    entryPoints: [join(REPO, OUT, 'parts/index.js')], bundle: true, write: false, format: 'iife',
+    globalName: 'MegaDash1201', jsx: 'transform', loader: { '.js': 'jsx', '.jsx': 'jsx' },
+    alias: { react: join(REPO, OUT, 'parts/react-global.js') }, legalComments: 'none', charset: 'utf8',
+  });
+  return `/* Mega Dash 12/01: the game's parts. GENERATED by npm run design:system from design/design-system/parts/. */\n${r.outputFiles[0].text}`;
+}
+
 // ── Build, check, write ───────────────────────────────────────────────
 
 export function build() {
+  const game = gameJs();
   const tokens = {
-    name: 'MEGA DASH', version: 1,
+    name: 'Mega Dash 12/01', version: 1,
     meta: {
       source: 'github', repo: 'EchoJex/mega-dash', ref: 'main',
       note: 'Written by tools/design-system.mjs from the game\'s code. Change the code, then run npm run design:system.',
@@ -300,6 +355,8 @@ export function build() {
   };
   return {
     [`${OUT}/tokens.json`]: JSON.stringify(tokens, null, 2) + '\n',
+    [`${OUT}/parts/core/game.js`]: game,
+    [`${OUT}/components/bundle.js`]: bundleJs(),
     [`${OUT}/components/BossFootprints/preview.html`]: footprintCard(),
     [`${OUT}/components/PlayerSprite/preview.html`]: playerCard(),
   };
@@ -318,6 +375,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     console.log(s.length ? `Out of date:\n  ${s.join('\n  ')}\nRun npm run design:system.` : 'The design system matches the code.');
     process.exit(s.length ? 1 : 0);
   }
+  writeFileSync(join(REPO, OUT, 'parts/core/game.js'), gameJs());   // the bundle is built from it
   for (const [p, body] of Object.entries(build())) writeFileSync(join(REPO, p), body);
   console.log('design/design-system/ rewritten from the code. Publish it to the design system in Claude.');
 }

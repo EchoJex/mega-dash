@@ -1,0 +1,25 @@
+<!-- @dsCard group="Game parts" height=476 width=1320 subtitle="The title screen, and a run with its HUD and thumb pads, drawn by the game's own parts at 320 wide, 2x" -->
+<style>
+  body { margin: 0; background: var(--page-black); }
+  .wrap { display: flex; gap: 16px; padding: 14px; }
+</style>
+<div class="wrap"><div id="title"></div><div id="run"></div></div>
+<script>
+  // Every part comes from window.MegaDash1201 (components/bundle.js); their numbers are the game's.
+  const h = React.createElement, M = window.MegaDash1201;
+  ReactDOM.createRoot(document.getElementById('title')).render(
+    h(M.Screen, { width: 320, scale: 2 },
+      h(M.MenuGrid, { width: 320 }),
+      h(M.PixelText, { text: 'MEGA DASH', x: 160, y: 46, origin: 0.5, scale: 3, color: 'var(--ui-cyan)' }),
+      h(M.PixelText, { text: 'FIND THE DOOR · BEAT THE BOSS', x: 160, y: 68, origin: 0.5, color: 'var(--ui-ink-muted)' }),
+      h(M.Plate, { text: 'START', cx: 160, cy: 136, padX: 8, padY: 4 }),
+      h(M.Plate, { text: 'HUB   (64 CHIPS)', cx: 160, cy: 158, padX: 8, padY: 4 }),
+      h(M.Plate, { text: 'UPDATE', cx: 160, cy: 176, padX: 8, padY: 3, color: 'var(--ui-go)' }),
+      h(M.PixelText, { text: 'FULL RESET', x: 160, y: 212, origin: 0.5, color: 'var(--ui-danger-dim)' })));
+  ReactDOM.createRoot(document.getElementById('run')).render(
+    h(M.Screen, { width: 320, scale: 2, background: 'var(--area-backdrop-volt)' },
+      h('div', { style: { position: 'absolute', left: 0, top: 184, width: 320, height: 40, background: 'var(--area-ground)' } }),
+      h('div', { style: { position: 'absolute', left: 0, top: 184, width: 320, height: 2, background: 'var(--area-cap)' } }),
+      h(M.Hud, { screenWidth: 320, hp: 6, maxHp: 8, exp: 0.4, score: 1280, level: 3, weapon: 'VOLT SPARK', weaponLevel: 3 }),
+      h(M.ThumbPads, { screenWidth: 320, lit: ['fire'] })));
+</script>
