@@ -1089,7 +1089,7 @@ struck through, tells you what it fixed, then strikes them through
 | 1262 (main) | `[ready]` | ~~All hazards regardless of source need to resolve after a bosses defeat. Third will be done organically, spawned things despawn, hazards complete their final cycle, projectiles time out etc.~~ |
 | 1274 (main) | `[draft]` | right hand column touch interface grid does not line up with cells in dr lights lab screen |
 | 1274 (main) | `[draft]` | not a bug but a feedback: rename energy tank to E-Bank, and increase from 4 to 10 max levels |
-| 1274 (main) | `[wip]` |  |
+| 1274 (main) | `[draft]` | feedback: increase item magnet max to 10 |
 
 ## Archived bugs
 
