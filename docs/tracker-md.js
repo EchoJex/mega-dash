@@ -9,7 +9,7 @@
  * raw line copied verbatim, which is what makes serialize(parse(x)) === x. The
  * app therefore cannot reorder or drop anything it did not understand.
  */
-export const FIELD_RE = /^- \*\*(.+?)\*\* `\[(\w+)\]`\s?(.*)$/;
+export const FIELD_RE = /^- \*\*(.+?)\*\* `\[(\w+)\]`(\s?)(.*)$/;
 
 /**
  * The model keeps every line IN ORDER, tagged as either a recognised field or a
@@ -57,12 +57,17 @@ export function parse(text) {
     }
     const m = FIELD_RE.exec(line);
     if (m) {
-      field = { type: 'field', label: m[1], mark: m[2], text: m[3] };
+      field = { type: 'field', label: m[1], mark: m[2], sep: m[3], text: m[4] };
       item.content.push(field);
       continue;
     }
-    // A continuation line of a multi-line field is indented by two spaces.
-    if (field && /^ {2}\S/.test(line)) { field.text += '\n' + line.slice(2); continue; }
+    /**
+     * A continuation line of a multi-line field is indented by two spaces —
+     * INCLUDING a blank one, which serialize writes as two bare spaces. Requiring
+     * text after them cut a field in two at its first blank line: the rest of it
+     * came back as loose lines the app no longer showed in that field.
+     */
+    if (field && /^ {2}/.test(line)) { field.text += '\n' + line.slice(2); continue; }
     field = null;
     item.content.push({ type: 'raw', line });
   }
@@ -78,7 +83,15 @@ export function serialize(d) {
       for (const c of it.content) {
         if (c.type === 'raw') { out.push(c.line); continue; }
         const body = c.text.split('\n').map((l, i) => (i ? '  ' + l : l)).join('\n');
-        out.push(`- **${c.label}** \`[${c.mark}]\` ${body}`.replace(/\s+$/, ''));
+        /**
+         * THE TEXT IS WRITTEN EXACTLY, trailing spaces and all. This line used to
+         * trim the end, so a field the owner left ending in a space came back one
+         * character short and the round trip broke (1 Dec 2026). `sep` is the
+         * space after the marker as it was read: kept as found, and only added
+         * when there is text to separate.
+         */
+        const sep = c.text && !c.sep ? ' ' : (c.sep || '');
+        out.push(`- **${c.label}** \`[${c.mark}]\`${sep}${body}`);
       }
     }
   }

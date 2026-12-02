@@ -30,6 +30,32 @@ test('round-tripping is idempotent', () => {
   assert.equal(serialize(parse(once)), once);
 });
 
+/**
+ * WHAT THE APP WRITES, ITS OWN PARSER MUST READ BACK UNCHANGED. On 1 Dec 2026 a
+ * field left ending in a space came back one character short, and a field with a
+ * blank line in it came back cut in two. The real tracker only catches these
+ * once the owner happens to type one, so they are pinned here.
+ */
+test('a field ending in a space, or holding blank lines, survives exactly', () => {
+  const md = [
+    '# S', '## Item',
+    '- **ends in a space** `[wip]` some words ',
+    '- **empty, space kept** `[wip]` ',
+    '- **empty** `[wip]`',
+    '- **paragraphs** `[draft]` first', '  ', '  ', '  third ',
+    '',
+  ].join('\n');
+  const doc = parse(md);
+  assert.equal(serialize(doc), md);
+  const [a, , , d] = fieldsOf(doc.sections[0].items[1]);
+  assert.equal(a.text, 'some words ');
+  assert.equal(d.text, 'first\n\n\nthird ', 'a blank line must not end the field');
+
+  // What the editor hands over, trailing newline included, reads back the same.
+  d.text = 'one \n\ntwo\n';
+  assert.equal(fieldsOf(parse(serialize(doc)).sections[0].items[1])[3].text, d.text);
+});
+
 test('no word of the tracker is lost in a round-trip', () => {
   const words = (s) => s.match(/[A-Za-z0-9#][A-Za-z0-9'#.-]{2,}/g) || [];
   const after = new Map();
