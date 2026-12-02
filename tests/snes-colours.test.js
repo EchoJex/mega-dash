@@ -4,10 +4,10 @@
  * game, the sprite build or the design system reads it is off the 32-level grid,
  * or a sprite declares more than 15 colours.
  *
- * Not checked yet: the drawn rooms (src/systems/arena-art/, area-art/). They are
- * audited, not changed, until the owner picks redraws; once one is redrawn, its
- * renders join this file (15 colours plus see-through per 8 x 8 tile, at most 8
- * palettes a room).
+ * The boss rooms' colours are checked; their tile limits (15 colours plus
+ * see-through per 8 x 8 tile, at most 8 palettes a room) join this file once a
+ * room is redrawn. The areas' world pieces (src/systems/area-art/) are not
+ * snapped yet; the final picture is (snapScreen in src/systems/snes.js).
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,13 +22,9 @@ const walk = (d) => readdirSync(d).flatMap((f) => {
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
 
-// Two pairs that would merge into one colour when snapped: left as they are
-// until the owner picks (handoff request 2). Delete a pair once it is picked.
-const PENDING = new Set(['#2A323C', '#2A2E3A', '#080D20', '#0C101E']);
-
 const offGrid = (text) => [...text.matchAll(/(?:#|0x)([0-9A-Fa-f]{6})\b/g)]
   .map((m) => '#' + m[1].toUpperCase())
-  .filter((h) => !onGrid(h) && !PENDING.has(h));
+  .filter((h) => !onGrid(h));
 
 test('the snap: 32 levels a channel, by bit replication, never more than 4 off', () => {
   assert.equal(snesSnap('#FFFFFF'), '#FFFFFF');
@@ -41,8 +37,8 @@ test('the snap: 32 levels a channel, by bit replication, never more than 4 off',
   }
 });
 
-test("every colour in the game's code is on the grid (rooms aside)", () => {
-  for (const f of walk(join(R, 'src')).filter((p) => /\.(js|json)$/.test(p) && !/arena-art|area-art/.test(p))) {
+test("every colour in the game's code is on the grid, the boss rooms' included", () => {
+  for (const f of walk(join(R, 'src')).filter((p) => /\.(js|json)$/.test(p) && !/area-art/.test(p))) {
     assert.deepEqual(offGrid(readFileSync(f, 'utf8')), [], f.slice(R.length));
   }
 });

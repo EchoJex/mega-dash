@@ -31,7 +31,7 @@
   // The player first, for scale: his idle frame from the sheet, drawn once it loads.
   const img = new Image();
   card(document.getElementById('a'), 'PLAYER', 24, 24, (g) => { img.onload = () => g.drawImage(img, 0, 0, 24, 24, 0, 0, 24, 24); });
-  img.src = '/_blob/6c17ac020427197f35abcef5bfb4ecc2';
+  img.src = '/_blob/2a0a92a513eecf9106c52e6fb2df4b19';
   BOSSES.forEach(([id, label, w, h], i) => {
     card(document.getElementById(i < 8 ? 'a' : 'b'), label, w, h, (g) => {
       // The game's placeholder: primary body, a secondary band over the top 28%,

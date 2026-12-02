@@ -22,6 +22,7 @@ import UIScene from './scenes/UIScene.js';
 import AudioScene from './scenes/AudioScene.js';
 import CreditsScene from './scenes/CreditsScene.js';
 import { unlockAudio } from './systems/sfx.js';
+import { snapScreen } from './systems/snes.js';
 import { syncMusic, resumeMusic, musicState } from './systems/music.js';
 
 const viewW = computeViewWidth(window.innerWidth, window.innerHeight);
@@ -38,6 +39,9 @@ setCrashContext({
 // best effort at the same thing. It only succeeds in fullscreen on most
 // browsers, hence the silent catch — the game is playable either way.
 try { screen.orientation?.lock?.('landscape').catch(() => {}); } catch { /* unsupported */ }
+
+// Every pixel of the finished picture on the SNES's 32 levels (owner, 2 Dec 2026).
+snapScreen();
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,

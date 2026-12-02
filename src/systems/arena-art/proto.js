@@ -30,7 +30,7 @@ const LIGHT_WARN = 180;
 
 export default function proto(S, a, viewW) {
   const FLOOR = a.floorY;
-  const S9 = ramp(['#1E2228', '#2E3338', '#414852', '#56606C', '#687380', '#7F8A97', '#98A2AE', '#B3BBC5', '#CDD3DB', '#E4E8ED']);
+  const S9 = ramp(['#212129', '#313139', '#424A52', '#52636B', '#6B7384', '#7B8C94', '#94A5AD', '#B5BDC6', '#CED6DE', '#E7E7EF']);
   const Sc = S9.map(css), n9 = S9.length - 1;
   const solid = (v) => S9[Math.max(0, Math.min(n9, Math.round(v * n9)))];
 
@@ -81,7 +81,7 @@ export default function proto(S, a, viewW) {
     floor.set(x, y, c);
   }
   for (let x = 0; x < viewW; x++) for (let y = 5; y < 8; y++) floor.set(x, y, ((x + y) >> 2) & 1 ? S9[1] : S9[5]);
-  for (let k = 0; k < 22; k++) { const x = Math.floor(hash(k, 0, 47) * (viewW - 2)); floor.set(x, 1, hex('#E0C070')); floor.set(x + 1, 1, hex('#9A7A30')); }
+  for (let k = 0; k < 22; k++) { const x = Math.floor(hash(k, 0, 47) * (viewW - 2)); floor.set(x, 1, hex('#DEBD73')); floor.set(x + 1, 1, hex('#9C7B31')); }
   const floorCv = floor.flush();
 
   const tSpr = sprite([
@@ -95,21 +95,21 @@ export default function proto(S, a, viewW) {
     '..0565544320..',
     '...04433210...',
     '....000000....',
-  ], { 0: OL, 1: '#2E3338', 2: '#414852', 3: '#56606C', 4: '#687380', 5: '#7F8A97', 6: '#98A2AE', 7: '#B3BBC5', 8: '#CDD3DB', 9: '#E4E8ED' });
+  ], { 0: OL, 1: '#313139', 2: '#424A52', 3: '#52636B', 4: '#6B7384', 5: '#7B8C94', 6: '#94A5AD', 7: '#B5BDC6', 8: '#CED6DE', 9: '#E7E7EF' });
 
   // ── the set: blast door, bomb rack, sandbag positions, ammo cans, shells,
   // firing chart, armour test plate, pockmarks, wall lamps
-  const BP = { 0: OL, 1: '#1E2228', 2: '#2E3338', 3: '#414852', 4: '#56606C', 5: '#687380', 6: '#7F8A97', 7: '#98A2AE', 8: '#B3BBC5', 9: '#E4E8ED' };
-  const bagS = sprite(['..00000000..', '.0677777760.', '065666666540', '054555555430', '.0433333320.', '..00000000..'], { 0: OL, 2: '#3E3220', 3: '#5A4A30', 4: '#7A6844', 5: '#9A8658', 6: '#B8A472', 7: '#D2C090' });
-  const canS = sprite(['0000000000000000', '0666666666666660', '0444444444444440', '0000000000000000', '0555555555555550', '0559955555555550', '0555555555555550', '0444444444444440', '0333333333333330', '0000000000000000'], { 0: OL, 3: '#2C3018', 4: '#3E4424', 5: '#525A32', 6: '#6A7448', 9: '#E0C070' });
+  const BP = { 0: OL, 1: '#212129', 2: '#313139', 3: '#424A52', 4: '#52636B', 5: '#6B7384', 6: '#7B8C94', 7: '#94A5AD', 8: '#B5BDC6', 9: '#E7E7EF' };
+  const bagS = sprite(['..00000000..', '.0677777760.', '065666666540', '054555555430', '.0433333320.', '..00000000..'], { 0: OL, 2: '#423121', 3: '#5A4A31', 4: '#7B6B42', 5: '#9C845A', 6: '#B5A573', 7: '#D6BD94' });
+  const canS = sprite(['0000000000000000', '0666666666666660', '0444444444444440', '0000000000000000', '0555555555555550', '0559955555555550', '0555555555555550', '0444444444444440', '0333333333333330', '0000000000000000'], { 0: OL, 3: '#293118', 4: '#424221', 5: '#525A31', 6: '#6B734A', 9: '#DEBD73' });
   // An aerial bomb lying on its side: tail fins, an olive body, a yellow band by the nose.
-  const OLV = ramp(['#22260F', '#343A1C', '#4A522A', '#626C3A', '#7E8A50']);
+  const OLV = ramp(['#212910', '#313918', '#4A5229', '#636B39', '#7B8C52']);
   const bomb = new Raster(26, 9);
   for (let x = 0; x < 26; x++) {
     const body = x >= 5 && x <= 23, hw = x < 5 ? 0 : x < 8 ? 2 + (x - 5) * 0.4 : x > 20 ? 3.2 - (x - 20) * 0.9 : 3.2;
     for (let y = 0; y < 9; y++) {
       const dy = y - 4;
-      if (body && Math.abs(dy) <= hw) bomb.set(x + 1, y, x === 19 || x === 20 ? hex('#C8A450') : pick(OLV, 0.45 - dy * 0.12, x, y));
+      if (body && Math.abs(dy) <= hw) bomb.set(x + 1, y, x === 19 || x === 20 ? hex('#C6A552') : pick(OLV, 0.45 - dy * 0.12, x, y));
       else if (!body && x >= 1 && (Math.abs(dy) === 3 - Math.floor(x / 2) || (dy === 0 && x > 1))) bomb.set(x + 1, y, S9[x < 3 ? 3 : 4]);
     }
   }
@@ -126,7 +126,7 @@ export default function proto(S, a, viewW) {
     '..0655555540..',
     '..0044444400..',
     '...00000000...',
-  ], { 0: OL, 1: '#22262E', 4: '#56606C', 5: '#7F8A97', 6: '#98A2AE', 7: '#B3BBC5' });
+  ], { 0: OL, 1: '#212931', 4: '#52636B', 5: '#7B8C94', 6: '#94A5AD', 7: '#B5BDC6' });
   const setCv = canvas(viewW, FLOOR), sx = setCv.getContext('2d');
   const dX = viewW - 46, dY = 112, dW = 42, dH = FLOOR - 112;
   R(sx, dX, dY, dW, dH, OL); R(sx, dX + 1, dY + 1, dW - 2, dH - 1, Sc[2]);
@@ -151,7 +151,7 @@ export default function proto(S, a, viewW) {
   sx.drawImage(droneCv, 98, FLOOR - 8);
   sx.save(); sx.translate(0, FLOOR * 2 - 8); sx.scale(1, -1); sx.drawImage(droneCv, 116, FLOOR - 8); sx.restore();   // on its back
   sx.drawImage(droneCv, 30, FLOOR - 23);
-  const BRASS = ramp(['#3A2A0C', '#6A4E1A', '#9A7A30', '#C8A450', '#F0D890']), COP = ramp(['#4A1E10', '#8A3E20', '#C86A3A']), TIP = S9.slice(2, 9);
+  const BRASS = ramp(['#392908', '#6B4A18', '#9C7B31', '#C6A552', '#EFD694']), COP = ramp(['#4A2110', '#8C4221', '#C66B39']), TIP = S9.slice(2, 9);
   const shell = new Raster(8, 18);
   for (let y = 0; y < 16; y++) {
     const hw = y < 6 ? 0.6 + y * 0.5 : 3;
@@ -172,14 +172,14 @@ export default function proto(S, a, viewW) {
   const cX0 = Math.round(viewW * 0.3), cY0 = 26, cW = Math.round(viewW * 0.38), cH = 82, ox = cX0 + 14, oy = cY0 + cH - 12;
   const ARC = [25, 45, 65].map((d) => { const r = (d * Math.PI) / 180; return { R: (cW - 34) * Math.sin(2 * r), Hh: ((cH - 26) * Math.sin(r) ** 2) / Math.sin((65 * Math.PI) / 180) ** 2 }; });
   const arcAt = (A, s) => [ox + s * A.R, oy - 4 * A.Hh * s * (1 - s)];
-  R(sx, cX0, cY0, cW, cH, OL); R(sx, cX0 + 1, cY0 + 1, cW - 2, cH - 2, Sc[3]); R(sx, cX0 + 2, cY0 + 2, cW - 4, cH - 4, '#1A1E22');
+  R(sx, cX0, cY0, cW, cH, OL); R(sx, cX0 + 1, cY0 + 1, cW - 2, cH - 2, Sc[3]); R(sx, cX0 + 2, cY0 + 2, cW - 4, cH - 4, '#182121');
   for (let y = cY0 + 6; y < cY0 + cH - 3; y += 8) for (let x = cX0 + 6; x < cX0 + cW - 3; x += 8) dot(sx, x, y, Sc[2]);
   R(sx, ox, oy, cW - 22, 1, Sc[6]); R(sx, ox, cY0 + 8, 1, oy - cY0 - 8, Sc[5]);
   for (let k = 0; k <= 6; k++) { const an = (k * Math.PI) / 12; dot(sx, ox + Math.cos(an) * 10, oy - Math.sin(an) * 10, Sc[7]); }
   ARC.forEach((A, i) => {
-    for (let q = 0; q <= 90; q++) { if (q % 3 === 2) continue; const [x, y] = arcAt(A, q / 90); dot(sx, x, y, i === 1 ? '#E4E8ED' : Sc[7]); }
+    for (let q = 0; q <= 90; q++) { if (q % 3 === 2) continue; const [x, y] = arcAt(A, q / 90); dot(sx, x, y, i === 1 ? '#E7E7EF' : Sc[7]); }
     const lx = Math.round(arcAt(A, 1)[0]);
-    for (const [ix, iy] of [[-1, -2], [1, -2], [0, -1], [-1, 0], [1, 0]]) dot(sx, lx + ix, oy + iy, '#C8301E');
+    for (const [ix, iy] of [[-1, -2], [1, -2], [0, -1], [-1, 0], [1, 0]]) dot(sx, lx + ix, oy + iy, '#C63121');
   });
   R(sx, ox - 6, oy - 3, 8, 3, Sc[6]);
   for (let k = 0; k < 7; k++) dot(sx, ox + k * 0.7, oy - 3 - k * 0.7, Sc[8]);
@@ -194,7 +194,7 @@ export default function proto(S, a, viewW) {
     for (let k = 0; k < 15; k++) {
       const hx = 5 + Math.floor(hash(k, 0, 45) * (pW - 10)), hy = 5 + Math.floor(hash(k, 1, 45) * (pH - 10));
       for (const [ix, iy, c] of [[-1, -1, S9[9]], [0, -1, S9[8]], [-1, 0, S9[8]], [1, 1, S9[2]], [1, 0, S9[2]], [0, 1, S9[2]]]) pl.set(hx + ix, hy + iy, c);
-      pl.set(hx, hy, hex('#0E1014'));
+      pl.set(hx, hy, hex('#101010'));
       if (hash(k, 2, 45) > 0.6) for (let c2 = 2; c2 < 5; c2++) pl.set(hx + c2, hy + Math.round(c2 * (hash(k, 3, 45) - 0.5)), S9[2]);
     }
     sx.drawImage(pl.flush(), pX0, pY0);
@@ -202,13 +202,13 @@ export default function proto(S, a, viewW) {
   sx.globalCompositeOperation = 'destination-over';
   for (let k = 0; k < 30; k++) {
     const hx = Math.floor(hash(k, 0, 46) * viewW), hy = 20 + Math.floor(hash(k, 1, 46) * 140);
-    dot(sx, hx, hy, '#14171C'); dot(sx, hx - 1, hy - 1, Sc[8]); dot(sx, hx + 1, hy + 1, Sc[2]);
+    dot(sx, hx, hy, '#101818'); dot(sx, hx - 1, hy - 1, Sc[8]); dot(sx, hx + 1, hy + 1, Sc[2]);
   }
   sx.globalCompositeOperation = 'source-over';
   for (const lx of [2, viewW - 12]) { R(sx, lx, 8, 10, 7, OL); R(sx, lx + 1, 9, 8, 5, Sc[5]); R(sx, lx + 1, 9, 8, 1, Sc[8]); R(sx, lx + (lx < 9 ? 7 : 1), 10, 1, 3, Sc[9]); R(sx, lx + 4, 0, 2, 8, Sc[2]); }
 
   // ── searchlights: the beam painted at every angle of its sweep
-  const beamC = hex('#FFF0A0');
+  const beamC = hex('#FFEF9C');
   const BL = viewW; // reaches across the whole room
   const beams = frames(NB, 0, 0, BL, FLOOR, (ctx, i) => {
     const ang = (i * BSTEP * Math.PI) / 180, ca = Math.cos(ang), sa = Math.sin(ang), r = new Raster(BL, FLOOR);
@@ -236,10 +236,10 @@ export default function proto(S, a, viewW) {
     ctx.drawImage(tSpr, TX - 2, 0);
     if (flash > 0) {
       const fx = Math.round(px + c * (len + 2)), fy = Math.round(py + s * (len + 2));
-      R(ctx, fx - 1, fy - 1, 2, 2, '#FFF3C4');
+      R(ctx, fx - 1, fy - 1, 2, 2, '#FFF7C6');
       const arm = flash > 2 ? 3 : 2;
       for (let k = 1; k <= arm; k++) {
-        const col = k === 1 ? '#FFD070' : '#FF9A2E';
+        const col = k === 1 ? '#FFCE73' : '#FF9C31';
         dot(ctx, fx + c * (k + 1) - 0.5, fy + s * (k + 1) - 0.5, col);
         dot(ctx, fx - s * (k + 1) - 0.5, fy + c * (k + 1) - 0.5, col);
         dot(ctx, fx + s * (k + 1) - 0.5, fy - c * (k + 1) - 0.5, col);
@@ -251,18 +251,18 @@ export default function proto(S, a, viewW) {
   const bxc = Math.round(viewW / 2);
   const alarm = frames(5, bxc - 47, 6, 94, 13, (ctx, f) => {
     const warn = f > 0;
-    R(ctx, bxc - 3, 6, 6, 3, OL); R(ctx, bxc - 2, 6, 4, 2, warn ? '#C8301E' : '#5A1810');
+    R(ctx, bxc - 3, 6, 6, 3, OL); R(ctx, bxc - 2, 6, 4, 2, warn ? '#C63121' : '#5A1810');
     if (!warn) return;
     const fx = [-4, 0, 4, 0][f - 1];
-    R(ctx, bxc + fx - 1, 7, 2, 1, '#FF8A70');
-    if (fx) for (let k = 0; k < 18; k++) { const ex = bxc + fx * (1 + k * 0.6), ey = 9 + k * 0.5; if (bayer(ex | 0, ey | 0) < 0.5) dot(ctx, ex, ey, '#7A1810'); }
+    R(ctx, bxc + fx - 1, 7, 2, 1, '#FF8C73');
+    if (fx) for (let k = 0; k < 18; k++) { const ex = bxc + fx * (1 + k * 0.6), ey = 9 + k * 0.5; if (bayer(ex | 0, ey | 0) < 0.5) dot(ctx, ex, ey, '#7B1810'); }
   });
   // ...and the blast door's lamp: off, on
   const lamp = frames(2, viewW - 27, 106, 4, 3, (ctx, f) => {
-    R(ctx, viewW - 27, 106, 4, 3, OL); R(ctx, viewW - 26, 106, 2, 2, f ? '#FF4A32' : '#5A1810');
+    R(ctx, viewW - 27, 106, 4, 3, OL); R(ctx, viewW - 26, 106, 2, 2, f ? '#FF4A31' : '#5A1810');
   });
 
-  const eyes = pieces(['#FFB8A8', '#FF4A32', '#7A1810', '#C8301E'].map((c) => {
+  const eyes = pieces(['#FFB5A5', '#FF4A31', '#7B1810', '#C63121'].map((c) => {
     const cv = canvas(2, 1), x = cv.getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 2, 1);
     return [c, cv];
   }));
@@ -304,7 +304,7 @@ export default function proto(S, a, viewW) {
       a.turrets.forEach((tu, i) => {
         const k = Math.max(0, Math.min(AIMS - 1, Math.round((tu.aim ?? Math.PI / 2) / (Math.PI / (AIMS - 1)))));
         guns[i].setPosition(tu.x - TX, 0).show(k + AIMS * (tu.flash > 2 ? 2 : tu.flash > 0 ? 1 : 0));
-        eye.put(tu.x + 4, 7, tu.flash > 0 ? '#FFB8A8' : warn ? ((t >> 2) & 1 ? '#FF4A32' : '#7A1810') : (t % 90) < 72 ? '#C8301E' : '#7A1810');
+        eye.put(tu.x + 4, 7, tu.flash > 0 ? '#FFB5A5' : warn ? ((t >> 2) & 1 ? '#FF4A31' : '#7B1810') : (t % 90) < 72 ? '#C63121' : '#7B1810');
       });
       eye.end();
     },

@@ -7,4 +7,4 @@ The game's own drawn sheets, as built from `design/sprites/*.sprite` into `publi
 - `spiglet.png`, `pixie.png`, `gunner.png`: the three minions as Typeless draws them; every other area's copy is recoloured from these.
 - `pickup-etank.png` (the owner's own heart), `pickup-exp.png`, `pickup-expBig.png` (worth 50 or more).
 - `shot-sidearm.png`, `shot-volt_spark.png`: two weapons' shots, for scale.
-- Their colours came before the SNES colour rules (owner, 1 Dec 2026) and sit a few levels off them: snap them to the SNES's levels when you copy from them.
+- Every colour in them is on the SNES's 32 levels (snapped 2 Dec 2026), like the game's own sheets.

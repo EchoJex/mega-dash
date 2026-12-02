@@ -625,9 +625,13 @@ How it is shaded and outlined is Claude Design's job now; what this repo holds i
   colour or the backdrop per row (HDMA, confirmed by the owner). **The game's code, sprites and
   design-system numbers are snapped** (2 Dec 2026): `snesSnap` in `src/systems/snes.js` is the one rule,
   used by the rooms' painters, the minion shades and the backdrops worked out from a boss's colour, and
-  `tests/snes-colours.test.js` fails on any colour off the grid. Two pairs wait for the owner's pick
-  (`menu-line`/`menu-glow`, `ui-frame`/`ui-scrim`). The drawn rooms are audited, not changed, until the
-  owner picks redraws (`design/handoffs/` keeps the SNES handoff).
+  `tests/snes-colours.test.js` fails on any colour off the grid. **The finished picture is snapped
+  too** (owner, 2 Dec 2026): `snapScreen()`, called once in `main.js`, puts a browser filter on the
+  game's canvas that runs every pixel through the same rule after all drawing, so see-through menus,
+  fades and the Electric room's blackout land on the levels as well. Delete that one call to turn it
+  off. The seven drawn rooms' colours are snapped; their tiles and palettes wait for redraws the owner
+  picks (`design/handoffs/` keeps the SNES handoff and the room report). The areas' world pieces
+  (`area-art/`) are not snapped in code yet; on screen the final snap covers them.
   `docs/nes-palette.js` keeps the NES table as a reference only.
 - **The references are the player's sheet and the seven drawn rooms.**
 - **A boss's shots must show against his own room** — see *The 16-bit boss rooms*.

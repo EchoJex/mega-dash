@@ -17,7 +17,7 @@ import { VIEW_H } from '../../config/display.js';
 import { snesLevel } from '../snes.js';
 
 export const H = VIEW_H, TAU = Math.PI * 2;
-export const OL = '#0A0A12';
+export const OL = '#080810';
 
 export const hex = (h) => {
   const n = parseInt(h.slice(1), 16);

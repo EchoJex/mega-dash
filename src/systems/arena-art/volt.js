@@ -27,15 +27,15 @@ const BOLT_LEVELS = 8;     // steps of the bolt's dithered fade
 
 export default function volt(S, a, viewW) {
   const FLOOR = a.floorY;
-  const MET = ramp(['#0E1116', '#1B2029', '#2A313C', '#39404E', '#4B5563', '#6B7686', '#9AA4B4']);
+  const MET = ramp(['#101018', '#182129', '#293139', '#39424A', '#4A5263', '#6B7384', '#9CA5B5']);
   const Mc = MET.map(css);
   const cx = Math.round(viewW / 2), gy = 78, gr = 34;
 
   // ── the back wall: panels, the dim rail, circuit traces, the lamp's stand,
   // the spark rods and their warning signs
-  const wallRows = hdma(FLOOR, [[0, '#06030B'], [0.5, '#0E0720'], [1, '#190D34']]);
+  const wallRows = hdma(FLOOR, [[0, '#080008'], [0.5, '#100821'], [1, '#181031']]);
   const wall = new Raster(viewW, FLOOR);
-  const seam = hex('#07040E'), lip = hex('#3A2466');
+  const seam = hex('#080010'), lip = hex('#392163');
   for (let y = 0; y < FLOOR; y++) for (let x = 0; x < viewW; x++) {
     const lx = x % 24;
     let c = wallRows[y];
@@ -43,10 +43,10 @@ export default function volt(S, a, viewW) {
     wall.set(x, y, c);
   }
   // rail kept clear of both platform rows (118–122, 146–150) and out of their metal colours
-  const RAIL = ramp(['#3A2466', '#24164A', '#160C2C', '#07040E']);
+  const RAIL = ramp(['#392163', '#21184A', '#180829', '#080010']);
   for (let x = 0; x < viewW; x++) for (let k = 0; k < 4; k++) wall.set(x, 162 + k, RAIL[k]);
   for (let x = 12; x < viewW; x += 48) for (let y = 166; y < 172; y++) wall.set(x, y, RAIL[1]);
-  const traces = [], tr = rng(77), dimT = hex('#24164A'), pad = hex('#3A2466');
+  const traces = [], tr = rng(77), dimT = hex('#21184A'), pad = hex('#392163');
   for (let k = 0; k < 6; k++) {
     const dir = k % 2 ? 1 : -1, pts = [];
     let x = cx + dir * (26 + (k >> 1) * 3), y = 116 + (k >> 1) * 9;
@@ -66,7 +66,7 @@ export default function volt(S, a, viewW) {
       const dx = x - cx, u = (dx + hw) / (2 * hw), edge = Math.abs(Math.abs(dx) - hw) < 0.6;
       const v = y < 112 ? 0.25 + Math.sin(u * Math.PI) * 0.45 - u * 0.1 - (y === 106 || y === 109 ? 0.25 : 0) : y === 112 ? 0.8 : 0.3 + Math.sin(u * Math.PI) * 0.35 - u * 0.12 - (y - 112) * 0.004;
       let c = edge || y === 134 ? OLc : pick(MET, v, x, y);
-      if (y >= 121 && y <= 123 && !edge) c = ((x + y) >> 1) & 1 ? hex('#C8A020') : OLc;
+      if (y >= 121 && y <= 123 && !edge) c = ((x + y) >> 1) & 1 ? hex('#C69C21') : OLc;
       wall.set(x, y, c);
     }
   }
@@ -88,7 +88,7 @@ export default function volt(S, a, viewW) {
     '.0YYKYYYY0.',
     '.0YYYYYYY0.',
     '00000000000',
-  ], { 0: OL, Y: '#F5D328', K: '#0A0A12' });
+  ], { 0: OL, Y: '#F7D629', K: '#080810' });
   // The signs hang below the rods and nothing passes in front of them, so they
   // are painted straight onto the wall.
   const wallCv = wall.flush();
@@ -97,28 +97,28 @@ export default function volt(S, a, viewW) {
   // ── the plasma lamp's glass, back and front
   const GS = gr * 2 + 6, gc = GS / 2;
   const gb = new Raster(GS, GS), gf = new Raster(GS, GS);
-  const HZ = ramp(['#120824', '#1A0C34', '#26124C', '#341A66', '#43217F']);
+  const HZ = ramp(['#100821', '#180831', '#29104A', '#311863', '#42217B']);
   for (let y = 0; y < GS; y++) for (let x = 0; x < GS; x++) {
     const dx = x + 0.5 - gc, dy = y + 0.5 - gc, d = Math.hypot(dx, dy) / gr;
     if (d > 1.08) continue;
-    if (d > 1) { if (bayer(x, y) < 0.35) gb.set(x, y, hex('#1E0E3C')); continue; }
-    gb.set(x, y, d > 0.955 ? hex('#4A3290') : d > 0.91 ? hex('#24164A') : pick(HZ, Math.pow(1 - d, 1.3) * 0.95, x, y));
+    if (d > 1) { if (bayer(x, y) < 0.35) gb.set(x, y, hex('#211039')); continue; }
+    gb.set(x, y, d > 0.955 ? hex('#4A3194') : d > 0.91 ? hex('#21184A') : pick(HZ, Math.pow(1 - d, 1.3) * 0.95, x, y));
     const ang = Math.atan2(dy, dx);
-    if (d > 0.78 && d < 0.88 && ang > -2.6 && ang < -1.9) gf.set(x, y, hex('#9A7ADF'));
-    if (d > 0.8 && d < 0.86 && ang > 0.35 && ang < 0.9) gf.set(x, y, hex('#3E2A78'));
+    if (d > 0.78 && d < 0.88 && ang > -2.6 && ang < -1.9) gf.set(x, y, hex('#9C7BDE'));
+    if (d > 0.8 && d < 0.86 && ang > 0.35 && ang < 0.9) gf.set(x, y, hex('#42297B'));
   }
   const g0x = Math.round(gc - gr * 0.55), g0y = Math.round(gc - gr * 0.6);
-  gf.set(g0x, g0y, hex('#FFFFFF')); gf.set(g0x + 1, g0y, hex('#E0D4FF')); gf.set(g0x, g0y + 1, hex('#E0D4FF')); gf.set(g0x + 1, g0y + 1, hex('#B8A4F0'));
+  gf.set(g0x, g0y, hex('#FFFFFF')); gf.set(g0x + 1, g0y, hex('#DED6FF')); gf.set(g0x, g0y + 1, hex('#DED6FF')); gf.set(g0x + 1, g0y + 1, hex('#B5A5EF'));
   const cg = new Raster(25, 25);
   for (let y = 0; y < 25; y++) for (let x = 0; x < 25; x++) {
     const i = 1 - Math.hypot(x + 0.5 - 12.5, y + 0.5 - 12.5) / 12.5;
-    if (i > 0.1 + bayer(x, y) * 0.4) cg.set(x, y, hex(i < 0.5 ? '#5B21B6' : '#7C2BD9'));
+    if (i > 0.1 + bayer(x, y) * 0.4) cg.set(x, y, hex(i < 0.5 ? '#5A21B5' : '#7B29D6'));
   }
   // The core and the glass's front highlight, painted together over the tendrils.
   const front = canvas(GS, GS), fc = front.getContext('2d');
   fc.translate(gc - cx, gc - gy);
-  R(fc, cx - 3, gy - 4, 6, 8, '#F5D328'); R(fc, cx - 4, gy - 3, 8, 6, '#F5D328');
-  R(fc, cx - 2, gy - 3, 4, 6, '#FFF6C0'); R(fc, cx - 3, gy - 2, 6, 4, '#FFF6C0'); dot(fc, cx - 1, gy - 2, '#FFFFFF');
+  R(fc, cx - 3, gy - 4, 6, 8, '#F7D629'); R(fc, cx - 4, gy - 3, 8, 6, '#F7D629');
+  R(fc, cx - 2, gy - 3, 4, 6, '#FFF7BD'); R(fc, cx - 3, gy - 2, 6, 4, '#FFF7BD'); dot(fc, cx - 1, gy - 2, '#FFFFFF');
   fc.setTransform(1, 0, 0, 1, 0, 0);
   fc.drawImage(gf.flush(), 0, 0);
   // The lamp's lightning: a set of six tendrils, held for VOLT_LAMP_HOLD steps
@@ -140,10 +140,10 @@ export default function volt(S, a, viewW) {
   const lamp = frames(TENDRIL_SETS * 2, cx - gc, gy - gc, GS, GS, (ctx, f) => {
     const fresh = f & 1, list = tendrils(f >> 1);
     for (const pts of list) {
-      for (let i = 0; i < pts.length - 1; i++) walk(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (x, y) => { if (bayer(x, y) < 0.5) { dot(ctx, x + 1, y, '#7C2BD9'); dot(ctx, x, y + 1, '#7C2BD9'); } });
-      for (let i = 0; i < pts.length - 1; i++) walk(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (x, y) => dot(ctx, x, y, i < 2 || fresh ? '#FFF6C0' : '#F5D328'));
+      for (let i = 0; i < pts.length - 1; i++) walk(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (x, y) => { if (bayer(x, y) < 0.5) { dot(ctx, x + 1, y, '#7B29D6'); dot(ctx, x, y + 1, '#7B29D6'); } });
+      for (let i = 0; i < pts.length - 1; i++) walk(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (x, y) => dot(ctx, x, y, i < 2 || fresh ? '#FFF7BD' : '#F7D629'));
       const [ex, ey] = pts[pts.length - 1];
-      dot(ctx, ex, ey, '#FFF6C0'); dot(ctx, ex - 1, ey, '#F5D328'); dot(ctx, ex + 1, ey, '#F5D328'); dot(ctx, ex, ey - 1, '#F5D328'); dot(ctx, ex, ey + 1, '#F5D328');
+      dot(ctx, ex, ey, '#FFF7BD'); dot(ctx, ex - 1, ey, '#F7D629'); dot(ctx, ex + 1, ey, '#F7D629'); dot(ctx, ex, ey - 1, '#F7D629'); dot(ctx, ex, ey + 1, '#F7D629');
     }
   });
 
@@ -154,12 +154,12 @@ export default function volt(S, a, viewW) {
     const li = Math.floor(f / (ARC_N * (ARC_VARIANTS + 1))), rest = f % (ARC_N * (ARC_VARIANTS + 1));
     const y = ARC_Y0 + Math.floor(rest / (ARC_VARIANTS + 1)), v = rest % (ARC_VARIANTS + 1), jx = jl[li], s = spread(y);
     ctx.translate(AW / 2 - jx, 5 - y);
-    if (v === ARC_VARIANTS) { R(ctx, jx - s - 1, y - 1, 3, 2, '#F5D328'); R(ctx, jx + s - 1, y - 1, 3, 2, '#F5D328'); return; }
+    if (v === ARC_VARIANTS) { R(ctx, jx - s - 1, y - 1, 3, 2, '#F7D629'); R(ctx, jx + s - 1, y - 1, 3, 2, '#F7D629'); return; }
     const rn = rng((v * 31 + jx) >>> 0), pts = [[jx - s, y]];
     for (let i = 1; i < 4; i++) pts.push([jx - s + (2 * s * i) / 4, y + Math.round((rn() - 0.5) * 4 - Math.sin((i / 4) * Math.PI) * 2)]);
     pts.push([jx + s, y]);
-    for (let i = 0; i < pts.length - 1; i++) walk(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (x, yy) => { if (bayer(x, yy) < 0.5) { dot(ctx, x, yy - 1, '#C8A020'); dot(ctx, x, yy + 1, '#C8A020'); } });
-    for (let i = 0; i < pts.length - 1; i++) walk(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (x, yy) => dot(ctx, x, yy, '#FFF6C0'));
+    for (let i = 0; i < pts.length - 1; i++) walk(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (x, yy) => { if (bayer(x, yy) < 0.5) { dot(ctx, x, yy - 1, '#C69C21'); dot(ctx, x, yy + 1, '#C69C21'); } });
+    for (let i = 0; i < pts.length - 1; i++) walk(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (x, yy) => dot(ctx, x, yy, '#FFF7BD'));
   });
 
   // ── the speakers: cabinet, its cone at every point of the beat's decay, and
@@ -172,14 +172,14 @@ export default function volt(S, a, viewW) {
     for (const [ox, oy] of [[1, 1], [w - 5, 1], [1, h - 5], [w - 5, h - 5]]) for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) r.set(ox + i, oy + j, i + j < 2 ? MET[6] : i + j < 4 ? MET[5] : MET[4]);
     for (let y = 6; y <= 16; y++) for (let x = 4; x <= w - 5; x++) {
       const d = Math.min(x - 4, w - 5 - x, y - 6, 16 - y);
-      r.set(x, y, d === 0 ? MET[3] : d === 1 ? MET[2] : d === 2 ? MET[1] : (x + y) & 1 ? hex('#141820') : hex('#07090C'));
+      r.set(x, y, d === 0 ? MET[3] : d === 1 ? MET[2] : d === 2 ? MET[1] : (x + y) & 1 ? hex('#101821') : hex('#080808'));
     }
     const wcx = w / 2, wcy = h * 0.62, rs = w * 0.34 + 2;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const dx = x + 0.5 - wcx, dy = y + 0.5 - wcy, d = Math.hypot(dx, dy);
       if (d > rs + 0.6 || d < rs - 1.6) continue;
       const lit = -(dx * 0.6 + dy * 0.8) / d;
-      r.set(x, y, lit > 0.35 ? MET[4] : lit < -0.35 ? hex('#121720') : MET[2]);
+      r.set(x, y, lit > 0.35 ? MET[4] : lit < -0.35 ? hex('#101821') : MET[2]);
     }
     return r.flush();
   }
@@ -193,20 +193,20 @@ export default function volt(S, a, viewW) {
       const lit = -(dx * 0.6 + dy * 0.8) / (d || 1);
       let c;
       if (d < cap) c = d < cap - 1 ? (lit > 0.3 && d > 1 ? Mc[5] : Mc[3]) : Mc[2];
-      else c = Math.floor((d - cap + (1 - p) * 1.5) / 1.6) & 1 ? '#1E242E' : lit > 0.2 ? Mc[3] : Mc[2];
+      else c = Math.floor((d - cap + (1 - p) * 1.5) / 1.6) & 1 ? '#212131' : lit > 0.2 ? Mc[3] : Mc[2];
       dot(ctx, x, y, c);
     }
   }
   function speakerLight(ctx, sp, p, facing) {
     const wcx = sp.x + sp.w / 2, wcy = sp.y + sp.h * 0.62, rs = sp.w * 0.34 + 1.4;
-    const lc = p > 0.6 ? '#FFF6C0' : p > 0.25 ? '#F5D328' : '#4A3C0E';
+    const lc = p > 0.6 ? '#FFF7BD' : p > 0.25 ? '#F7D629' : '#4A3910';
     for (let k = 0; k < 8; k++) { const an = (k * Math.PI) / 4; dot(ctx, wcx + Math.cos(an) * rs - 0.5, wcy + Math.sin(an) * rs - 0.5, lc); }
-    if (p > 0.3) R(ctx, wcx - 1, wcy - 1, 2, 2, '#F5D328', 0.4 + 0.5 * p);
+    if (p > 0.3) R(ctx, wcx - 1, wcy - 1, 2, 2, '#F7D629', 0.4 + 0.5 * p);
     if (p > 0.05) {
       const rad = rs + 4 + (1 - p) * 13;
       for (let an = -1.2; an <= 1.2; an += 0.1) {
         const x = wcx + Math.cos(an) * rad * facing, y = wcy + Math.sin(an) * rad;
-        if (bayer(Math.round(x), Math.round(y)) < p * 0.7) dot(ctx, x, y, '#6B2CD0');
+        if (bayer(Math.round(x), Math.round(y)) < p * 0.7) dot(ctx, x, y, '#6B29CE');
       }
     }
   }
@@ -231,8 +231,8 @@ export default function volt(S, a, viewW) {
   for (const pn of a.panels) {
     const w = pn.w - 1, lx = pn.x + Math.floor(pn.w / 2) - 2;
     R(fx, pn.x, pn.y, w, 1, Mc[4]); R(fx, pn.x, pn.y + 1, w, 1, Mc[2]); R(fx, pn.x, pn.y + 2, w, 1, Mc[1]);
-    for (let i = pn.x + 3; i < pn.x + w - 3; i += 2) dot(fx, i, pn.y + 1, '#6A4A1E');
-    R(fx, lx, pn.y, 4, 3, OL); R(fx, lx + 1, pn.y + 1, 2, 1, '#3A1410');
+    for (let i = pn.x + 3; i < pn.x + w - 3; i += 2) dot(fx, i, pn.y + 1, '#6B4A21');
+    R(fx, lx, pn.y, 4, 3, OL); R(fx, lx + 1, pn.y + 1, 2, 1, '#391010');
   }
 
   // ── the floor
@@ -241,7 +241,7 @@ export default function volt(S, a, viewW) {
   for (let y = 0; y < H - FLOOR; y++) for (let x = 0; x < viewW; x++) {
     let c;
     if (y === 0) c = MET[4]; else if (y === 1) c = MET[2]; else if (y === 2) c = MET[1];
-    else if (y >= 5 && y <= 7) c = ((x + y) >> 1) % 4 < 2 ? hex('#4A3C0E') : OLc;
+    else if (y >= 5 && y <= 7) c = ((x + y) >> 1) % 4 < 2 ? hex('#4A3910') : OLc;
     else c = x % pw === 0 ? MET[0] : pick([MET[0], MET[1], MET[2]], (0.3 - (y / 40) * 0.2) * 2, x, y);
     if (y === 12 && x % pw === 6) c = MET[4];
     fl.set(x, y, c);
@@ -253,21 +253,21 @@ export default function volt(S, a, viewW) {
     const endZone = x <= 6 || x >= 33;
     let c;
     if (y === 0 || y === 4 || x === 0 || x === 39) c = OLc;
-    else if (y === 1) c = x <= 4 || x >= 35 ? hex('#FFE97A') : MET[5];
-    else if (y === 2) c = endZone ? (((x + y) >> 1) & 1 ? hex('#F5D328') : OLc) : MET[3];
-    else c = endZone ? hex('#8A7414') : MET[2];
+    else if (y === 1) c = x <= 4 || x >= 35 ? hex('#FFE77B') : MET[5];
+    else if (y === 2) c = endZone ? (((x + y) >> 1) & 1 ? hex('#F7D629') : OLc) : MET[3];
+    else c = endZone ? hex('#8C7310') : MET[2];
     vp.set(x, y, c);
   }
   for (const x of [11, 20, 28]) vp.set(x, 2, MET[6]);
   const vpCv = vp.flush();
   const plat0 = a.platforms[0];
-  const slabs = frames(3, 0, 0, plat0.w, plat0.h, (ctx, k) => (k === 0 ? ctx.drawImage(vpCv, 0, 0) : k === 1 ? ctx.drawImage(checker(vpCv), 0, 0) : dotted(ctx, 0, 0, plat0.w, plat0.h, '#6A4AB0')));
+  const slabs = frames(3, 0, 0, plat0.w, plat0.h, (ctx, k) => (k === 0 ? ctx.drawImage(vpCv, 0, 0) : k === 1 ? ctx.drawImage(checker(vpCv), 0, 0) : dotted(ctx, 0, 0, plat0.w, plat0.h, '#6B4AAD')));
   // Their lights: a dithered row that brightens on the beat. Full-width rows,
   // one per dither level and row phase, cut to each platform.
   const level = (v) => Math.max(0, Math.min(16, Math.ceil(16 * v - 0.5)));
   const pLights = frames(17 * 4, 0, 0, viewW, 1, (ctx, f) => {
     const L = f >> 2, yp = f & 3;
-    for (let x = 0; x < viewW; x++) if (bayer(x, yp) * 16 - 0.5 < L) dot(ctx, x, 0, '#F5D328');
+    for (let x = 0; x < viewW; x++) if (bayer(x, yp) * 16 - 0.5 < L) dot(ctx, x, 0, '#F7D629');
   });
 
   // ── the floor panels when they matter: lit (discharging or lingering, each
@@ -278,23 +278,23 @@ export default function volt(S, a, viewW) {
     ctx.translate(PM - pn.x, -(pn.y - 13));
     if (k < 2 * SPARKS) {
       const dis = k < SPARKS, v = k % SPARKS;
-      R(ctx, pn.x, pn.y, w, 1, dis ? '#FFFFFF' : '#FFF6C0'); R(ctx, pn.x, pn.y + 1, w, 1, '#F5D328'); R(ctx, pn.x, pn.y + 2, w, 1, '#C8A020');
-      for (let i = pn.x + 3; i < pn.x + w - 3; i += 2) dot(ctx, i, pn.y + 1, '#FFE97A');
+      R(ctx, pn.x, pn.y, w, 1, dis ? '#FFFFFF' : '#FFF7BD'); R(ctx, pn.x, pn.y + 1, w, 1, '#F7D629'); R(ctx, pn.x, pn.y + 2, w, 1, '#C69C21');
+      for (let i = pn.x + 3; i < pn.x + w - 3; i += 2) dot(ctx, i, pn.y + 1, '#FFE77B');
       if (dis) {
         const rn = rng(v * 131 + pn.x * 7 + 1);
         for (let q = 0; q < 5; q++) {
           let ax = pn.x + 2 + rn() * (w - 4), ay = pn.y;
           const hgt = 6 + rn() * 5, pts = [[ax, ay]];
           while (ay > pn.y - hgt) { ay -= 2 + rn() * 2; ax += (rn() - 0.5) * 4; pts.push([ax, ay]); }
-          for (let i = 0; i < pts.length - 1; i++) walk(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (x, y) => { dot(ctx, x - 1, y, '#F5D328'); dot(ctx, x + 1, y, '#F5D328'); });
+          for (let i = 0; i < pts.length - 1; i++) walk(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (x, y) => { dot(ctx, x - 1, y, '#F7D629'); dot(ctx, x + 1, y, '#F7D629'); });
           for (let i = 0; i < pts.length - 1; i++) walk(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (x, y) => dot(ctx, x, y, '#FFFFFF'));
         }
       } else {
         const rn = rng(v * 97 + pn.x + 3);
-        for (let q = 0; q < 4; q++) { const ax = pn.x + 1 + ((rn() * (w - 2)) | 0); dot(ctx, ax, pn.y - 1, '#FFF6C0'); if (rn() > 0.5) dot(ctx, ax + (rn() < 0.5 ? -1 : 1), pn.y - 2, '#F5D328'); }
+        for (let q = 0; q < 4; q++) { const ax = pn.x + 1 + ((rn() * (w - 2)) | 0); dot(ctx, ax, pn.y - 1, '#FFF7BD'); if (rn() > 0.5) dot(ctx, ax + (rn() < 0.5 ? -1 : 1), pn.y - 2, '#F7D629'); }
       }
     } else {
-      const col = k === 2 * SPARKS ? '#F5D328' : '#E11416';
+      const col = k === 2 * SPARKS ? '#F7D629' : '#DE1018';
       R(ctx, lx + 1, pn.y + 1, 2, 1, col); R(ctx, lx + 1, pn.y, 2, 1, col);
       for (let j = 1; j <= 3; j++) for (let i = -2; i <= 5; i++) if (bayer(lx + i, pn.y - j) < 0.5 - j * 0.12) dot(ctx, lx + i, pn.y - j, col);
     }
@@ -320,12 +320,12 @@ export default function volt(S, a, viewW) {
   function drawVBolt(ctx, b, a1, floorY) {
     const run = (fn) => { for (let i = 0; i < b.pts.length - 1; i++) walk(b.pts[i][0], b.pts[i][1], b.pts[i + 1][0], b.pts[i + 1][1], fn); };
     const g = (x, y) => bayer(x, y) < a1;
-    run((x, y) => { for (const o of [-3, -2, 2, 3]) if (g(x + o, y) && (Math.abs(o) === 2 || bayer(x + o + 1, y) < 0.55)) dot(ctx, x + o, y, '#7C2BD9'); });
-    for (const br of b.branches) for (let i = 0; i < br.length - 1; i++) walk(br[i][0], br[i][1], br[i + 1][0], br[i + 1][1], (x, y) => { if (g(x, y)) dot(ctx, x, y, '#B86BFF'); });
-    run((x, y) => { for (const o of [-1, 1]) if (g(x + o, y)) dot(ctx, x + o, y, '#B86BFF'); });
-    run((x, y) => { if (g(x, y)) dot(ctx, x, y, '#F3E8FF'); });
+    run((x, y) => { for (const o of [-3, -2, 2, 3]) if (g(x + o, y) && (Math.abs(o) === 2 || bayer(x + o + 1, y) < 0.55)) dot(ctx, x + o, y, '#7B29D6'); });
+    for (const br of b.branches) for (let i = 0; i < br.length - 1; i++) walk(br[i][0], br[i][1], br[i + 1][0], br[i + 1][1], (x, y) => { if (g(x, y)) dot(ctx, x, y, '#B56BFF'); });
+    run((x, y) => { for (const o of [-1, 1]) if (g(x + o, y)) dot(ctx, x + o, y, '#B56BFF'); });
+    run((x, y) => { if (g(x, y)) dot(ctx, x, y, '#F7E7FF'); });
     const [ex] = b.pts[b.pts.length - 1];
-    for (let i = -5; i <= 5; i++) for (let j = 0; j < 2; j++) if (g(ex + i, floorY - 1 - j) && Math.abs(i) < 5 - j * 2) dot(ctx, ex + i, floorY - 1 - j, Math.abs(i) < 2 ? '#F3E8FF' : '#B86BFF');
+    for (let i = -5; i <= 5; i++) for (let j = 0; j < 2; j++) if (g(ex + i, floorY - 1 - j) && Math.abs(i) < 5 - j * 2) dot(ctx, ex + i, floorY - 1 - j, Math.abs(i) < 2 ? '#F7E7FF' : '#B56BFF');
   }
   const boltSheets = a.conductors.map((c, ci) => {
     let reach = 6;
@@ -337,19 +337,19 @@ export default function volt(S, a, viewW) {
   });
 
   // ── small things: trace comets, meters, beat lights, conductor sparks
-  const bar = (h) => { const cv = canvas(1, 5), c = cv.getContext('2d'); for (let j = 0; j < h; j++) dot(c, 0, 4 - j, j >= 4 ? '#FFF6C0' : j === 3 ? '#F5D328' : '#C8A020'); return [`bar${h}`, cv]; };
+  const bar = (h) => { const cv = canvas(1, 5), c = cv.getContext('2d'); for (let j = 0; j < h; j++) dot(c, 0, 4 - j, j >= 4 ? '#FFF7BD' : j === 3 ? '#F7D629' : '#C69C21'); return [`bar${h}`, cv]; };
   const flat = (name, w, h, col) => { const cv = canvas(w, h), c = cv.getContext('2d'); c.fillStyle = col; c.fillRect(0, 0, w, h); return [name, cv]; };
   const spark = (v) => {
     const cv = canvas(12, 8), c = cv.getContext('2d'), rn = rng(v * 17 + 5);
-    for (let k = 0; k < 4; k++) { const an = rn() * TAU, L = 2 + rn() * 3; line(c, 6, 1, 6 + Math.cos(an) * L, 1 + Math.abs(Math.sin(an)) * L, '#C9A2FF'); }
-    dot(c, 6, 1, '#F3E8FF');
+    for (let k = 0; k < 4; k++) { const an = rn() * TAU, L = 2 + rn() * 3; line(c, 6, 1, 6 + Math.cos(an) * L, 1 + Math.abs(Math.sin(an)) * L, '#C6A5FF'); }
+    dot(c, 6, 1, '#F7E7FF');
     return [`spark${v}`, cv];
   };
   const bits = pieces([
-    '#E0C8FF', '#B86BFF', '#9B4DFF', '#7C2BD9', '#FFF6C0',
+    '#DEC6FF', '#B56BFF', '#9C4AFF', '#7B29D6', '#FFF7BD',
     ...[0, 1, 2, 3, 4, 5].map(bar),
-    flat('lampA', 2, 1, '#FFF6C0'), flat('lampB', 2, 1, '#F5D328'), flat('lampC', 2, 1, '#5A4A10'),
-    ...[3, 4, 5].map((h) => flat(`coil${h}`, 2, h, '#9B4DFF')),
+    flat('lampA', 2, 1, '#FFF7BD'), flat('lampB', 2, 1, '#F7D629'), flat('lampC', 2, 1, '#5A4A10'),
+    ...[3, 4, 5].map((h) => flat(`coil${h}`, 2, h, '#9C4AFF')),
     ...Array.from({ length: 8 }, (_, v) => spark(v)),
   ]);
 
@@ -367,7 +367,7 @@ export default function volt(S, a, viewW) {
   // The room's own darkness. Everything after this gives off its own light.
   S.layer();
   // Oversized, so a screen shake never slides a lit edge into view.
-  const dark = S.rect(-8, -8, viewW + 16, H + 16, 0x02010A, 0).setVisible(false);
+  const dark = S.rect(-8, -8, viewW + 16, H + 16, 0x000008, 0).setVisible(false);
   const arcImgs = jl.map(() => S.image(arcs));
   const comets = S.pool(bits);
   S.image(cg.flush(), cx - 12, gy - 12);
@@ -398,7 +398,7 @@ export default function volt(S, a, viewW) {
       });
 
       const dimA = a.dim > 0 ? Math.round(a.dim * 0.72 * 8) / 8 : 0;
-      dark.setVisible(dimA > 0).setFillStyle(0x02010A, dimA);
+      dark.setVisible(dimA > 0).setFillStyle(0x000008, dimA);
 
       // The spark climbs between the rods once a beat and breaks at the top.
       const f = beat / a.beatLen, y = Math.round(86 - f * 54);
@@ -411,7 +411,7 @@ export default function volt(S, a, viewW) {
         const g = beat / 40;
         for (const pts of traces) {
           const head = Math.floor(g * pts.length);
-          for (let k = 0; k < 8; k++) { const q = pts[head - k]; if (q) comets.put(q[0], q[1], k === 0 ? '#E0C8FF' : k < 3 ? '#B86BFF' : k < 5 ? '#9B4DFF' : '#7C2BD9'); }
+          for (let k = 0; k < 8; k++) { const q = pts[head - k]; if (q) comets.put(q[0], q[1], k === 0 ? '#DEC6FF' : k < 3 ? '#B56BFF' : k < 5 ? '#9C4AFF' : '#7B29D6'); }
         }
       }
       for (let k = -2; k <= 2; k++) comets.put(cx + k * 6 - 1, 128, a.beatN % 5 === k + 2 ? 'lampA' : p > 0.5 ? 'lampB' : 'lampC');

@@ -26,7 +26,7 @@ export default function tempest(S, a, viewW) {
   const FLOOR = a.floorY;
 
   // ── the sky and three banks of cloud, each with a lit twin for lightning
-  const skyRows = hdma(FLOOR, [[0, '#04060C'], [0.35, '#0A1020'], [0.7, '#111C32'], [1, '#172642']]);
+  const skyRows = hdma(FLOOR, [[0, '#000808'], [0.35, '#081021'], [0.7, '#101831'], [1, '#182942']]);
   const sky = new Raster(viewW, FLOOR);
   for (let y = 0; y < FLOOR; y++) for (let x = 0; x < viewW; x++) sky.set(x, y, skyRows[y]);
   const W = viewW + 128;
@@ -56,14 +56,14 @@ export default function tempest(S, a, viewW) {
     }
     return { n: n.flush(), l: l.flush(), ya, yb };
   }
-  const farB = band(64, 138, 8, 18, 22, 5, ramp(['#0C1424', '#101A2E', '#152238', '#1B2A45']), ramp(['#22355A', '#2E4675', '#3C5A92', '#4E70AE']), false);
-  const midB = band(26, 106, 12, 26, 16, 9, ramp(['#0A101E', '#101A2C', '#172440', '#203050', '#2B3F64']), ramp(['#2A3E66', '#3A5586', '#4E6EA8', '#6A8CC8', '#8EAEE2']), false);
-  const topB = band(0, 22, 10, 22, 18, 13, ramp(['#04070E', '#080D18', '#0D1424', '#131C30']), ramp(['#1A2742', '#243559', '#304672', '#3E5A8E']), true);
+  const farB = band(64, 138, 8, 18, 22, 5, ramp(['#081021', '#101831', '#182139', '#182942']), ramp(['#21315A', '#314A73', '#395A94', '#4A73AD']), false);
+  const midB = band(26, 106, 12, 26, 16, 9, ramp(['#081021', '#101829', '#182142', '#213152', '#294263']), ramp(['#294263', '#395284', '#4A6BA5', '#6B8CC6', '#8CADDE']), false);
+  const topB = band(0, 22, 10, 22, 18, 13, ramp(['#000810', '#081018', '#101021', '#101831']), ramp(['#182942', '#21315A', '#314A73', '#425A8C']), true);
 
   // ── far-off sheets of rain hanging under the clouds, one per wind lean
   const LEANS = [-1, -0.5, 0, 0.5, 1];
   const SHEETS = LEANS.map((lean) => {
-    const hh = 64, ww = 22 + Math.ceil(Math.abs(lean) * hh * 0.6), r = new Raster(ww, hh), c = hex('#1E2E4C');
+    const hh = 64, ww = 22 + Math.ceil(Math.abs(lean) * hh * 0.6), r = new Raster(ww, hh), c = hex('#21314A');
     for (let y = 0; y < hh; y++) {
       const off = Math.round((lean < 0 ? ww - 22 : 0) + lean * y * 0.6), fade = y < 8 ? y / 8 : y > hh - 16 ? (hh - y) / 16 : 1;
       for (let i = 0; i < 22; i++) if (bayer(i + off, y) < 0.32 * Math.sin(((i + 0.5) / 22) * Math.PI) * fade) r.set(off + i, y, c);
@@ -72,7 +72,7 @@ export default function tempest(S, a, viewW) {
   });
   const sheets = frames(SHEETS.length, 0, 0, Math.max(...SHEETS.map((c) => c.width)), 64, (ctx, k) => ctx.drawImage(SHEETS[k], 0, 0));
 
-  const mist = new Raster(W, 9), mc = hex('#8EAEE2');
+  const mist = new Raster(W, 9), mc = hex('#8CADDE');
   for (let y = 0; y < 9; y++) for (let x = 0; x < W; x++) {
     const v = Math.sin((y / 8) * Math.PI) * (0.5 + 0.3 * Math.sin((x * TAU * 3) / W) + 0.2 * Math.sin((x * TAU * 7) / W + 1));
     if (bayer(x, y) < v * 0.45) mist.set(x, y, mc);
@@ -94,8 +94,8 @@ export default function tempest(S, a, viewW) {
     return { pts, branches };
   }
   function drawBolt(ctx, b) {
-    for (let i = 0; i < b.pts.length - 1; i++) walk(b.pts[i][0], b.pts[i][1], b.pts[i + 1][0], b.pts[i + 1][1], (x, y) => { if (bayer(x, y) < 0.7) { dot(ctx, x - 1, y, '#5A7CC0'); dot(ctx, x + 1, y, '#5A7CC0'); } });
-    for (const br of b.branches) for (let i = 0; i < br.length - 1; i++) walk(br[i][0], br[i][1], br[i + 1][0], br[i + 1][1], (x, y) => dot(ctx, x, y, '#9EC2FF'));
+    for (let i = 0; i < b.pts.length - 1; i++) walk(b.pts[i][0], b.pts[i][1], b.pts[i + 1][0], b.pts[i + 1][1], (x, y) => { if (bayer(x, y) < 0.7) { dot(ctx, x - 1, y, '#5A7BBD'); dot(ctx, x + 1, y, '#5A7BBD'); } });
+    for (const br of b.branches) for (let i = 0; i < br.length - 1; i++) walk(br[i][0], br[i][1], br[i + 1][0], br[i + 1][1], (x, y) => dot(ctx, x, y, '#9CC6FF'));
     for (let i = 0; i < b.pts.length - 1; i++) walk(b.pts[i][0], b.pts[i][1], b.pts[i + 1][0], b.pts[i + 1][1], (x, y) => dot(ctx, x, y, '#FFFFFF'));
   }
   // The hazard strikes at a quarter, a half or three quarters of the room.
@@ -113,8 +113,8 @@ export default function tempest(S, a, viewW) {
   });
 
   // ── the corner pipes, and the water pouring out of them
-  const ST = ramp(['#1A1F26', '#262D36', '#323B46', '#4A5460', '#66727E', '#8A96A2', '#B8C2CC', '#DCE3EA']);
-  const YE = ramp(['#5A4006', '#8A6408', '#C8960E', '#F5C518', '#FFE27A']);
+  const ST = ramp(['#182129', '#292939', '#31394A', '#4A5263', '#63737B', '#8C94A5', '#B5C6CE', '#DEE7E7']);
+  const YE = ramp(['#5A4208', '#8C6308', '#C69410', '#F7C618', '#FFDE7B']);
   const cyl = [null, 5, 7, 6, 5, 4, 3, 2, 1, null], col14 = [null, 5, 7, 6, 6, 5, 5, 4, 4, 3, 2, 2, 1, null], toY = [0, 0, 1, 1, 2, 3, 4, 4];
   const pr = new Raster(20, 20);
   for (let y = 1; y <= 18; y++) for (let x = 0; x <= 3; x++) pr.set(x, y, y === 1 || y === 18 || x === 3 ? OLc : x === 0 ? ST[6] : x === 1 ? ST[4] : ST[2]);
@@ -128,7 +128,7 @@ export default function tempest(S, a, viewW) {
     pr.set(x, y, k === null || x === 18 ? OLc : ST[Math.max(0, k - (x === 17 ? 1 : 0))]);
   }
   const pipeL = pr.flush(), pipeR = flipX(pipeL);
-  const WC = ['#3E88C0', '#5CADD5', '#9AD8F0', '#5CADD5'];
+  const WC = ['#428CBD', '#5AADD6', '#9CD6EF', '#5AADD6'];
   function cascade(ctx, pipe, t, surf) {
     const dir = pipe.dir, ox = dir > 0 ? 19 : viewW - 20;
     let last = ox;
@@ -138,7 +138,7 @@ export default function tempest(S, a, viewW) {
       const x0 = Math.round(c - hw), x1 = Math.round(c + hw);
       ctx.fillStyle = WC[((y - Math.floor(t * 3)) >> 2) & 3];
       ctx.fillRect(x0 + 1, y, x1 - x0 - 1, 1);
-      ctx.fillStyle = '#CFEFFF';
+      ctx.fillStyle = '#CEEFFF';
       if (bayer(x0, y + t) < 0.6) ctx.fillRect(x0, y, 1, 1);
       if (bayer(x1, y + t) < 0.6) ctx.fillRect(x1, y, 1, 1);
       last = c;
@@ -146,9 +146,9 @@ export default function tempest(S, a, viewW) {
     ctx.globalAlpha = 1;
     for (let k = 0; k < 7; k++) {
       const ph = (t * 0.5 + k * 9) % 16;
-      dot(ctx, last + (k - 3) * 1.5 + (k % 2 ? 1 : -1) * ph * 0.4, surf - 1 - ph * (16 - ph) * 0.04, k % 3 ? '#CFEFFF' : '#FFFFFF');
+      dot(ctx, last + (k - 3) * 1.5 + (k % 2 ? 1 : -1) * ph * 0.4, surf - 1 - ph * (16 - ph) * 0.04, k % 3 ? '#CEEFFF' : '#FFFFFF');
     }
-    R(ctx, last - 5, surf - 3, 10, 3, '#CFEFFF', 0.22);
+    R(ctx, last - 5, surf - 3, 10, 3, '#CEEFFF', 0.22);
   }
   const top0 = a.floorY - a.liquid.h;
   const pours = a.pipes.map((pipe) => {
@@ -157,7 +157,7 @@ export default function tempest(S, a, viewW) {
   });
 
   // ── the floor, the drain and its grate (eight frames of the water running in)
-  const CON = ramp(['#070A10', '#0A0F16', '#0F1520', '#141C28', '#1A2432', '#22303F', '#2E3F52', '#3A5068']);
+  const CON = ramp(['#080810', '#081018', '#101821', '#101829', '#182131', '#213142', '#314252', '#39526B']);
   const fl = new Raster(viewW, H - FLOOR);
   for (let y = 0; y < H - FLOOR; y++) for (let x = 0; x < viewW; x++) {
     let c;
@@ -173,14 +173,14 @@ export default function tempest(S, a, viewW) {
   }
   const d = a.drain;
   const drain = frames(8, d.x - 1, d.y - 1, d.w + 2, H - d.y + 1, (ctx, t) => {
-    R(ctx, d.x, d.y, d.w, H - d.y, '#03070E');
-    R(ctx, d.x, d.y, 1, H - d.y, '#1A2A3E'); R(ctx, d.x + d.w - 1, d.y, 1, H - d.y, '#0A1420');
+    R(ctx, d.x, d.y, d.w, H - d.y, '#000810');
+    R(ctx, d.x, d.y, 1, H - d.y, '#182942'); R(ctx, d.x + d.w - 1, d.y, 1, H - d.y, '#081021');
     for (let i = 3; i < d.w - 3; i += 4) for (let y = d.y + 4; y < H; y++) {
       const k = ((y - Math.floor(t * 2) + i * 3) >> 2) & 3;
-      if (k === 0) dot(ctx, d.x + i, y, '#1E4A78'); else if (k === 1) dot(ctx, d.x + i, y, '#14365A');
+      if (k === 0) dot(ctx, d.x + i, y, '#214A7B'); else if (k === 1) dot(ctx, d.x + i, y, '#10395A');
     }
-    R(ctx, d.x - 1, d.y, 1, 3, '#5A6E88'); R(ctx, d.x + d.w, d.y, 1, 3, '#2A384A');
-    const G = d.grateHurts ? ['#F0A0A8', '#C05060', '#8A3040', '#4A1420'] : ['#9ABCE0', '#5A86B4', '#2A4A70', '#16283E'];
+    R(ctx, d.x - 1, d.y, 1, 3, '#5A6B8C'); R(ctx, d.x + d.w, d.y, 1, 3, '#29394A');
+    const G = d.grateHurts ? ['#EF9CA5', '#BD5263', '#8C3142', '#4A1021'] : ['#9CBDDE', '#5A84B5', '#294A73', '#182942'];
     for (let i = 2; i < d.w; i += 5) {
       R(ctx, d.x + i, d.y, 2, 1, G[0]); R(ctx, d.x + i, d.y + 1, 2, 1, G[1]); R(ctx, d.x + i, d.y + 2, 2, 1, G[2]);
       if (d.grateHurts) dot(ctx, d.x + i + (i & 1), d.y - 1, G[0]);
@@ -189,7 +189,7 @@ export default function tempest(S, a, viewW) {
   });
 
   // ── spike balls: the big one on the grate, and four turns of the small one
-  const BALL = ramp(['#2A3038', '#3C434E', '#5E6772', '#8A949F', '#BCC4CE', '#E8EDF2']);
+  const BALL = ramp(['#293139', '#39424A', '#5A6B73', '#8C949C', '#BDC6CE', '#E7EFEF']);
   function spiky(r, rot) {
     const s = Math.ceil(r * 2 + 10), c = s / 2, rs = new Raster(s, s);
     for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
@@ -209,8 +209,8 @@ export default function tempest(S, a, viewW) {
   }
   const bigBall = spiky(6, 0), smallBalls = [0, 1, 2, 3].map((k) => spiky(4.5, (k * Math.PI) / 16));
   // ── a barrel
-  const WOOD = ramp(['#2E2018', '#3E2A1E', '#4A3224', '#5C4033', '#74523A', '#8A6244', '#B08058']);
-  const HOOP = ramp(['#1A1C20', '#26282E', '#3A3E46', '#4A4E58', '#7A808C']);
+  const WOOD = ramp(['#312118', '#422921', '#4A3121', '#5A4231', '#735239', '#8C6342', '#AD845A']);
+  const HOOP = ramp(['#181821', '#292931', '#39424A', '#4A4A5A', '#7B848C']);
   const br = new Raster(16, 14), tone = [5, 6, 5, 4, 4, 3, 3, 3, 2, 2, 1, 1];
   for (let y = 0; y < 12; y++) {
     const inset = y === 0 || y === 11 ? 2 : y === 1 || y === 10 ? 1 : 0;
@@ -237,22 +237,22 @@ export default function tempest(S, a, viewW) {
       const ad = Math.abs(x + 0.5 - cxm);
       let sy = 1 + Math.round(Math.sin(ad * 0.3 + t * 0.14) * 0.9);
       if (ad < 16) sy += Math.round((1 - ad / 16) * 2);
-      dot(ctx, x, sy, Math.sin(ad * 0.55 + t * 0.22) > 0.82 ? '#CFEFFF' : '#5CADD5');
+      dot(ctx, x, sy, Math.sin(ad * 0.55 + t * 0.22) > 0.82 ? '#CEEFFF' : '#5AADD6');
     }
   });
   const dash4 = frames(80, 0, 0, viewW, 1, (ctx, t) => {
-    for (let x = 0; x < viewW; x++) if ((Math.abs(x + 0.5 - cxm) + t * 0.6) % 16 < 4) dot(ctx, x, 0, '#3E88C0');
+    for (let x = 0; x < viewW; x++) if ((Math.abs(x + 0.5 - cxm) + t * 0.6) % 16 < 4) dot(ctx, x, 0, '#428CBD');
   });
   const dash7 = frames(49, 0, 0, viewW, 1, (ctx, t) => {
-    for (let x = 0; x < viewW; x++) if ((Math.abs(x + 0.5 - cxm) + t * 0.45 + 7) % 22 < 3) dot(ctx, x, 0, '#2E7AB8');
+    for (let x = 0; x < viewW; x++) if ((Math.abs(x + 0.5 - cxm) + t * 0.45 + 7) % 22 < 3) dot(ctx, x, 0, '#317BB5');
   });
 
   // ── the small moving things: raindrops at three depths (cut short where
   // they reach the water), wind lines, sparkles, foam, spray, splashes
   const RAIN = [
-    { n: 44, len: 3, sp: 2.6, col: '#2A4868', sl: 0.6, seed: 11 },
-    { n: 34, len: 5, sp: 3.6, col: '#5A8AB4', sl: 0.75, seed: 23 },
-    { n: 24, len: 8, sp: 4.8, col: '#9AD8F0', sl: 0.85, seed: 37 },
+    { n: 44, len: 3, sp: 2.6, col: '#294A6B', sl: 0.6, seed: 11 },
+    { n: 34, len: 5, sp: 3.6, col: '#5A8CB5', sl: 0.75, seed: 23 },
+    { n: 24, len: 8, sp: 4.8, col: '#9CD6EF', sl: 0.85, seed: 37 },
   ];
   const drop = (L, dx, k, col) => {
     const cv = canvas(Math.abs(dx) + 1, L + 1), c = cv.getContext('2d'), o = dx < 0 ? -dx : 0;
@@ -268,7 +268,7 @@ export default function tempest(S, a, viewW) {
       for (let k = 1; k <= L.len + 1; k++) { const e = drop(L.len, dx, k, L.col); list.push(e); L.names[dx + 4][k] = e[0]; }
     }
   }
-  for (let len = 6; len <= 13; len++) for (const sg of [-1, 1]) for (const col of ['#2E4C70', '#4A7098']) {
+  for (let len = 6; len <= 13; len++) for (const sg of [-1, 1]) for (const col of ['#314A73', '#4A7394']) {
     const cv = canvas(len + 1, Math.round(len * 0.25) + 1), c = cv.getContext('2d'), o = sg < 0 ? len : 0;
     walk(0, 0, sg * len, Math.round(len * 0.25), (x, y, i) => { if (!(i & 1)) dot(c, x + o, y, col); });
     list.push([`wind${len}:${sg}:${col}`, cv]);
@@ -278,9 +278,9 @@ export default function tempest(S, a, viewW) {
     if (mid) { c.fillStyle = mid; c.fillRect(1, 0, 1, 1); }
     return [name, cv];
   };
-  list.push(rect('foamA', 2, 1, '#9AD8F0'), rect('foamB', 2, 1, '#CFEFFF'), rect('glint', 3, 1, '#9EC2FF', '#FFFFFF'),
-    rect('popB', 2, 1, '#8A6244'), rect('popB2', 2, 1, '#B08058'));
-  list.push(...['#5CADD5', '#9AD8F0', '#CFEFFF', '#FFFFFF', '#3E88C0', '#2E7AB8', '#BCC4CE']);
+  list.push(rect('foamA', 2, 1, '#9CD6EF'), rect('foamB', 2, 1, '#CEEFFF'), rect('glint', 3, 1, '#9CC6FF', '#FFFFFF'),
+    rect('popB', 2, 1, '#8C6342'), rect('popB2', 2, 1, '#AD845A'));
+  list.push(...['#5AADD6', '#9CD6EF', '#CEEFFF', '#FFFFFF', '#428CBD', '#317BB5', '#BDC6CE']);
   list.push(['barrel', barrelCv], ...smallBalls.map((c, k) => [`ball${k}`, c]));
   const bits = pieces(list);
 
@@ -321,10 +321,10 @@ export default function tempest(S, a, viewW) {
   const ballImg = S.image(bigBall);
   const wind = S.pool(bits);
   const rain1 = S.pool(bits);
-  const body = S.rect(0, 0, viewW, 1, 0x1E62A2, 0.5);
-  const bed = S.rect(0, 0, viewW, 3, 0x0E3A68, 0.35);
+  const body = S.rect(0, 0, viewW, 1, 0x2163A5, 0.5);
+  const bed = S.rect(0, 0, viewW, 3, 0x10396B, 0.35);
   const glints = S.pool(bits);
-  const under = S.image(surf).setTintFill(0x2E7AB8), surfImg = S.image(surf), d4 = S.image(dash4), d7 = S.image(dash7);
+  const under = S.image(surf).setTintFill(0x317BB5), surfImg = S.image(surf), d4 = S.image(dash4), d7 = S.image(dash7);
   const ripples = S.pool(bits);
   const mistTile = S.tile(mist.flush(), 0, 0, viewW, 9).setAlpha(0.5);
   const spray = S.pool(bits);
@@ -377,7 +377,7 @@ export default function tempest(S, a, viewW) {
           const at = w.dir > 0 ? a.x1 : a.x0, hw = w.crash > 0 ? w.h : 0;
           if (hw > 3) {
             for (let j = 0; j < 16; j++) {
-              waveSpray.put(at - w.dir * Math.floor(hash(j, t, 4) * 3), Math.round(a.floorY - q.h - hash(j, t >> 1, 9) * hw), hash(j, 5, t) < 0.5 ? '#FFFFFF' : '#CFEFFF');
+              waveSpray.put(at - w.dir * Math.floor(hash(j, t, 4) * 3), Math.round(a.floorY - q.h - hash(j, t >> 1, 9) * hw), hash(j, 5, t) < 0.5 ? '#FFFFFF' : '#CEEFFF');
             }
           }
         }
@@ -403,8 +403,8 @@ export default function tempest(S, a, viewW) {
       drips.begin();
       for (let k = 0; k < 4; k++) {
         const dx = k & 1 ? viewW - 1 - (6 + (k >> 1) * 5) : 6 + (k >> 1) * 5, p = (t + k * 23) % 80;
-        if (p < 34) { drips.put(dx, 26, '#5CADD5'); if (p > 18) drips.put(dx, 27, '#9AD8F0'); }
-        else { const y = 27 + 0.07 * (p - 34) * (p - 34); if (y < top - 1) drips.put(dx, y, '#9AD8F0'); }
+        if (p < 34) { drips.put(dx, 26, '#5AADD6'); if (p > 18) drips.put(dx, 27, '#9CD6EF'); }
+        else { const y = 27 + 0.07 * (p - 34) * (p - 34); if (y < top - 1) drips.put(dx, y, '#9CD6EF'); }
       }
       drips.end();
 
@@ -420,7 +420,7 @@ export default function tempest(S, a, viewW) {
         for (let k = 0; k < n; k++) {
           const len = 6 + ((hash(k, 3, 57) * 8) | 0), x0 = (((hash(k, 0, 57) * span + t * 5.5 * wind0) % span) + span) % span - 30;
           const y0 = Math.round(12 + hash(k, 1, 57) * 150);
-          wind.put(sg < 0 ? x0 - len : x0, y0, `wind${len}:${sg}:${k % 3 ? '#2E4C70' : '#4A7098'}`);
+          wind.put(sg < 0 ? x0 - len : x0, y0, `wind${len}:${sg}:${k % 3 ? '#314A73' : '#4A7394'}`);
         }
       }
       wind.end();
@@ -447,7 +447,7 @@ export default function tempest(S, a, viewW) {
       const sf = (t >> 1) % SURF_FRAMES;
       under.setPosition(0, ty).show(sf);
       surfImg.setPosition(0, ty - 1).show(sf);
-      if (lit > 0.5) surfImg.setTintFill(0xCFEFFF); else surfImg.clearTint();
+      if (lit > 0.5) surfImg.setTintFill(0xCEEFFF); else surfImg.clearTint();
       d4.setPosition(0, ty + 4).show(t % 80);
       d7.setPosition(0, ty + 7).show(t % 49);
 
@@ -456,9 +456,9 @@ export default function tempest(S, a, viewW) {
       for (let k = 0; k < 10; k++) {
         const cyc = t + k * 7, age = cyc % 24;
         if (age > 18) continue;
-        const rx0 = hash(k, (cyc / 24) | 0, 73) * viewW, r = age * 0.4, col = age < 8 ? '#5CADD5' : '#3E88C0';
+        const rx0 = hash(k, (cyc / 24) | 0, 73) * viewW, r = age * 0.4, col = age < 8 ? '#5AADD6' : '#428CBD';
         ripples.put(rx0 - r, top + 2, col); ripples.put(rx0 + r, top + 2, col);
-        if (age > 3) { ripples.put(rx0 - r * 0.6, top + 3, '#2E7AB8'); ripples.put(rx0 + r * 0.6, top + 3, '#2E7AB8'); }
+        if (age > 3) { ripples.put(rx0 - r * 0.6, top + 3, '#317BB5'); ripples.put(rx0 + r * 0.6, top + 3, '#317BB5'); }
       }
       // Foam riding the current into the drain.
       const run = cxm - 14;
@@ -466,7 +466,7 @@ export default function tempest(S, a, viewW) {
         const pos = (t * 0.35 + hash(k, 0, 77) * run) % run, fx = k & 1 ? viewW - 1 - pos : pos;
         ripples.put(fx, top + 1 + (k % 3), k % 4 ? 'foamA' : 'foamB');
       }
-      for (let k = 0; k < 3; k++) { const an = t * 0.12 + (k * TAU) / 3; ripples.put(cxm + Math.cos(an) * 9, top + 3 + Math.sin(an) * 1.5, '#CFEFFF'); }
+      for (let k = 0; k < 3; k++) { const an = t * 0.12 + (k * TAU) / 3; ripples.put(cxm + Math.cos(an) * 9, top + 3 + Math.sin(an) * 1.5, '#CEEFFF'); }
       ripples.end();
       mistTile.setPosition(0, Math.round(top - 8));
       mistTile.tilePositionX = Math.floor((oT * 1.6) % W);
@@ -496,13 +496,13 @@ export default function tempest(S, a, viewW) {
       spray.begin();
       for (let k = 0; k < 6; k++) {
         const cyc = t + k * 5, age = cyc % 4, sx0 = Math.round(hash(k, (cyc / 4) | 0, 71) * viewW), sy0 = top - 1;
-        if (age === 0) spray.put(sx0, sy0, '#9AD8F0');
-        else if (age === 1) { spray.put(sx0 - 1, sy0 - 1, '#CFEFFF'); spray.put(sx0 + 1, sy0 - 1, '#CFEFFF'); }
-        else if (age === 2) { spray.put(sx0 - 2, sy0, '#9AD8F0'); spray.put(sx0 + 2, sy0, '#9AD8F0'); }
+        if (age === 0) spray.put(sx0, sy0, '#9CD6EF');
+        else if (age === 1) { spray.put(sx0 - 1, sy0 - 1, '#CEEFFF'); spray.put(sx0 + 1, sy0 - 1, '#CEEFFF'); }
+        else if (age === 2) { spray.put(sx0 - 2, sy0, '#9CD6EF'); spray.put(sx0 + 2, sy0, '#9CD6EF'); }
       }
       for (const s of splashes) {
         const r = 2 + s.t * 0.6, lift = s.t < 7 ? 2 : 0;
-        spray.put(s.x - r, top - 1 - lift, '#CFEFFF'); spray.put(s.x + r, top - 1 - lift, '#CFEFFF');
+        spray.put(s.x - r, top - 1 - lift, '#CEEFFF'); spray.put(s.x + r, top - 1 - lift, '#CEEFFF');
         if (s.t < 8) { spray.put(s.x - 1, top - 3 - s.t * 0.4, '#FFFFFF'); spray.put(s.x + 1, top - 3 - s.t * 0.4, '#FFFFFF'); }
       }
       spray.end();
@@ -518,7 +518,7 @@ export default function tempest(S, a, viewW) {
           things.put(Math.round(h.x + h.w / 2 - s.width / 2), Math.round(h.y + h.h / 2 - s.height / 2), `ball${k}`);
         }
       }
-      for (const p of pops) things.put(p.x, p.y, p.kind === 'barrel' ? (p.life & 1 ? 'popB' : 'popB2') : '#BCC4CE');
+      for (const p of pops) things.put(p.x, p.y, p.kind === 'barrel' ? (p.life & 1 ? 'popB' : 'popB2') : '#BDC6CE');
       things.end();
 
       rain2.begin(); rain(rain2, RAIN[2], a, top); rain2.end();

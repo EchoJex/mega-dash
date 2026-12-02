@@ -18,21 +18,21 @@ const CHAIN_MAX = 200;
 
 export default function strike(S, a, viewW) {
   const FLOOR = a.floorY;
-  const LEA = ramp(['#2A0E06', '#4A1A0C', '#7C2D12', '#A84420', '#EA6A34']);
-  const MAT = ramp(['#1A0E0C', '#2A1814', '#3A2420', '#4E3028', '#6A4234']);
-  const STL = ramp(['#1E2228', '#2A3038', '#3A424C', '#5A626E', '#8A929C']);
+  const LEA = ramp(['#291008', '#4A1808', '#7B2910', '#A54221', '#E76B31']);
+  const MAT = ramp(['#181008', '#291810', '#392121', '#4A3129', '#6B4231']);
+  const STL = ramp(['#212129', '#293139', '#39424A', '#5A636B', '#8C949C']);
   const Sc = STL.map(css);
   const lamps = [0.22, 0.5, 0.78].map((f) => Math.round(viewW * f));
 
   // ── the dark beyond the cage, the crowd in it, the chain-link, the lamps' light
   const bg = new Raster(viewW, FLOOR);
-  rows(bg, 0, 0, viewW, FLOOR, [[0, '#0A080C'], [0.45, '#120E14'], [1, '#1C1418']]);
+  rows(bg, 0, 0, viewW, FLOOR, [[0, '#080808'], [0.45, '#101010'], [1, '#181018']]);
   for (let y = 60; y < FLOOR; y++) for (let x = 0; x < viewW; x++) {
     const n = noise2(x * 0.08, y * 0.05, 5);
-    if (n > 0.62 && bayer(x, y) < (n - 0.62) * 2) bg.set(x, y, hex('#24181E'));
+    if (n > 0.62 && bayer(x, y) < (n - 0.62) * 2) bg.set(x, y, hex('#211821'));
   }
   const head = (() => {
-    const r = new Raster(11, 10), c1 = hex('#1E1620'), c2 = hex('#2A1F2C');
+    const r = new Raster(11, 10), c1 = hex('#211821'), c2 = hex('#292129');
     for (let y = 0; y < 10; y++) for (let x = 0; x < 11; x++) {
       const inHead = Math.hypot(x - 5, y - 2.5) < 2.8, inBody = y >= 5 && Math.abs(x - 5) < 5 - (y === 5 ? 1 : 0);
       if (inHead || inBody) r.set(x, y, x < 4 && y < 6 ? c2 : c1);
@@ -41,7 +41,7 @@ export default function strike(S, a, viewW) {
   })();
   const crowd = [];
   for (let row = 0; row < 2; row++) for (let x = 4 + row * 6; x < viewW; x += 13) crowd.push({ x: x + Math.round(hash(x, row, 3) * 4), y: 116 + row * 12, ph: hash(x, row, 4) * 6 });
-  const fence = new Raster(viewW, FLOOR), wire = hex('#3A3440'), wireL = hex('#5E5466'), knot = hex('#7A7084');
+  const fence = new Raster(viewW, FLOOR), wire = hex('#393142'), wireL = hex('#5A5263'), knot = hex('#7B7384');
   for (let y = 44; y < FLOOR; y++) for (let x = 0; x < viewW; x++) {
     const p = (x + y) % 12, q = (((x - y) % 12) + 12) % 12;
     if (p === 0 && q === 0) fence.set(x, y, knot);
@@ -52,7 +52,7 @@ export default function strike(S, a, viewW) {
     fence.set(px, y, STL[0]); fence.set(px + 1, y, STL[4]); fence.set(px + 2, y, STL[3]); fence.set(px + 3, y, STL[1]);
   }
   for (let x = 0; x < viewW; x++) { fence.set(x, 40, STL[4]); fence.set(x, 41, STL[2]); fence.set(x, 42, STL[0]); }
-  const cone = new Raster(viewW, FLOOR), cc = hex('#EA6A34');
+  const cone = new Raster(viewW, FLOOR), cc = hex('#E76B31');
   for (const lx of lamps) for (let y = 32; y < FLOOR; y++) {
     const k = (y - 32) / (FLOOR - 32), hw = 11 + k * 46;
     for (let x = Math.round(lx - hw); x <= Math.round(lx + hw); x++) {
@@ -70,7 +70,7 @@ export default function strike(S, a, viewW) {
     else {
       const stain = noise2(x * 0.09, y * 0.3, 7) > 0.66 || noise2(x * 0.2, y * 0.5, 8) > 0.74;
       c = stain ? (bayer(x, y) < 0.5 ? LEA[0] : MAT[0]) : pick(MAT, 0.4 + pool * 0.45 - y * 0.008 + (noise1(x * 0.3, 9) - 0.5) * 0.1, x, y);
-      if (y === 6 && x % 7 < 4) c = hex('#A84420');
+      if (y === 6 && x % 7 < 4) c = hex('#A54221');
     }
     fl.set(x, y, c);
   }
@@ -92,8 +92,8 @@ export default function strike(S, a, viewW) {
     const sw = k - 1;
     for (let y = 0; y < 18; y++) dot(ctx, LX + Math.round((sw * y) / 18), y, (y >> 1) & 1 ? Sc[2] : Sc[1]);
     ctx.drawImage(shadeCv, LX + sw - 15, 17);
-    ctx.fillStyle = '#FFD08A'; ctx.fillRect(LX + sw - 10, 31, 20, 1);
-    ctx.fillStyle = '#FFF2D0'; ctx.fillRect(LX + sw - 4, 32, 8, 1);
+    ctx.fillStyle = '#FFCE8C'; ctx.fillRect(LX + sw - 10, 31, 20, 1);
+    ctx.fillStyle = '#FFEFCE'; ctx.fillRect(LX + sw - 4, 32, 8, 1);
   });
   // ── the ceiling rails and their hangers
   const railCv = canvas(viewW, FLOOR), rc = railCv.getContext('2d');
@@ -110,20 +110,20 @@ export default function strike(S, a, viewW) {
   vcyl(bag, 1, 1, 14, 40, LEA);
   for (let x = 1; x < 15; x++) {
     bag.set(x, 1, LEA[1]); bag.set(x, 40, LEA[0]); bag.set(x, 39, LEA[1]);
-    for (const y of [4, 5]) bag.set(x, y, pick(ramp(['#8A8478', '#C8C0B0', '#E8E2D4']), x < 5 ? 0.9 : x > 10 ? 0.2 : 0.6, x, y));
-    for (const y of [20, 21]) bag.set(x, y, pick(ramp(['#7C2D12', '#EA6A34', '#FFB070']), x < 5 ? 0.8 : x > 10 ? 0.15 : 0.5, x, y));
+    for (const y of [4, 5]) bag.set(x, y, pick(ramp(['#8C847B', '#C6BDAD', '#E7DED6']), x < 5 ? 0.9 : x > 10 ? 0.2 : 0.6, x, y));
+    for (const y of [20, 21]) bag.set(x, y, pick(ramp(['#7B2910', '#E76B31', '#FFAD73']), x < 5 ? 0.8 : x > 10 ? 0.15 : 0.5, x, y));
   }
   const bagIn = bag.flush();
   const psiBag = canvas(16, 42), pc = psiBag.getContext('2d');
   pc.drawImage(bagIn, 0, 0);
-  pc.fillStyle = '#B86BFF';
+  pc.fillStyle = '#B56BFF';
   pc.fillRect(0, 0, 1, 42); pc.fillRect(15, 0, 1, 42); pc.fillRect(1, 0, 14, 1); pc.fillRect(1, 41, 14, 1);
   bag.outline(OLc);
   const bagCv = bag.flush();
   // The haze around a lifted bag, at each of the dither's 16 phases.
   const haze = frames(16, 0, 0, 22, 48, (ctx, f) => {
     const px = f >> 2, py = f & 3;
-    for (let y = 0; y < 48; y++) for (let x = 0; x < 22; x++) if (bayer(x + px, y + py) < 0.12) dot(ctx, x, y, '#6B2CD0');
+    for (let y = 0; y < 48; y++) for (let x = 0; x < 22; x++) if (bayer(x + px, y + py) < 0.12) dot(ctx, x, y, '#6B29CE');
   });
   // The chain hangs from the trolley to the bag's top; at its usual length it
   // is drawn at every swing, otherwise straight and cut to length.
@@ -141,9 +141,9 @@ export default function strike(S, a, viewW) {
   dot(tc, 1, 2, Sc[0]); dot(tc, 5, 2, Sc[0]);
   const flat = (name, w, h, col) => { const cv = canvas(w, h), c = cv.getContext('2d'); c.fillStyle = col; c.fillRect(0, 0, w, h); return [name, cv]; };
   const bits = pieces([
-    '#FFF6E0', '#E8D8C0', flat('flashA', 3, 3, '#FFFFFF'), flat('flashB', 3, 3, '#C8C0B0'),
+    '#FFF7DE', '#E7D6BD', flat('flashA', 3, 3, '#FFFFFF'), flat('flashB', 3, 3, '#C6BDAD'),
     ['head', head], ['bag', bagCv], ['psiBag', psiBag], ['trolley', trolley], ...chainOff,
-    flat('warn', 14, 2, '#F5D328'),
+    flat('warn', 14, 2, '#F7D629'),
   ]);
 
   // ── the picture, back to front
@@ -182,7 +182,7 @@ export default function strike(S, a, viewW) {
       if (hash(fk, 0, 81) > 0.55 && fp < 4) {
         const c = crowd[Math.floor(hash(fk, 1, 81) * crowd.length)];
         people.put(c.x + 4, c.y + 2, fp < 2 ? 'flashA' : 'flashB');
-        if (fp < 2) { people.put(c.x + 5, c.y, '#FFF6E0'); people.put(c.x + 5, c.y + 6, '#FFF6E0'); people.put(c.x + 2, c.y + 3, '#FFF6E0'); people.put(c.x + 8, c.y + 3, '#FFF6E0'); }
+        if (fp < 2) { people.put(c.x + 5, c.y, '#FFF7DE'); people.put(c.x + 5, c.y + 6, '#FFF7DE'); people.put(c.x + 2, c.y + 3, '#FFF7DE'); people.put(c.x + 8, c.y + 3, '#FFF7DE'); }
       }
       people.end();
 
@@ -194,7 +194,7 @@ export default function strike(S, a, viewW) {
         for (let k = 0; k < 6; k++) {
           const y = 35 + ((t * (0.05 + hash(i, k, 91) * 0.05) + hash(i, k, 92) * 145) % 145), spread = 11 + ((y - 32) / 152) * 46;
           const x = lx + (hash(i, k, 93) - 0.5) * 2 * spread + Math.sin(t * 0.02 + k) * 3;
-          if ((t + k * 7) % 40 < 30) dust.put(x, y, '#E8D8C0');
+          if ((t + k * 7) % 40 < 30) dust.put(x, y, '#E7D6BD');
         }
       });
       dust.end();

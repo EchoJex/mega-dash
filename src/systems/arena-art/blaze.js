@@ -23,15 +23,15 @@ const CRACK_FRAMES = 32;
 
 export default function blaze(S, a, viewW) {
   const FLOOR = a.floorY;
-  const ROCK = ramp(['#0E080A', '#160C0E', '#1E1012', '#281618', '#341C1C', '#442424', '#5A2E28', '#7A3E30']);
-  const GLOW = ramp(['#4A1006', '#7A1E0A', '#B0300E', '#E0501A', '#FF7E22', '#FFB43C', '#FFE08A', '#FFF6D0']);
-  const IRON = ramp(['#1C1C22', '#2A2A30', '#45454E', '#6A6A74', '#9A9AA4']);
+  const ROCK = ramp(['#100808', '#180810', '#211010', '#291818', '#311818', '#422121', '#5A3129', '#7B4231']);
+  const GLOW = ramp(['#4A1008', '#7B2108', '#AD3110', '#DE5218', '#FF7B21', '#FFB539', '#FFDE8C', '#FFF7CE']);
+  const IRON = ramp(['#181821', '#292931', '#42424A', '#6B6B73', '#9C9CA5']);
   const Gc = GLOW.map(css), Rc = ROCK.map(css), Ic = IRON.map(css);
   const bx = Math.round(viewW / 2), topY = 54;
 
   // ── the sky, with two bands of smoke
-  const skyRows = hdma(FLOOR, [[0, '#0A0306'], [0.3, '#1A070A'], [0.6, '#33100E'], [0.85, '#4E1810'], [1, '#5E1E12']]);
-  const smokeC = hex('#120608');
+  const skyRows = hdma(FLOOR, [[0, '#080008'], [0.3, '#180808'], [0.6, '#311010'], [0.85, '#4A1810'], [1, '#5A2110']]);
+  const smokeC = hex('#100808');
   const sky = new Raster(viewW, FLOOR);
   for (let y = 0; y < FLOOR; y++) for (let x = 0; x < viewW; x++) {
     const band = Math.exp(-((y - 24) ** 2) / 260) * 0.95 + Math.exp(-((y - 66) ** 2) / 420) * 0.55;
@@ -104,7 +104,7 @@ export default function blaze(S, a, viewW) {
     for (let dx = -10; dx <= 10; dx++) dot(ctx, bx + dx, Math.round(topY + 3.5 * (1 - (dx / 14) ** 2)), (dx + k) & 3 ? Gc[5] : Gc[6]);
   });
   // ── smoke puffs, one per size
-  const SM = ramp(['#120707', '#1C0B0B', '#281110', '#3A1712', '#521E14']);
+  const SM = ramp(['#100808', '#180808', '#291010', '#391810', '#522110']);
   const puffs = [];
   for (let r = 3; r <= 11; r++) {
     const p = new Raster(r * 2 + 2, r * 2 + 2);
@@ -151,7 +151,7 @@ export default function blaze(S, a, viewW) {
       const extra = x > 2 && x < w - 3 ? Math.floor(noise1(x * 0.45, shape) * 3) : 0;
       for (let y = 1; y <= 3 + extra; y++) {
         let c;
-        if (hot) c = y === 1 ? (hash(x, 1, cs) > 0.5 ? GLOW[6] : GLOW[5]) : y === 2 ? GLOW[3] : y === 3 ? hex('#E11416') : ROCK[2];
+        if (hot) c = y === 1 ? (hash(x, 1, cs) > 0.5 ? GLOW[6] : GLOW[5]) : y === 2 ? GLOW[3] : y === 3 ? hex('#DE1018') : ROCK[2];
         else c = y === 1 ? (hash(x, 1, cs) > 0.86 ? ROCK[7] : ROCK[6]) : y === 2 ? pick([ROCK[4], ROCK[5]], 0.5 + (hash(x, 2, cs) - 0.5) * 0.7, x, y) : y === 3 ? (hash(x, 3, cs) > 0.8 ? ROCK[2] : ROCK[3]) : ROCK[2];
         r.set(x, y, c);
       }
@@ -161,14 +161,14 @@ export default function blaze(S, a, viewW) {
   }
   const PLW = 44;
   const slabN = slab(PLW, 3, 5, false), slabs = [slabN, checker(slabN), slab(PLW, 3, 5, true), slab(PLW, 3, 9, true)];
-  const slabSheet = frames(5, 0, 0, PLW, 9, (ctx, k) => (k < 4 ? ctx.drawImage(slabs[k], 0, 0) : dotted(ctx, 0, 0, PLW, 5, '#6A2A1A')));
+  const slabSheet = frames(5, 0, 0, PLW, 9, (ctx, k) => (k < 4 ? ctx.drawImage(slabs[k], 0, 0) : dotted(ctx, 0, 0, PLW, 5, '#6B2918')));
   // His own lift (layer 3), and the chain it hangs from — painted once, tall
   // enough for any height, with the links counted up from the bottom so they
   // ride with the lift.
   const lift = new Raster(32, 6);
   for (let x = 1; x < 31; x++) for (let y = 1; y <= 3; y++) {
     const band = x >= 9 && x <= 22;
-    lift.set(x, y, y === 1 ? (band ? hex('#FF5A4A') : IRON[4]) : y === 2 ? (band ? hex('#E11416') : IRON[3]) : band ? hex('#8A0C0E') : IRON[2]);
+    lift.set(x, y, y === 1 ? (band ? hex('#FF5A4A') : IRON[4]) : y === 2 ? (band ? hex('#DE1018') : IRON[3]) : band ? hex('#8C0810') : IRON[2]);
   }
   for (const x of [3, 28]) { lift.set(x, 2, IRON[4]); lift.set(x, 3, IRON[1]); }
   lift.outline(OLc);
@@ -243,13 +243,13 @@ export default function blaze(S, a, viewW) {
     const sp = top ? g % 5 : 0, yp = top ? Math.floor(g / 5) % 4 : g & 3, L = top ? Math.floor(g / 20) : g >> 2;
     for (let x = 0; x < viewW; x++) {
       if (bayer(x, yp) * 16 - 0.5 >= L) continue;
-      dot(ctx, x, 0, top ? ((x + sp) % 5 ? '#FF9A2E' : '#FFD27A') : '#E11416');
+      dot(ctx, x, 0, top ? ((x + sp) % 5 ? '#FF9C31' : '#FFD67B') : '#DE1018');
     }
   });
   const stripOf = (top, L, y, sp) => (top ? (L * 4 + (y & 3)) * 5 + sp : TOPS + L * 4 + (y & 3));
 
   const bits = pieces([
-    Gc[1], Gc[2], Gc[3], Gc[4], Gc[5], Gc[6], Gc[7], '#4E3A38', '#7A6460',
+    Gc[1], Gc[2], Gc[3], Gc[4], Gc[5], Gc[6], Gc[7], '#4A3939', '#7B6363',
     ...[Gc[6], Gc[5], Gc[3], Rc[5]].map((c) => [`${c}:2`, (() => { const cv = canvas(2, 2), x = cv.getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 2, 2); return cv; })()]),
     ...puffs.map((p, i) => [`puff${i}`, p]),
     ...flames.map((f, i) => [`flame${i}`, f]),
@@ -359,7 +359,7 @@ export default function blaze(S, a, viewW) {
       for (let k = 0; k < 34; k++) {
         const sp = 0.16 + hash(k, 0, 91) * 0.22, y = (t * sp + hash(k, 1, 91) * 600) % (FLOOR + 8) - 4;
         const x = (((hash(k, 2, 91) * viewW + t * 0.12 + Math.sin(t * 0.021 + k * 1.7) * 5) % viewW) + viewW) % viewW;
-        air.put(x, y, k % 3 ? '#4E3A38' : '#7A6460');
+        air.put(x, y, k % 3 ? '#4A3939' : '#7B6363');
       }
       air.end();
 

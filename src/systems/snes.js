@@ -19,3 +19,28 @@ export const snesSnap = (hex) => '#' + [1, 3, 5]
 
 /** True when a '#RRGGBB' colour is already on the SNES grid. */
 export const onGrid = (hex) => snesSnap(hex) === hex.toUpperCase();
+
+/**
+ * THE FINAL PICTURE IS SNAPPED TOO (owner, 2 Dec 2026). Things the game mixes
+ * as it runs (see-through menus, fades, the wheel's veil, the Electric room's
+ * blackout) can land between the levels, the way a SNES's own colour mixing
+ * never did. So the browser runs every pixel of the finished picture through a
+ * lookup of this same rule, after all drawing: a filter on the game's canvas,
+ * three 256-entry tables, no game code involved. Remove the call in main.js to
+ * turn it off.
+ */
+export function snapScreen() {
+  // A quarter level over the target, so the browser lands on it whether it rounds
+  // its answer back to 0-255 or cuts the fraction off (Chromium cuts it).
+  const table = Array.from({ length: 256 }, (_, v) => +Math.min(1, (snesLevel(v) + 0.25) / 255).toFixed(6)).join(' ');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.cssText = 'position:absolute;width:0;height:0';
+  svg.innerHTML = '<filter id="snes" color-interpolation-filters="sRGB"><feComponentTransfer>'
+    + ['R', 'G', 'B'].map((c) => `<feFunc${c} type="discrete" tableValues="${table}"/>`).join('')
+    + '</feComponentTransfer></filter>';
+  const css = document.createElement('style');
+  css.textContent = '#app canvas{filter:url(#snes)}';
+  document.body.append(svg);
+  document.head.append(css);
+}

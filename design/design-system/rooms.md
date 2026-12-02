@@ -31,7 +31,7 @@ The drawn rooms (Proto Mk0, Blaze, Tempest, Volt, Thorn, Strike and Wraith Man's
 ## Colours
 
 - **Exact SNES colours and the SNES background limit** (owner, 1 Dec 2026; the README's 16-bit look): every colour on the SNES's 32 levels per channel; each 8 × 8 tile uses one palette of up to 15 colours plus see-through; a room has at most 8 palettes. A row-by-row gradient may change one palette colour or the backdrop per row.
-- The seven drawn rooms came before this rule and stay until the owner picks redrawn variants. Draw the next room to the rule, not to their colours.
+- The seven drawn rooms came before this rule. Their colours are snapped to the levels (2 Dec 2026); their tiles and palettes stay until the owner picks redrawn variants. Draw the next room to the rule, not to their colour counts.
 
 ## Budgets
 

@@ -287,7 +287,7 @@ function idleArt(scene, id) {
 const inZone = (v, z) => !!z && v.x >= z.x && v.x < z.x + z.w && v.y >= z.y && v.y < z.y + z.h;
 const CYAN = 0x5aadd6;
 const GOLD = 0xf7d629;
-const FRAME_DARK = 0x2a323c;       // the grid frame when a module is not running
+const FRAME_DARK = 0x293139;       // the grid frame when a module is not running
 const LOCKED_FILL = 0x39424a;
 const LOCKED_ALPHA = 0.45;
 /**
@@ -449,7 +449,7 @@ export default class UIScene extends Phaser.Scene {
     // Creation order IS draw order: the scrim goes in after the HUD and the
     // control glyphs so it dims them too, and before the wheel and the button
     // so both stay at full strength on top of it.
-    this.scrim = this.add.rectangle(0, 0, w, VIEW_H, 0x2a2e3a, 0.55)
+    this.scrim = this.add.rectangle(0, 0, w, VIEW_H, 0x293139, 0.55)
       .setOrigin(0).setVisible(false).setInteractive();
 
     // Which wheel is up, or null for neither. The two are different controls:

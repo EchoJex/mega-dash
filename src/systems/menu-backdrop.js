@@ -14,11 +14,11 @@ import { Raster, ramp, pick } from './arena-art/pixels.js';
 
 /** Each colour runs from the screen's edge (first) to the glow in the middle (last). */
 export const MENU_GRID = {
-  ground: ['#000810', '#080818', '#080D20'],
+  ground: ['#000810', '#080818', '#081021'],
   // The lines were toned down to about half their measured brightness (owner,
   // bug of build 1274: the grid had poor contrast with the text over it), as in
   // fix A of the comparison the owner picked on 1 Dec 2026.
-  line: ['#0C101E', '#101829', '#182131'],
+  line: ['#081021', '#101829', '#182131'],
   major: ['#182129', '#212939', '#293142'],
   step: 7,   // a faint line every `step` pixels, a bright one every 2 * step
 };
