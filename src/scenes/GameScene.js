@@ -67,10 +67,10 @@ const GROUND_Y = VIEW_H - 40; // leaves room for the on-screen controls
  *
  * The area backdrop is the coming boss's primary at 16% (`Arena.themeFor`), so
  * it moves with the bag while the ground did not. Measured across all 17
- * themes, the old ground (#0a1628) sat at a luminance contrast ratio of
+ * themes, the old ground (#081829) sat at a luminance contrast ratio of
  * 1.01-1.26 against every one of them — 1.0 being *identical brightness*. Five
  * collapsed in hue as well, and Tempest Man was the degenerate case: his
- * backdrop resolves to #091524 against a #0a1628 ground, a dE of 2.4. That is
+ * backdrop resolves to #081821 against a #081829 ground, a dE of 2.4. That is
  * not a low-contrast pit, it is an invisible one, which is what the playtest
  * was reporting.
  *
@@ -92,9 +92,9 @@ const GROUND_Y = VIEW_H - 40; // leaves room for the on-screen controls
  * pits — so it is deliberately left for the owner's call rather than changed
  * under a brief that said non-arena.
  */
-const AREA_GROUND = 0x3a6180;   // body: the solid you stand on
-const AREA_CAP    = 0x8fb8d4;   // 2px lit top surface — this is the pit edge
-const AREA_PLAT   = 0x4d7da0;   // floating platforms, read against the backdrop
+const AREA_GROUND = 0x396384;   // body: the solid you stand on
+const AREA_CAP    = 0x8cb5d6;   // 2px lit top surface — this is the pit edge
+const AREA_PLAT   = 0x4a7b9c;   // floating platforms, read against the backdrop
 
 
 /** Copy of an array in random order. Used for the arsenal head start. */
@@ -119,7 +119,7 @@ function shadeBody(layer, sprite, x, y, w, h, a) {
     return;
   }
   if (a > 0) {
-    layer.g.fillStyle(0x02010A, a);
+    layer.g.fillStyle(0x000008, a);
     layer.g.fillRect(x, y, w, h);
   }
 }
@@ -1583,7 +1583,7 @@ export default class GameScene extends Phaser.Scene {
           if (elementOf(b.weapon) !== 'Psychic' || !Phys.overlaps(bb, h)) continue;
           b.life = -1;
           h.mode = 'psi';
-          h.outline = 0x9B4DFF;
+          h.outline = 0x9C4AFF;
           sfx('charge', { pitch: 1.1 });
           break;
         }
@@ -2020,7 +2020,7 @@ export default class GameScene extends Phaser.Scene {
             }
             this.hitEnemy(o, b.damage, { from: bx, element: elementOf(b.weapon) });
           }
-          Wpn.puff(this.fx, { x: bx, y: by, w: b.explodeR * 4, life: 10, color: 0xE8541A });
+          Wpn.puff(this.fx, { x: bx, y: by, w: b.explodeR * 4, life: 10, color: 0xE75218 });
         }
         // Attributes land BEFORE the damage, so an enemy the shot kills still
         // shows the element that killed it rather than dying clean.
@@ -2116,7 +2116,7 @@ export default class GameScene extends Phaser.Scene {
         this.spawnEnemyShot({
           x: e.x + e.w / 2 + dir * e.w / 2, y: e.y + e.h * 0.7,
           vx: dir * d.shotSpeed, vy: lean * d.shotSpeed,
-          radius: d.shotRadius, damage: 1, color: '#FFC640', rim: '#0A0A12', shape: 'bolt',
+          radius: d.shotRadius, damage: 1, color: '#FFC642', rim: '#080810', shape: 'bolt',
         });
       }
       sfx('shoot', { pitch: 0.6 });
@@ -3018,7 +3018,7 @@ export default class GameScene extends Phaser.Scene {
     // render is integer-scaled, so a fractional offset would shimmer.
     const sh = Arena.shakeOffset(this.shake);
     const theme = this.arena ? this.arena.theme : this.areaTheme;
-    L.bg.drawBackground(this.viewW, VIEW_H, cam, theme?.fill ?? 0x060614);
+    L.bg.drawBackground(this.viewW, VIEW_H, cam, theme?.fill ?? 0x080810);
 
     const g = L.world.g;
     const sx = (wx) => wx - cam + sh.x; // world -> screen, shaken
@@ -3085,7 +3085,7 @@ export default class GameScene extends Phaser.Scene {
       g.fillRect(sx(s.x1), sy(GROUND_Y), s.x2 - s.x1, 2);
     }
     for (const s of this.world.spikes) {
-      g.fillStyle(0xc0c0c8, 1);
+      g.fillStyle(0xbdbdc6, 1);
       const n = Math.max(1, Math.round(s.w / 5));
       for (let i = 0; i < n; i++) {
         const tx = sx(s.x + i * (s.w / n));
@@ -3106,12 +3106,12 @@ export default class GameScene extends Phaser.Scene {
       // that silently ignores you is indistinguishable from a broken one.
       const live = d.armed !== false;
       if (live) {
-        g.fillStyle(0xf5d328, 0.6 + 0.4 * Math.sin(r.frame * 0.08));
+        g.fillStyle(0xf7d629, 0.6 + 0.4 * Math.sin(r.frame * 0.08));
         g.fillRect(sx(d.x) - 2, sy(d.y - d.h - 2), d.w + 4, d.h + 4);
       }
       // The door itself, unless the area's art draws it (in front of this pulse).
       if (this.areaArt) continue;
-      g.fillStyle(live ? (d.wrap ? 0xf5d328 : 0x5cadd5) : 0x4a4a44, live ? 1 : 0.55);
+      g.fillStyle(live ? (d.wrap ? 0xf7d629 : 0x5aadd6) : 0x4a4a42, live ? 1 : 0.55);
       g.fillRect(sx(d.x), sy(d.y - d.h), d.w, d.h);
     }
 
@@ -3343,7 +3343,7 @@ export default class GameScene extends Phaser.Scene {
      */
     // A room with its own darkness has already drawn it — see `shadeA`.
     if (this.arena?.dim > 0 && !art?.dim) {
-      L.player.g.fillStyle(0x02040C, Math.min(0.72, this.arena.dim * 0.72));
+      L.player.g.fillStyle(0x000008, Math.min(0.72, this.arena.dim * 0.72));
       L.player.g.fillRect(0, 0, this.viewW, VIEW_H);
     }
     // ...and the things that EMIT light go on top of it. Volt Man's power-line
@@ -3365,7 +3365,7 @@ export default class GameScene extends Phaser.Scene {
       // Squared, so a flash bang blinds hard and then clears quickly rather
       // than fading out through a long grey haze.
       const t = a.flash / (a.flashN || 10);
-      L.player.g.fillStyle(0xBFD8FF, Math.min(0.95, a.flashHard * t * t));
+      L.player.g.fillStyle(0xBDD6FF, Math.min(0.95, a.flashHard * t * t));
       L.player.g.fillRect(0, 0, this.viewW, VIEW_H);
     }
 
@@ -3389,7 +3389,7 @@ export default class GameScene extends Phaser.Scene {
     if (!(DEV.enabled && DEV.debugHud)) return;
     const thin = 1 / RENDER_SCALE;
     const show = (b, colour) => { g.lineStyle(thin, colour, 1); g.strokeRect(sx(b.x), sy(b.y), b.w, b.h); };
-    const RED = 0xFF2020, GREEN = 0x20FF40, GOLD = 0xFFD040;
+    const RED = 0xFF2121, GREEN = 0x21FF42, GOLD = 0xFFCE42;
     show(Phys.hitboxOf(this.player), RED);
     for (const e of this.foes()) if (e.hp > 0) show(e, RED);
     for (const b of this.bullets) if (b.life > 0) show(this.bulletBox(b), GREEN);

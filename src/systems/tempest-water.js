@@ -27,9 +27,9 @@ const BAR = { x: 7, y: 27 };            // the bar's corner when he sits at ty 0
 const num = (h) => parseInt(h.slice(1), 16);
 const JP = Object.fromEntries(Object.entries(W.JPAL).map(([k, v]) => [k, num(v)]));
 const BOWC = Object.fromEntries(Object.entries(W.BOWC).map(([k, v]) => [k, num(v)]));
-const FOAM = [0xFFFFFF, 0xBDF3FF, 0x5CCBF5];
-const XCOL = { d: 0x3A424E, 0: 0x0A0A12, f: 0xD0603A };
-const EMPTY = 0x0A2659;
+const FOAM = [0xFFFFFF, 0xBDF7FF, 0x5ACEF7];
+const XCOL = { d: 0x39424A, 0: 0x080810, f: 0xCE6339 };
+const EMPTY = 0x08295A;
 
 function hash(a, b, c) {
   let h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0;
@@ -120,7 +120,7 @@ function puff(put, n, ty, step, scale) {
       if (Math.abs(o) > r) continue;
       const x = Math.round(n.x + n.dx * d + px * o), y = Math.round(n.y + ty + n.dy * d + py * o);
       if (d > len * 0.6 && ((x * 73 + y * 37 + flick * 11) % 7 + 7) % 7 < 3) continue;
-      put(x, y, d <= 2 ? 0xFFFFFF : d <= len * 0.6 ? 0xD8DEE8 : 0x9AA4B4);
+      put(x, y, d <= 2 ? 0xFFFFFF : d <= len * 0.6 ? 0xD6DEE7 : 0x9CA5B5);
     }
   }
 }
@@ -149,6 +149,6 @@ function bowWave(put, mx, step) {
     }
   });
   for (let q = 0; q < 5; q++) {
-    if (hash(q, fl, 7) < 0.55) put(x0 + 24 + Math.round(hash(q, fl, 3) * 7), y0 - 1 - Math.round(hash(fl, q, 5) * 3), hash(q, q, fl) < 0.5 ? 0xFFFFFF : 0xBDF3FF);
+    if (hash(q, fl, 7) < 0.55) put(x0 + 24 + Math.round(hash(q, fl, 3) * 7), y0 - 1 - Math.round(hash(fl, q, 5) * 3), hash(q, q, fl) < 0.5 ? 0xFFFFFF : 0xBDF7FF);
   }
 }

@@ -32,7 +32,7 @@ import {
 import { ladderAt } from '../../src/data/weapons.js';
 import { readFileSync } from 'node:fs';
 
-const OUTLINE = { key: '0', hex: '#0A0A12', name: 'outline' };
+const OUTLINE = { key: '0', hex: '#080810', name: 'outline' };
 
 /** Bounding box of the plain hammer's head at `deg`, from the grip, facing right. */
 function headBox(deg) {
@@ -81,10 +81,10 @@ export function rig() {
     pivot: grip,
     palette: [
       OUTLINE,
-      { key: '1', hex: '#A76625', name: 'head (Quake Man primary)' },
-      { key: '2', hex: '#D9B56A', name: 'Quake Man secondary' },
-      { key: '3', hex: '#8A5A2B', name: 'handle' },
-      { key: '4', hex: '#D08A44', name: 'head highlight' },
+      { key: '1', hex: '#A56321', name: 'head (Quake Man primary)' },
+      { key: '2', hex: '#D6B56B', name: 'Quake Man secondary' },
+      { key: '3', hex: '#8C5A29', name: 'handle' },
+      { key: '4', hex: '#CE8C42', name: 'head highlight' },
     ],
     clips: {
       jabTwo: moveFrames('jab2', [4, 4, 3, 3, 5, 9], 3, grip, heldGrid),
@@ -120,9 +120,9 @@ export function rig() {
 
   // ── Effects ──────────────────────────────────────────────────────────
   const DUST = [
-    { key: '0', hex: '#0A0A12', name: 'outline (free for the art)' },
-    { key: '1', hex: '#CDB892', name: 'dust shade' },
-    { key: '2', hex: '#E6D6B0', name: 'dust light' },
+    { key: '0', hex: '#080810', name: 'outline (free for the art)' },
+    { key: '1', hex: '#CEB594', name: 'dust shade' },
+    { key: '2', hex: '#E7D6AD', name: 'dust light' },
   ];
   // The pivot is the floor under the cloud's middle: the sheet's bottom edge.
   const foot = { x: 32, y: 40 };
@@ -184,10 +184,10 @@ export function rig() {
     sheet: 'spike', pivot: base,
     palette: [
       OUTLINE,
-      { key: '1', hex: '#D9B56A', name: 'sand' },
-      { key: '2', hex: '#A88445', name: 'sand shade' },
-      { key: '3', hex: '#6E5226', name: 'sand edge' },
-      { key: '4', hex: '#F0D898', name: 'crumbling' },
+      { key: '1', hex: '#D6B56B', name: 'sand' },
+      { key: '2', hex: '#A58442', name: 'sand shade' },
+      { key: '3', hex: '#6B5229', name: 'sand edge' },
+      { key: '4', hex: '#EFD694', name: 'crumbling' },
     ],
     clips: Object.fromEntries(SPIKE_NAMES.map((n, i) => [n, spikeClip(S.angles[i], S.lens[i])])),
   };
@@ -196,8 +196,8 @@ export function rig() {
     sheet: 'sand', pivot: grain,
     palette: [
       OUTLINE,
-      { key: '1', hex: '#D9B56A', name: 'sand' },
-      { key: '2', hex: '#B8923F', name: 'sand shade' },
+      { key: '1', hex: '#D6B56B', name: 'sand' },
+      { key: '2', hex: '#B59442', name: 'sand shade' },
     ],
     clips: {
       light: [{ hold: 5, paint: (g) => drawSandShape(g, grain.x, grain.y, 0) }],

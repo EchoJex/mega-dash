@@ -79,14 +79,14 @@ function show(kind, message, stack) {
   const box = document.createElement('div');
   style(box, {
     position: 'fixed', inset: '0', zIndex: '99999',
-    background: '#12060A', color: '#FFD7D7',
+    background: '#100808', color: '#FFD6D6',
     font: '12px/1.45 ui-monospace,Menlo,Consolas,monospace',
     padding: '10px', overflow: 'auto', whiteSpace: 'pre-wrap',
     wordBreak: 'break-word', WebkitUserSelect: 'text', userSelect: 'text',
   });
 
   const hint = document.createElement('div');
-  style(hint, { color: '#FF8A8A', marginBottom: '8px', fontWeight: 'bold' });
+  style(hint, { color: '#FF8C8C', marginBottom: '8px', fontWeight: 'bold' });
   hint.textContent = 'TAP TO COPY';
 
   const body = document.createElement('div');

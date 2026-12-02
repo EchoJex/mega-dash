@@ -38,17 +38,17 @@ export default class AudioScene extends Phaser.Scene {
     this.cx = cx;
     fitCamera(this, w);
     menuBackdrop(this, w).setInteractive();
-    label(this, cx, 28, 'AUDIO', { scale: 2, color: '#5CADD5', origin: 0.5 });
+    label(this, cx, 28, 'AUDIO', { scale: 2, color: '#5AADD6', origin: 0.5 });
 
     this.rows = [];
     ROWS.forEach((def, i) => this.buildRow(def, cx, 66 + i * 30));
 
-    const { rect } = plate(this, cx, 170, 'BACK', { color: '#5CADD5', padX: 10, padY: 4 });
+    const { rect } = plate(this, cx, 170, 'BACK', { color: '#5AADD6', padX: 10, padY: 4 });
     rect.on('pointerdown', () => this.close());
     this.backRect = rect;
 
     this.at = 0;
-    this.caret = label(this, 0, 0, '>', { color: '#F5D328', origin: 0.5 });
+    this.caret = label(this, 0, 0, '>', { color: '#F7D629', origin: 0.5 });
     this.drawCaret();
 
     // Drag: whichever bar the finger went down on keeps it until it lifts.
@@ -71,18 +71,18 @@ export default class AudioScene extends Phaser.Scene {
 
   buildRow(def, cx, y) {
     const row = { def, y };
-    label(this, cx - 138, y - 3, def.name, { color: '#E0F0FF' });   // left-aligned, centred on y
+    label(this, cx - 138, y - 3, def.name, { color: '#DEEFFF' });   // left-aligned, centred on y
     if (def.on) {
-      const { rect, txt } = plate(this, cx - 62, y, 'OFF', { color: '#5CADD5', padX: 5, padY: 3 });
+      const { rect, txt } = plate(this, cx - 62, y, 'OFF', { color: '#5AADD6', padX: 5, padY: 3 });
       rect.on('pointerdown', () => this.flip(row));
       row.switchRect = rect; row.switchTxt = txt;
     }
     row.x0 = cx - 36; row.x1 = cx + 94;
     const bw = row.x1 - row.x0;
-    this.add.rectangle(row.x0, y, bw, 4, 0x1a2a3a).setOrigin(0, 0.5);
-    row.fill = this.add.rectangle(row.x0, y, bw, 4, 0x5CADD5).setOrigin(0, 0.5);
-    row.knob = this.add.rectangle(row.x0, y, 4, 12, 0xE0F0FF).setOrigin(0.5);
-    row.pct = label(this, cx + 116, y, '', { color: '#E0F0FF', origin: 0.5 });
+    this.add.rectangle(row.x0, y, bw, 4, 0x182939).setOrigin(0, 0.5);
+    row.fill = this.add.rectangle(row.x0, y, bw, 4, 0x5AADD6).setOrigin(0, 0.5);
+    row.knob = this.add.rectangle(row.x0, y, 4, 12, 0xDEEFFF).setOrigin(0.5);
+    row.pct = label(this, cx + 116, y, '', { color: '#DEEFFF', origin: 0.5 });
     // The touch target is the bar's whole length and a thumb's height, not
     // the 4px line that is drawn.
     const hit = this.add.rectangle(row.x0 - 6, y, bw + 12, 22, 0, 0).setOrigin(0, 0.5).setInteractive();
@@ -95,12 +95,12 @@ export default class AudioScene extends Phaser.Scene {
     const v = mix[row.def.vol];
     const live = row.def.on ? mix[row.def.on] : true;
     row.fill.width = Math.max(0.001, (row.x1 - row.x0) * v);
-    row.fill.fillColor = live ? 0x5CADD5 : 0x2a3a4a;
+    row.fill.fillColor = live ? 0x5AADD6 : 0x29394a;
     row.knob.x = row.x0 + (row.x1 - row.x0) * v;
-    row.knob.fillColor = live ? 0xE0F0FF : 0x4a5a6a;
-    row.pct.setText(`${Math.round(v * 100)}%`).setTint(live ? 0xE0F0FF : 0x4A5A6A);
+    row.knob.fillColor = live ? 0xDEEFFF : 0x4a5a6b;
+    row.pct.setText(`${Math.round(v * 100)}%`).setTint(live ? 0xDEEFFF : 0x4A5A6B);
     if (row.switchTxt) {
-      row.switchTxt.setText(live ? 'ON' : 'OFF').setTint(live ? 0x2AAB1C : 0xC04040);
+      row.switchTxt.setText(live ? 'ON' : 'OFF').setTint(live ? 0x29AD18 : 0xBD4242);
     }
   }
 

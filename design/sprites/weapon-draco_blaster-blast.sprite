@@ -2,13 +2,13 @@
 grid      16x16
 fudge     0.70 x 1.00
 pivot     8 8
-palette   2 #3B2A8C indigo
-palette   3 #6A3FD6 violet deep
-palette   4 #8B5CF6 violet
-palette   5 #B794FF lavender
-palette   7 #2DD4BF teal
-palette   8 #A0F5E6 mint
-palette   9 #F2EEFF white core
+palette   2 #39298C indigo
+palette   3 #6B42D6 violet deep
+palette   4 #8C5AF7 violet
+palette   5 #B594FF lavender
+palette   7 #29D6BD teal
+palette   8 #9CF7E7 mint
+palette   9 #EFEFFF white core
 palette   a #FFFFFF white hot
 note      Drawn by Claude Design at the owner's request, 2026-10-24.
 

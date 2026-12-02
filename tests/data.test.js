@@ -56,7 +56,7 @@ test('bosses.js matches design/TRACKER.md', () => {
 
 test('minions carry the three identity colours: primary, secondary, shared outline', () => {
   for (const m of MINIONS) {
-    assert.equal(m.outline, '#0A0A12', `${m.id} must use the shared outline`);
+    assert.equal(m.outline, '#080810', `${m.id} must use the shared outline`);
     assert.equal(new Set([m.primary, m.secondary, m.outline]).size, 3,
       `${m.id} must have three distinct colours`);
   }

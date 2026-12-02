@@ -12,24 +12,24 @@ const P = { x: 48, y: 60 };
 const W = 38, H = 44;
 const L = P.x - W / 2, T = P.y - H;          // 29, 16
 const PALETTE = [
-  { key: '0', hex: '#0A0A12', name: 'outline' },
-  { key: '1', hex: '#EA6A34', name: 'body (Strike Man primary)' },
-  { key: '2', hex: '#7C2D12', name: 'trunks and arm (Strike Man secondary)' },
-  { key: '3', hex: '#C81E1E', name: 'glove' },
+  { key: '0', hex: '#080810', name: 'outline' },
+  { key: '1', hex: '#E76B31', name: 'body (Strike Man primary)' },
+  { key: '2', hex: '#7B2910', name: 'trunks and arm (Strike Man secondary)' },
+  { key: '3', hex: '#C62121', name: 'glove' },
 ];
 
 const box = (g, x, y, w, h, fill) => {
-  g.fillStyle(0x0A0A12, 1); g.fillRect(x, y, w, h);
+  g.fillStyle(0x080810, 1); g.fillRect(x, y, w, h);
   g.fillStyle(fill, 1); g.fillRect(x + 1, y + 1, w - 2, h - 2);
 };
 /** His body, `dx` to the side and `drop` pixels shorter (a crouch, a breath). */
 const body = (g, dx = 0, drop = 0) => {
-  box(g, L + dx, T + drop, W, H - drop, 0xEA6A34);
-  g.fillStyle(0x7C2D12, 1);
+  box(g, L + dx, T + drop, W, H - drop, 0xE76B31);
+  g.fillStyle(0x7B2910, 1);
   g.fillRect(L + dx + 1, P.y - 15, W - 2, 6);
 };
-const glove = (g, x, y, w = 8, h = 8) => box(g, x, y, w, h, 0xC81E1E);
-const arm = (g, x0, x1, y) => { g.fillStyle(0x7C2D12, 1); g.fillRect(Math.min(x0, x1), y, Math.abs(x1 - x0), 4); };
+const glove = (g, x, y, w = 8, h = 8) => box(g, x, y, w, h, 0xC62121);
+const arm = (g, x0, x1, y) => { g.fillStyle(0x7B2910, 1); g.fillRect(Math.min(x0, x1), y, Math.abs(x1 - x0), 4); };
 const guardUp = (g, dx = 0) => glove(g, L + W - 6 + dx, T + 10);
 
 /** One frame: how long it shows, what it paints, and its hit area or spawn point. */
@@ -55,12 +55,12 @@ export function rig() {
         f(15, (g) => { body(g, -3); glove(g, L - 9, T + 18, 10, 10); })],
       lunge: [
         f(4, (g) => { body(g, 2); glove(g, L + W, T + 20, 12, 12); }, { hit: { x: L + W, y: T + 20, w: 12, h: 12 } }),
-        f(4, (g) => { body(g, 2); glove(g, L + W, T + 20, 12, 12); g.fillStyle(0x7C2D12, 1); g.fillRect(L - 6, T + 24, 4, 2); }),
+        f(4, (g) => { body(g, 2); glove(g, L + W, T + 20, 12, 12); g.fillStyle(0x7B2910, 1); g.fillRect(L - 6, T + 24, 4, 2); }),
       ],
       recover: [f(18, (g) => { body(g); guardUp(g); })],
       down: [
-        f(10, (g) => { box(g, L - 2, P.y - 28, W + 4, 28, 0xEA6A34); }),
-        f(40, (g) => { box(g, L - 4, P.y - 14, W + 8, 14, 0xEA6A34); glove(g, L + W + 4, P.y - 8, 6, 6); }),
+        f(10, (g) => { box(g, L - 2, P.y - 28, W + 4, 28, 0xE76B31); }),
+        f(40, (g) => { box(g, L - 4, P.y - 14, W + 8, 14, 0xE76B31); glove(g, L + W + 4, P.y - 8, 6, 6); }),
       ],
       dizzy: [f(20, (g) => { body(g, -1); glove(g, L + W - 6, T + 26); }),
         f(20, (g) => { body(g, 1); glove(g, L + W - 4, T + 26); })],
@@ -77,7 +77,7 @@ export function rig() {
       spinReady: [f(22, (g) => { body(g, 0, 3); glove(g, L - 4, T + 14); })],
       spin: [0, 1, 2, 3].map((q) => f(5, (g) => {
         body(g);
-        g.fillStyle(0x7C2D12, 1);
+        g.fillStyle(0x7B2910, 1);
         if (q % 2 === 0) g.fillRect(q ? L - 10 : L + W, T + 6, 10, 5);
         else g.fillRect(P.x - 2, T - 4, 5, 4);
       }, q === 0 ? { hit: { x: L - 3, y: T, w: W + 6, h: H } } : {})),
@@ -105,7 +105,7 @@ export function constraints() {
     '**`down` ends in the limp 45° lean, treads planted**, and `dizzy` and `dizzyHard` (stage 2) loop in that lean. '
       + 'The stars (`dizzy`) and the birdies (`dizzyHard`) are drawn in the art, so they follow his head as he leans; '
       + 'the game draws none of its own.',
-    '**colours**: Strike Man\'s orange `#EA6A34` and brown `#7C2D12` with shades built from them, the near-black '
+    '**colours**: Strike Man\'s orange `#E76B31` and brown `#7B2910` with shades built from them, the near-black '
       + 'outline, and red boxing gloves.',
   ];
 }

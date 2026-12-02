@@ -14,6 +14,7 @@
  * phone from repainting thousands of single pixels sixty times a second.
  */
 import { VIEW_H } from '../../config/display.js';
+import { snesLevel } from '../snes.js';
 
 export const H = VIEW_H, TAU = Math.PI * 2;
 export const OL = '#0A0A12';
@@ -25,8 +26,8 @@ export const hex = (h) => {
 export const OLc = hex(OL);
 export const css = (c) => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
 export const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-// SNES colour is 15-bit: 32 levels per channel.
-export const snap5 = (c) => c.map((v) => Math.round(Math.round((Math.max(0, Math.min(255, v)) / 255) * 31) * (255 / 31)));
+// SNES colour is 15-bit: 32 levels per channel (the one rule is src/systems/snes.js).
+export const snap5 = (c) => c.map(snesLevel);
 export const ramp = (list) => list.map(hex);
 
 const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];

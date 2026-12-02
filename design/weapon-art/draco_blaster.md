@@ -43,7 +43,7 @@ Nothing about it is fire: it lays no burning ground and sets nothing alight.
 ## The look
 
 - SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours a sheet, colour ramps, the
-  near-black outline `#0A0A12` where an outline helps it read.
+  near-black outline `#080810` where an outline helps it read.
 - **Indigo, violet and teal with a near-white core** — Lucario's soul-fire aura and his
   final-smash beam are the references. Energy, not flame.
 - **The cannon is a dragon's head** worn on his hand (he has no arm cannon of his own). It is

@@ -11,9 +11,9 @@ import { drawGraniteShape, drawRockerShape, drawStoneShape, STATUE_SHAPES } from
 
 const FEET = { x: 20, y: 38 };
 const PALETTE = [
-  { key: '0', hex: '#0A0A12', name: 'outline' },
-  { key: '1', hex: '#5F443A', name: 'dark stone (Granite Man primary)' },
-  { key: '2', hex: '#A8A296', name: 'light stone (Granite Man secondary)' },
+  { key: '0', hex: '#080810', name: 'outline' },
+  { key: '1', hex: '#634239', name: 'dark stone (Granite Man primary)' },
+  { key: '2', hex: '#A5A594', name: 'light stone (Granite Man secondary)' },
 ];
 
 export function rig() {
@@ -57,7 +57,7 @@ export function constraints() {
     '**the boulder** is about 29 pixels across (1.2 times his size), and its `roll` clip loops while it rolls.',
     '**nothing on these sheets hits by frame**: what the statue lands on and what the boulder rolls through is '
       + 'worked out from his body, so no frame carries a hit area.',
-    '**colours**: Granite Man\'s brown `#5F443A` and stone grey `#A8A296` with shades built from them, and the '
+    '**colours**: Granite Man\'s brown `#634239` and stone grey `#A5A594` with shades built from them, and the '
       + 'near-black outline.',
   ];
 }

@@ -294,7 +294,7 @@ test('no sprite exceeds the SNES colour limit, and every pixel is declared', () 
 test('the 16-bit player keeps the shared outline, his white and his accent', () => {
   const doc = parse(readFileSync(new URL('../design/sprites/player.sprite', import.meta.url), 'utf8'));
   const hex = Object.fromEntries(doc.palette.map((p) => [p.key, p.hex.toUpperCase()]));
-  assert.equal(hex['0'], '#0A0A12', 'the outline is shared by the whole roster');
+  assert.equal(hex['0'], '#080810', 'the outline is shared by the whole roster');
   assert.equal(hex['1'], '#FFFFFF', 'the suit is white');
-  assert.ok(Object.values(hex).includes('#3CBCFC'), 'the visor, muzzle and fin accent');
+  assert.ok(Object.values(hex).includes('#39BDFF'), 'the visor, muzzle and fin accent');
 });

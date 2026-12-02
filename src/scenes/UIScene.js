@@ -183,7 +183,7 @@ const GRACE_UP = 34;
  * 17 Oct 2026. No fill at rest or pressed, so the ground behind them (and the
  * pits in it) always shows; pressing brightens the border instead.
  */
-const PAD_EDGE = 0xf5d328;
+const PAD_EDGE = 0xf7d629;
 const PAD_EDGE_ALPHA = 0.7;
 
 /**
@@ -285,10 +285,10 @@ function idleArt(scene, id) {
 
 /** Is a virtual point inside one of the control zones? */
 const inZone = (v, z) => !!z && v.x >= z.x && v.x < z.x + z.w && v.y >= z.y && v.y < z.y + z.h;
-const CYAN = 0x5cadd5;
-const GOLD = 0xf5d328;
+const CYAN = 0x5aadd6;
+const GOLD = 0xf7d629;
 const FRAME_DARK = 0x2a323c;       // the grid frame when a module is not running
-const LOCKED_FILL = 0x3a3f4a;
+const LOCKED_FILL = 0x39424a;
 const LOCKED_ALPHA = 0.45;
 /**
  * A weapon you own but are not carrying, in the Post Boss wheel.
@@ -341,13 +341,13 @@ function drawShield(g, cx, cy, s, colour, alpha) {
 
 /** Padlock glyph for a locked slot: shackle arch over a body with a keyhole. */
 function drawPadlock(g, x, y, s) {
-  g.lineStyle(Math.max(1, s * 0.15), 0xc8ceda, 1);
+  g.lineStyle(Math.max(1, s * 0.15), 0xc6cede, 1);
   g.beginPath();
   g.arc(x, y - s * 0.2, s * 0.3, Math.PI, Math.PI * 2, false);
   g.strokePath();
-  g.fillStyle(0xc8ceda, 1);
+  g.fillStyle(0xc6cede, 1);
   g.fillRect(x - s * 0.42, y - s * 0.04, s * 0.84, s * 0.6);
-  g.fillStyle(0x2a2e3a, 1);
+  g.fillStyle(0x293139, 1);
   g.fillRect(x - s * 0.08, y + s * 0.14, s * 0.16, s * 0.24);
 }
 
@@ -434,7 +434,7 @@ export default class UIScene extends Phaser.Scene {
     ];
 
     // HP is drawn as pips in this.g; the text picks up below it
-    this.hud = label(this, 4, 15, '', { color: '#E0F0FF' });
+    this.hud = label(this, 4, 15, '', { color: '#DEEFFF' });
 
     // zone 2 — pause
     this.mkTap(w - 20, 2, 18, 12, '||', () => this.togglePause());
@@ -473,20 +473,20 @@ export default class UIScene extends Phaser.Scene {
   }
 
   mkTap(x, y, w, h, text, fn) {
-    const r = this.add.rectangle(x, y, w, h, 0x0d1420, 0.7).setOrigin(0)
+    const r = this.add.rectangle(x, y, w, h, 0x101021, 0.7).setOrigin(0)
       .setInteractive({ useHandCursor: true });
-    const t = label(this, x + w / 2, y + h / 2, text, { color: '#5CADD5', origin: 0.5 });
+    const t = label(this, x + w / 2, y + h / 2, text, { color: '#5AADD6', origin: 0.5 });
     r.on('pointerdown', fn);
     return { r, t };
   }
 
   /** A visible pad: translucent body, glyph, and a brighter state while held. */
   mkPad(b, glyph) {
-    const r = this.add.rectangle(b.x, b.y, b.w, b.h, 0x0d1420, 0).setOrigin(0)
+    const r = this.add.rectangle(b.x, b.y, b.w, b.h, 0x101021, 0).setOrigin(0)
       .setStrokeStyle(1, PAD_EDGE, PAD_EDGE_ALPHA)
       .setInteractive({ useHandCursor: true });
     const t = label(this, b.x + b.w / 2, b.y + b.h / 2, glyph,
-      { scale: 2, color: '#5CADD5', origin: 0.5 }).setAlpha(0.95);
+      { scale: 2, color: '#5AADD6', origin: 0.5 }).setAlpha(0.95);
     b.rect = r; b.txt = t;
     return b;
   }
@@ -622,7 +622,7 @@ export default class UIScene extends Phaser.Scene {
     // dark fill over the pad that drains away as the weapon comes ready, with
     // the glyph dimmed until it has. Defensive weapons show nothing here.
     const fb = this.actBtns.find((b) => b.id === 'fire');
-    this.fireCd = this.add.rectangle(fb.x + 1, fb.y + 1, fb.w - 2, 0, 0x05080e, 0.6).setOrigin(0);
+    this.fireCd = this.add.rectangle(fb.x + 1, fb.y + 1, fb.w - 2, 0, 0x080810, 0.6).setOrigin(0);
 
     const start = (b, p) => {
       if (held.has(p.id) || b.owner != null) return;
@@ -689,7 +689,7 @@ export default class UIScene extends Phaser.Scene {
     this.pausePanel = this.add.container(0, 0).setDepth(60);
     this.pausePanel.add(menuBackdrop(this, this.w, 0.9)
       .setOrigin(0).setInteractive());
-    this.pausePanel.add(label(this, cx, 34, 'PAUSED', { scale: 2, color: '#5CADD5', origin: 0.5 }));
+    this.pausePanel.add(label(this, cx, 34, 'PAUSED', { scale: 2, color: '#5AADD6', origin: 0.5 }));
 
     let y = 62;
     // The rows in order, so a key can walk them. Tapping one still works and is
@@ -708,14 +708,14 @@ export default class UIScene extends Phaser.Scene {
       this.pausePanel.add(t);
       y += t.height + 3;
     };
-    btn('RESUME', '#5CADD5', () => this.closePause());
-    btn('AUDIO', '#5CADD5', () => this.scene.launch('Audio'));
-    btn('ABORT RUN', '#C04040', () => this.abortRun());
-    note('ends the run and banks your Chips', '#6A5A5A');
+    btn('RESUME', '#5AADD6', () => this.closePause());
+    btn('AUDIO', '#5AADD6', () => this.scene.launch('Audio'));
+    btn('ABORT RUN', '#BD4242', () => this.abortRun());
+    note('ends the run and banks your Chips', '#6B5A5A');
     // The route back to every dial there used to be a button for. Said out
     // loud, because "abort the run" is a strange instruction to arrive at on
     // your own when the thing you want is a different weapon.
-    if (DEV.enabled) note('dev dials are on the title screen', '#6A6A5A');
+    if (DEV.enabled) note('dev dials are on the title screen', '#6B6B5A');
 
     /**
      * RESUME IS CURSORED ON ARRIVAL, and that is what makes the field's
@@ -724,7 +724,7 @@ export default class UIScene extends Phaser.Scene {
      * cursor there. Pause and unpause are then the same key pressed twice.
      */
     this.pauseAt = 0;
-    this.pauseCaret = label(this, 0, 0, '>', { color: '#F5D328', origin: 0.5 });
+    this.pauseCaret = label(this, 0, 0, '>', { color: '#F7D629', origin: 0.5 });
     this.pausePanel.add(this.pauseCaret);
     this.drawPauseCursor();
   }
@@ -829,8 +829,8 @@ export default class UIScene extends Phaser.Scene {
     // Kept as refs so the Active wheel can push the whole frame back — see
     // the scenery note in refreshWheel.
     this.clsLabels = [
-      label(this, cx, LABEL_OFF_Y, 'OFFENSIVE', { color: '#5CADD5', origin: 0.5 }),
-      label(this, cx, LABEL_DEF_Y, 'DEFENSIVE', { color: '#5CADD5', origin: 0.5 }),
+      label(this, cx, LABEL_OFF_Y, 'OFFENSIVE', { color: '#5AADD6', origin: 0.5 }),
+      label(this, cx, LABEL_DEF_Y, 'DEFENSIVE', { color: '#5AADD6', origin: 0.5 }),
     ];
     this.wheel.add(this.clsLabels);
 
@@ -854,7 +854,7 @@ export default class UIScene extends Phaser.Scene {
 
     // The sidearm's label sits to the RIGHT of its dot, so the pair reads as a
     // caption rather than as a sixth slot competing with the grid.
-    this.sidearmTxt = label(this, cx - 25, SIDEARM_Y - 3, '', { color: '#5CADD5' });
+    this.sidearmTxt = label(this, cx - 25, SIDEARM_Y - 3, '', { color: '#5AADD6' });
     this.wheel.add(this.sidearmTxt);
 
     // Watermarks and state borders, repainted on every refresh. After the
@@ -881,8 +881,8 @@ export default class UIScene extends Phaser.Scene {
     this.ghostG = this.add.graphics();
     this.wheel.add(this.ghostG);
 
-    this.readName = label(this, cx, READ_Y, '', { color: '#E0F0FF', origin: 0.5 });
-    this.readLv = label(this, cx, READ_Y + 9, '', { color: '#5CADD5', origin: 0.5 });
+    this.readName = label(this, cx, READ_Y, '', { color: '#DEEFFF', origin: 0.5 });
+    this.readLv = label(this, cx, READ_Y + 9, '', { color: '#5AADD6', origin: 0.5 });
     this.wheel.add([this.readName, this.readLv]);
 
     /**
@@ -943,12 +943,12 @@ export default class UIScene extends Phaser.Scene {
    * abbreviation rather than as a fill.
    */
   mkModule(s) {
-    const rect = this.add.rectangle(s.x, s.y, MOD, MOD, 0x05070c)
+    const rect = this.add.rectangle(s.x, s.y, MOD, MOD, 0x080808)
       .setOrigin(0)
       .setInteractive({ useHandCursor: true });
     const cx = s.x + MOD / 2;
-    const abbr = label(this, cx, s.y + 5, '', { color: '#E0F0FF', origin: 0.5 });
-    const lvl = label(this, cx, s.y + 15, '', { color: '#88AABB', origin: 0.5 });
+    const abbr = label(this, cx, s.y + 5, '', { color: '#DEEFFF', origin: 0.5 });
+    const lvl = label(this, cx, s.y + 15, '', { color: '#8CADBD', origin: 0.5 });
     const slot = { ...s, chars: 3, disc: rect, abbr, lvl, id: null, cxm: cx };
     rect.on('pointerdown', () => { this.slotPress = { slot }; });
     rect.on('pointerover', () => { if (this.mode === 'postBoss') this.setReadout(slot.id); });
@@ -959,14 +959,14 @@ export default class UIScene extends Phaser.Scene {
   /** One tappable disc: body, abbreviation, level. Contents are set on refresh. */
   mkSlot(s, chars) {
     const disc = this.add.circle(s.x, s.y, s.r, LOCKED_FILL)
-      .setStrokeStyle(1, 0x0a0a12);
+      .setStrokeStyle(1, 0x080810);
     // An explicit hit area, larger than the drawing. An Arc's default hit circle
     // is centred at (r, r) in local space, so only the radius grows.
     const touch = Math.max(s.r, ARC_TOUCH_R);
     disc.setInteractive(new Phaser.Geom.Circle(s.r, s.r, touch),
       Phaser.Geom.Circle.Contains, { useHandCursor: true });
-    const abbr = label(this, s.x, s.y - 5, '', { color: '#E0F0FF', origin: 0.5 });
-    const lvl = label(this, s.x, s.y + 3, '', { color: '#E0F0FF', origin: 0.5 });
+    const abbr = label(this, s.x, s.y - 5, '', { color: '#DEEFFF', origin: 0.5 });
+    const lvl = label(this, s.x, s.y + 3, '', { color: '#DEEFFF', origin: 0.5 });
     const slot = { ...s, chars, disc, abbr, lvl, id: null };
     disc.on('pointerdown', () => { this.slotPress = { slot }; });
     disc.on('pointerover', () => { if (this.mode === 'postBoss') this.setReadout(slot.id); });
@@ -1045,12 +1045,12 @@ export default class UIScene extends Phaser.Scene {
     // Nudged up off the very bottom edge — a thumb reaching the lowest few
     // pixels of a phone screen is fighting the system gesture bar.
     const x = Math.round((gapL + gapR) / 2 - bw / 2), y = VIEW_H - this.padH - 4;
-    this.reqBox = this.add.rectangle(x, y, bw, bh, 0x0d1420, 0).setOrigin(0)
+    this.reqBox = this.add.rectangle(x, y, bw, bh, 0x101021, 0).setOrigin(0)
       .setStrokeStyle(1, PAD_EDGE)
       .setAlpha(IDLE_ALPHA)
       .setInteractive({ useHandCursor: true });
     this.reqTxt = label(this, x + bw / 2, y + bh / 2, 'RE-QUIP',
-      { color: '#5CADD5', origin: 0.5 }).setAlpha(IDLE_ALPHA);
+      { color: '#5AADD6', origin: 0.5 }).setAlpha(IDLE_ALPHA);
 
     /**
      * THE SLOWDOWN STARTS ON CONTACT, not on the swipe.
@@ -1544,7 +1544,7 @@ export default class UIScene extends Phaser.Scene {
       const show = s.kind === 'slot' && !!s.id && unlocked;
       const pictured = s.kind === 'slot' && !!s.pic?.visible;
       const ink = s.kind === 'slot'
-        ? (wd.palette.primary || '#E0F0FF')
+        ? (wd.palette.primary || '#DEEFFF')
         : inkFor(wd.palette.primary);
       s.abbr.setVisible(show && !pictured)
         .setText(show ? wd.short.slice(0, s.chars) : '')
@@ -1712,7 +1712,7 @@ export default class UIScene extends Phaser.Scene {
    * wheel they are in; the brightness says it.
    */
   paintDisc(s, { wd, unlocked, picked, fresh }) {
-    const fill = unlocked ? hexNum(wd.palette.primary || '#5CADD5') : LOCKED_FILL;
+    const fill = unlocked ? hexNum(wd.palette.primary || '#5AADD6') : LOCKED_FILL;
     const active = this.mode === 'active';
     s.disc.setFillStyle(fill)
       .setAlpha(active ? ACTIVE_BENCH_ALPHA : unlocked ? BENCH_ALPHA : LOCKED_ALPHA)
@@ -1721,7 +1721,7 @@ export default class UIScene extends Phaser.Scene {
       // colour change does not.
       .setScale(picked ? 1.5 : 1)
       .setStrokeStyle(picked ? 2 : 1,
-        picked ? 0xFFFFFF : hexNum(wd.palette.outline || '#0A0A12'));
+        picked ? 0xFFFFFF : hexNum(wd.palette.outline || '#080810'));
 
     if (active) return;
 
@@ -1799,35 +1799,35 @@ export default class UIScene extends Phaser.Scene {
     this.exitPanel.add(menuBackdrop(this, this.w, 0.92)
       .setOrigin(0).setInteractive());
     this.exitPanel.add(label(this, cx, 26, 'LEAVE WITH THIS LOADOUT', {
-      color: '#F5D328', origin: 0.5,
+      color: '#F7D629', origin: 0.5,
     }));
 
     let y = 48;
     for (const cls of [OFFENSIVE, DEFENSIVE]) {
       const ids = Loadout.slotsOf(r.loadout, cls).filter(Boolean);
-      this.exitPanel.add(label(this, 24, y, cls.toUpperCase(), { color: '#6A6A5A' }));
+      this.exitPanel.add(label(this, 24, y, cls.toUpperCase(), { color: '#6B6B5A' }));
       y += 11;
       if (!ids.length) {
-        this.exitPanel.add(label(this, 34, y, 'EMPTY', { color: '#4A5A6A' }));
+        this.exitPanel.add(label(this, 34, y, 'EMPTY', { color: '#4A5A6B' }));
         y += 11;
       }
       for (const id of ids) {
         const on = Loadout.isEnabled(r.loadout, id);
         this.exitPanel.add(label(this, 34, y,
           `${weaponOf(id).name}  LV ${r.wpLevels[id] || 1}${on ? '' : '  (OFF)'}`,
-          { color: on ? '#E0F0FF' : '#5A6A7A' }));
+          { color: on ? '#DEEFFF' : '#5A6B7B' }));
         y += 11;
       }
       y += 4;
     }
 
-    const yes = plate(this, cx - 52, VIEW_H - 22, 'GO', { color: '#2AAB1C', padX: 12, padY: 4 });
+    const yes = plate(this, cx - 52, VIEW_H - 22, 'GO', { color: '#29AD18', padX: 12, padY: 4 });
     yes.rect.on('pointerdown', () => this.game_.confirmExit());
-    const no = plate(this, cx + 42, VIEW_H - 22, 'BACK', { color: '#5CADD5', padX: 10, padY: 4 });
+    const no = plate(this, cx + 42, VIEW_H - 22, 'BACK', { color: '#5AADD6', padX: 10, padY: 4 });
     no.rect.on('pointerdown', () => this.game_.cancelExit());
     this.exitPanel.add([yes.rect, yes.txt, no.rect, no.txt]);
     this.exitPanel.add(label(this, cx, VIEW_H - 8, 'BACK RETURNS TO THE ROOM, STILL FREE TO RE QUIP',
-      { color: '#6A6A5A', origin: 0.5 }));
+      { color: '#6B6B5A', origin: 0.5 }));
   }
 
   closeExitConfirm() {
@@ -1887,7 +1887,7 @@ export default class UIScene extends Phaser.Scene {
     g.clear();
     const s = this.aimSlot;
     if (!s) return;
-    g.lineStyle(2, 0xf5d328, 0.95);
+    g.lineStyle(2, 0xf7d629, 0.95);
     g.strokeRect(s.x - 2, s.y - 2, MOD + 4, MOD + 4);
   }
 
@@ -2080,12 +2080,12 @@ export default class UIScene extends Phaser.Scene {
    * dim full-perimeter track. Used for the EXP ring around the energy bar.
    */
   strokeProgress(g, x, y, w, h, t) {
-    g.fillStyle(0x33301a, 1);
+    g.fillStyle(0x313118, 1);
     g.fillRect(x, y, w, 1); g.fillRect(x + w - 1, y, 1, h);
     g.fillRect(x, y + h - 1, w, 1); g.fillRect(x, y, 1, h);
 
     let left = Math.max(0, Math.min(1, t)) * ((w + h) * 2);
-    g.fillStyle(0xf5d328, 1);
+    g.fillStyle(0xf7d629, 1);
     const seg = (len, draw) => {
       const d = Math.min(left, len);
       if (d > 0) draw(d);
@@ -2130,7 +2130,7 @@ export default class UIScene extends Phaser.Scene {
         // on a card, and "NULLFIRE" would not match what the wheel shows.
         title: wd.short,
         sub: r.unlocked.has(id) ? `Lv ${lv} -> ${lv + 1}` : `LOCKED  Lv ${lv}->${lv + 1}`,
-        tint: wd.palette.primary || '#5CADD5',
+        tint: wd.palette.primary || '#5AADD6',
         take: () => {
           r.wpLevels[id] = (r.wpLevels[id] || 1) + 1;
           if (!r.unlocked.has(id)) r.unlocked.add(id); // dev-mode pick
@@ -2139,11 +2139,11 @@ export default class UIScene extends Phaser.Scene {
     });
 
     cards.push({
-      title: 'E-TANK', sub: 'Refill energy', tint: '#E11416',
+      title: 'E-TANK', sub: 'Refill energy', tint: '#DE1018',
       take: () => { r.hp = FEEL.hpMax + r.hpBonus + r.runHpBonus; },
     });
     cards.push({
-      title: 'CHIPS', sub: `+${FEEL.cardChips}`, tint: '#F5D328',
+      title: 'CHIPS', sub: `+${FEEL.cardChips}`, tint: '#F7D629',
       take: () => { save.chips += FEEL.cardChips; persist(); },
     });
 
@@ -2177,8 +2177,8 @@ export default class UIScene extends Phaser.Scene {
     this.cards.add(menuBackdrop(this, this.w, 0.93)
       .setInteractive());
     this.cards.add(label(this, this.w / 2, 12, `LEVEL ${level}`,
-      { scale: 2, color: '#F5D328', origin: 0.5 }));
-    this.cards.add(label(this, this.w / 2, 30, 'CHOOSE ONE', { color: '#5CADD5', origin: 0.5 }));
+      { scale: 2, color: '#F7D629', origin: 0.5 }));
+    this.cards.add(label(this, this.w / 2, 30, 'CHOOSE ONE', { color: '#5AADD6', origin: 0.5 }));
 
     const n = cards.length;
     const cw = Math.min(64, (this.w - 16) / n - 4);
@@ -2200,8 +2200,8 @@ export default class UIScene extends Phaser.Scene {
         if (last && (last + ' ' + wd).length <= fit) ls[ls.length - 1] = last + ' ' + wd; else ls.push(wd);
         return ls;
       }, []).join('\n');
-      this.cards.add(label(this, x + cw / 2, y + 26, wrap(c.title), { color: '#E0F0FF', origin: 0.5 }).setCenterAlign());
-      this.cards.add(label(this, x + cw / 2, y + 52, wrap(c.sub), { color: '#88AABB', origin: 0.5 }).setCenterAlign());
+      this.cards.add(label(this, x + cw / 2, y + 26, wrap(c.title), { color: '#DEEFFF', origin: 0.5 }).setCenterAlign());
+      this.cards.add(label(this, x + cw / 2, y + 52, wrap(c.sub), { color: '#8CADBD', origin: 0.5 }).setCenterAlign());
     });
 
     /**
@@ -2217,7 +2217,7 @@ export default class UIScene extends Phaser.Scene {
     if (r.rerollsLeft > 0) {
       const y = 44 + 74 + 8;
       const t = label(this, this.w / 2, y,
-        `REROLL  (${r.rerollsLeft})`, { color: '#B8DC28', origin: 0.5 });
+        `REROLL  (${r.rerollsLeft})`, { color: '#B5DE29', origin: 0.5 });
       t.setInteractive({ useHandCursor: true });
       t.on('pointerdown', () => this.rerollCards());
       this.cards.add(t);
@@ -2346,7 +2346,7 @@ export default class UIScene extends Phaser.Scene {
     // decision and does not get a menu.
     if (r.justUnlocked) {
       if (!this.unlockMsg) {
-        this.unlockMsg = label(this, this.w / 2, 44, '', { color: '#F5D328', origin: 0.5 });
+        this.unlockMsg = label(this, this.w / 2, 44, '', { color: '#F7D629', origin: 0.5 });
         this.unlockAt = performance.now();
       }
       const wd = weaponOf(r.justUnlocked);
@@ -2373,7 +2373,7 @@ export default class UIScene extends Phaser.Scene {
     // when an E-Bank rank widens the bar.
     const pipW = 4, pipH = 6, gap = 1, bx = 5, by = 5;
     for (let i = 0; i < maxHp; i++) {
-      g.fillStyle(i < r.hp ? 0x5cadd5 : 0x14243a, 1);
+      g.fillStyle(i < r.hp ? 0x5aadd6 : 0x102139, 1);
       g.fillRect(bx + i * (pipW + gap), by, pipW, pipH);
     }
     const barW = maxHp * (pipW + gap) - gap;

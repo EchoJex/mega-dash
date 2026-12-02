@@ -1,18 +1,18 @@
 # player
 grid      24x24
 fudge     0.70 x 1.00
-palette   0 #0A0A12 outline
+palette   0 #080810 outline
 palette   1 #FFFFFF highlight
-palette   2 #C3CAD7 mid
-palette   3 #EDF1F7 light
-palette   4 #8990A9 shadow
-palette   5 #565E78 deep shadow
-palette   6 #363D52 joint
-palette   7 #23283A joint dark
-palette   8 #B4ECFF accent light
-palette   9 #3CBCFC accent
-palette   a #1C74C8 accent shade
-palette   b #103C70 accent dim
+palette   2 #C6CED6 mid
+palette   3 #EFEFF7 light
+palette   4 #8C94AD shadow
+palette   5 #525A7B deep shadow
+palette   6 #393952 joint
+palette   7 #212939 joint dark
+palette   8 #B5EFFF accent light
+palette   9 #39BDFF accent
+palette   a #1873C6 accent shade
+palette   b #103973 accent dim
 note      16-bit pass (clean), 12 colours plus transparency. Drawn by Claude at the owner's request, 2026-09-29.
 
 [idle 1] status=ready hold=40

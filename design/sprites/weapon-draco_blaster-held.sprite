@@ -2,18 +2,18 @@
 grid      24x16
 fudge     0.70 x 1.00
 pivot     4 9
-palette   0 #0A0A12 outline
-palette   1 #170F3A mouth deep
-palette   2 #2A1F6E indigo shade
-palette   3 #3B2A8C indigo
-palette   4 #5A43C2 indigo light
-palette   5 #8B5CF6 violet
-palette   6 #C9B3FF lavender
-palette   7 #0E7C7A teal deep
-palette   8 #2DD4BF teal
-palette   9 #A0F5E6 mint
-palette   a #F2EEFF white core
-palette   b #6E2BD9 violet glow
+palette   0 #080810 outline
+palette   1 #181039 mouth deep
+palette   2 #29216B indigo shade
+palette   3 #39298C indigo
+palette   4 #5A42C6 indigo light
+palette   5 #8C5AF7 violet
+palette   6 #C6B5FF lavender
+palette   7 #107B7B teal deep
+palette   8 #29D6BD teal
+palette   9 #9CF7E7 mint
+palette   a #EFEFFF white core
+palette   b #6B29D6 violet glow
 palette   c #FFFFFF white hot
 note      Drawn by Claude Design at the owner's request, 2026-10-24.
 

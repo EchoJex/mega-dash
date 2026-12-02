@@ -49,8 +49,8 @@ hits an enemy, and it explodes there.
 ## The look
 
 - SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours a sheet, colour ramps, the
-  near-black outline `#0A0A12` round the outside.
-- Granite Man's colours: primary `#5F443A` (brown), secondary `#A8A296` (stone grey). Each
+  near-black outline `#080810` round the outside.
+- Granite Man's colours: primary `#634239` (brown), secondary `#A5A594` (stone grey). Each
   statue is carved from that rock: a treasure chest made of stone, an 8-bit Mega Man
   statue in his shooting pose, and the 2001 monolith (a plain upright slab).
 - **These replace the player while they hold**, standing exactly where his feet were. The
@@ -117,7 +117,7 @@ Worked out from the weapon's ladder; `npm test` checks every one, and a handoff 
 - **the rocker sheet** is the Lv10 walking form, the cut-stone boulder on three stubby, kneeless legs: `stand` is one still picture, `walk` loops while he walks at half his speed. It replaces him like the statue does.
 - **the boulder** is about 29 pixels across (1.2 times his size), and its `roll` clip loops while it rolls.
 - **nothing on these sheets hits by frame**: what the statue lands on and what the boulder rolls through is worked out from his body, so no frame carries a hit area.
-- **colours**: Granite Man's brown `#5F443A` and stone grey `#A8A296` with shades built from them, and the near-black outline.
+- **colours**: Granite Man's brown `#634239` and stone grey `#A5A594` with shades built from them, and the near-black outline.
 <!-- /generated:contract -->
 
 ## Handing this weapon to Claude Design

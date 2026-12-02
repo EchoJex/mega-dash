@@ -85,7 +85,7 @@ function paletteOf(id) {
     const w = readFileSync(join(REPO, 'src/data/weapons.js'), 'utf8');
     const bp = /SIDEARM_PALETTE[\s\S]*?primary: '(#[0-9A-Fa-f]{6})'[\s\S]*?secondary: '(#[0-9A-Fa-f]{6})'/.exec(w);
     if (!bp) throw new Error('could not read SIDEARM_PALETTE out of src/data/weapons.js');
-    return { primary: bp[1], secondary: bp[2], outline: '#0A0A12' };
+    return { primary: bp[1], secondary: bp[2], outline: '#080810' };
   }
 
   /**
@@ -109,7 +109,7 @@ function paletteOf(id) {
     const m = new RegExp(`${key}:\\s*\\{ primary: '(#[0-9A-Fa-f]{6})', `
       + `secondary: '(#[0-9A-Fa-f]{6})'`).exec(src);
     if (!m) throw new Error(`no PICKUP_STYLE entry for '${key}'`);
-    return { primary: m[1], secondary: m[2], outline: '#0A0A12' };
+    return { primary: m[1], secondary: m[2], outline: '#080810' };
   }
 
   // Minions carry their own three and are not part of the boss spacing set.
@@ -118,7 +118,7 @@ function paletteOf(id) {
     + `secondary: '(#[0-9A-Fa-f]{6})'`);
   const m = re.exec(minions);
   if (!m) throw new Error(`no palette for '${id}' — not a boss, not the player, not a minion`);
-  return { primary: m[1], secondary: m[2], outline: '#0A0A12' };
+  return { primary: m[1], secondary: m[2], outline: '#080810' };
 }
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));

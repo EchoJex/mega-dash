@@ -466,7 +466,7 @@ export function drawPlaceholder(g, actor) {
     g.fillRect(x, y, w, Math.max(2, Math.round(h * 0.28)));
   }
 
-  g.lineStyle(1, hexNum(palette.outline || '#0A0A12'), 1);
+  g.lineStyle(1, hexNum(palette.outline || '#080810'), 1);
   g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
 }
 
@@ -518,17 +518,17 @@ export function drawBossRig(g, boss, screenX, screenY = boss.y, waterOnly = fals
      */
     if (boss.tank !== undefined && !done) {
       const bx = Math.round(screenX + boss.w / 2 - 6), by = Math.round(screenY - 9);
-      g.fillStyle(0x0A0A12, 1); g.fillRect(bx, by, 13, 7);
-      if (boss.tank > 0) { g.fillStyle(0x3F92EC, 1); g.fillRect(bx + 1, by + 1, Math.max(1, Math.round(11 * boss.tank)), 5); }
+      g.fillStyle(0x080810, 1); g.fillRect(bx, by, 13, 7);
+      if (boss.tank > 0) { g.fillStyle(0x4294EF, 1); g.fillRect(bx + 1, by + 1, Math.max(1, Math.round(11 * boss.tank)), 5); }
       else if (Math.floor(boss.anim / 8) % 2 === 0) {
-        g.fillStyle(0xD0603A, 1);
+        g.fillStyle(0xCE6339, 1);
         for (let k = 0; k < 5; k++) { g.fillRect(bx + 4 + k, by + 1 + k, 1, 1); g.fillRect(bx + 8 - k, by + 1 + k, 1, 1); }
       }
     }
     const j = boss.jet;
     if (!j || j.len <= 0) return;
     const ox = screenX + boss.w / 2, oy = screenY + boss.h * 0.75;
-    g.fillStyle(0x5CADD5, 0.6);
+    g.fillStyle(0x5AADD6, 0.6);
     for (const side of [-3, 3]) {
       for (let d = 5; d < j.len; d += 4) {
         const w = d < j.len / 2 ? 3 : 2;
@@ -565,13 +565,13 @@ export function drawBossRig(g, boss, screenX, screenY = boss.y, waterOnly = fals
    */
   const pw = Math.max(8, Math.round(boss.w * 0.52));
   const ph = Math.max(10, Math.round(boss.h * 0.46));
-  g.fillStyle(0x6B7686, 1);
+  g.fillStyle(0x6B7384, 1);
   g.fillRect(Math.round(px - pw / 2), Math.round(py - ph / 2), pw, ph);
   // A darker band and a lighter tank highlight, so it reads as a machine
   // rather than as a grey rectangle stuck to him.
-  g.fillStyle(0x39404E, 1);
+  g.fillStyle(0x39424A, 1);
   g.fillRect(Math.round(px - pw / 2) + 1, Math.round(py - ph / 2) + 2, pw - 2, 2);
-  g.fillStyle(0x8D97A6, 1);
+  g.fillStyle(0x8C94A5, 1);
   g.fillRect(Math.round(px - pw / 2) + 1, Math.round(py - ph / 2) + 5, 2, ph - 7);
 
   // Two nozzles, offset perpendicular to the thrust so they read as a pair
@@ -580,10 +580,10 @@ export function drawBossRig(g, boss, screenX, screenY = boss.y, waterOnly = fals
   const spread = Math.max(3, Math.round(pw * 0.3));
   for (const side of [-spread, spread]) {
     const bx = px + nx * side, by = py + ny * side;
-    g.fillStyle(0x2A323C, 1);
+    g.fillStyle(0x293139, 1);
     g.fillRect(Math.round(bx + jet.dx * (ph / 2)) - 2, Math.round(by + jet.dy * (ph / 2)) - 2, 4, 4);
     if (jet.len <= 0) continue;              // parked: hardware only, no exhaust
-    g.fillStyle(0x5CADD5, 0.5);
+    g.fillStyle(0x5AADD6, 0.5);
     for (let d = 7; d < jet.len; d += 5) {
       const w = 3 - Math.floor(d / (jet.len / 2));
       g.fillRect(Math.round(bx + jet.dx * d), Math.round(by + jet.dy * d),
@@ -653,7 +653,7 @@ export function drawProjectile(g, b, frame) {
   switch (b.shape) {
     case 'wheel':
       g.fillCircle(b.x, b.y, r);
-      g.fillStyle(0xffcc00, 1);
+      g.fillStyle(0xffce00, 1);
       g.fillRect(b.x - r * 0.3, b.y - r * 0.3, r * 0.6, r * 0.6);
       break;
     case 'stream':
@@ -735,7 +735,7 @@ export function drawProjectile(g, b, frame) {
 export function drawPickup(g, p, style, frame) {
   const bob = Math.sin(frame * 0.12 + p.anim * 0.05) * 0.8;
   const y = p.y + bob;
-  g.fillStyle(hexNum('#0A0A12'), 1);
+  g.fillStyle(hexNum('#080810'), 1);
   g.fillRect(p.x - 1, y - 1, p.w + 2, p.h + 2);
   g.fillStyle(hexNum(style.primary), 1);
   g.fillRect(p.x, y, p.w, p.h);

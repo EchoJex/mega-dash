@@ -12,33 +12,33 @@ const P = { x: 32, y: 60 };
 const W = 32, H = 43;
 const L = P.x - W / 2, T = P.y - H;          // 16, 17
 const PALETTE = [
-  { key: '0', hex: '#0A0A12', name: 'outline' },
-  { key: '1', hex: '#2AAB1C', name: 'body (Thorn Man primary)' },
-  { key: '2', hex: '#5C4033', name: 'band and vines (Thorn Man secondary)' },
-  { key: '3', hex: '#A8A296', name: 'shuriken' },
+  { key: '0', hex: '#080810', name: 'outline' },
+  { key: '1', hex: '#29AD18', name: 'body (Thorn Man primary)' },
+  { key: '2', hex: '#5A4231', name: 'band and vines (Thorn Man secondary)' },
+  { key: '3', hex: '#A5A594', name: 'shuriken' },
 ];
 
 const box = (g, x, y, w, h, fill) => {
-  g.fillStyle(0x0A0A12, 1); g.fillRect(x, y, w, h);
+  g.fillStyle(0x080810, 1); g.fillRect(x, y, w, h);
   g.fillStyle(fill, 1); g.fillRect(x + 1, y + 1, w - 2, h - 2);
 };
 /** His body, `dx` to the side and `drop` pixels shorter. */
 const body = (g, dx = 0, drop = 0) => {
-  box(g, L + dx, T + drop, W, H - drop, 0x2AAB1C);
-  g.fillStyle(0x5C4033, 1);
+  box(g, L + dx, T + drop, W, H - drop, 0x29AD18);
+  g.fillStyle(0x5A4231, 1);
   g.fillRect(L + dx + 1, T + drop + 1, W - 2, 11);
 };
 /** A vine arm from his shoulder to (x, y), with a shuriken on the end. */
 const arm = (g, x, y, dx = 0) => {
-  g.fillStyle(0x5C4033, 1);
+  g.fillStyle(0x5A4231, 1);
   const x0 = L + W - 2 + dx, y0 = T + 14;
   const n = Math.max(Math.abs(x - x0), Math.abs(y - y0), 1);
   for (let i = 0; i <= n; i++) g.fillRect(Math.round(x0 + (x - x0) * i / n), Math.round(y0 + (y - y0) * i / n), 2, 2);
   star(g, x, y);
 };
 const star = (g, x, y) => {
-  g.fillStyle(0x0A0A12, 1); g.fillRect(x - 3, y - 1, 7, 3); g.fillRect(x - 1, y - 3, 3, 7);
-  g.fillStyle(0xA8A296, 1); g.fillRect(x - 2, y, 5, 1); g.fillRect(x, y - 2, 1, 5);
+  g.fillStyle(0x080810, 1); g.fillRect(x - 3, y - 1, 7, 3); g.fillRect(x - 1, y - 3, 3, 7);
+  g.fillStyle(0xA5A594, 1); g.fillRect(x - 2, y, 5, 1); g.fillRect(x, y - 2, 1, 5);
 };
 const rest = (g, dx = 0, drop = 0) => { body(g, dx, drop); star(g, L + W - 1 + dx, T + 26); };
 
@@ -89,7 +89,7 @@ export function constraints() {
     '**`cling` is how long he clings** to a wall or the ceiling before he fires again.',
     '**the vines themselves are not on this sheet**: the game draws them from the spawn point to wherever they '
       + 'reach. Draw his arms so a vine leaving the shuriken looks like it belongs to them.',
-    '**colours**: Thorn Man\'s green `#2AAB1C` and brown `#5C4033` with shades built from them, the near-black '
+    '**colours**: Thorn Man\'s green `#29AD18` and brown `#5A4231` with shades built from them, the near-black '
       + 'outline, and steel-grey shuriken.',
   ];
 }

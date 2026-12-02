@@ -21,7 +21,7 @@
 export const MINIONS = [
   {
     id: 'spiglet', name: 'SPIGLET', kind: 'ground',
-    primary: '#788850', secondary: '#2E3520', outline: '#0A0A12',
+    primary: '#7B8C52', secondary: '#313121', outline: '#080810',
     swap: 'secondary',    // its most common colour; see minionFor
     w: 14, h: 14,
     hp: 3,
@@ -32,7 +32,7 @@ export const MINIONS = [
   },
   {
     id: 'pixie', name: 'PIXIE', kind: 'air',
-    primary: '#309888', secondary: '#10332E', outline: '#0A0A12',
+    primary: '#31948C', secondary: '#103131', outline: '#080810',
     swap: 'primary',      // the placeholder's body fill is most of it
     w: 12, h: 12,
     hp: 2,
@@ -49,7 +49,7 @@ export const MINIONS = [
     // Every number but the 3 s is a placeholder: "average" is between the Pixie and the
     // player's walk, and "briefly" is half a second.
     id: 'gunner', name: 'GUNNER', kind: 'air', move: 'stopGo',
-    primary: '#309888', secondary: '#4E5668', outline: '#0A0A12',
+    primary: '#31948C', secondary: '#4A526B', outline: '#080810',
     swap: 'primary',
     w: 12, h: 12,
     hp: 3,
@@ -67,7 +67,7 @@ export const MINIONS = [
     shotSpeed: 1.8,
     shotRadius: 2,
     // "for fire slice, make the red eye black": the drawing's lens colour, per area.
-    eye: { blaze: '#0A0A12' },
+    eye: { blaze: '#080810' },
   },
 ];
 
@@ -100,4 +100,4 @@ export function minionFor(def, boss) {
  * legible at a glance against a dark background, and it costs no fourth colour
  * on the sprite itself.
  */
-export const ELITE_OUTLINE = '#F5D328';
+export const ELITE_OUTLINE = '#F7D629';

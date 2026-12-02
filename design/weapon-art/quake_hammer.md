@@ -24,15 +24,15 @@ no jab one — the owner removed it on 22 Oct 2026 because it did not look or fe
 ## The look
 
 - SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours a sheet, colour ramps, the
-  near-black outline `#0A0A12` round the outside.
-- Quake Man's colours: primary `#A76625` (brown), secondary `#D9B56A` (sand). A big,
+  near-black outline `#080810` round the outside.
+- Quake Man's colours: primary `#A56321` (brown), secondary `#D6B56B` (sand). A big,
   heavy, rock-headed hammer.
 - **A quarter shorter than it first was**, by the owner's playtest (12 Oct 2026: "the
   hammer is a bit too long"). The placeholder shows the size: the head's middle 16 pixels
   from his hand, its far edge about 21 out, against the player's 24 of height. Draw to it.
 - Dust and sand are warm tans; the placeholders' colours are in each sheet's palette, and
   the art may choose its own.
-- **The player is 24×24, white with a `#3CBCFC` accent, and is never tinted.** The hammer
+- **The player is 24×24, white with a `#39BDFF` accent, and is never tinted.** The hammer
   is drawn in front of him.
 
 ## What the player sees, move by move

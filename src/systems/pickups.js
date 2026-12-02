@@ -20,9 +20,9 @@ import { FEEL } from '../config/feel.js';
 import { isOverGround, overlaps } from './physics.js';
 
 export const PICKUP_STYLE = {
-  etank: { primary: '#E11416', secondary: '#F8FAFC' },
-  exp:   { primary: '#F5D328', secondary: '#5C4A0A' },
-  expBig: { primary: '#F5D328', secondary: '#5C4A0A' },
+  etank: { primary: '#DE1018', secondary: '#F7F7FF' },
+  exp:   { primary: '#F7D629', secondary: '#5A4A08' },
+  expBig: { primary: '#F7D629', secondary: '#5A4A08' },
 };
 
 /**

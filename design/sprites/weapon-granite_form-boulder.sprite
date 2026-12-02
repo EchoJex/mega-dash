@@ -2,21 +2,21 @@
 grid      40x40
 fudge     0.70 x 1.00
 pivot     20 38
-palette   0 #0A0A12 outline
-palette   1 #5F443A brown stone (Granite Man primary)
-palette   2 #A8A296 grey stone (Granite Man secondary)
-palette   3 #E6E1D6 grey highlight
-palette   4 #C8C2B5 grey light
-palette   5 #86807A grey shadow
-palette   6 #5E5A57 grey deep shadow
-palette   7 #8C6A5B brown light
-palette   8 #43312B brown shadow
-palette   9 #2B201D brown deep shadow
-palette   a #6B5C54 taupe shadow (between the brown and the grey)
-palette   b #86756B taupe
-palette   c #A69489 taupe light
-palette   d #C6B6AB taupe highlight
-palette   e #B98A72 warm fleck
+palette   0 #080810 outline
+palette   1 #634239 brown stone (Granite Man primary)
+palette   2 #A5A594 grey stone (Granite Man secondary)
+palette   3 #E7DED6 grey highlight
+palette   4 #C6C6B5 grey light
+palette   5 #84847B grey shadow
+palette   6 #5A5A5A grey deep shadow
+palette   7 #8C6B5A brown light
+palette   8 #423129 brown shadow
+palette   9 #292121 brown deep shadow
+palette   a #6B5A52 taupe shadow (between the brown and the grey)
+palette   b #84736B taupe
+palette   c #A5948C taupe light
+palette   d #C6B5AD taupe highlight
+palette   e #B58C73 warm fleck
 note      Drawn by Claude Design at the owner's request, 2026-10-26.
 
 [roll 1] status=ready hold=3

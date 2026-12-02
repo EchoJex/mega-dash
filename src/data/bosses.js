@@ -51,14 +51,14 @@ export const BOSSES = [
     // his collision footprint is 19x14, so a spread that reads as generous
     // against Blaze Man can miss him entirely.
     id: 'proto', name: 'PROTO MK0', element: 'Typeless',
-    primary: '#687380', secondary: '#2E3338', outline: '#0A0A12',
+    primary: '#6B7384', secondary: '#313139', outline: '#080810',
     scale: 0.8, baseHp: 60,
     attackName: 'Ballistic barrage', dropWeapon: 'nullfire_drone',
     silhouette: null,
   },
   {
     id: 'blaze', name: 'BLAZE MAN', element: 'Fire',
-    primary: '#E11416', secondary: '#141414', outline: '#0A0A12',
+    primary: '#DE1018', secondary: '#101010', outline: '#080810',
     scale: 1.75, baseHp: 64,
     attackName: 'Inferno Wheel', dropWeapon: 'blaze_wheel',
     silhouette: null,
@@ -75,7 +75,7 @@ export const BOSSES = [
      * carries its own greys without costing him a palette slot. See
      * `rig: 'jetpack'` below and drawBossRig in systems/assets.js.
      */
-    primary: '#145DBD', secondary: '#F5C518', outline: '#0A0A12',
+    primary: '#105ABD', secondary: '#F7C618', outline: '#080810',
     // 1.5x — "below average build", down from the 1.75x average. The tracker's
     // `scale` field is the source of truth and it moved; a boss's footprint is
     // what every attack of his is spaced against, so this is a real change to
@@ -89,28 +89,28 @@ export const BOSSES = [
   },
   {
     id: 'volt', name: 'VOLT MAN', element: 'Electric',
-    primary: '#F5D328', secondary: '#5B21B6', outline: '#0A0A12',
+    primary: '#F7D629', secondary: '#5A21B5', outline: '#080810',
     scale: 1.65, baseHp: 60,
     attackName: 'Chain Spark', dropWeapon: 'volt_spark',
     silhouette: null,
   },
   {
     id: 'thorn', name: 'THORN MAN', element: 'Grass',
-    primary: '#2AAB1C', secondary: '#5C4033', outline: '#0A0A12',
+    primary: '#29AD18', secondary: '#5A4231', outline: '#080810',
     scale: 1.8, baseHp: 68,
     attackName: 'Vine Lash', dropWeapon: 'simons_whip',
     silhouette: null,
   },
   {
     id: 'frost', name: 'FROST MAN', element: 'Ice',
-    primary: '#A0EFE7', secondary: '#FFFFFF', outline: '#0A0A12',
+    primary: '#9CEFE7', secondary: '#FFFFFF', outline: '#080810',
     scale: 1.85, baseHp: 68,
     attackName: 'Glacier Spike', dropWeapon: 'frost_guard',
     silhouette: null,
   },
   {
     id: 'strike', name: 'STRIKE MAN', element: 'Fighting',
-    primary: '#EA6A34', secondary: '#7C2D12', outline: '#0A0A12',
+    primary: '#E76B31', secondary: '#7B2910', outline: '#080810',
     // "a little shorter and a bit wider" (owner, 31 Oct 2026): a heavyweight
     // boxer rather than a sumo. 44 tall by 38 wide. `wide` is width over
     // height; every other boss uses the default 0.75.
@@ -120,70 +120,70 @@ export const BOSSES = [
   },
   {
     id: 'venom', name: 'VENOM MAN', element: 'Poison',
-    primary: '#A926D9', secondary: '#84CC16', outline: '#0A0A12',
+    primary: '#AD29D6', secondary: '#84CE18', outline: '#080810',
     scale: 1.7, baseHp: 60,
     attackName: 'Toxic Cloud', dropWeapon: 'venom_spray',
     silhouette: null,
   },
   {
     id: 'quake', name: 'QUAKE MAN', element: 'Ground',
-    primary: '#A76625', secondary: '#D9B56A', outline: '#0A0A12',
+    primary: '#A56321', secondary: '#D6B56B', outline: '#080810',
     scale: 1.95, baseHp: 76,
     attackName: 'Seismic Stomp', dropWeapon: 'quake_hammer',
     silhouette: null,
   },
   {
     id: 'gale', name: 'GALE MAN', element: 'Flying',
-    primary: '#5CADD5', secondary: '#F8FAFC', outline: '#0A0A12',
+    primary: '#5AADD6', secondary: '#F7F7FF', outline: '#080810',
     scale: 1.5, baseHp: 56,
     attackName: 'Wind Vortex', dropWeapon: 'gale_vortex',
     silhouette: null,
   },
   {
     id: 'psi', name: 'PSI MAN', element: 'Psychic',
-    primary: '#EA43BD', secondary: '#F9A8D4', outline: '#0A0A12',
+    primary: '#E742BD', secondary: '#F7A5D6', outline: '#080810',
     scale: 1.55, baseHp: 60,
     attackName: 'Mind Lift', dropWeapon: 'psi_orb',
     silhouette: null,
   },
   {
     id: 'swarm', name: 'SWARM MAN', element: 'Bug',
-    primary: '#B8DC28', secondary: '#4D5C1A', outline: '#0A0A12',
+    primary: '#B5DE29', secondary: '#4A5A18', outline: '#080810',
     scale: 1.6, baseHp: 60,
     attackName: 'Infestation', dropWeapon: 'swarm_caller',
     silhouette: null,
   },
   {
     id: 'granite', name: 'GRANITE MAN', element: 'Rock',
-    primary: '#5F443A', secondary: '#A8A296', outline: '#0A0A12',
+    primary: '#634239', secondary: '#A5A594', outline: '#080810',
     scale: 2.0, baseHp: 80,
     attackName: 'Boulder Roll', dropWeapon: 'granite_form',
     silhouette: null,
   },
   {
     id: 'wraith', name: 'WRAITH MAN', element: 'Ghost',
-    primary: '#A68DD8', secondary: '#2A1F4A', outline: '#0A0A12',
+    primary: '#A58CD6', secondary: '#29214A', outline: '#080810',
     scale: 1.6, baseHp: 56,
     attackName: 'Spectral Shift', dropWeapon: 'vampiric_touch',
     silhouette: null,
   },
   {
     id: 'drake', name: 'DRAKE MAN', element: 'Dragon',
-    primary: '#C3225D', secondary: '#6B1220', outline: '#0A0A12',
+    primary: '#C6215A', secondary: '#6B1021', outline: '#080810',
     scale: 1.9, baseHp: 76,
     attackName: 'Dragon Breath', dropWeapon: 'draco_blaster',
     silhouette: null,
   },
   {
     id: 'eclipse', name: 'ECLIPSE MAN', element: 'Dark',
-    primary: '#2A273F', secondary: '#DC2626', outline: '#0A0A12',
+    primary: '#292942', secondary: '#DE2929', outline: '#080810',
     scale: 1.75, baseHp: 68,
     attackName: 'Shadow Bind', dropWeapon: 'sinister_stare',
     silhouette: null,
   },
   {
     id: 'alloy', name: 'ALLOY MAN', element: 'Steel',
-    primary: '#B2BABD', secondary: '#4B5563', outline: '#0A0A12',
+    primary: '#B5BDBD', secondary: '#4A5263', outline: '#080810',
     scale: 1.9, baseHp: 76,
     attackName: 'Metal Barrage', dropWeapon: 'alloy_blade',
     silhouette: null,
@@ -193,7 +193,7 @@ export const BOSSES = [
 export const BOSS_BY_ID = Object.fromEntries(BOSSES.map((b) => [b.id, b]));
 
 /** Shared near-black used as the third colour on every sprite. */
-export const OUTLINE = '#0A0A12';
+export const OUTLINE = '#080810';
 
 /**
  * THE BOSSES A SHIPPED RUN MAY SEND YOU TO — derived, never listed.

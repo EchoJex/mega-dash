@@ -13,7 +13,7 @@
  *   this shows you which pixels moved, in a pull request, months later.
  *
  *   IT STORES ROLES, NOT COLOURS — BY DEFAULT. A pixel is `1` for primary,
- *   not `#EA6A34`. The seventeen boss primaries are perceptually optimised as a
+ *   not `#E76B31`. The seventeen boss primaries are perceptually optimised as a
  *   SET, so they get re-tuned as a set — and when one changes, every sprite
  *   drawn against it recolours with no art reopened. A PNG would have to be
  *   repainted.
@@ -34,7 +34,7 @@
  *     grid      24x24
  *     fudge     0.70 x 1.00
  *     note      anything after this is ignored, so notes are free
- *     palette   0 #0A0A12 outline   <- optional, one line per colour (16-bit)
+ *     palette   0 #080810 outline   <- optional, one line per colour (16-bit)
  *     pivot     28 28               <- optional: the pixel the game holds it by
  *
  *     [idle 1] status=ready hold=40

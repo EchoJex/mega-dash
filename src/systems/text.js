@@ -41,7 +41,7 @@ import { hexNum } from './assets.js';
  *   3  the title                   (21px)
  */
 export function label(scene, x, y, str, opts = {}) {
-  const { scale = 1, color = '#E0F0FF', origin = 0, depth } = opts;
+  const { scale = 1, color = '#DEEFFF', origin = 0, depth } = opts;
   const t = scene.add.bitmapText(Math.round(x), Math.round(y), FONT_KEY, fold(str));
   // TRUE SIZE. Phaser takes a letter cell's WIDTH (6) as this font's size, so
   // asking for 7 drew every letter 7/6 too big: 6 x 8, a row and a column
@@ -77,10 +77,10 @@ export function label(scene, x, y, str, opts = {}) {
 export function inkFor(hex) {
   // No fill at all — a transparent cell, which NULL_WEAPON draws. Light ink on
   // the void is the only readable answer.
-  if (!hex) return '#E0F0FF';
+  if (!hex) return '#DEEFFF';
   const n = hexNum(hex);
   const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 140 ? '#0A0A12' : '#E0F0FF';
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 140 ? '#080810' : '#DEEFFF';
 }
 
 /**
@@ -92,7 +92,7 @@ export function inkFor(hex) {
  */
 export function plate(scene, cx, cy, str, opts = {}) {
   const {
-    scale = 1, color = '#5CADD5', bg = 0x0d1420, padX = 6, padY = 4,
+    scale = 1, color = '#5AADD6', bg = 0x101021, padX = 6, padY = 4,
     alpha = 1, stroke = null,
   } = opts;
   const txt = label(scene, cx, cy, str, { scale, color, origin: 0.5 });
@@ -136,7 +136,7 @@ export function popup(scene, w, text, colour, rowY) {
   const bw = Math.min(w - 16, t.width + 14), bh = t.height + 12;
   const x = Math.round((w - bw) / 2);
   const y = rowY < VIEW_H / 2 ? VIEW_H - 26 - bh : 26;
-  const box = scene.add.rectangle(x, y, bw, bh, 0x0d1420, 0.97).setOrigin(0)
+  const box = scene.add.rectangle(x, y, bw, bh, 0x101021, 0.97).setOrigin(0)
     .setStrokeStyle(1, hexNum(colour));
   t.setPosition(x + 7, y + 6);
   const mine = scene.popup = scene.add.container(0, 0, [box, t]).setDepth(10);

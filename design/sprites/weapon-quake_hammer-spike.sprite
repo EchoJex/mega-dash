@@ -2,13 +2,13 @@
 grid      60x50
 fudge     0.70 x 1.00
 pivot     4 47
-palette   0 #0A0A12 outline
-palette   1 #FFF6E0 glint
-palette   2 #F0D898 sand light
-palette   3 #D9B56A sand
-palette   4 #A88445 sand shade
-palette   5 #6E5226 sand deep
-palette   6 #FFF0C8 crumbling
+palette   0 #080810 outline
+palette   1 #FFF7DE glint
+palette   2 #EFD694 sand light
+palette   3 #D6B56B sand
+palette   4 #A58442 sand shade
+palette   5 #6B5229 sand deep
+palette   6 #FFEFC6 crumbling
 note      Drawn by Claude Design at the owner's request, 2026-10-19.
 
 [flat 1] status=ready hold=2 hit

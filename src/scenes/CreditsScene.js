@@ -17,16 +17,16 @@ import { menuBackdrop } from '../systems/menu-backdrop.js';
  * The font has no long dash, so the lines use `-` and `·`.
  */
 const LINES = [
-  ['MUSIC', '#F5D328'],
-  ['"8BIT TITLE SCREEN" BY JOTH', '#E0F0FF'],
-  ['OPENGAMEART.ORG/CONTENT/8BIT-TITLE-SCREEN', '#5CADD5'],
-  ['CC0 (PUBLIC DOMAIN)', '#3A6A8A'],
+  ['MUSIC', '#F7D629'],
+  ['"8BIT TITLE SCREEN" BY JOTH', '#DEEFFF'],
+  ['OPENGAMEART.ORG/CONTENT/8BIT-TITLE-SCREEN', '#5AADD6'],
+  ['CC0 (PUBLIC DOMAIN)', '#396B8C'],
   null,
-  ['"HERO IMMORTAL" BY TREVOR LENTZ', '#E0F0FF'],
-  ['OPENGAMEART.ORG/CONTENT/HERO-IMMORTAL', '#5CADD5'],
-  ['CC-BY-SA 3.0', '#3A6A8A'],
-  ['CREATIVECOMMONS.ORG/LICENSES/BY-SA/3.0', '#3A6A8A'],
-  ['CUT TO 0:36 FOR GAME OVER, LOOPED AT 0:20', '#3A6A8A'],
+  ['"HERO IMMORTAL" BY TREVOR LENTZ', '#DEEFFF'],
+  ['OPENGAMEART.ORG/CONTENT/HERO-IMMORTAL', '#5AADD6'],
+  ['CC-BY-SA 3.0', '#396B8C'],
+  ['CREATIVECOMMONS.ORG/LICENSES/BY-SA/3.0', '#396B8C'],
+  ['CUT TO 0:36 FOR GAME OVER, LOOPED AT 0:20', '#396B8C'],
 ];
 
 export default class CreditsScene extends Phaser.Scene {
@@ -37,11 +37,11 @@ export default class CreditsScene extends Phaser.Scene {
     const w = viewWidthOf(this.scale), cx = w / 2;
     fitCamera(this, w);
     menuBackdrop(this, w).setInteractive();
-    label(this, cx, 18, 'CREDITS', { scale: 2, color: '#5CADD5', origin: 0.5 });
+    label(this, cx, 18, 'CREDITS', { scale: 2, color: '#5AADD6', origin: 0.5 });
     LINES.forEach((l, i) => l && label(this, cx, 44 + i * 12, l[0], { color: l[1], origin: 0.5 }));
     playMusic(TRACK.credits);
 
-    const { rect } = plate(this, cx, VIEW_H - 18, 'BACK', { color: '#5CADD5', padX: 10, padY: 4 });
+    const { rect } = plate(this, cx, VIEW_H - 18, 'BACK', { color: '#5AADD6', padX: 10, padY: 4 });
     rect.on('pointerdown', () => this.close());
     // Esc on key UP, as AUDIO does: the key-down must not reach anything else first.
     this.input.keyboard?.on('keyup-ESC', () => this.close());

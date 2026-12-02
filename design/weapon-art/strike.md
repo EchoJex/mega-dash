@@ -51,8 +51,8 @@ art, so they follow his head as he leans; the game draws none of its own.
 ## The look
 
 - SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours, colour ramps, the
-  near-black outline `#0A0A12` round the outside.
-- His colours: primary `#EA6A34` (orange), secondary `#7C2D12` (brown). Shades come from
+  near-black outline `#080810` round the outside.
+- His colours: primary `#E76B31` (orange), secondary `#7B2910` (brown). Shades come from
   those two. Round red boxing gloves with white cuffs.
 - A rusty robot boxer: gunmetal barrel body with worn orange paint, a round head with one
   large red eye that never blinks, jointed arms, and a tank-tread base. His upper body turns
@@ -113,7 +113,7 @@ Worked out from the weapon's ladder; `npm test` checks every one, and a handoff 
 - **`blast` has exactly one spawn point**, the fist the energy blast leaves from; the shot leaves on that frame's first step.
 - **`lean` is the lunge's warning**: he plainly rocks back with the glove cocked behind him. It is what makes a punch that crosses most of the room fair, so it has to read at a glance.
 - **`down` ends in the limp 45° lean, treads planted**, and `dizzy` and `dizzyHard` (stage 2) loop in that lean. The stars (`dizzy`) and the birdies (`dizzyHard`) are drawn in the art, so they follow his head as he leans; the game draws none of its own.
-- **colours**: Strike Man's orange `#EA6A34` and brown `#7C2D12` with shades built from them, the near-black outline, and red boxing gloves.
+- **colours**: Strike Man's orange `#E76B31` and brown `#7B2910` with shades built from them, the near-black outline, and red boxing gloves.
 <!-- /generated:contract -->
 
 ## Handing this boss to Claude Design

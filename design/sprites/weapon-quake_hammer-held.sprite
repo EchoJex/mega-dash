@@ -2,21 +2,21 @@
 grid      56x56
 fudge     0.70 x 1.00
 pivot     28 28
-palette   0 #0A0A12 outline
-palette   1 #F2C894 wood highlight
-palette   2 #CF8E4C wood light
-palette   3 #A76625 wood (Quake Man primary)
-palette   4 #7A4519 wood shade
-palette   5 #4E2810 wood deep
-palette   6 #F0D898 sand light
-palette   7 #D9B56A sand (proposed Quake Man secondary)
-palette   8 #A88445 sand shade
+palette   0 #080810 outline
+palette   1 #EFC694 wood highlight
+palette   2 #CE8C4A wood light
+palette   3 #A56321 wood (Quake Man primary)
+palette   4 #7B4218 wood shade
+palette   5 #4A2910 wood deep
+palette   6 #EFD694 sand light
+palette   7 #D6B56B sand (proposed Quake Man secondary)
+palette   8 #A58442 sand shade
 palette   b #FFFFFF white: smear light, glove
-palette   c #C3CAD7 glove
-palette   d #8990A9 rope light, glove shadow
-palette   e #62626F rope
-palette   f #373743 rope dark
-palette   h #3CBCFC cuff (the player's accent)
+palette   c #C6CED6 glove
+palette   d #8C94AD rope light, glove shadow
+palette   e #63636B rope
+palette   f #393942 rope dark
+palette   h #39BDFF cuff (the player's accent)
 note      Drawn by Claude Design at the owner's request, 2026-10-24.
 
 [jabTwo 1] status=ready hold=4

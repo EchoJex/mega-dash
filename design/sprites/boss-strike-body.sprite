@@ -2,21 +2,21 @@
 grid      96x64
 fudge     0.70 x 1.00
 pivot     48 60
-palette   0 #0A0A12 outline
-palette   1 #2C2C3A tread rubber, deep metal
-palette   2 #625654 gunmetal
-palette   3 #7C2D12 brown (Strike Man secondary): rust, paint shadow
-palette   4 #A8542E worn orange paint
-palette   5 #EA6A34 orange (Strike Man primary): paint highlights, rivets
-palette   6 #6E7890 steel wheels
-palette   7 #C81E1E glove red
-palette   8 #9A9AAC smoke, steel light
-palette   9 #D8DCE8 glove cuff
-palette   a #FFD23A yellow: stars, birdies, sparks, heat
-palette   b #FF9A3A hot orange: glove heat, jets, beaks
-palette   c #FF3A2A eye red
-palette   d #FFFFF0 white-hot
-palette   e #FFD0C8 glove shine
+palette   0 #080810 outline
+palette   1 #292939 tread rubber, deep metal
+palette   2 #635252 gunmetal
+palette   3 #7B2910 brown (Strike Man secondary): rust, paint shadow
+palette   4 #A55231 worn orange paint
+palette   5 #E76B31 orange (Strike Man primary): paint highlights, rivets
+palette   6 #6B7B94 steel wheels
+palette   7 #C62121 glove red
+palette   8 #9C9CAD smoke, steel light
+palette   9 #D6DEE7 glove cuff
+palette   a #FFD639 yellow: stars, birdies, sparks, heat
+palette   b #FF9C39 hot orange: glove heat, jets, beaks
+palette   c #FF3929 eye red
+palette   d #FFFFEF white-hot
+palette   e #FFCEC6 glove shine
 note      Drawn by Claude Design at the owner's request, 2026-11-02.
 
 [idle 1] status=ready hold=6

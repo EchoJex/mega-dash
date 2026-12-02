@@ -56,7 +56,7 @@ exactly the same speed as a 60Hz one, and that is Claude's job, not yours.
 | **declared palette** | How a 16-bit sprite stores its colours: `palette` lines at the top of a `.sprite` file list up to 15 fixed colours, and each pixel names one of them. The standard for new art. Those colours do not follow a palette re-tune; they are changed by hand. |
 | **role** | The original, three-colour way: a pixel is stored as *primary / secondary / outline*, never as a colour, so re-tuning the palette recolours every sprite drawn this way. What the placeholder era drew in. |
 | **colour ramp** | Three to five shades of one material, dark to light, used to shade a 16-bit sprite. Nothing to do with the difficulty **ramp** below. |
-| **outline** | The shared near-black edge, `#0A0A12`, round every character and bullet. It is what keeps them readable against a dark room. |
+| **outline** | The shared near-black edge, `#080810`, round every character and bullet. It is what keeps them readable against a dark room. |
 | **silhouette** | The drawn shape, ignoring transparency. |
 | **collision box** | The invisible rectangle the game uses for hits. Deliberately not the same as the drawing. |
 | **fudge factor** | The ratio between the two. 0.70 wide, 1.00 tall. |

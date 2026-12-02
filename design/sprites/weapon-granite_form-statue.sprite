@@ -2,16 +2,16 @@
 grid      40x40
 fudge     0.70 x 1.00
 pivot     20 38
-palette   0 #0A0A12 outline
-palette   1 #5F443A brown stone (Granite Man primary)
-palette   2 #A8A296 grey stone (Granite Man secondary)
-palette   3 #E6E1D6 grey highlight
-palette   4 #C8C2B5 grey light
-palette   5 #86807A grey shadow
-palette   6 #5E5A57 grey deep shadow
-palette   7 #8C6A5B brown light
-palette   8 #43312B brown shadow
-palette   9 #2B201D brown deep shadow
+palette   0 #080810 outline
+palette   1 #634239 brown stone (Granite Man primary)
+palette   2 #A5A594 grey stone (Granite Man secondary)
+palette   3 #E7DED6 grey highlight
+palette   4 #C6C6B5 grey light
+palette   5 #84847B grey shadow
+palette   6 #5A5A5A grey deep shadow
+palette   7 #8C6B5A brown light
+palette   8 #423129 brown shadow
+palette   9 #292121 brown deep shadow
 note      Drawn by Claude Design at the owner's request, 2026-10-26, except the megaman statue, which is still the placeholder, left for the owner to draw.
 
 [chest 1] status=ready hold=5

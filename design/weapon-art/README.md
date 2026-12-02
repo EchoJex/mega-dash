@@ -54,8 +54,8 @@ header line followed by one row of characters per pixel row.
 grid      56x56                        the size of every frame — never change it
 fudge     0.70 x 1.00                  not used by weapon art; leave it
 pivot     28 28                        the pixel the game holds the sheet by
-palette   0 #0A0A12 outline            up to 15 colours: a key, a colour, a name
-palette   1 #A76625 head
+palette   0 #080810 outline            up to 15 colours: a key, a colour, a name
+palette   1 #A56321 head
 note      Drawn by Claude Design ...   one line of credit (see section 7)
 
 [jabTwo 1] status=draft hold=4          clip "jabTwo", its 1st frame, shown for 4 steps

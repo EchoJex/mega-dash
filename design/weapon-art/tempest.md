@@ -63,8 +63,8 @@ going the way he is not.
 ## The look
 
 - SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours, colour ramps, the
-  near-black outline `#0A0A12` round the outside.
-- His colours: primary `#145DBD` (blue), secondary `#F5C518` (yellow). Shades come from
+  near-black outline `#080810` round the outside.
+- His colours: primary `#105ABD` (blue), secondary `#F7C618` (yellow). Shades come from
   those two. Grey is the jetpack's.
 - About 1.5 times the player's height (the player is 24 pixels tall), a below-average build.
 - **He replaces his plain block**, hanging on the pivot. Draw him facing right; the game
@@ -117,7 +117,7 @@ Worked out from the weapon's ladder; `npm test` checks every one, and a handoff 
 - **the jetpack is part of his body** (owner, 11 Nov 2026), drawn in every frame: "a large grey hydro jet pack", grey that is not one of his colours, with two nozzles. In each clip the nozzles point where the water goes in that move: down in `idle`, `tell`, `land`, `hop` and `climb`, out behind him in `fly`, `dive` and `dash`, and shut off in `refill` and `squat`.
 - **the game draws the water, not the pack.** It starts at 32, 47 in the sheet's pixels (the middle of him, three quarters of the way down) and runs about 30 pixels the way he is NOT going. It pushes the player and stops his shots, so it has to look like it comes out of the drawn nozzles: keep them within a few pixels of that point.
 - **he has a single eye** (the owner's rule for every boss, to be interpreted with very wide creativity).
-- **colours**: Tempest Man's blue `#145DBD` and yellow `#F5C518` with shades built from them and the near-black outline. Grey belongs to the jetpack only.
+- **colours**: Tempest Man's blue `#105ABD` and yellow `#F7C618` with shades built from them and the near-black outline. Grey belongs to the jetpack only.
 <!-- /generated:contract -->
 
 ## Handing this boss to Claude Design

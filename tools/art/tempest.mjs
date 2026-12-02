@@ -18,33 +18,33 @@ const P = { x: 32, y: 56 };
 const W = 27, H = 36;
 const L = 19, T = P.y - H;                   // 19, 20
 const PALETTE = [
-  { key: '0', hex: '#0A0A12', name: 'outline' },
-  { key: '1', hex: '#145DBD', name: 'body (Tempest Man primary)' },
-  { key: '2', hex: '#F5C518', name: 'band (Tempest Man secondary)' },
+  { key: '0', hex: '#080810', name: 'outline' },
+  { key: '1', hex: '#105ABD', name: 'body (Tempest Man primary)' },
+  { key: '2', hex: '#F7C618', name: 'band (Tempest Man secondary)' },
   { key: '3', hex: '#FFFFFF', name: 'his single eye' },
-  { key: '4', hex: '#6B7686', name: 'jetpack' },
-  { key: '5', hex: '#2A323C', name: 'jetpack nozzles' },
+  { key: '4', hex: '#6B7384', name: 'jetpack' },
+  { key: '5', hex: '#293139', name: 'jetpack nozzles' },
 ];
 /** Where the water starts, in the sheet's pixels: the middle of him, three quarters of the way down. */
 export const WATER = { x: P.x, y: T + Math.round(H * 0.75) };
 
 const box = (g, x, y, w, h, fill) => {
-  g.fillStyle(0x0A0A12, 1); g.fillRect(x, y, w, h);
+  g.fillStyle(0x080810, 1); g.fillRect(x, y, w, h);
   g.fillStyle(fill, 1); g.fillRect(x + 1, y + 1, w - 2, h - 2);
 };
 /** His body, `dx`/`dy` off his spot and `drop` pixels shorter, with his eye looking `look` pixels up or down. */
 const body = (g, dx = 0, dy = 0, drop = 0, look = 0, jets = 'down') => {
   // The pack on his back (he faces right, so his back is the left), behind the body.
   const bx = L + dx - 7, by = T + dy + drop + 8;
-  g.fillStyle(0x2A323C, 1);
+  g.fillStyle(0x293139, 1);
   if (jets === 'down') { g.fillRect(bx, by + 18, 4, 5); g.fillRect(bx + 6, by + 18, 4, 5); }
   if (jets === 'up') { g.fillRect(bx, by - 4, 4, 5); g.fillRect(bx + 6, by - 4, 4, 5); }
   if (jets === 'back') { g.fillRect(bx - 4, by + 3, 5, 4); g.fillRect(bx - 4, by + 11, 5, 4); }
-  box(g, bx, by, 12, 19, 0x6B7686);
-  box(g, L + dx, T + dy + drop, W, H - drop, 0x145DBD);
-  g.fillStyle(0xF5C518, 1);
+  box(g, bx, by, 12, 19, 0x6B7384);
+  box(g, L + dx, T + dy + drop, W, H - drop, 0x105ABD);
+  g.fillStyle(0xF7C618, 1);
   g.fillRect(L + dx + 1, T + dy + drop + 1, W - 2, 9);
-  g.fillStyle(0x0A0A12, 1); g.fillRect(L + dx + W - 9, T + dy + drop + 12 + look, 6, 6);
+  g.fillStyle(0x080810, 1); g.fillRect(L + dx + W - 9, T + dy + drop + 12 + look, 6, 6);
   g.fillStyle(0xFFFFFF, 1); g.fillRect(L + dx + W - 8, T + dy + drop + 13 + look, 4, 4);
 };
 
@@ -102,7 +102,7 @@ export function constraints() {
       + 'It pushes the player and stops his shots, so it has to look like it comes out of the drawn nozzles: '
       + 'keep them within a few pixels of that point.',
     '**he has a single eye** (the owner\'s rule for every boss, to be interpreted with very wide creativity).',
-    '**colours**: Tempest Man\'s blue `#145DBD` and yellow `#F5C518` with shades built from them and the '
+    '**colours**: Tempest Man\'s blue `#105ABD` and yellow `#F7C618` with shades built from them and the '
       + 'near-black outline. Grey belongs to the jetpack only.',
   ];
 }

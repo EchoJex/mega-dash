@@ -23,6 +23,7 @@
 
 import { VIEW_H } from '../config/display.js';
 import { hexNum } from './assets.js';
+import { snesLevel } from './snes.js';
 import * as Attr from './attributes.js';
 import { TSUNAMI } from './tsunami.js';
 
@@ -480,9 +481,9 @@ const FURNITURE = {
 export function drawGrapple(g, arena, boss, sx, sy) {
   for (const t of arena.tiles || []) {
     const s = 6 + Math.round(2 * t.fwd), x = Math.round(sx(t.x) - s / 2), y = Math.round(sy(t.y) - s / 2);
-    g.fillStyle(0xA8A296, 0.3 + 0.7 * t.fwd);
+    g.fillStyle(0xA5A594, 0.3 + 0.7 * t.fwd);
     g.fillRect(x, y, s, s);
-    g.fillStyle(0x0A0A12, 0.3 + 0.7 * t.fwd);       // the Phillips cross
+    g.fillStyle(0x080810, 0.3 + 0.7 * t.fwd);       // the Phillips cross
     g.fillRect(x + Math.floor(s / 2) - 1, y + 1, 2, s - 2);
     g.fillRect(x + 1, y + Math.floor(s / 2) - 1, s - 2, 2);
   }
@@ -491,16 +492,16 @@ export function drawGrapple(g, arena, boss, sx, sy) {
     const cx = sx(pd.x + pd.w / 2), base = sy(pd.y + pd.h);
     const r = Math.max(2, Math.round((pd.w / 2) * (pd.state === 'wilted' ? 0.7 : Math.max(0.25, pd.grow))));
     // Wilted by Poison: browns and tans. Otherwise his green, a brown cap.
-    g.fillStyle(0x0A0A12, 1);
+    g.fillStyle(0x080810, 1);
     g.fillCircle(cx, base - r, r + 1);
-    g.fillStyle(pd.state === 'wilted' ? 0x8A6A3A : 0x2AAB1C, 1);
+    g.fillStyle(pd.state === 'wilted' ? 0x8C6B39 : 0x29AD18, 1);
     g.fillCircle(cx, base - r, r);
-    g.fillStyle(pd.state === 'wilted' ? 0xC8A878 : 0x5C4033, 1);
+    g.fillStyle(pd.state === 'wilted' ? 0xC6A57B : 0x5A4231, 1);
     g.fillRect(cx - Math.round(r / 2), base - r * 2, r, Math.max(1, Math.round(r / 3)));
     // The vine: one zigzag of segments, a leaf on every fourth joint,
     // alternating sides. Plain shapes until Claude Design draws it.
     const pts = pd.pts || [];
-    for (const [w, col] of [[3, 0x0A0A12], [1, 0x7FD05A]]) {
+    for (const [w, col] of [[3, 0x080810], [1, 0x7BCE5A]]) {
       g.lineStyle(w, col, 1);
       for (let k = 1; k < pts.length; k++) {
         g.lineBetween(sx(pts[k - 1].x), sy(pts[k - 1].y), sx(pts[k].x), sy(pts[k].y));
@@ -508,16 +509,16 @@ export function drawGrapple(g, arena, boss, sx, sy) {
     }
     for (let k = 4; k < pts.length; k += 4) {
       const lx = Math.round(sx(pts[k].x)) + (k % 8 ? 1 : -4), ly = Math.round(sy(pts[k].y)) - 2;
-      g.fillStyle(0x0A0A12, 1);
+      g.fillStyle(0x080810, 1);
       g.fillRect(lx - 1, ly - 1, 5, 4);
-      g.fillStyle(0x2AAB1C, 1);
+      g.fillStyle(0x29AD18, 1);
       g.fillRect(lx, ly, 3, 2);
     }
   }
   for (const v of boss?.vines || []) {
-    g.lineStyle(3, 0x0A0A12, 1);
+    g.lineStyle(3, 0x080810, 1);
     g.lineBetween(sx(v.x0), sy(v.y0), sx(v.x1), sy(v.y1));
-    g.lineStyle(1, 0x7A5A2E, 1);
+    g.lineStyle(1, 0x7B5A31, 1);
     g.lineBetween(sx(v.x0), sy(v.y0), sx(v.x1), sy(v.y1));
   }
 }
@@ -534,11 +535,11 @@ export const FURNISHED = () => Object.keys(FURNITURE);
  * next because the area ahead of you is going red.
  */
 export function themeFor(bossDef) {   // the ROOM's backdrop; terrain.js has its own
-  if (!bossDef) return { fill: 0x060614, id: null };
+  if (!bossDef) return { fill: 0x080810, id: null };
   const n = hexNum(bossDef.primary);
   const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
   const k = 0.16; // heavily darkened — a backdrop must never fight the actors
-  const mix = (c) => Math.round(6 + c * k);
+  const mix = (c) => snesLevel(6 + c * k);
   return {
     id: bossDef.id,
     fill: (mix(r) << 16) | (mix(g) << 8) | mix(b),
@@ -783,11 +784,11 @@ export function drawArenaBolts(g, arena, shake) {
       const bx = cx0 + (k % 2 ? 3 : -3);
       // A wide soft body under a hard bright core: the two together are what
       // read as glow at a resolution with no blur to spend.
-      g.fillStyle(0x7C2BD9, 0.55 * a1);
+      g.fillStyle(0x7B29D6, 0.55 * a1);
       g.fillRect(Math.round(bx) + sx - 3, y + sy, 8, 4);
-      g.fillStyle(0xB86BFF, 0.95 * a1);
+      g.fillStyle(0xB56BFF, 0.95 * a1);
       g.fillRect(Math.round(bx) + sx - 1, y + sy, 4, 4);
-      g.fillStyle(0xF3E8FF, a1);
+      g.fillStyle(0xF7E7FF, a1);
       g.fillRect(Math.round(bx) + sx, y + sy, 2, 4);
       k++;
     }
@@ -813,17 +814,17 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
   drawBackdrop(g, arena, viewW, sx, sy);
 
   // Floor
-  g.fillStyle(0x0a1628, 1);
+  g.fillStyle(0x081829, 1);
   g.fillRect(sx, arena.floorY + sy, viewW, VIEW_H - arena.floorY);
-  g.fillStyle(0x1a3050, 1);
+  g.fillStyle(0x183152, 1);
   g.fillRect(sx, arena.floorY + sy, viewW, 2);
 
   // Sealed walls and ceiling — thin, so the play space stays a full screen
-  g.fillStyle(0x141c2c, 1);
+  g.fillStyle(0x101829, 1);
   g.fillRect(sx - 4, sy, 4, VIEW_H);
   g.fillRect(arena.x1 + sx, sy, 4, VIEW_H);
   g.fillRect(sx, sy - 4, viewW, 4);
-  g.fillStyle(0x1a3050, 1);
+  g.fillStyle(0x183152, 1);
   g.fillRect(sx, sy, viewW, 1);
 
   /**
@@ -841,14 +842,14 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
   // Drain and its spike ball sit IN the floor, so they draw before the liquid.
   if (arena.drain) {
     const d = arena.drain;
-    g.fillStyle(0x061020, (1) * rv);
+    g.fillStyle(0x081021, (1) * rv);
     g.fillRect(d.x + sx, d.y + sy, d.w, VIEW_H - d.y);
-    g.fillStyle(d.grateHurts ? 0x8a3040 : 0x2a4a70, (1) * rv);
+    g.fillStyle(d.grateHurts ? 0x8c3142 : 0x294a73, (1) * rv);
     for (let i = 2; i < d.w; i += 5) g.fillRect(d.x + i + sx, d.y + sy, 2, 3);
     const by = d.ball.y + Math.sin(d.ball.bob) * 1.5;
-    g.fillStyle(0x9aa4b4, (1) * rv);
+    g.fillStyle(0x9ca5b5, (1) * rv);
     g.fillCircle(d.ball.x + sx, by + sy, d.ball.r);
-    g.fillStyle(0xd8dee8, (1) * rv);
+    g.fillStyle(0xd6dee7, (1) * rv);
     for (let i = 0; i < 8; i++) {
       const th = (i / 8) * Math.PI * 2;
       g.fillRect(d.ball.x + Math.cos(th) * d.ball.r - 1 + sx, by + Math.sin(th) * d.ball.r - 1 + sy, 2, 2);
@@ -860,19 +861,19 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
   for (const pl of arena.platforms) {
     const going = pl.on && pl.t < 45;
     if (!pl.on) {
-      g.lineStyle(1, 0x1a3a60, (0.35) * rv);
+      g.lineStyle(1, 0x183963, (0.35) * rv);
       g.strokeRect(pl.x + sx + 0.5, pl.y + sy + 0.5, pl.w - 1, pl.h - 1);
       continue;
     }
-    g.fillStyle(pl.hot > 0 ? 0xB03018 : 0x1a3a60, (going ? 0.55 : 1) * rv);
+    g.fillStyle(pl.hot > 0 ? 0xAD3118 : 0x183963, (going ? 0.55 : 1) * rv);
     g.fillRect(pl.x + sx, pl.y + sy, pl.w, pl.h);
   }
 
   // Ceiling turrets, with a muzzle flash while firing.
   for (const t of arena.turrets) {
-    g.fillStyle(0x39404e, (1) * rv);
+    g.fillStyle(0x39424a, (1) * rv);
     g.fillRect(t.x + sx, t.y + sy, t.w, t.h);
-    g.fillStyle(t.flash > 0 ? 0xffd070 : 0x6b7686, (1) * rv);
+    g.fillStyle(t.flash > 0 ? 0xffce73 : 0x6b7384, (1) * rv);
     g.fillRect(t.x + t.w / 2 - 1 + sx, t.y + t.h + sy, 2, 3);
   }
 
@@ -881,18 +882,18 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
   if (arena.wallSpikes) {
     for (const wx of [arena.x0 + 4, arena.x1 - 4]) {
       for (const y of wallSpikeRows(arena)) {
-        g.fillStyle(0x9AA4B4, rv); g.fillCircle(wx + sx, y + sy, 5);
-        g.fillStyle(0xD8DEE8, rv); g.fillRect(wx - 1 + sx, y - 6 + sy, 2, 2); g.fillRect(wx - 1 + sx, y + 4 + sy, 2, 2);
+        g.fillStyle(0x9CA5B5, rv); g.fillCircle(wx + sx, y + sy, 5);
+        g.fillStyle(0xD6DEE7, rv); g.fillRect(wx - 1 + sx, y - 6 + sy, 2, 2); g.fillRect(wx - 1 + sx, y + 4 + sy, 2, 2);
       }
     }
   }
 
   for (const pipe of arena.pipes || []) {
-    g.fillStyle(0x4A5460, (1) * rv);
+    g.fillStyle(0x4A5263, (1) * rv);
     g.fillRect(pipe.x + sx, pipe.y + sy, pipe.w, pipe.h);
-    g.fillStyle(0x2A323C, (1) * rv);
+    g.fillStyle(0x293139, (1) * rv);
     g.fillRect(pipe.x + sx, pipe.y + 2 + sy, pipe.w, 2);
-    g.fillStyle(0x5CADD5, (0.45) * rv);
+    g.fillStyle(0x5AADD6, (0.45) * rv);
     const mx = pipe.dir > 0 ? pipe.x + pipe.w - 5 : pipe.x + 1;
     g.fillRect(mx + sx, pipe.y + pipe.h + sy, 4, arena.floorY - pipe.y - pipe.h);
   }
@@ -918,12 +919,12 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
       // "Burnt black with small red flowing embers." The embers drift upward
       // and are seeded off the tile's own x, so each patch smoulders
       // differently and none of them flickers.
-      g.fillStyle(0x140D0A, (1) * rv);
+      g.fillStyle(0x101008, (1) * rv);
       g.fillRect(x, base - 3, c.w, 3);
       for (let i = 0; i < 3; i++) {
         const ph = (arena.t * 0.7 + i * 37 + c.x) % 46;
         const ex = x + ((c.x * 7 + i * 29) % Math.max(1, c.w - 2));
-        g.fillStyle(i % 2 ? 0xE8541A : 0xF5A623, (Math.max(0, 0.85 - ph / 46)) * rv);
+        g.fillStyle(i % 2 ? 0xE75218 : 0xF7A521, (Math.max(0, 0.85 - ph / 46)) * rv);
         g.fillRect(Math.round(ex), Math.round(base - 3 - ph * 0.4), 1, 1);
       }
     }
@@ -931,9 +932,9 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
     const h = Math.max(1, Math.round(c.grow * c.h));
     // The mat, then blades standing out of it. Two greens so the cover has a
     // top edge — a flat block of one colour reads as a wall, not as growth.
-    g.fillStyle(0x14401C, (1) * rv);
+    g.fillStyle(0x104218, (1) * rv);
     g.fillRect(x, base - Math.max(2, h * 0.4), c.w, Math.max(2, h * 0.4));
-    g.fillStyle(0x2AAB1C, (1) * rv);
+    g.fillStyle(0x29AD18, (1) * rv);
     for (let bx = 0; bx < c.w - 1; bx += 3) {
       // A slow sway, and a per-blade phase so they do not move as one sheet.
       const sway = Math.sin((arena.t * 0.03) + (c.x + bx) * 0.4) * (h * 0.12);
@@ -943,7 +944,7 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
     // The thorns: the reason standing in it costs something. Only on cover that
     // is still tall enough to be worth the warning.
     if (c.grow > 0.6) {
-      g.fillStyle(0x5C4033, (1) * rv);
+      g.fillStyle(0x5A4231, (1) * rv);
       for (let bx = 1; bx < c.w - 2; bx += 7) {
         g.fillRect(Math.round(x + bx), base - h + 1, 2, 2);
       }
@@ -963,23 +964,23 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
    */
   for (const sp of arena.speakers) {
     const x = sp.x + sx, y = sp.y + sy;
-    g.fillStyle(0x1B2029, (1) * rv);
+    g.fillStyle(0x182129, (1) * rv);
     g.fillRect(x, y, sp.w, sp.h);
-    g.lineStyle(1, 0x39404E, (1) * rv);
+    g.lineStyle(1, 0x39424A, (1) * rv);
     g.strokeRect(x + 0.5, y + 0.5, sp.w - 1, sp.h - 1);
     // The pulse decays from the beat rather than blinking on it.
     const p = Math.max(0, 1 - arena.beat / 16);
     const cx = x + sp.w / 2, cy = y + sp.h * 0.62, r = sp.w * 0.34;
-    g.fillStyle(0x2A313C, (1) * rv);
+    g.fillStyle(0x293139, (1) * rv);
     g.fillCircle(cx, cy, r + 2);
-    g.lineStyle(1, 0x4B5563, (1) * rv);
+    g.lineStyle(1, 0x4A5263, (1) * rv);
     g.strokeCircle(cx, cy, r + 2);
-    g.fillStyle(0x39404E, (1) * rv);
+    g.fillStyle(0x39424A, (1) * rv);
     g.fillCircle(cx, cy, r * (0.62 + 0.38 * p));
-    g.fillStyle(0xF5D328, (0.15 + 0.5 * p) * rv);
+    g.fillStyle(0xF7D629, (0.15 + 0.5 * p) * rv);
     g.fillCircle(cx, cy, r * 0.3 * (0.5 + p));
     // The port above the cone, so the cabinet does not read as one flat panel.
-    g.fillStyle(0x121820, (1) * rv);
+    g.fillStyle(0x101821, (1) * rv);
     g.fillRect(x + 3, y + 4, sp.w - 6, Math.max(3, sp.h * 0.22));
   }
 
@@ -988,7 +989,7 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
   // the hazard, so it is the brightest thing on an unlit panel.
   for (const p of arena.panels) {
     const discharging = p.live > 0 && p.live > p.liveMax - (p.discharge || 0);
-    g.fillStyle(p.live > 0 ? 0xF5D328 : 0x232B36, (1) * rv);
+    g.fillStyle(p.live > 0 ? 0xF7D629 : 0x212939, (1) * rv);
     g.fillRect(p.x + sx, p.y + sy, p.w - 1, p.h);
     if (discharging) {
       /**
@@ -1003,13 +1004,13 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
         g.fillRect(Math.round(bx) + sx, p.y - 8 + sy, 2, 9);
       }
     } else if (p.live > 0) {
-      g.fillStyle(0xFFF6C0, (0.8) * rv);
+      g.fillStyle(0xFFF7BD, (0.8) * rv);
       g.fillRect(p.x + sx, p.y - 2 + sy, p.w - 1, 2);
     } else if (p.tell > 0) {
       // "A BLINKING RED AND YELLOW LIGHT." Two colours alternating is a
       // hazard lamp; one steady colour is decoration. The blink is what makes
       // it read as a warning from across the room.
-      g.fillStyle(Math.floor(p.tell / 5) % 2 ? 0xE11416 : 0xF5D328, (0.95) * rv);
+      g.fillStyle(Math.floor(p.tell / 5) % 2 ? 0xDE1018 : 0xF7D629, (0.95) * rv);
       g.fillRect(p.x + p.w / 2 - 2 + sx, p.y - 3 + sy, 4, 3);
     }
   }
@@ -1018,7 +1019,7 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
   for (const c of arena.conductors) {
     if (!c.live) continue;
     // The exposed conductor and everything it does, from layer 2.
-    g.fillStyle(0x4B5563, (1) * rv);
+    g.fillStyle(0x4A5263, (1) * rv);
     g.fillRect(c.x + sx, c.y + sy, c.w, c.h);
     /**
      * THE ELECTRIFIED TIP. Idle it sparks now and then, which is what says a
@@ -1029,13 +1030,13 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
      */
     const winding = c.tell > 0;
     if (Math.random() < (winding ? 0.9 : 0.25)) {
-      g.fillStyle(winding ? 0xC9A2FF : 0xFFF6C0, (winding ? 0.95 : 0.7) * rv);
+      g.fillStyle(winding ? 0xC6A5FF : 0xFFF7BD, (winding ? 0.95 : 0.7) * rv);
       const sw = winding ? 2 : 1;
       g.fillRect(c.x + 1 + Math.floor(Math.random() * (c.w - 2)) + sx,
         c.y + c.h - 1 + sy, sw, sw);
     }
     if (winding) {
-      g.fillStyle(0x9B4DFF, (0.5 + 0.4 * Math.random()) * rv);
+      g.fillStyle(0x9C4AFF, (0.5 + 0.4 * Math.random()) * rv);
       g.fillRect(c.x + c.w / 2 - 1 + sx, c.y + c.h + sy, 2, 3 + (Math.random() * 3 | 0));
     }
     // The bolt itself is NOT drawn here — see drawArenaBolts.
@@ -1044,7 +1045,7 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
   // Strike Man's ceiling rails. The bags riding them are hazard entities and
   // are drawn with the rest of those below.
   for (const rail of arena.rails || []) {
-    g.fillStyle(0x2A323C, (1) * rv);
+    g.fillStyle(0x293139, (1) * rv);
     g.fillRect(sx, rail.y + sy, viewW, 1);
   }
 
@@ -1057,7 +1058,7 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
   if (arena.rainDir !== null) {
     const rx = arena.rainDir;
     const len = 7;
-    g.lineStyle(1, 0x9AD8F0, (0.35) * rv);
+    g.lineStyle(1, 0x9CD6EF, (0.35) * rv);
     // A fixed lattice scrolled by the clock rather than particles: the streaks
     // have to be dense enough to read as heavy rain, and 60 tracked objects
     // per frame for something purely decorative is not a trade worth making.
@@ -1074,8 +1075,8 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
   const q = arena.liquid;
   if (q && q.h > 0.5) {
     const top = arena.floorY - q.h;
-    const body = q.kind === 'lava' ? 0xC0300C : 0x14508A;
-    const skin = q.kind === 'lava' ? 0xFF9A2E : 0x5CADD5;
+    const body = q.kind === 'lava' ? 0xBD3108 : 0x10528C;
+    const skin = q.kind === 'lava' ? 0xFF9C31 : 0x5AADD6;
     g.fillStyle(body, (q.kind === 'lava' ? 1 : 0.55) * rv);
     g.fillRect(sx, top + sy, viewW, arena.floorY - top + 2);
     g.fillStyle(skin, (0.9) * rv);
@@ -1123,23 +1124,23 @@ export function drawHazards(g, arena, shake, skip = null) {
     if (h.kind === 'rock') {
       // A hot core with a darker crust, so it reads as burning debris rather
       // than as another grey projectile.
-      g.fillStyle(0x3A1A10, 1); g.fillRect(x, y, h.w, h.h);
-      g.fillStyle(0xE8541A, 1); g.fillRect(x + 2, y + 2, h.w - 4, h.h - 4);
-      g.fillStyle(0xFFC24A, 1); g.fillRect(x + 4, y + 4, h.w - 8, h.h - 8);
+      g.fillStyle(0x391810, 1); g.fillRect(x, y, h.w, h.h);
+      g.fillStyle(0xE75218, 1); g.fillRect(x + 2, y + 2, h.w - 4, h.h - 4);
+      g.fillStyle(0xFFC64A, 1); g.fillRect(x + 4, y + 4, h.w - 8, h.h - 8);
     } else if (h.kind === 'barrel') {
-      g.fillStyle(0x5C4033, 1); g.fillRect(x, y, h.w, h.h);
-      g.fillStyle(0x8A6244, 1); g.fillRect(x + 1, y + 2, h.w - 2, 2);
+      g.fillStyle(0x5A4231, 1); g.fillRect(x, y, h.w, h.h);
+      g.fillStyle(0x8C6342, 1); g.fillRect(x + 1, y + 2, h.w - 2, 2);
       g.fillRect(x + 1, y + h.h - 4, h.w - 2, 2);
-      g.fillStyle(0x2E2018, 1); g.fillRect(x, y, h.w, 1);
+      g.fillStyle(0x312118, 1); g.fillRect(x, y, h.w, 1);
     } else if (h.kind === 'wave') {
       // The Water boss's tsunami, in plain shapes: see-through water with a white crest.
-      g.fillStyle(0x3E88C0, 0.55); g.fillRect(x, y, h.w, h.h);
-      g.fillStyle(0x9AD8F0, 0.7); g.fillRect(h.dir > 0 ? x + h.w - 4 : x, y, 4, h.h);
+      g.fillStyle(0x428CBD, 0.55); g.fillRect(x, y, h.w, h.h);
+      g.fillStyle(0x9CD6EF, 0.7); g.fillRect(h.dir > 0 ? x + h.w - 4 : x, y, 4, h.h);
       g.fillStyle(0xFFFFFF, 0.9); g.fillRect(x - 2, y - 2, h.w + 4, 3);
     } else if (h.kind === 'spikeball') {
       const r = h.w / 2, cxx = x + r, cyy = y + r;
-      g.fillStyle(0x9AA4B4, 1); g.fillCircle(cxx, cyy, r);
-      g.fillStyle(0xD8DEE8, 1);
+      g.fillStyle(0x9CA5B5, 1); g.fillCircle(cxx, cyy, r);
+      g.fillStyle(0xD6DEE7, 1);
       for (let i = 0; i < 8; i++) {
         const th = (i / 8) * Math.PI * 2 + (h.spin || 0);
         g.fillRect(cxx + Math.cos(th) * r - 1, cyy + Math.sin(th) * r - 1, 2, 2);
@@ -1149,12 +1150,12 @@ export function drawHazards(g, arena, shake, skip = null) {
       // path readable before the bag arrives. A lifted bag has left its rail,
       // so it has no strap to draw.
       if (h.mode !== 'psi' && h.mode !== 'psiSlam') {
-        g.fillStyle(0x2A323C, 1);
+        g.fillStyle(0x293139, 1);
         g.fillRect(x + h.w / 2 - 1, (h.railY || 0) + sy, 2, y - (h.railY || 0));
       }
-      g.fillStyle(0x7C2D12, 1); g.fillRect(x, y, h.w, h.h);
-      g.fillStyle(0xEA6A34, 1); g.fillRect(x + 1, y + 3, h.w - 2, 2);
-      g.fillStyle(0x3A1A10, 1); g.fillRect(x, y + h.h - 2, h.w, 2);
+      g.fillStyle(0x7B2910, 1); g.fillRect(x, y, h.w, h.h);
+      g.fillStyle(0xE76B31, 1); g.fillRect(x + 1, y + 3, h.w - 2, 2);
+      g.fillStyle(0x391810, 1); g.fillRect(x, y + h.h - 2, h.w, 2);
       /**
        * THE PURPLE OUTLINE — "gain a purple outline". It is the only thing
        * saying this bag is now yours rather than his, and it has to survive the
@@ -1176,7 +1177,7 @@ export function drawHazards(g, arena, shake, skip = null) {
        * doing something clever.
        */
       if (h.warn && Math.floor((h.stood || 0) / 5) % 2 === 0) {
-        g.fillStyle(0xF5D328, 0.9);
+        g.fillStyle(0xF7D629, 0.9);
         g.fillRect(x, y - 2, h.w, 2);
       }
     }
@@ -1192,35 +1193,35 @@ function drawBackdrop(g, arena, viewW, sx, sy) {
   const id = arena.theme.id;
   if (id === 'proto') {
     // "Background shall be of various size metal gears"
-    g.fillStyle(0x2a2f38, 1);
+    g.fillStyle(0x293139, 1);
     const gears = [[60, 60, 22], [150, 38, 14], [250, 66, 28], [340, 44, 18], [430, 72, 12]];
     for (const [gx, gy, r] of gears) {
       if (gx > viewW + r) continue;
       g.fillCircle(gx + sx * 0.4, gy + sy * 0.4, r);
-      g.fillStyle(0x1e222a, 1);
+      g.fillStyle(0x212129, 1);
       g.fillCircle(gx + sx * 0.4, gy + sy * 0.4, r * 0.45);
-      g.fillStyle(0x2a2f38, 1);
+      g.fillStyle(0x293139, 1);
     }
   } else if (id === 'blaze') {
     // "Silhouette of a faintly glowing active volcano", whose glow EBBS
     // rapidly as the layer-3 flood builds — the tracker's own tell, and the
     // only warning that arrives before the shake.
     const bx = viewW * 0.5, base = arena.floorY;
-    g.fillStyle(0x2A1410, 1);
+    g.fillStyle(0x291010, 1);
     g.fillTriangle(bx - 96 + sx * 0.3, base + sy * 0.3, bx + 96 + sx * 0.3, base + sy * 0.3, bx + sx * 0.3, 52 + sy * 0.3);
-    g.fillStyle(0x8A2A10, 0.4 + 0.6 * arena.ebb);
+    g.fillStyle(0x8C2910, 0.4 + 0.6 * arena.ebb);
     g.fillTriangle(bx - 16 + sx * 0.3, 66 + sy * 0.3, bx + 16 + sx * 0.3, 66 + sy * 0.3, bx + sx * 0.3, 50 + sy * 0.3);
     if (arena.ebb > 0.02) {
-      g.fillStyle(0xE8541A, 0.28 * arena.ebb);
+      g.fillStyle(0xE75218, 0.28 * arena.ebb);
       g.fillRect(0, 0, viewW, arena.floorY);
     }
   } else if (id === 'tempest') {
     // "Dark cloudy skies. Bolts of lightning and screen flashes telegraph the
     // heavy rain direction changes." The clouds are static banks; the bolt is
     // drawn only while a flash is running, so the two always agree.
-    g.fillStyle(0x101A2C, 1);
+    g.fillStyle(0x101829, 1);
     g.fillRect(0, 0, viewW, arena.floorY);
-    g.fillStyle(0x1A2740, 1);
+    g.fillStyle(0x182942, 1);
     for (const [cxf, cy, w, h] of [[0.18, 30, 96, 16], [0.55, 46, 130, 20], [0.86, 26, 80, 14]]) {
       const cxp = viewW * cxf + sx * 0.25;
       g.fillRect(cxp - w / 2, cy + sy * 0.25, w, h);
@@ -1228,7 +1229,7 @@ function drawBackdrop(g, arena, viewW, sx, sy) {
     }
     if (arena.flash > 0) {
       let bx = viewW * (arena.boltX ?? 0.5);
-      g.fillStyle(0xBFD8FF, 0.9);
+      g.fillStyle(0xBDD6FF, 0.9);
       for (let y = 20; y < 90; y += 5) {
         bx += (Math.random() - 0.5) * 7;
         g.fillRect(Math.round(bx), y, 2, 5);
@@ -1246,11 +1247,11 @@ function drawBackdrop(g, arena, viewW, sx, sy) {
      */
     const gx = viewW * 0.5, gy = 78, r = 34;
     const bolt = Math.floor(arena.t / VOLT_LAMP_HOLD);
-    g.fillStyle(0x1A1030, 1);
+    g.fillStyle(0x181031, 1);
     g.fillCircle(gx + sx * 0.25, gy + sy * 0.25, r);
-    g.fillStyle(0x5B21B6, 0.55);
+    g.fillStyle(0x5A21B5, 0.55);
     g.fillCircle(gx + sx * 0.25, gy + sy * 0.25, r * 0.35);
-    g.fillStyle(0xF5D328, 0.5);
+    g.fillStyle(0xF7D629, 0.5);
     for (let i = 0; i < 6; i++) {
       // Deterministic per (tendril, hold) so the line is steady until the hold
       // expires. Sine of a large multiple is a cheap stable hash.
@@ -1263,13 +1264,13 @@ function drawBackdrop(g, arena, viewW, sx, sy) {
         g.fillRect(Math.round(px), Math.round(py), 2, 2);
       }
     }
-    g.fillStyle(0xFFF6C0, 0.9);
+    g.fillStyle(0xFFF7BD, 0.9);
     g.fillCircle(gx + sx * 0.25, gy + sy * 0.25, 4);
   } else if (id === 'strike') {
     // "Chain-link cage walls, a stained mat floor, and a background of hanging
     // lamps." The chain link is a coarse diagonal lattice — enough to read as
     // mesh at 224px without turning into moire.
-    g.fillStyle(0x141018, 1);
+    g.fillStyle(0x101018, 1);
     g.fillRect(0, 0, viewW, arena.floorY);
     /**
      * DIAGONALS, NOT 3,400 LITTLE SQUARES.
@@ -1285,7 +1286,7 @@ function drawBackdrop(g, arena, viewW, sx, sy) {
      * with the gaps closed — which at this scale reads as chain-link at least as
      * well, and cannot moire.
      */
-    g.lineStyle(2, 0x2A2430, 1);
+    g.lineStyle(2, 0x292131, 1);
     const ox = sx * 0.2, oy = sy * 0.2, fy = arena.floorY;
     for (let x = -fy; x < viewW; x += 12) {
       g.lineBetween(x + ox, oy, x + fy + ox, fy + oy);        // "/" run
@@ -1293,11 +1294,11 @@ function drawBackdrop(g, arena, viewW, sx, sy) {
     }
     for (const f of [0.22, 0.5, 0.78]) {
       const lx = Math.round(viewW * f) + sx * 0.25;
-      g.fillStyle(0x2A323C, 1);
+      g.fillStyle(0x293139, 1);
       g.fillRect(lx - 1, 0, 2, 22);
-      g.fillStyle(0xEA6A34, 0.75);
+      g.fillStyle(0xE76B31, 0.75);
       g.fillCircle(lx, 26, 6);
-      g.fillStyle(0xFFD08A, 0.5);
+      g.fillStyle(0xFFCE8C, 0.5);
       g.fillCircle(lx, 26, 3);
     }
   } else if (id === 'thorn') {
@@ -1314,7 +1315,7 @@ function drawBackdrop(g, arena, viewW, sx, sy) {
      * the floor below it, and it is why the room reads as a greenhouse rather
      * than as a warehouse with a pattern on the ceiling.
      */
-    g.fillStyle(0x101A12, 1);
+    g.fillStyle(0x101810, 1);
     g.fillRect(0, 0, viewW, arena.floorY);
     const paneW = 22, paneH = 14, roofH = 56;
     for (let px = 0; px < viewW; px += paneW) {
@@ -1323,16 +1324,16 @@ function drawBackdrop(g, arena, viewW, sx, sy) {
         const broken = Math.abs(Math.sin((px * 12.9898 + py * 78.233) * 43758.5453)) % 1 > 0.68;
         const x = px + sx * 0.2, y = py + sy * 0.2;
         if (!broken) {
-          g.fillStyle(0x1B3A2A, 0.55);
+          g.fillStyle(0x183929, 0.55);
           g.fillRect(x + 1, y + 1, paneW - 2, paneH - 2);
-          g.fillStyle(0x2E5C42, 0.4);
+          g.fillStyle(0x315A42, 0.4);
           g.fillRect(x + 1, y + 1, paneW - 2, 1);
         } else {
           // A hole, and the light coming through it.
-          g.fillStyle(0xBFE8A0, 0.07);
+          g.fillStyle(0xBDE79C, 0.07);
           g.fillRect(x + 1, y + 1, paneW - 2, arena.floorY - y - 2);
           // Jagged glass still in the frame.
-          g.fillStyle(0x6E9E82, 0.5);
+          g.fillStyle(0x6B9C84, 0.5);
           g.fillTriangle(x + 1, y + 1, x + 7, y + 1, x + 1, y + 6);
           g.fillTriangle(x + paneW - 1, y + paneH - 1, x + paneW - 6, y + paneH - 1,
             x + paneW - 1, y + paneH - 6);
@@ -1340,11 +1341,11 @@ function drawBackdrop(g, arena, viewW, sx, sy) {
       }
     }
     // The glazing bars, over the panes so a broken one still reads as framed.
-    g.fillStyle(0x3A2A1C, 1);
+    g.fillStyle(0x392918, 1);
     for (let px = 0; px <= viewW; px += paneW) g.fillRect(px + sx * 0.2, 0, 1, roofH);
     for (let py = 0; py <= roofH; py += paneH) g.fillRect(0, py + sy * 0.2, viewW, 1);
     // Overgrowth climbing the back wall, so the room is losing to the garden.
-    g.fillStyle(0x18351F, 1);
+    g.fillStyle(0x183121, 1);
     for (let x = 0; x < viewW; x += 9) {
       const h = 14 + ((x * 37) % 23);
       g.fillRect(x + sx * 0.15, arena.floorY - h + sy * 0.15, 7, h);

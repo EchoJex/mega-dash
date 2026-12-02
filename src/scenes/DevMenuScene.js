@@ -54,7 +54,7 @@ export default class DevMenuScene extends Phaser.Scene {
     fitCamera(this, w);
     this.w = w;
     menuBackdrop(this, w);
-    label(this, w / 2, 11, 'DEV MENU', { scale: 2, color: '#F5D328', origin: 0.5 });
+    label(this, w / 2, 11, 'DEV MENU', { scale: 2, color: '#F7D629', origin: 0.5 });
 
     this.rows = [];
     /**
@@ -109,13 +109,13 @@ export default class DevMenuScene extends Phaser.Scene {
      */
     const rows = Math.max(left.length, right.length);
     label(this, LEFT, TOP + (rows - 1) * pitch + lineH + 8,
-      'TAP A ROW TO CHANGE IT AND SEE WHAT IT DOES', { color: '#4A6A7A' });
+      'TAP A ROW TO CHANGE IT AND SEE WHAT IT DOES', { color: '#4A6B7B' });
 
     // The two ways out, and the one action. BOSS PICKER starts a run rather
     // than arming a setting — the whole point of it is to be at the door.
     const y = VIEW_H - 12;
-    this.btn(w / 2 - 62, y, 'BOSS PICKER', '#F5D328', () => this.openBossPicker());
-    this.btn(w / 2 + 46, y, 'BACK', '#5CADD5', () => this.scene.start('Title'));
+    this.btn(w / 2 - 62, y, 'BOSS PICKER', '#F7D629', () => this.openBossPicker());
+    this.btn(w / 2 + 46, y, 'BACK', '#5AADD6', () => this.scene.start('Title'));
 
     this.input.keyboard?.on('keydown-ESC', () => this.scene.start('Title'));
   }
@@ -141,8 +141,8 @@ export default class DevMenuScene extends Phaser.Scene {
       desc: opts.desc || '',
       // Destructive and irreversible — the first tap only arms it.
       confirm: !!opts.confirm, armed: false,
-      colour: opts.colour || (opts.head ? '#6A6A5A' : '#B8C4D0'),
-      t: label(this, 0, 0, '', { color: opts.head ? '#6A6A5A' : '#B8C4D0' }),
+      colour: opts.colour || (opts.head ? '#6B6B5A' : '#B5C6CE'),
+      t: label(this, 0, 0, '', { color: opts.head ? '#6B6B5A' : '#B5C6CE' }),
       hit: null,
     };
     this.rows.push(r);
@@ -155,7 +155,7 @@ export default class DevMenuScene extends Phaser.Scene {
    * a few seconds or on the next tap, and never blocks a row.
    */
   describe(r) {
-    popup(this, this.w, r?.desc, r?.armed ? '#F5D328' : '#5CADD5', r?.t.y);
+    popup(this, this.w, r?.desc, r?.armed ? '#F7D629' : '#5AADD6', r?.t.y);
   }
 
   /** Put a built row on the page and give it a full-width touch target. */
@@ -167,7 +167,7 @@ export default class DevMenuScene extends Phaser.Scene {
     // belong to it too. Invisible rather than absent so it can be seen in a
     // debug pass by nudging the alpha.
     const h = Math.max(9, r.t.height + 2);
-    r.hit = this.add.rectangle(x - 2, y - 1, r.t.width + 6, h, 0x5cadd5, 0)
+    r.hit = this.add.rectangle(x - 2, y - 1, r.t.width + 6, h, 0x5aadd6, 0)
       .setOrigin(0).setInteractive({ useHandCursor: true });
     r.hit.on('pointerdown', () => {
       /**
@@ -202,7 +202,7 @@ export default class DevMenuScene extends Phaser.Scene {
     for (const r of this.rows) {
       const value = r.head ? '' : r.armed ? 'SURE?' : r.read();
       r.t.setText(r.head ? r.name : `${r.name.slice(0, r.pad).padEnd(r.pad)} ${value}`);
-      r.t.setTint(hexNum(r.armed ? '#F5D328' : r.colour));
+      r.t.setTint(hexNum(r.armed ? '#F7D629' : r.colour));
     }
   }
 
@@ -351,9 +351,9 @@ export default class DevMenuScene extends Phaser.Scene {
     this.picker = this.add.container(0, 0).setDepth(20);
     this.picker.add(menuBackdrop(this, this.w)
       .setOrigin(0).setInteractive());
-    this.picker.add(label(this, cx, 8, 'START AT BOSS', { color: '#F5D328', origin: 0.5 }));
+    this.picker.add(label(this, cx, 8, 'START AT BOSS', { color: '#F7D629', origin: 0.5 }));
     this.picker.add(label(this, cx, 20, 'outside his door · number = layer',
-      { color: '#6A6A5A', origin: 0.5 }));
+      { color: '#6B6B5A', origin: 0.5 }));
 
     // 17 tiles laid out to fit the narrowest supported width without scrolling.
     const cols = 6, tw = Math.floor((this.w - 12) / cols) - 2, th = 26;
@@ -383,7 +383,7 @@ export default class DevMenuScene extends Phaser.Scene {
     });
 
     const { rect, txt } = plate(this, cx, VIEW_H - 14, 'BACK',
-      { color: '#5CADD5', padX: 10, padY: 3 });
+      { color: '#5AADD6', padX: 10, padY: 3 });
     rect.on('pointerdown', () => { this.picker.destroy(true); this.picker = null; });
     this.picker.add([rect, txt]);
   }

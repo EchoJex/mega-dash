@@ -39,16 +39,16 @@ export default class HubScene extends Phaser.Scene {
     this.rows = [];
     fitCamera(this, w);
     menuBackdrop(this, w);
-    label(this, w / 2, 8, "DR. LIGHT'S LAB", { scale: 2, color: '#F5D328', origin: 0.5 });
+    label(this, w / 2, 8, "DR. LIGHT'S LAB", { scale: 2, color: '#F7D629', origin: 0.5 });
 
     // The top line: Chips on the left, how much of the Lab is bought in the
     // middle, the longest run on the right (the owner's picture's meter and timer).
-    this.chipText = label(this, 4, 26, '', { color: '#E0F0FF' });
-    this.meterText = label(this, 0, 26, '', { color: '#7FA0B8' });
+    this.chipText = label(this, 4, 26, '', { color: '#DEEFFF' });
+    this.meterText = label(this, 0, 26, '', { color: '#7B9CB5' });
     this.meter = this.add.graphics();
     const t = save.best || 0;
     const hms = [t / 3600, (t / 60) % 60, t % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':');
-    const best = label(this, 0, 26, `BEST ${hms}`, { color: '#7FA0B8' });
+    const best = label(this, 0, 26, `BEST ${hms}`, { color: '#7B9CB5' });
     best.x = w - 4 - best.width;
 
     // Robot in the middle, labels to its right, list window to its left; the
@@ -61,7 +61,7 @@ export default class HubScene extends Phaser.Scene {
     const x0 = Math.round((w - (this.panelW + 6 + rw + 4 + labelW)) / 2);
     this.panelX = x0;
     robot.x = x0 + this.panelW + 6;
-    this.add.rectangle(robot.x - 1, TOP - 1, rw + 2, rh + 2).setOrigin(0).setStrokeStyle(1, 0x2C3242);
+    this.add.rectangle(robot.x - 1, TOP - 1, rw + 2, rh + 2).setOrigin(0).setStrokeStyle(1, 0x293142);
 
     this.plates = new Map(ZONES.map((z, i) => [z, plates[i]]));
     const lines = this.add.graphics();
@@ -79,12 +79,12 @@ export default class HubScene extends Phaser.Scene {
     });
 
     // The list window, in the place of the HUD window in the owner's picture.
-    this.add.rectangle(x0, TOP, this.panelW, rh, 0x0d1420, 0.92).setOrigin(0).setStrokeStyle(1, 0x4A6A8A);
-    this.head = label(this, x0 + 5, TOP + 4, '', { color: '#E0F0FF' });
-    this.add.rectangle(x0 + 1, TOP + 13, this.panelW - 2, 1, 0x4A6A8A).setOrigin(0);
-    this.hint = label(this, x0 + this.panelW / 2, TOP + rh / 2, 'TAP A ZONE\nTO SEE ITS\nUPGRADES', { color: '#7FA0B8', origin: 0.5 });
+    this.add.rectangle(x0, TOP, this.panelW, rh, 0x101021, 0.92).setOrigin(0).setStrokeStyle(1, 0x4A6B8C);
+    this.head = label(this, x0 + 5, TOP + 4, '', { color: '#DEEFFF' });
+    this.add.rectangle(x0 + 1, TOP + 13, this.panelW - 2, 1, 0x4A6B8C).setOrigin(0);
+    this.hint = label(this, x0 + this.panelW / 2, TOP + rh / 2, 'TAP A ZONE\nTO SEE ITS\nUPGRADES', { color: '#7B9CB5', origin: 0.5 });
 
-    plate(this, w / 2, VIEW_H - 10, 'BACK', { color: '#5CADD5', padX: 8, padY: 3 })
+    plate(this, w / 2, VIEW_H - 10, 'BACK', { color: '#5AADD6', padX: 8, padY: 3 })
       .rect.on('pointerdown', () => this.scene.start('Title'));
     this.refresh();
   }
@@ -96,7 +96,7 @@ export default class HubScene extends Phaser.Scene {
     for (const r of this.rows) { r.t.destroy(); r.hit.destroy(); }
     this.rows = upgradesIn(z).map((u, i) => {
       const y = TOP + 17 + i * ROW;
-      const t = label(this, this.panelX + 5, y, '', { color: '#E0F0FF' });
+      const t = label(this, this.panelX + 5, y, '', { color: '#DEEFFF' });
       // The tap area is a plain box over the whole row, so it always lines up
       // with what is drawn (bug of build 1274: taps missed the right column's rows).
       const hit = this.add.rectangle(this.panelX + 2, y - 2, this.panelW - 4, ROW - 1, 0x000000, 0.001)
@@ -142,12 +142,12 @@ export default class HubScene extends Phaser.Scene {
     const mx = Math.round(this.w / 2 - (this.meterText.width + 4 + 50) / 2);
     this.meterText.x = mx;
     const g = this.meter.clear(), bx = mx + this.meterText.width + 4;
-    const RAMP = [0x2AAB1C, 0x2AAB1C, 0x5CC02A, 0x8CD028, 0xB8DC28, 0xD8D828, 0xF5D328, 0xF5A828, 0xEA6A34, 0xE11416];
+    const RAMP = [0x29AD18, 0x29AD18, 0x5ABD29, 0x8CCE29, 0xB5DE29, 0xD6D629, 0xF7D629, 0xF7A529, 0xE76B31, 0xDE1018];
     for (let i = 0; i < 10; i++) {
-      g.fillStyle(i < Math.round(share * 10) ? RAMP[i] : 0x1E2436, 1).fillRect(bx + i * 5, 27, 4, 6);
+      g.fillStyle(i < Math.round(share * 10) ? RAMP[i] : 0x212139, 1).fillRect(bx + i * 5, 27, 4, 6);
     }
 
-    for (const [z, p] of this.plates) p.rect.setFillStyle(z === this.zone ? 0x26304A : 0x0d1420, 1);
+    for (const [z, p] of this.plates) p.rect.setFillStyle(z === this.zone ? 0x29314A : 0x101021, 1);
     this.hint.setVisible(!this.zone);
     this.head.setText(this.zone ? `${this.zone.name}  UPGRADES` : '');
     if (this.zone) this.head.setTint(hexNum(this.zone.colour));
@@ -162,7 +162,7 @@ export default class HubScene extends Phaser.Scene {
       const name = u.name.replace(/ MASTERY$/, '').slice(0, Math.max(4, chars - right.length));
       t.setText(name.padEnd(chars - right.length) + right);
       t.setTint(hexNum(u === this.picked ? '#FFFFFF'
-        : maxed ? '#2AAB1C' : save.chips >= cost ? u.color : '#555555'));
+        : maxed ? '#29AD18' : save.chips >= cost ? u.color : '#525252'));
     }
   }
 }

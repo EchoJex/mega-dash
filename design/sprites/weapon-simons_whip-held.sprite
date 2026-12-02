@@ -2,18 +2,18 @@
 grid      136x76
 fudge     0.70 x 1.00
 pivot     50 62
-palette   0 #0A0A12 outline
-palette   1 #136B1A vine shade
-palette   2 #2AAB1C vine (Thorn Man primary)
+palette   0 #080810 outline
+palette   1 #106B18 vine shade
+palette   2 #29AD18 vine (Thorn Man primary)
 palette   3 #FFFFFF glint core
-palette   4 #8BE36E vine highlight
-palette   5 #5C4033 thorn (Thorn Man secondary)
-palette   6 #9A7652 thorn highlight
-palette   7 #7A563D grip
-palette   8 #FFF3A6 glint
-palette   9 #3B281E grip shade
-palette   a #0E4512 bud
-palette   b #B8F07A glint halo
+palette   4 #8CE76B vine highlight
+palette   5 #5A4231 thorn (Thorn Man secondary)
+palette   6 #9C7352 thorn highlight
+palette   7 #7B5239 grip
+palette   8 #FFF7A5 glint
+palette   9 #392921 grip shade
+palette   a #104210 bud
+palette   b #B5EF7B glint halo
 note      Drawn by Claude Design at the owner's request, 2026-10-23, except the rest frame, drawn pixel by pixel by the owner.
 
 [crack 1] status=ready hold=5

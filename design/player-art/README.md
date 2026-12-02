@@ -19,9 +19,9 @@ the full sheet: today's 22 frames drawn better, smoother run and idle, and three
 
 - **24 × 24 pixels**, feet on the bottom row. His hit box (12 × 22 standing, 16 × 11 sliding) does
   not change, so the drawing may sit a little wider than it, never shift away from it.
-- **Up to 15 colours plus see-through.** A **white suit with the `#3CBCFC` accent on the visor and
+- **Up to 15 colours plus see-through.** A **white suit with the `#39BDFF` accent on the visor and
   the helmet fin**; he is never tinted. The robot's deeper blue bands may use the accent's darker
-  shades (today's sheet already has `#1C74C8` and `#103C70`).
+  shades (today's sheet already has `#1873C6` and `#103973`).
 - **No arm cannon**: his front arm ends in a hand. Weapons are drawn on him by the game.
 - He must stay readable on every room: dark ones, busy ones, and the menu grid.
 - Draw facing right; the game mirrors him.
@@ -43,7 +43,7 @@ the visor should glow).
 > `design/player-art/README.md` in the repository first; it has the rules. Draw six variants
 > of the 24 × 24 player sprite: A, B and C based on the white robot's shell in
 > `design/lab-art/robot-reference.jpg`, and D, E and F improving today's player in
-> `design/sprites/player.sprite`. Keep the white suit with the #3CBCFC visor and helmet fin,
+> `design/sprites/player.sprite`. Keep the white suit with the #39BDFF visor and helmet fin,
 > no arm cannon, up to 15 colours. For each, show idle, two run frames, the jump's top pose
 > and the slide at true size and at 4×, beside today's player, Strike Man and a Spiglet, on a
 > dark room and on the menu grid. Ask me a question or two in each variant's thread.

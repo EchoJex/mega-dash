@@ -811,9 +811,9 @@ export function weaponDamage(cooldownFrames, projectiles = 1) {
  * light blue accent.
  */
 const SIDEARM_PALETTE = {
-  primary: '#1565C0',
-  secondary: '#5CC8F0',
-  outline: '#0A0A12',
+  primary: '#1863BD',
+  secondary: '#5AC6EF',
+  outline: '#080810',
 };
 
 /**
@@ -841,8 +841,8 @@ export const NULL_WEAPON = {
   radius: 0,
   damage: 0,
   desc: 'No weapon equipped.',
-  palette: { primary: null, secondary: null, outline: '#0A0A12' },
-  color: '#0A0A12',
+  palette: { primary: null, secondary: null, outline: '#080810' },
+  color: '#080810',
 };
 
 /**

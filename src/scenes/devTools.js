@@ -29,8 +29,8 @@ export function installDevTools(ui, w) {
   const vpt = (p) => ui.cameras.main.getWorldPoint(p.x, p.y);
   const plates = [];
   const plateAt = (i, text, fn) => {
-    const x = w - 20 - (3 - i) * 22, r = ui.add.rectangle(x, 2, 20, 12, 0x0d1420, 0.7).setOrigin(0).setInteractive();
-    const t = label(ui, x + 10, 8, text, { color: '#FFD040', origin: 0.5 });
+    const x = w - 20 - (3 - i) * 22, r = ui.add.rectangle(x, 2, 20, 12, 0x101021, 0.7).setOrigin(0).setInteractive();
+    const t = label(ui, x + 10, 8, text, { color: '#FFCE42', origin: 0.5 });
     r.on('pointerdown', fn);
     plates.push(r, t);
     return t;
@@ -43,7 +43,7 @@ export function installDevTools(ui, w) {
   plateAt(2, '+1', () => { const d = gm().devTime; if (d.frozen) d.steps++; });
 
   // The loupe's frame. The magnified picture itself is a second camera on the game.
-  const frame = ui.add.rectangle(0, 0, LOUPE.w, LOUPE.h).setOrigin(0).setStrokeStyle(1, 0xFFD040, 1).setVisible(false);
+  const frame = ui.add.rectangle(0, 0, LOUPE.w, LOUPE.h).setOrigin(0).setStrokeStyle(1, 0xFFCE42, 1).setVisible(false);
   let box = null, press = null, drag = null;
   const place = (x, y) => {
     box = { x: Math.round(Math.max(0, Math.min(w - LOUPE.w, x))), y: Math.round(Math.max(0, Math.min(VIEW_H - LOUPE.h, y))),

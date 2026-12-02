@@ -9,11 +9,11 @@ import {
 import { ladderAt } from '../../src/data/weapons.js';
 
 const PALETTE = [
-  { key: '0', hex: '#0A0A12', name: 'outline' },
-  { key: '1', hex: '#3B2A8C', name: 'indigo' },
-  { key: '2', hex: '#8B5CF6', name: 'violet' },
-  { key: '3', hex: '#2DD4BF', name: 'teal' },
-  { key: '4', hex: '#F2EEFF', name: 'white core' },
+  { key: '0', hex: '#080810', name: 'outline' },
+  { key: '1', hex: '#39298C', name: 'indigo' },
+  { key: '2', hex: '#8C5AF7', name: 'violet' },
+  { key: '3', hex: '#29D6BD', name: 'teal' },
+  { key: '4', hex: '#EFEFFF', name: 'white core' },
 ];
 const W = ladderAt('draco_blaster', 3).wave;
 const WAVE_H = 24 + W.above + W.below;             // the wave's height, and the beam's

@@ -46,7 +46,7 @@ const game = new Phaser.Game({
   // zooms by the same factor, so world coordinates stay 400x224.
   width: viewW * RENDER_SCALE,
   height: VIEW_H * RENDER_SCALE,
-  backgroundColor: '#060614',
+  backgroundColor: '#080810',
   // pixelArt + FIT + integer zoom = crisp square pixels at every screen size
   pixelArt: true,
   roundPixels: true,

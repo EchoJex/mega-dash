@@ -85,7 +85,7 @@ const CORE = {
  * the phone, 5 Oct 2026). Red is the colour that room keeps for warnings, and
  * the rim is the art direction's outline on anything that can touch you.
  */
-const CORE_SHOT = { color: '#FF4A32', rim: '#0A0A12' };
+const CORE_SHOT = { color: '#FF4A31', rim: '#080810' };
 
 function coreShot(ctx, vx, vy, homing) {
   const b = ctx.boss;
@@ -2315,7 +2315,7 @@ function thornAttack(layer) {
           const ang = base + (i - (n - 1) / 2) * THORN_ATK.kunaiSpread;
           ctx.shoot({
             x: o.x, y: o.y, vx: Math.cos(ang) * THORN_ATK.kunaiSpeed, vy: Math.sin(ang) * THORN_ATK.kunaiSpeed,
-            radius: 3, damage: THORN_ATK.kunaiDamage, color: '#B8E05A', rim: '#0A0A12', shape: 'bolt', life: 240,
+            radius: 3, damage: THORN_ATK.kunaiDamage, color: '#B5DE5A', rim: '#080810', shape: 'bolt', life: 240,
           });
         }
         ctx.sfx('shoot', { pitch: 1.3 });
@@ -2596,7 +2596,7 @@ function stepPods(a, ctx) {
         const ang = -Math.PI * (0.1 + 0.8 * (k / (THORN_POD.spores - 1)));
         ctx.shoot({
           x: cx, y: cy, vx: Math.cos(ang) * THORN_POD.sporeSpeed, vy: Math.sin(ang) * THORN_POD.sporeSpeed,
-          radius: 3, damage: THORN_POD.sporeDamage, color: '#E8F5A0', rim: '#0A0A12', shape: 'bolt', life: 200,
+          radius: 3, damage: THORN_POD.sporeDamage, color: '#E7F79C', rim: '#080810', shape: 'bolt', life: 200,
         });
       }
       ctx.sfx('enemyDie', { pitch: 0.8 });

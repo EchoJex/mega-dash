@@ -2,13 +2,13 @@
 grid      64x40
 fudge     0.70 x 1.00
 pivot     32 40
-palette   1 #FFF6E0 dust highlight
-palette   2 #F0DDA8 dust light
-palette   3 #D9B56A dust (sand)
-palette   4 #A88445 dust shade
-palette   5 #6E5226 dust deep
-palette   6 #4E2810 pebble
-palette   7 #A76625 pebble light
+palette   1 #FFF7DE dust highlight
+palette   2 #EFDEA5 dust light
+palette   3 #D6B56B dust (sand)
+palette   4 #A58442 dust shade
+palette   5 #6B5229 dust deep
+palette   6 #4A2910 pebble
+palette   7 #A56321 pebble light
 note      Drawn by Claude Design at the owner's request, 2026-10-19.
 
 [small 1] status=ready hold=4 hit=22,30,20,10

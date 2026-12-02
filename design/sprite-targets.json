@@ -386,9 +386,9 @@
       "key": "shot:sidearm",
       "boss": null,
       "palette": {
-        "primary": "#1565C0",
-        "secondary": "#5CC8F0",
-        "outline": "#0A0A12"
+        "primary": "#1863BD",
+        "secondary": "#5AC6EF",
+        "outline": "#080810"
       },
       "grid": {
         "w": 16,
@@ -715,9 +715,9 @@
       "cls": "pickup",
       "key": "pickup:etank",
       "palette": {
-        "primary": "#E11416",
-        "secondary": "#F8FAFC",
-        "outline": "#0A0A12"
+        "primary": "#DE1018",
+        "secondary": "#F7F7FF",
+        "outline": "#080810"
       },
       "grid": {
         "w": 18,
@@ -734,9 +734,9 @@
       "cls": "pickup",
       "key": "pickup:exp",
       "palette": {
-        "primary": "#F5D328",
-        "secondary": "#5C4A0A",
-        "outline": "#0A0A12"
+        "primary": "#F7D629",
+        "secondary": "#5A4A08",
+        "outline": "#080810"
       },
       "grid": {
         "w": 18,
@@ -753,9 +753,9 @@
       "cls": "pickup",
       "key": "pickup:expBig",
       "palette": {
-        "primary": "#F5D328",
-        "secondary": "#5C4A0A",
-        "outline": "#0A0A12"
+        "primary": "#F7D629",
+        "secondary": "#5A4A08",
+        "outline": "#080810"
       },
       "grid": {
         "w": 18,

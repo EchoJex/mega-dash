@@ -2,11 +2,11 @@
 grid      12x12
 fudge     0.70 x 1.00
 pivot     6 6
-palette   1 #FFF6E0 dust highlight
-palette   2 #F0DDA8 dust light
-palette   3 #D9B56A dust (sand)
-palette   4 #A88445 dust shade
-palette   5 #6E5226 dust deep
+palette   1 #FFF7DE dust highlight
+palette   2 #EFDEA5 dust light
+palette   3 #D6B56B dust (sand)
+palette   4 #A58442 dust shade
+palette   5 #6B5229 dust deep
 note      Drawn by Claude Design at the owner's request, 2026-10-19.
 
 [tell 1] status=ready hold=4

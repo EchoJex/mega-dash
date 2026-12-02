@@ -1,11 +1,11 @@
 # pickup-expBig
 grid      18x18
 fudge     0.70 x 1.00
-palette   0 #0A0A12 outline
-palette   1 #F5D328 gold
-palette   2 #B08A10 gold shade
-palette   3 #FFF4A8 gold light
-palette   4 #7A5E08 glow
+palette   0 #080810 outline
+palette   1 #F7D629 gold
+palette   2 #AD8C10 gold shade
+palette   3 #FFF7A5 gold light
+palette   4 #7B5A08 glow
 note      The BIG glow orb (owner, 10 Nov 2026: "big exp should be 2.5 the size", then "Reduce big orb to 18x18"): its orb 14 across against the small one's 6, its halo filling the 18. Drawn by Claude at the owner's request, 2026-11-10.
 
 [idle 1] status=draft hold=15

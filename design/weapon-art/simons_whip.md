@@ -26,11 +26,11 @@ crack is **strongly modelled after Super Castlevania IV's Simon's whip animation
 ## The look
 
 - SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours a sheet, colour ramps, the
-  near-black outline `#0A0A12` round the outside.
-- Thorn Man's colours: primary `#2AAB1C` (green), secondary `#5C4033` (brown). It is a
+  near-black outline `#080810` round the outside.
+- Thorn Man's colours: primary `#29AD18` (green), secondary `#5A4231` (brown). It is a
   **vine**, not leather: a green, segmented, barbed stem, with a glint on the tip while
   it is cracked out.
-- **The player is 24×24, white with a `#3CBCFC` accent, and is never tinted.** The whip is
+- **The player is 24×24, white with a `#39BDFF` accent, and is never tinted.** The whip is
   drawn in front of him.
 
 ## The body sheet: his poses

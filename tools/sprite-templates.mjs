@@ -160,7 +160,7 @@ if (weaponRows.length !== 18) throw new Error(`read ${weaponRows.length} weapons
 // big EXP orb (owner, 10 Nov 2026: "big exp should be 2.5 the size").
 const pickupRows = [...src('src/systems/pickups.js')
   .matchAll(/^\s*(etank|exp|expBig):\s*\{ primary: '(#[0-9A-Fa-f]{6})', secondary: '(#[0-9A-Fa-f]{6})'/gm)]
-  .map((m) => ({ id: m[1], palette: { primary: m[2], secondary: m[3], outline: '#0A0A12' } }));
+  .map((m) => ({ id: m[1], palette: { primary: m[2], secondary: m[3], outline: '#080810' } }));
 if (pickupRows.length !== 3) throw new Error(`read ${pickupRows.length} pickups, expected 3`);
 
 /**
@@ -173,7 +173,7 @@ if (pickupRows.length !== 3) throw new Error(`read ${pickupRows.length} pickups,
 const sideP = /SIDEARM_PALETTE[\s\S]*?primary: '(#[0-9A-Fa-f]{6})'[\s\S]*?secondary: '(#[0-9A-Fa-f]{6})'/
   .exec(src('src/data/weapons.js'));
 if (!sideP) throw new Error('could not read SIDEARM_PALETTE');
-const SIDEARM_PAL = { primary: sideP[1], secondary: sideP[2], outline: '#0A0A12' };
+const SIDEARM_PAL = { primary: sideP[1], secondary: sideP[2], outline: '#080810' };
 
 /**
  * THE EXACT ARITHMETIC `spawnBoss` USES, and it has to stay exact.

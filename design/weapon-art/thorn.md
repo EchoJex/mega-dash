@@ -50,8 +50,8 @@ dry leaves and a thin trunk for Poison. Neither is on this sheet.
 ## The look
 
 - SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours, colour ramps, the
-  near-black outline `#0A0A12` round the outside.
-- His colours: primary `#2AAB1C` (green), secondary `#5C4033` (brown). Shades come from
+  near-black outline `#080810` round the outside.
+- His colours: primary `#29AD18` (green), secondary `#5A4231` (brown). Shades come from
   those two. Steel-grey shuriken.
 - About 1.8 times the player's height (the player is 24 pixels tall), tall and skinny.
 - **He replaces his plain block**, standing on the pivot. Draw him facing right; the game
@@ -105,7 +105,7 @@ Worked out from the weapon's ladder; `npm test` checks every one, and a handoff 
 - **`throw` has exactly one spawn point**, the hand the leaf kunai leave from; they leave on that frame's first step.
 - **`cling` is how long he clings** to a wall or the ceiling before he fires again.
 - **the vines themselves are not on this sheet**: the game draws them from the spawn point to wherever they reach. Draw his arms so a vine leaving the shuriken looks like it belongs to them.
-- **colours**: Thorn Man's green `#2AAB1C` and brown `#5C4033` with shades built from them, the near-black outline, and steel-grey shuriken.
+- **colours**: Thorn Man's green `#29AD18` and brown `#5A4231` with shades built from them, the near-black outline, and steel-grey shuriken.
 <!-- /generated:contract -->
 
 ## Handing this boss to Claude Design

@@ -46,7 +46,7 @@ const game = new Phaser.Game({
   // is exactly it — 1:1, no zoom to undo.
   width: viewW,
   height: VIEW_H,
-  backgroundColor: '#060614',
+  backgroundColor: '#080810',
   banner: false,
   audio: { noAudio: true },
   // Phaser's own loop still runs, but nothing depends on it: the harness calls

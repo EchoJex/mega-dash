@@ -19,6 +19,7 @@
  */
 
 import { hexNum } from './assets.js';
+import { snesLevel } from './snes.js';
 
 /** How long a death plays, in fixed steps. */
 const DEATH_FRAMES = 100;
@@ -45,7 +46,7 @@ const FLASH = 4;
  */
 const WEAKNESS_DEATH = { thorn: { Fire: 'ash', Poison: 'leaves' } };
 const WEAK = { frames: 220, kneel: 20, fadeAt: 30, fadeLen: 80, blowAt: 120, petals: 32 };
-const ASH = 0x9A9A9A, DRY = 0x8A5A2A;
+const ASH = 0x9C9C9C, DRY = 0x8C5A29;
 
 export function makeDeath(b, element = null, floorY = null) {
   const kind = WEAKNESS_DEATH[b.id]?.[element] || 'generic';
@@ -53,7 +54,7 @@ export function makeDeath(b, element = null, floorY = null) {
     id: b.id, kind,
     x: b.x, y: b.y, w: b.w, h: b.h, facing: b.facing ?? -1,
     primary: hexNum(b.primary), secondary: hexNum(b.secondary),
-    outline: hexNum(b.outline || '#0A0A12'),
+    outline: hexNum(b.outline || '#080810'),
     floorY: floorY ?? b.y + b.h, vy: 0, kneel: 0, bits: [],
     t: 0, max: kind === 'generic' ? DEATH_FRAMES : WEAK.frames,
   };
@@ -92,7 +93,7 @@ export function stepDeath(d) {
 
 /** Mix two 0xRRGGBB colours, `k` of the way from a to b. */
 const mix = (a, b, k) => {
-  const ch = (s) => Math.round(((a >> s) & 255) + (((b >> s) & 255) - ((a >> s) & 255)) * k);
+  const ch = (s) => snesLevel(((a >> s) & 255) + (((b >> s) & 255) - ((a >> s) & 255)) * k);
   return (ch(16) << 16) | (ch(8) << 8) | ch(0);
 };
 
@@ -148,11 +149,11 @@ export function drawDeath(g, sx, d, sy = (v) => v) {
     const bx = sx(d.x) + bit.x, by = sy(d.y) + bit.y;
     if (ash) {
       // Grey cherry-blossom petals: a pale grey and a darker one.
-      g.fillStyle(bit.ph % 3 ? 0xE0E0E0 : 0xA8A8A8, 1 - blow * 0.6);
+      g.fillStyle(bit.ph % 3 ? 0xDEDEDE : 0xA5A5A5, 1 - blow * 0.6);
       g.fillRect(Math.round(bx), Math.round(by), 3, 2);
     } else {
       // Autumn leaves: dry browns and an orange.
-      g.fillStyle([0x8A5A2A, 0xB07A3A, 0xC8642A][bit.ph % 3], 1 - blow * 0.6);
+      g.fillStyle([0x8C5A29, 0xAD7B39, 0xC66329][bit.ph % 3], 1 - blow * 0.6);
       g.fillRect(Math.round(bx), Math.round(by), 3, 3);
     }
   }

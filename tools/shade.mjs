@@ -5,6 +5,8 @@
  * boss colour, each keeping how much lighter or darker it is than the plain "body" key. The rest
  * stays as drawn. One copy, used by the sprite build and by the review canvas's pictures.
  */
+import { snesLevel } from '../src/systems/snes.js';
+
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
 export function hsl(hex) {
@@ -19,7 +21,7 @@ export function hsl(hex) {
 export function rgbOf(h, s, l) {
   const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h * 6) % 2 - 1)), m = l - c / 2;
   const [r, g, b] = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][Math.floor(h * 6) % 6];
-  return [r, g, b].map((v) => Math.round((v + m) * 255)).concat(255);
+  return [r, g, b].map((v) => snesLevel((v + m) * 255)).concat(255);   // on the SNES grid
 }
 
 /** The palette keys named "body ...", or an empty list for a drawing that has none. */

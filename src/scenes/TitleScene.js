@@ -34,11 +34,11 @@ export default class TitleScene extends Phaser.Scene {
      */
     const title = this.won ? 'ALL LAYERS CLEAR' : this.died ? 'GAME OVER' : 'MEGA DASH';
     label(this, cx, 46, title,
-      { scale: 3, color: this.won ? '#F5D328' : '#5CADD5', origin: 0.5 });
+      { scale: 3, color: this.won ? '#F7D629' : '#5AADD6', origin: 0.5 });
     label(this, cx, 68,
       this.won ? 'EVERY BOSS BEATEN AT LAYERS 1, 2 AND 3'
         : this.died ? '' : 'FIND THE DOOR · BEAT THE BOSS',
-      { color: this.won ? '#8A7A30' : '#3A6A8A', origin: 0.5 });
+      { color: this.won ? '#8C7B31' : '#396B8C', origin: 0.5 });
 
     if (this.died && this.run) {
       const s = this.run;
@@ -47,7 +47,7 @@ export default class TitleScene extends Phaser.Scene {
         `LEVEL ${s.level}   DIST ${Math.floor(s.dist)}m`,
         `KILLS ${s.kills}   BOSSES ${s.bossesDefeated.length}`,
       ];
-      stats.forEach((t, i) => label(this, cx, 80 + i * 11, t, { color: '#E0F0FF', origin: 0.5 }));
+      stats.forEach((t, i) => label(this, cx, 80 + i * 11, t, { color: '#DEEFFF', origin: 0.5 }));
 
       // The conversion, itemised. Score alone earns Chips, so even a run that
       // never reaches a boss still buys something in the Hub.
@@ -64,8 +64,8 @@ export default class TitleScene extends Phaser.Scene {
          * screenshotting the screen rather than by reading the numbers, which
          * is the whole reason CLAUDE.md says to render menu layout.
          */
-        label(this, cx, 112, `+${c.total} CHIPS`, { color: '#F5D328', origin: 0.5 });
-        label(this, cx, 122, parts.join('  ·  '), { color: '#8A7A30', origin: 0.5 });
+        label(this, cx, 112, `+${c.total} CHIPS`, { color: '#F7D629', origin: 0.5 });
+        label(this, cx, 122, parts.join('  ·  '), { color: '#8C7B31', origin: 0.5 });
       }
     }
 
@@ -76,13 +76,13 @@ export default class TitleScene extends Phaser.Scene {
      * nothing here and has no way to reach any of it.
      */
     if (DEV.enabled) {
-      this.btn(w - 34, 12, 'DEV', () => this.scene.start('DevMenu'), '#F5D328');
+      this.btn(w - 34, 12, 'DEV', () => this.scene.start('DevMenu'), '#F7D629');
     }
     // The other top corner, mirroring DEV. Present in every launch.
     const audio = this.btn(38, 12, 'AUDIO', () => this.scene.launch('Audio'));
     // CREDITS sits just right of AUDIO, because the far corner is DEV's.
     const track = this.died && !this.won ? TRACK.gameOver : TRACK.menu;
-    const cr = plate(this, 0, 12, 'CREDITS', { color: '#5CADD5', padX: 8, padY: 4 });
+    const cr = plate(this, 0, 12, 'CREDITS', { color: '#5AADD6', padX: 8, padY: 4 });
     cr.rect.x = cr.txt.x = Math.round(audio.x + audio.width / 2 + 4 + cr.rect.width / 2);
     cr.rect.on('pointerdown', () => this.scene.launch('Credits', { back: track }));
     playMusic(track);
@@ -105,14 +105,14 @@ export default class TitleScene extends Phaser.Scene {
      * worth reading first.
      */
     this.note = label(this, cx, VIEW_H - 24, saveWiped ? SAVE_BREAK.note : '',
-      { color: saveWiped ? '#F5D328' : '#3A6A8A', origin: 0.5 });
+      { color: saveWiped ? '#F7D629' : '#396B8C', origin: 0.5 });
 
     // The Windows app reports update progress on this same line. Cleared on the
     // way out so a message arriving after this screen is gone cannot reach it.
     onUpdateMessage((m) => this.say(m));
     this.events.once('shutdown', () => onUpdateMessage(null));
 
-    label(this, cx, VIEW_H - 12, 'full reset', { color: '#804040', origin: 0.5 })
+    label(this, cx, VIEW_H - 12, 'full reset', { color: '#844242', origin: 0.5 })
       .setInteractive({ useHandCursor: true })
       .on('pointerdown', () => confirm('Wipe ALL saved data and reload?') && fullReset());
   }
@@ -126,7 +126,7 @@ export default class TitleScene extends Phaser.Scene {
    */
   updateBtn(x, y) {
     const { rect: t } = plate(this, x, y, 'UPDATE', {
-      color: canUpdate() ? '#2AAB1C' : '#3A6A8A', padX: 8, padY: 3,
+      color: canUpdate() ? '#29AD18' : '#396B8C', padX: 8, padY: 3,
     });
 
     let timer = null, fired = false;
@@ -148,7 +148,7 @@ export default class TitleScene extends Phaser.Scene {
     t.on('pointerup', release);
     t.on('pointerout', () => { if (timer) { timer.remove(); timer = null; } });
 
-    label(this, x, y + 12, 'tap: main · hold: pick branch', { color: '#3A6A8A', origin: 0.5 });
+    label(this, x, y + 12, 'tap: main · hold: pick branch', { color: '#396B8C', origin: 0.5 });
     return t;
   }
 
@@ -169,18 +169,18 @@ export default class TitleScene extends Phaser.Scene {
     // A full-screen veil that swallows taps, so nothing behind it can be pressed.
     this.add.rectangle(0, 0, w, VIEW_H, 0x000000, 0.75).setOrigin(0).setInteractive().setDepth(50);
     const cx = w / 2;
-    this.add.rectangle(cx, 104, Math.min(w - 16, 300), 76, 0x0d1420).setStrokeStyle(1, 0xF5D328).setDepth(51);
-    label(this, cx, 80, `YOU HAVE ${save.chips} CHIPS.`, { color: '#F5D328', origin: 0.5, depth: 52 });
+    this.add.rectangle(cx, 104, Math.min(w - 16, 300), 76, 0x101021).setStrokeStyle(1, 0xF7D629).setDepth(51);
+    label(this, cx, 80, `YOU HAVE ${save.chips} CHIPS.`, { color: '#F7D629', origin: 0.5, depth: 52 });
     label(this, cx, 92, 'SPEND THEM ON UPGRADES?', { origin: 0.5, depth: 52 });
     for (const [x, text, fn] of [[cx - 52, 'GO TO LAB', () => this.scene.start('Hub')],
       [cx + 52, 'TRY AGAIN', () => this.scene.start('Game')]]) {
-      const b = plate(this, x, 120, text, { color: '#5CADD5', padX: 8, padY: 4, stroke: 0x5CADD5 });
+      const b = plate(this, x, 120, text, { color: '#5AADD6', padX: 8, padY: 4, stroke: 0x5AADD6 });
       b.rect.setDepth(52); b.txt.setDepth(53);
       b.rect.on('pointerdown', fn);
     }
   }
 
-  btn(x, y, text, fn, colour = '#5CADD5') {
+  btn(x, y, text, fn, colour = '#5AADD6') {
     const { rect } = plate(this, x, y, text, { color: colour, padX: 8, padY: 4 });
     rect.on('pointerdown', fn);
     return rect;

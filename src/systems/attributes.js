@@ -31,10 +31,10 @@ import { FEEL } from '../config/feel.js';
 
 /** Every attribute the design defines. `form` is the tracker's own wording. */
 export const ATTR = {
-  hot:       { form: 'terrain',   tint: 0xE11416, label: 'HOT' },
-  burn:      { form: 'character', tint: 0xE11416, label: 'BURN' },
-  wet:       { form: 'both',      tint: 0x145DBD, label: 'WET' },
-  poisoned:  { form: 'character', tint: 0xA926D9, label: 'POISON' },
+  hot:       { form: 'terrain',   tint: 0xDE1018, label: 'HOT' },
+  burn:      { form: 'character', tint: 0xDE1018, label: 'BURN' },
+  wet:       { form: 'both',      tint: 0x105ABD, label: 'WET' },
+  poisoned:  { form: 'character', tint: 0xAD29D6, label: 'POISON' },
   /**
    * THE THREE SLOWS ARE ONE MECHANIC IN THREE COLOURS.
    *
@@ -49,11 +49,11 @@ export const ATTR = {
    * applyStatus and speedMult, which now walk every stacking status rather
    * than reading `stun` by name.
    */
-  stun:      { form: 'character', tint: 0xF5D328, label: 'STUN', stacks: true },
+  stun:      { form: 'character', tint: 0xF7D629, label: 'STUN', stacks: true },
   // Not 'HELD' any more: it no longer holds anything, and a label that says it
   // does is the kind of thing a future reader trusts over the code.
-  constrict: { form: 'character', tint: 0x2AAB1C, label: 'BOUND', stacks: true },
-  freeze:    { form: 'character', tint: 0xA0EFE7, label: 'FROZEN', stacks: true },
+  constrict: { form: 'character', tint: 0x29AD18, label: 'BOUND', stacks: true },
+  freeze:    { form: 'character', tint: 0x9CEFE7, label: 'FROZEN', stacks: true },
   // NOT AN ELEMENTAL ATTRIBUTE, and deliberately not in the tracker's list.
   // The Sinister Stare's aggro pause is "loses track of you for a beat", which is
   // mechanically a hold and nothing else — it reuses the hold machinery so every
@@ -64,9 +64,9 @@ export const ATTR = {
   // which made the cloak's best effect invisible. `flash` keeps it well under
   // every elemental tint, so a paused enemy reads as shadowed rather than as
   // afflicted with something.
-  stareHold: { form: 'character', tint: 0x2A273F, label: '', held: true, flash: 0.4 },
+  stareHold: { form: 'character', tint: 0x292942, label: '', held: true, flash: 0.4 },
   // NOT ELEMENTAL EITHER: the Psi Orb's lock, a plain hold in its purple.
-  psiLock: { form: 'character', tint: 0x9B4DFF, label: '', held: true, flash: 0.6 },
+  psiLock: { form: 'character', tint: 0x9C4AFF, label: '', held: true, flash: 0.6 },
 };
 
 /** How strongly an attribute washes over the actor it is on. 1 is the default. */
@@ -511,7 +511,7 @@ export function drawSmoke(g, sx = 0, sy = 0) {
     const py = Math.round(p.y + sy - age * 14);
     const size = age < 0.5 ? 1 : 2;
     // Pale at birth, darker and fainter as it thins out into the room.
-    g.fillStyle(age < 0.35 ? 0x9AA0A8 : 0x5A6068, 0.5 * (1 - age));
+    g.fillStyle(age < 0.35 ? 0x9C9CA5 : 0x5A636B, 0.5 * (1 - age));
     g.fillRect(px, py, size, size);
   }
 }

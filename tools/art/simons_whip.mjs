@@ -77,9 +77,9 @@ export function rig() {
   const held = {
     sheet: 'held', pivot: HAND,
     palette: [
-      { key: '0', hex: '#0A0A12', name: 'outline' },
-      { key: '1', hex: '#1A6B12', name: 'vine (Thorn Man green, dark)' },
-      { key: '2', hex: '#2AAB1C', name: 'vine core (Thorn Man primary)' },
+      { key: '0', hex: '#080810', name: 'outline' },
+      { key: '1', hex: '#186B10', name: 'vine (Thorn Man green, dark)' },
+      { key: '2', hex: '#29AD18', name: 'vine core (Thorn Man primary)' },
       { key: '3', hex: '#FFFFFF', name: 'glint on the tip' },
     ],
     clips: {

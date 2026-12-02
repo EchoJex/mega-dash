@@ -120,7 +120,7 @@ export const PLAYER_SPRITE_H = 24;
  *
  * The real sheet is 16-bit now: twelve colours declared in the palette lines of
  * `design/sprites/player.sprite` and baked into `public/sprites/player.png` —
- * a white suit, cool grey shading and a #3CBCFC accent on the visor, muzzle and
+ * a white suit, cool grey shading and a #39BDFF accent on the visor, muzzle and
  * fin. These three are the suit's white, its mid-grey and the shared outline, so
  * the fallback still looks like him. The suit used to be recoloured live from
  * whichever weapon was equipped; that is scrubbed, and a live recolour must
@@ -128,7 +128,7 @@ export const PLAYER_SPRITE_H = 24;
  * a protagonist whose colour changes is one you have to re-find after every
  * re-quip.
  *
- * IT WAS BLUE. The player was #1565C0 through the whole placeholder era and
+ * IT WAS BLUE. The player was #1863BD through the whole placeholder era and
  * CLAUDE.md called that fixed forever; the owner's sheet arrived white and the
  * art wins, because the art is the thing people actually see. White also
  * happens to be the strongest possible answer to "never lose sight of the
@@ -145,8 +145,8 @@ export const PLAYER_SPRITE_H = 24;
  */
 export const PLAYER_PALETTE = {
   primary: '#FFFFFF',
-  secondary: '#C3CAD7',
-  outline: '#0A0A12',
+  secondary: '#C6CED6',
+  outline: '#080810',
 };
 
 /**
@@ -201,7 +201,7 @@ export const SPRITE_CLASS = {
  * behind his body, a quarter darker (owner, 21 Oct 2026: "I also like the
  * shadow on the far hand"). Which hand that is: `handOf` in systems/weaponry.js.
  */
-export const BACK_SHADE = 0xBFBFBF;
+export const BACK_SHADE = 0xBDBDBD;
 
 export const DEPTH = {
   background: 10,

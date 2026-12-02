@@ -158,7 +158,7 @@ function stepEchoes(ctx) {
     ctx.weaponId = q.id;
     ctx.hitEnemy(q.e, q.dmg, { from: q.from });
     const c = centreOf(q.e);
-    ctx.puff({ x: c.x, y: c.y, w: q.e.w, life: 6, color: 0xF8FAFC });
+    ctx.puff({ x: c.x, y: c.y, w: q.e.w, life: 6, color: 0xF7F7FF });
   }
   ctx.weaponId = null;
 }
@@ -282,7 +282,7 @@ function droneShot(st, L, lv, ctx, target) {
     st.skyIndex = (st.skyIndex || 0) + 1;
     shoot(ctx, {
       x: m.x, y: m.y, vx: (Math.random() - 0.5) * 0.6, vy: -L.speed,
-      radius: 2.5, damage: dmg, color: '#B8C0CC', shape: 'bolt',
+      radius: 2.5, damage: dmg, color: '#B5BDCE', shape: 'bolt',
       weapon: 'nullfire_drone', life: 260,
       seek: pick, seekTurn: L.seekTurn, accel: L.accel, maxSpeed: L.maxSpeed,
     });
@@ -296,7 +296,7 @@ function droneShot(st, L, lv, ctx, target) {
   shoot(ctx, {
     x: m.x, y: m.y,
     vx: (dx / d) * L.speed, vy: (dy / d) * L.speed,
-    radius: 2.5, damage: dmg, color: '#B8C0CC', shape: 'bolt',
+    radius: 2.5, damage: dmg, color: '#B5BDCE', shape: 'bolt',
     weapon: 'nullfire_drone', life: 220,
     // Lv6: "bullet splits into 3 fragments after a brief time; fragments have
     // moderate auto-aim". The two bursts chase different enemies, so the first
@@ -353,7 +353,7 @@ const blaze = {
         x: m.x, y: m.y,
         vx: L.lobVx * k * ctx.player.facing,
         vy: L.lobVy * (k > 1 ? 1.18 : 1),
-        radius: 3.5, damage: dmg, color: '#E8541A', shape: 'wheel',
+        radius: 3.5, damage: dmg, color: '#E75218', shape: 'wheel',
         weapon: 'blaze_wheel', life: 420,
         gravity: L.gravity,
         // The roll is what the ladder actually scales. `rollLeft` is distance
@@ -505,7 +505,7 @@ function burst(ctx, lv, L, y, scale) {
       knockback: L.knock * scale, from: p.x + 12,
     });
   }
-  ctx.puff({ x: p.x + 12, y, w, life: 12, color: 0x5CADD5 });
+  ctx.puff({ x: p.x + 12, y, w, life: 12, color: 0x5AADD6 });
 }
 
 /** Lv6's downward jets: very low damage, very fast, mostly a knockback tool. */
@@ -514,7 +514,7 @@ function jetHit(ctx, lv, x, y, dmgMult, knock) {
   for (const e of enemiesIn(ctx, box)) {
     ctx.hitEnemy(e, dmgOf('torrent_cannon', lv, ctx) * dmgMult, { knockback: knock, from: x });
   }
-  ctx.puff({ x, y: y + 18, w: 6, life: 6, color: 0x9AD8F0 });
+  ctx.puff({ x, y: y + 18, w: 6, life: 6, color: 0x9CD6EF });
 }
 
 /**
@@ -538,7 +538,7 @@ function tidalWave(ctx, lv, L, fuel) {
       x: p.x + 12, y: p.y + 24 - 5,
       vx: dir * L.tidalSpeed, vy: 0,
       radius: r, damage: dmgOf('torrent_cannon', lv, ctx) * L.tidalDmgMult,
-      color: '#5CADD5', shape: 'stream', weapon: 'torrent_cannon',
+      color: '#5AADD6', shape: 'stream', weapon: 'torrent_cannon',
       life, life0: life, pierce: 99, knockback: L.knock * (1 + fuel),
       hugsFloor: true,
     });
@@ -605,7 +605,7 @@ function newBolt(ctx, zap, x, y, target, depth, facing) {
   const pic = { pts, life: BOLT.fade, max: BOLT.fade };
   ctx.fx.bolts.push(pic);
   // The spark at the growing tip is the old zap's sprite (`shot:volt_spark`).
-  ctx.puff({ x, y, w: 8, life: 2, color: 0xF5D328, weapon: 'volt_spark', facing });
+  ctx.puff({ x, y, w: 8, life: 2, color: 0xF7D629, weapon: 'volt_spark', facing });
   const spark = ctx.fx.puffs[ctx.fx.puffs.length - 1];
   return { zap, pts, pic, spark, target, depth, x0: x, y0: y, facing, done: false };
 }
@@ -772,7 +772,7 @@ function shatter(ctx, lv, L, box) {
       vy: -Math.sin(th) * L.shardSpeed,
       radius: 2.5,
       damage: dmgOf('frost_guard', lv, ctx) * L.shardDmgMult,
-      color: '#A0EFE7', shape: 'shard', weapon: 'frost_guard',
+      color: '#9CEFE7', shape: 'shard', weapon: 'frost_guard',
       life: 90, pierce: L.shardPierce || 0,
       // NO freeze on the shards. The rung puts the freeze on the SHIELD's
       // contact — "freezes the opponent if contacting a minion or the water
@@ -852,7 +852,7 @@ const strike = {
     const p = ctx.player;
     p.x += L.jabLunge * p.facing;            // the jab's own small step in
     const box = punchBox(p, L.jabReach);
-    ctx.puff({ x: box.x + box.w / 2, y: box.y + 8, w: box.w, life: 6, color: 0xEA6A34 });
+    ctx.puff({ x: box.x + box.w / 2, y: box.y + 8, w: box.w, life: 6, color: 0xE76B31 });
     // Only the LAST jab of the chain flinches and knocks back, per Lv3.
     const capper = st.chain === chainN;
     for (const e of enemiesIn(ctx, box)) {
@@ -1533,7 +1533,7 @@ const quake = {
  * Everything the weapon puts in the world lives on its own state (`st.fx`),
  * drawn by drawWeaponry. Benching it mid-beam ends the beam; that is fine.
  */
-const DRAKE = { core: 0xF2EEFF, violet: 0x8B5CF6, indigo: 0x3B2A8C, teal: 0x2DD4BF };
+const DRAKE = { core: 0xEFEFFF, violet: 0x8C5AF7, indigo: 0x39298C, teal: 0x29D6BD };
 
 /** Where the breath leaves the cannon, and his middle. */
 const drakeMouth = (p) => ({ x: p.x + 12 + 17 * p.facing, y: p.y + 12 });
@@ -2068,7 +2068,7 @@ export function stepAllies(ctx) {
         const c = centreOf(t);
         tx = c.x; ty = c.y;
         if (Math.hypot(c.x - a.x, c.y - a.y) < 7) {
-          ctx.puff({ x: a.x, y: a.y, w: a.blastRadius * 2, life: 12, color: 0xB8DC28 });
+          ctx.puff({ x: a.x, y: a.y, w: a.blastRadius * 2, life: 12, color: 0xB5DE29 });
           ctx.sfx('shootBig', { pitch: 1.3 });
           for (const e of ctx.enemies) {
             if (e.hp <= 0) continue;
@@ -2213,7 +2213,7 @@ const psiOrb = {
         if (!fly(c.x, c.y)) return;
         if (j.kind === 'bag') {
           it.mode = 'psi';
-          it.outline = 0x9B4DFF;
+          it.outline = 0x9C4AFF;
           ctx.sfx('charge', { pitch: 1.1 });
           o.mode = 'back';
           return;
@@ -2243,7 +2243,7 @@ const psiOrb = {
           shoot(ctx, {
             x: o.x, y: o.y, vx: ((c.x - o.x) / d) * L.throwSpeed, vy: ((c.y - o.y) / d) * L.throwSpeed,
             radius: Math.max(3, o.held.r), damage: dmgOf('psi_orb', lv, ctx) * L.throwMult,
-            color: '#9B4DFF', shape: 'orb', weapon: 'psi_orb', life: 120,
+            color: '#9C4AFF', shape: 'orb', weapon: 'psi_orb', life: 120,
           });
           ctx.sfx('shoot', { pitch: 1.3 });
         }
@@ -2252,7 +2252,7 @@ const psiOrb = {
           const d = Math.hypot(c.x - ec.x, c.y - ec.y) || 1;
           ctx.spawn({
             x: ec.x, y: ec.y, vx: ((c.x - ec.x) / d) * L.throwSpeed, vy: ((c.y - ec.y) / d) * L.throwSpeed,
-            radius: 4, damage: 0, color: '#9B4DFF', shape: 'rock', weapon: 'psi_orb',
+            radius: 4, damage: 0, color: '#9C4AFF', shape: 'rock', weapon: 'psi_orb',
             life: 120, pierce: 99,
           });
           // The live bullet is the last one in the list — the ram to follow,
@@ -2472,7 +2472,7 @@ function tossMinion(st, lv, ctx, L, e) {
     x: e.x + e.w / 2, y: e.y + e.h / 2,
     vx: L.tossSpeed * p.facing, vy: -0.6,
     radius: 4, damage: 0,
-    color: '#2AAB1C', shape: 'rock', weapon: 'simons_whip',
+    color: '#29AD18', shape: 'rock', weapon: 'simons_whip',
     life: 120, pierce: 99, knockback: L.tossKnock,
     gravity: 0.22,
   };
@@ -2650,7 +2650,7 @@ const gale = {
       st.gap = L.puffGap;
       st.glide = L.glideFrames;
       p.vy = p.vy * L.fallCut;
-      ctx.puff({ x: p.x + 12, y: p.y + 20, w: 14, life: 14, color: 0xF8FAFC });
+      ctx.puff({ x: p.x + 12, y: p.y + 20, w: 14, life: 14, color: 0xF7F7FF });
       ctx.sfx('shoot', { pitch: 1.6 });
     }
 
@@ -2717,7 +2717,7 @@ function crush(st, L, lv, ctx, box, word) {
 const boulderBox = (p, L) => ({ x: p.x + 12 - L.boulderSize / 2, y: p.y + 24 - L.boulderSize, w: L.boulderSize, h: L.boulderSize });
 
 /** A puff big enough to hide him while the picture changes. */
-const morphPuff = (ctx, L) => ctx.puff({ x: ctx.player.x + 12, y: ctx.player.y + 12, w: 34, life: L.morphFrames + 4, fade: 4, color: 0xC8C2B6, cloud: true });
+const morphPuff = (ctx, L) => ctx.puff({ x: ctx.player.x + 12, y: ctx.player.y + 12, w: 34, life: L.morphFrames + 4, fade: 4, color: 0xC6C6B5, cloud: true });
 
 /**
  * THE SPIN-UP (owner, 22 Oct 2026): the longer the boulder falls after the
@@ -2785,7 +2785,7 @@ function blast(s, L, lv, ctx) {
   for (const e of enemiesIn(ctx, { x: cx - R, y: cy - R, w: R * 2, h: R * 2 })) {
     ctx.hitEnemy(e, dmgOf('granite_form', lv, ctx) * DAMAGE_WORDS[L.blastDmg], { knockback: L.slamKnock, from: cx });
   }
-  ctx.puff({ x: cx, y: cy, w: R * 2, life: 12, color: 0xFFC860, cloud: true });
+  ctx.puff({ x: cx, y: cy, w: R * 2, life: 12, color: 0xFFC663, cloud: true });
   ctx.shake(2, 6);
   ctx.sfx('shootBig', { pitch: 0.6 });
 }
@@ -2812,7 +2812,7 @@ function stepStones(st, L, lv, ctx) {
         const hit = enemiesIn(ctx, { x: s.x, y: s.y, w: n, h: n })[0];
         if (hit) ctx.hitEnemy(hit, dmgOf('granite_form', lv, ctx) * DAMAGE_WORDS[L.stoneDmg], { knockback: L.slamKnock, from: s.x + n / 2 });
         if (hit || s.vx === 0 || (a && (s.x < a.x0 || s.x + n > a.x1))) {
-          ctx.puff({ x: s.x + n / 2, y: s.y + n / 2, w: 14, life: 12, color: 0x8A6A50, cloud: true });
+          ctx.puff({ x: s.x + n / 2, y: s.y + n / 2, w: 14, life: 12, color: 0x8C6B52, cloud: true });
           ctx.sfx('shoot', { pitch: 0.5 });
           s.life = 0;
           continue;
@@ -2908,7 +2908,7 @@ const granite = {
           shoot(ctx, {
             x: p.x + 12, y: p.y + 12, vx: Math.cos(a) * L.shardSpeed, vy: Math.sin(a) * L.shardSpeed,
             radius: 3, damage: dmgOf('granite_form', lv, ctx) * DAMAGE_WORDS[L.shardDmg],
-            color: '#A8A296', shape: 'rock', weapon: 'granite_form', stone: true, life: 40,
+            color: '#A5A594', shape: 'rock', weapon: 'granite_form', stone: true, life: 40,
           });
         }
         ctx.sfx('shootBig', { pitch: 0.7 });
@@ -2939,7 +2939,7 @@ const granite = {
       crush(st, L, lv, ctx, { x: p.x + 4, y: p.y, w: 16, h: 26 }, L.slamDmg);
       if (!p.onGround) return;
       ctx.shake(2, 8);
-      ctx.puff({ x: p.x + 12, y: p.y + 24, w: 30, life: 12, color: 0xA8A296 });
+      ctx.puff({ x: p.x + 12, y: p.y + 24, w: 30, life: 12, color: 0xA5A594 });
       st.mode = st.boulder ? 'roll' : 'stone';
       if (st.boulder) { st.roll = spinUp(st.spin, st.dir, L); p.facing = st.dir; }
       st.t = L.stoneFrames;
@@ -3056,7 +3056,7 @@ const alloy = {
       x: p.x + 12 + 8 * p.facing, y: p.y + 12,
       vx: L.speed * p.facing, vy: 0,
       radius: 3, damage: dmgOf('alloy_blade', lv, ctx) * L.dmgMult,
-      color: '#B2BABD', shape: 'blade', weapon: 'alloy_blade',
+      color: '#B5BDBD', shape: 'blade', weapon: 'alloy_blade',
       life: L.life, ricochet: L.bounces, pierce: L.pierce,
       // "Blades survive contact with terrain corners" — a corner is two
       // surfaces on one frame, and without this the blade spends both bounces
@@ -3458,7 +3458,7 @@ export function bodyArt(ctx) {
  * middle. `form` is a statue shape or `roll`; `t` turns the boulder.
  */
 export function drawGraniteShape(g, x, y, facing, form, t = 0) {
-  const D = 0x5F443A, L = 0xA8A296, K = 0x0A0A12, f = facing < 0 ? -1 : 1;
+  const D = 0x634239, L = 0xA5A594, K = 0x080810, f = facing < 0 ? -1 : 1;
   const box = (bx, by, w, h, c) => { g.fillStyle(c, 1); g.fillRect(f > 0 ? x + bx : x - bx - w, y + by, w, h); };
   if (form === 'roll') {
     g.fillStyle(K, 1); g.fillCircle(x, y - 14, 14);
@@ -3489,7 +3489,7 @@ export function drawGraniteShape(g, x, y, facing, form, t = 0) {
  * the fallback. Standing on (x, y); `t` steps the legs.
  */
 export function drawRockerShape(g, x, y, facing, t = 0) {
-  const D = 0x5F443A, L = 0xA8A296, K = 0x0A0A12, f = facing < 0 ? -1 : 1;
+  const D = 0x634239, L = 0xA5A594, K = 0x080810, f = facing < 0 ? -1 : 1;
   const box = (bx, by, w, h, c) => { g.fillStyle(c, 1); g.fillRect(f > 0 ? x + bx : x - bx - w, y + by, w, h); };
   const lift = Math.floor(t / 6) % 2;
   [-10, -5, 0, 5, 10].forEach((lx, i) => {
@@ -3503,8 +3503,8 @@ export function drawRockerShape(g, x, y, facing, t = 0) {
 
 /** One loose stone, standing on (x, y). */
 export function drawStoneShape(g, x, y) {
-  g.fillStyle(0x5F443A, 1); g.fillCircle(x, y - 4, 4);
-  g.fillStyle(0xA8A296, 1); g.fillCircle(x, y - 4, 3);
+  g.fillStyle(0x634239, 1); g.fillCircle(x, y - 4, 4);
+  g.fillStyle(0xA5A594, 1); g.fillCircle(x, y - 4, 3);
 }
 
 /**
@@ -3542,12 +3542,12 @@ export function whipPoints(clip, frame) {
 /** The whip: a green vine through `pts` from the hand, with a white glint on the tip when `glint`. */
 export function drawWhipShape(g, hx, hy, facing, pts, glint) {
   const P = pts.map(([x, y]) => [hx + x * facing, hy + y]);
-  for (const [w, c] of [[3, 0x1A6B12], [1, 0x2AAB1C]]) {
+  for (const [w, c] of [[3, 0x186B10], [1, 0x29AD18]]) {
     g.lineStyle(w, c, 1);
     for (let i = 1; i < P.length; i++) g.lineBetween(P[i - 1][0], P[i - 1][1], P[i][0], P[i][1]);
   }
   const [tx, ty] = P[P.length - 1].map(Math.round);
-  g.fillStyle(0x2AAB1C, 1);
+  g.fillStyle(0x29AD18, 1);
   g.fillRect(tx - 2, ty - 2, 4, 4);
   if (glint) {
     g.fillStyle(0xFFFFFF, 1);
@@ -3563,15 +3563,15 @@ export function drawHammerShape(g, gx, gy, facing, deg) {
   const dx = Math.cos(r) * facing, dy = -Math.sin(r);
   const hx = gx + dx * R, hy = gy + dy * R;                  // the head's middle
   const ex = hx - dx * (thick / 2), ey = hy - dy * (thick / 2);
-  g.lineStyle(4, 0x0A0A12, 1); g.lineBetween(gx, gy, ex, ey);
-  g.lineStyle(2, 0x8A5A2B, 1); g.lineBetween(gx, gy, ex, ey);
+  g.lineStyle(4, 0x080810, 1); g.lineBetween(gx, gy, ex, ey);
+  g.lineStyle(2, 0x8C5A29, 1); g.lineBetween(gx, gy, ex, ey);
   // The head sits across the end of the handle.
   const px = -dy, py = dx, a = across / 2;
-  g.lineStyle(thick + 3, 0x0A0A12, 1);
+  g.lineStyle(thick + 3, 0x080810, 1);
   g.lineBetween(hx - px * (a + 0.5), hy - py * (a + 0.5), hx + px * (a + 0.5), hy + py * (a + 0.5));
-  g.lineStyle(thick, 0xA76625, 1);
+  g.lineStyle(thick, 0xA56321, 1);
   g.lineBetween(hx - px * a, hy - py * a, hx + px * a, hy + py * a);
-  g.lineStyle(2, 0xD08A44, 1);
+  g.lineStyle(2, 0xCE8C42, 1);
   g.lineBetween(hx - px * (a - 1) - dx * 2, hy - py * (a - 1) - dy * 2,
     hx + px * (a - 1) - dx * 2, hy + py * (a - 1) - dy * 2);
 }
@@ -3583,11 +3583,11 @@ export function drawSpikeShape(g, bx, by, dir, deg, len, u, pale) {
   const ux = Math.cos(rad) * dir, uy = -Math.sin(rad);
   const tx = bx + ux * l, ty = by + uy * l;
   const wx = -uy * 3, wy = ux * 3;
-  g.fillStyle(0x6E5226, 1);
+  g.fillStyle(0x6B5229, 1);
   g.fillTriangle(bx + wx * 1.3, by + wy * 1.3, bx - wx * 1.3, by - wy * 1.3, tx, ty);
-  g.fillStyle(pale ? 0xF0D898 : 0xD9B56A, 1);
+  g.fillStyle(pale ? 0xEFD694 : 0xD6B56B, 1);
   g.fillTriangle(bx + wx, by + wy, bx - wx, by - wy, tx, ty);
-  g.fillStyle(0xA88445, 1);
+  g.fillStyle(0xA58442, 1);
   g.fillTriangle(bx, by, bx - wx, by - wy, tx, ty);
 }
 
@@ -3598,14 +3598,14 @@ export function drawDustShape(g, x, y, r, u, seed, puff) {
     const ang = seed * 6.283 + k * (6.283 / n);
     const dist = r * (0.25 + 0.75 * u) * (0.6 + 0.4 * (((k * 37) % 5) / 5));
     const rr = r * (puff ? 0.6 : 0.45) * (0.5 + 0.5 * u);
-    g.fillStyle(k % 2 ? 0xE6D6B0 : 0xCDB892, (1 - u) * (puff ? 0.95 : 0.7));
+    g.fillStyle(k % 2 ? 0xE7D6AD : 0xCEB594, (1 - u) * (puff ? 0.95 : 0.7));
     g.fillCircle(x + Math.cos(ang) * dist, y - Math.abs(Math.sin(ang)) * dist * 0.7, rr);
   }
 }
 
 /** One grain of sand. */
 export function drawSandShape(g, x, y, shade) {
-  g.fillStyle(shade ? 0xB8923F : 0xD9B56A, 1);
+  g.fillStyle(shade ? 0xB59442 : 0xD6B56B, 1);
   g.fillRect(Math.round(x), Math.round(y), shade ? 1 : 2, 1);
 }
 
@@ -3618,15 +3618,15 @@ export function drawWeaponry(g, sx, ctx) {
   const dr = run.wstate.nullfire_drone;
   if (dr && ctx.equipped.includes('nullfire_drone')) {
     const m = mountPoint(p);
-    g.fillStyle(dr.reloading ? 0x3A3F4A : 0x9AA4B4, 1);
+    g.fillStyle(dr.reloading ? 0x39424A : 0x9CA5B5, 1);
     g.fillRect(sx(m.x) - 4, m.y - 3, 8, 6);
-    g.fillStyle(dr.reloading ? 0x22262E : 0xD8DEE8, 1);
+    g.fillStyle(dr.reloading ? 0x212931 : 0xD6DEE7, 1);
     g.fillRect(sx(m.x) - 2, m.y - 1, 4, 2);
     const L = ladderAt('nullfire_drone', ctx.levelOf('nullfire_drone'));
     const frac = Math.max(0, Math.min(1, (dr.clip || 0) / L.clip));
-    g.fillStyle(0x14243A, 1);
+    g.fillStyle(0x102139, 1);
     g.fillRect(sx(m.x) - 5, m.y - 6, 10, 2);
-    g.fillStyle(dr.reloading ? 0x8A3040 : 0x5CADD5, 1);
+    g.fillStyle(dr.reloading ? 0x8C3142 : 0x5AADD6, 1);
     g.fillRect(sx(m.x) - 5, m.y - 6, Math.round(10 * frac), 2);
   }
 
@@ -3636,14 +3636,14 @@ export function drawWeaponry(g, sx, ctx) {
     for (const o of po.orbs || []) {
       const x = Math.round(sx(o.x)), y = Math.round(o.y);
       if (o.held) {
-        g.fillStyle(0x9B4DFF, 0.5);
+        g.fillStyle(0x9C4AFF, 0.5);
         g.fillCircle(x, y, o.held.r + 3);
         g.fillStyle(o.held.color ? hexNum(o.held.color) : 0xFFFFFF, 1);
         g.fillCircle(x, y, o.held.r);
       }
-      g.fillStyle(0x5B1FBF, 1);
+      g.fillStyle(0x5A21BD, 1);
       g.fillCircle(x, y, 3);
-      g.fillStyle(0xD9B8FF, 1);
+      g.fillStyle(0xD6B5FF, 1);
       g.fillRect(x - 1, y - 1, 2, 2);
     }
   }
@@ -3654,12 +3654,12 @@ export function drawWeaponry(g, sx, ctx) {
   if (tc && ctx.equipped.includes('torrent_cannon')) {
     const bx = sx(p.x + 12 - p.facing * 9), by = p.y + 6;
     const L = ladderAt('torrent_cannon', ctx.levelOf('torrent_cannon'));
-    g.fillStyle(0x6B7686, 1);
+    g.fillStyle(0x6B7384, 1);
     g.fillRect(bx - 4, by, 8, 11);
     const fill = Math.round(9 * Math.max(0, Math.min(1, tc.tank / L.tank)));
-    g.fillStyle(0x145DBD, 1);
+    g.fillStyle(0x105ABD, 1);
     g.fillRect(bx - 3, by + 1 + (9 - fill), 6, fill);
-    g.fillStyle(0x39404E, 1);
+    g.fillStyle(0x39424A, 1);
     g.fillRect(bx - 3, by + 11, 2, 3);
     g.fillRect(bx + 1, by + 11, 2, 3);
   }
@@ -3688,9 +3688,9 @@ export function drawWeaponry(g, sx, ctx) {
     const e = la.grabbed;
     const tip = e ? { x: e.x + e.w / 2, y: e.y + e.h / 2 } : la.tip;
     const x0 = sx(la.ox), y0 = la.oy, x1 = sx(tip.x), y1 = tip.y;
-    g.lineStyle(3, 0x1A6B12, 1);          // stem
+    g.lineStyle(3, 0x186B10, 1);          // stem
     g.lineBetween(x0, y0, x1, y1);
-    g.lineStyle(1, 0x2AAB1C, 1);          // lit core
+    g.lineStyle(1, 0x29AD18, 1);          // lit core
     g.lineBetween(x0, y0, x1, y1);
     // Barbs, spaced along the stem so the vine reads as segmented.
     const dx = x1 - x0, dy = y1 - y0;
@@ -3699,12 +3699,12 @@ export function drawWeaponry(g, sx, ctx) {
     for (let d = 6; d < len; d += 6) {
       const t = d / len, bx = x0 + dx * t, by = y0 + dy * t;
       const s = (d / 6) % 2 ? 2 : -2;
-      g.fillStyle(0x2AAB1C, 1);
+      g.fillStyle(0x29AD18, 1);
       g.fillRect(Math.round(bx + nx * s) - 1, Math.round(by + ny * s) - 1, 2, 2);
     }
     // The head. Bigger and paler while it has hold of something, which is the
     // only readout for "this grabbed" other than the enemy starting to move.
-    g.fillStyle(e ? 0x8FE07A : 0x2AAB1C, 1);
+    g.fillStyle(e ? 0x8CDE7B : 0x29AD18, 1);
     const hr = e ? 4 : 3;
     g.fillRect(Math.round(x1) - hr, Math.round(y1) - hr, hr * 2, hr * 2);
     /**
@@ -3722,7 +3722,7 @@ export function drawWeaponry(g, sx, ctx) {
       g.fillStyle(0xFFFFFF, 0.9);
       g.fillRect(gx - 4, gy, 9, 1);
       g.fillRect(gx, gy - 4, 1, 9);
-      g.fillStyle(0xEAFBE4, 1);
+      g.fillStyle(0xE7FFE7, 1);
       g.fillRect(gx - 1, gy - 1, 3, 3);
     }
   }
@@ -3734,7 +3734,7 @@ export function drawWeaponry(g, sx, ctx) {
     const b = fg.box;
     const L = ladderAt('frost_guard', ctx.levelOf('frost_guard'));
     const solid = 0.35 + 0.45 * (fg.hits / L.hits);
-    g.fillStyle(0xA0EFE7, solid);
+    g.fillStyle(0x9CEFE7, solid);
     g.fillRect(sx(b.x), b.y, b.w, b.h);
     g.fillStyle(0xFFFFFF, Math.min(1, solid + 0.2));
     g.fillRect(sx(b.x), b.y, b.w, 1);
@@ -3747,9 +3747,9 @@ export function drawWeaponry(g, sx, ctx) {
   // instead of it, because the player is a fixed blue and must stay findable.
   if (ctx.equipped.includes('sinister_stare')) {
     const bob = Math.sin(run.frame * 0.06) * 1.5;
-    g.fillStyle(0x2A273F, 0.5);
+    g.fillStyle(0x292942, 0.5);
     g.fillRect(sx(p.x) + 1, p.y + 2 + bob, 22, 22);
-    g.lineStyle(1, 0xA68DD8, 0.55);
+    g.lineStyle(1, 0xA58CD6, 0.55);
     g.strokeRect(sx(p.x) + 0.5, p.y + 1.5 + bob, 23, 23);
   }
 
@@ -3759,18 +3759,18 @@ export function drawWeaponry(g, sx, ctx) {
   for (const a of run.allies) {
     if (a.role === 'trail') {
       const t = a.life / (a.maxLife || 90);
-      g.fillStyle(0x2A273F, 0.55 * t);
+      g.fillStyle(0x292942, 0.55 * t);
       g.fillRect(sx(a.x) - 4, a.y - 10, 8, 20);
-      g.fillStyle(0xA68DD8, 0.35 * t);
+      g.fillStyle(0xA58CD6, 0.35 * t);
       g.fillRect(sx(a.x) - 1, a.y - 10, 2, 20);
       continue;
     }
     // Interceptors carry a pale core so you can tell which half of the swarm is
     // guarding you and which half is out hunting; a kamikaze bug runs hot.
-    g.fillStyle(a.role === 'block' ? 0xE8F0A0
-      : a.role === 'kamikaze' ? 0xF5D328 : 0xB8DC28, 1);
+    g.fillStyle(a.role === 'block' ? 0xE7EF9C
+      : a.role === 'kamikaze' ? 0xF7D629 : 0xB5DE29, 1);
     g.fillRect(sx(a.x) - 2, a.y - 2, 5, 5);
-    g.fillStyle(0x4D5C1A, 1);
+    g.fillStyle(0x4A5A18, 1);
     g.fillRect(sx(a.x) - 1, a.y + Math.sin(a.life * 0.5), 3, 1);
   }
 
@@ -3786,7 +3786,7 @@ export function drawWeaponry(g, sx, ctx) {
   // time as they grow. Plain shapes until Claude Design draws them.
   for (const b of fx.bolts) {
     const a = b.life / b.max;
-    for (const [w, col, k] of [[3, 0xF5D328, 0.6], [1, 0xFFFFF0, 1]]) {
+    for (const [w, col, k] of [[3, 0xF7D629, 0.6], [1, 0xFFFFEF, 1]]) {
       g.lineStyle(w, col, a * k);
       for (let i = 1; i < b.pts.length; i++) {
         g.lineBetween(sx(b.pts[i - 1].x), b.pts[i - 1].y, sx(b.pts[i].x), b.pts[i].y);

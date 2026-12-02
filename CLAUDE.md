@@ -477,7 +477,7 @@ weapon's dust and debris (`effects`) draw behind. **Draw order is not a fixed ru
 owner's call (17 Oct 2026): it follows ordinary 2D practice (the design system's
 *Sizes and draw order*, `design/design-system/README.md`).
 
-**The player is a fixed white suit with a #3CBCFC accent** on the visor and the
+**The player is a fixed white suit with a #39BDFF accent** on the visor and the
 helmet fin. He has no arm cannon (owner, 18 Oct 2026): his front arm ends in a hand. His 12 colours are declared in `design/sprites/player.sprite`;
 `PLAYER_PALETTE` in `config/display.js` is only the placeholder fallback. He was blue for
 the whole placeholder era; the owner's sheet arrived white and **the art wins.**
@@ -611,7 +611,7 @@ below is added in the commit that brings them in.
 How it is shaded and outlined is Claude Design's job now; what this repo holds is:
 
 - **Up to 15 colours plus transparency per sprite**, declared in the `.sprite` header.
-- **Identity colours still rule.** The player is a fixed white suit with a `#3CBCFC`
+- **Identity colours still rule.** The player is a fixed white suit with a `#39BDFF`
   accent and is never tinted. A boss's primary and secondary stay his identity; his
   16-bit shades are built from them.
 - **Every boss has a single eye**, the owner's rule (4 Nov 2026), in their words: "all
@@ -622,8 +622,12 @@ How it is shaded and outlined is Claude Design's job now; what this repo holds i
   one of 32 levels written in hex by bit replication (`c × 8 + floor(c ÷ 4)`, so white stays
   `#FFFFFF`). **Rooms keep the SNES background limit**: 8 × 8 tiles, one palette of up to 15 colours
   plus see-through per tile, at most 8 palettes a room; a row-by-row gradient may change one palette
-  colour or the backdrop per row (HDMA, confirmed by the owner). The game's code is not snapped yet:
-  that is its own step, after the design system (`design/handoffs/` keeps the SNES handoff).
+  colour or the backdrop per row (HDMA, confirmed by the owner). **The game's code, sprites and
+  design-system numbers are snapped** (2 Dec 2026): `snesSnap` in `src/systems/snes.js` is the one rule,
+  used by the rooms' painters, the minion shades and the backdrops worked out from a boss's colour, and
+  `tests/snes-colours.test.js` fails on any colour off the grid. Two pairs wait for the owner's pick
+  (`menu-line`/`menu-glow`, `ui-frame`/`ui-scrim`). The drawn rooms are audited, not changed, until the
+  owner picks redraws (`design/handoffs/` keeps the SNES handoff).
   `docs/nes-palette.js` keeps the NES table as a reference only.
 - **The references are the player's sheet and the seven drawn rooms.**
 - **A boss's shots must show against his own room** — see *The 16-bit boss rooms*.
@@ -849,7 +853,7 @@ repeats until all 17 are seen — and layers rise 1→3 with lifetime wins. The 
 layer-2 boss appears until every boss has been beaten at layer 1, and so on up; within a
 layer repeats are allowed, growing rarer after each win.
 
-**Palette rule: primary, secondary and a shared near-black outline (`#0A0A12`) are every
+**Palette rule: primary, secondary and a shared near-black outline (`#080810`) are every
 boss's identity.** Placeholders and three-role sprites are drawn in exactly those three;
 16-bit art builds its shades from the primary and secondary. The outline stops dark bosses
 dissolving into the dark background.

@@ -2,10 +2,10 @@
 grid      16x4
 fudge     0.70 x 1.00
 pivot     0 2
-palette   0 #0A0A12 outline
-palette   1 #1E1650 indigo deep
-palette   2 #3B2A8C indigo
-palette   3 #6A3FD6 violet deep
+palette   0 #080810 outline
+palette   1 #211852 indigo deep
+palette   2 #39298C indigo
+palette   3 #6B42D6 violet deep
 note      Drawn by Claude Design at the owner's request, 2026-10-24.
 
 [blow 1] status=ready hold=5
