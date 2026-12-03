@@ -1048,6 +1048,10 @@ other field, and it becomes a thing to build rather than a thing to read.
 - **door and warp** `[ready]` The door does not open into the arena, it warps you there: contact freezes everything even player position, slow fade to black over 3s, builds the room behind full black, then fades back in 3s. Fade in the boss arena background for 1s then fade in arena furniture for 1s, then have the boss beam down as an elementally appropriate beam of light before unfreezing everything
 - **pacing targets** `[ready]` Early: about 5 minutes and 1 boss on minimal meta with weapons below Lv3, and it should feel hard. Mid: 10-15 minutes and 2-3 bosses at Lv3-6. Late: 15-35+ minutes and 4-6 bosses. Boss COUNT is the real dial, since run length is boss count. How to ramp difficulty without the player feeling it is still open.
 
+## Bosses
+
+- **boss hits** `[wip]` 2 Dec 2026, fairness picks: "Separate damage from different sources by 30 steps, and let weapon functionality dictate if a hot box can reapply damage". Settled, the owner's pick of four readings, "Each hit box: 30 steps": every bullet, swing or cloud may hit the same boss once per 30 steps unless its weapon says otherwise; different weapons, drones, Burn and Poison still add up, and a boss has no protection after a hit. Today every bullet and swing already hits a target once, so nothing changed.
+
 ## Look
 
 - **art direction** `[ready]` 16-bit, SNES-era pixel art, by the owner's call on 29 Sep 2026. A visual upgrade, not a resolution or feel change: the 224-pixel playfield, the sprite grids and the movement stay exactly as they were. Each sprite may use up to 15 colours plus see-through. ~~Shaded in ramps of 3 to 5 tones per material, with the shared near-black outline (#080810) round the outside.~~ Identity colours rule: the player stays white with the #39BDFF accent and is never tinted, and a boss's shades are built from his own primary and secondary. ~~Placeholders keep their plain look until art replaces them.~~ The player's sheet and the drawn boss rooms are the examples to follow. 17 Oct 2026: Shading and outlines are Claude Design's problem now.
