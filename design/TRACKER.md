@@ -1051,6 +1051,7 @@ other field, and it becomes a thing to build rather than a thing to read.
 ## Bosses
 
 - **boss hits** `[wip]` 2 Dec 2026, fairness picks: "Separate damage from different sources by 30 steps, and let weapon functionality dictate if a hot box can reapply damage". Settled, the owner's pick of four readings, "Each hit box: 30 steps": every bullet, swing or cloud may hit the same boss once per 30 steps unless its weapon says otherwise; different weapons, drones, Burn and Poison still add up, and a boss has no protection after a hit. Today every bullet and swing already hits a target once, so nothing changed.
+- **boss warnings** `[wip]` 2 Dec 2026, fairness picks: "Every boss attack: 24+ steps of warning", "Start with very generous warning times, scaled linear with run duration to the floor of warm/react", then "60 → 24 by minute 35" and, for a drawn wind-up, "Play the wind-up slower". Settled: every boss move's wind-up lasts at least 60 steps at the start of a run, falling evenly to 24 by minute 35; a move whose own wind-up is longer keeps it. Claude's reading, not yet confirmed: in a chain of jabs only the first needs the warning, and each of the Grass boss's vine tries is its own move.
 
 ## Look
 
