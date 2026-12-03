@@ -28,7 +28,7 @@
  */
 
 import { FEEL } from '../config/feel.js';
-import { hitboxOf, overlaps } from '../systems/physics.js';
+import { hurtboxOf, overlaps } from '../systems/physics.js';
 import { RUNTIME, LONG_PRESS_FRAMES } from '../systems/weaponry.js';
 import { ladderAt } from '../data/weapons.js';
 
@@ -175,7 +175,7 @@ export class SimController {
    * the flicker is eating the damage.
    */
   countError(threats) {
-    const box = hitboxOf(this.gs.player);
+    const box = hurtboxOf(this.gs.player);
     for (const t of threats) {
       if (overlaps(box, t)) { this.errorFrames++; return; }
     }
@@ -296,7 +296,9 @@ export class SimController {
   predict(dir, jump, slide) {
     const gs = this.gs, p = gs.player;
     const floor = gs.arena ? gs.arena.floorY : null;
-    const hb = slide || p.sliding ? FEEL.playerHitboxSlide : FEEL.playerHitbox;
+    // The hurtbox, because these boxes are tested against threats; its feet are
+    // the collision box's feet, so the floor below still lands it the same.
+    const hb = slide || p.sliding ? FEEL.playerHitboxSlide : FEEL.playerHurtbox;
     let x = p.x, y = p.y, vy = p.vy;
     const speed = FEEL.moveSpeed * (slide || p.sliding ? FEEL.slideSpeedMult : 1);
     let launched = false;

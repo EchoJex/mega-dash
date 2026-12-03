@@ -1,10 +1,11 @@
 /**
  * FEEL — every constant that decides how the game *plays*.
  *
- * IMPORTANT CONTEXT: the core MOTION constants (walk, jump, gravity, terminal
- * velocity, slide) are now the classic NES Mega Man values, converted from that
- * game's 8.8 fixed-point. They are a deliberate known-good reference point, not
- * a finished tune.
+ * IMPORTANT CONTEXT: walking, jumping, top falling speed and the knockback from
+ * a hit are Mega Man X3's values (owner, 2 Dec 2026: "Implement mmx3 feels"),
+ * converted from that game's 8.8 fixed-point; gravity is the same in both games,
+ * and the slide keeps NES Mega Man's speed and length. They are a deliberate
+ * known-good reference point, not a finished tune.
  *
  * Everything else here still came across from the HTML prototype, where the
  * numbers were off-the-cuff values chosen to get iteration moving. Those are NOT
@@ -25,23 +26,24 @@ export const FEEL = {
   // 1 and stopped on release. That instant response is a large part of why the
   // platforming reads as precise. Keep accel/friction at 1.0 unless you
   // deliberately want a more modern, weightier feel.
-  // CLASSIC VALUES: the motion constants below are the NES Mega Man ones,
-  // converted from the game's 8.8 fixed-point into px per 1/60s frame. They
-  // replace the prototype's off-the-cuff numbers as a known-good starting point
-  // — a real reference feel to tune away from rather than toward.
-  moveSpeed: 1.375,        // 0x0160 — walk speed
-  slideSpeedMult: 1.68,    // -> 2.31 px/frame, the classic slide speed
+  // MEGA MAN X3 VALUES (owner, 2 Dec 2026: "Implement mmx3 feels"), converted
+  // from that game's 8.8 fixed-point into px per 1/60s step. They replaced the
+  // NES Mega Man ones (walk 1.375, jump 4.875, top fall 7.0) as the reference
+  // feel to tune away from. Source: TASVideos' Mega Man X data pages.
+  moveSpeed: 1.5,          // 0x0180 — walk speed
+  slideSpeedMult: 1.54,    // -> 2.31 px/step, NES Mega Man's slide (X3 has none)
   accel: 1.0,     // 1.0 = instant to full speed
   friction: 1.0,  // 1.0 = instant stop
 
   // ── Gravity & jumping ────────────────────────────────────────────────
-  // Classic values give a noticeably FLOATIER arc than the prototype had: about
-  // the same peak height, reached over ~39 frames of airtime instead of ~29.
-  // That long hang is a big part of why the original reads as Mega Man, and why
-  // its jumps feel controllable rather than twitchy.
-  gravity: 0.25,           // 0x0040
-  maxFallSpeed: 7.0,       // 0x0700 — terminal velocity
-  jumpVelocity: -4.875,    // 0x04E5
+  // X3's arc: about 50px of peak over ~40 steps of airtime, a touch higher than
+  // NES Mega Man's 47.5px on the same gravity. That long hang is a big part of
+  // why both read as Mega Man, and why the jumps feel controllable rather than
+  // twitchy. The lower top falling speed gives more time to see where a long
+  // drop lands; an ordinary jump never reaches it.
+  gravity: 0.25,           // 0x0040, the same in both games
+  maxFallSpeed: 5.75,      // 0x05C0 — terminal velocity (NES: 7.0)
+  jumpVelocity: -5.0,      // 0x0500 (NES: 4.875)
 
   // VARIABLE JUMP HEIGHT — a genre signature. Releasing the jump button early
   // cuts upward velocity, giving a short hop; holding gives full height. This
@@ -50,11 +52,13 @@ export const FEEL = {
   // scaling it, which is what makes its short hop so crisp. Hence 0, not 0.45.
   jumpCutMult: 0,         // vy *= this when jump released while still rising
 
-  // NOT classic: the NES game has neither of these. They are kept because they
-  // only ever rescue an input the player already meant, and removing them would
-  // be reproducing a limitation rather than a feel. Zero them if you disagree.
+  // NOT classic: neither NES Mega Man nor X3 has coyote time. Both are kept
+  // because they only ever rescue an input the player already meant, which a
+  // touch screen's lag makes common. The owner picked 4–6 steps of coyote time
+  // (2 Dec 2026); 6 is the 0.1 s SpriteCook's jump articles use. Zero them if
+  // you disagree.
   jumpBufferFrames: 6,    // press registered this early before landing
-  coyoteFrames: 2,        // jump still allowed this soon after leaving a ledge
+  coyoteFrames: 6,        // jump still allowed this soon after leaving a ledge
 
   // ── Double jump ──────────────────────────────────────────────────────
   // HANG, THEN LAUNCH. Pressing jump in mid-air first freezes vertical motion
@@ -74,8 +78,8 @@ export const FEEL = {
   // 0.8 would land at 64% height, noticeably shorter than asked for.
   doubleJumpPauseFrames: 6,    // the hang before the second jump fires
   // Raised from 0.80 after the first playtest: the second jump read as too
-  // short next to the first. 0.88 is about 42px of peak against the primary
-  // jump's 47.5 — still clearly the smaller of the two, which is the point.
+  // short next to the first. 0.88 is about 44px of peak against the primary
+  // jump's 50 — still clearly the smaller of the two, which is the point.
   doubleJumpHeightMult: 0.88,  // fraction of the PRIMARY jump's peak height
   maxAirActions: 1,           // double jumps available per jump
 
@@ -99,20 +103,30 @@ export const FEEL = {
   // roughly a third of a second each way — long enough to read as a teleport,
   // short enough not to feel like a cutscene.
   beamSpeed: 4,
-  invulnFrames: 90,
+  // Protection after a hit. The owner's base is 60 steps (2 Dec 2026), and
+  // Armor Plate grows it by 15 a rank. Mega Man X3 gives 92.
+  invulnFrames: 60,
+  // The blink while protected: shown 4 steps, hidden 4 (3 read as a buzz on a
+  // phone), and twice as fast for the last 20, so you can see it running out.
+  invulnBlinkFrames: 4,
+  invulnWarnFrames: 20,
   /**
-   * Invulnerability granted by a hazard beam touchdown — three seconds, twice
-   * the ordinary window, and it does not start counting until the player acts.
+   * Invulnerability granted by a hazard beam touchdown — three seconds, and it
+   * does not start counting until the player acts.
    *
    * A hazard costs a huge chunk of HP and then puts you somewhere you did not
-   * choose, usually well behind where you were. The ordinary 90 frames were
-   * being spent on the fall and on the moment afterward where you are still
-   * finding yourself, so a pit regularly cost two hits instead of one.
+   * choose, usually well behind where you were. The ordinary window was being
+   * spent on the fall and on the moment afterward where you are still finding
+   * yourself, so a pit regularly cost two hits instead of one.
    */
   respawnInvulnFrames: 180,
-  flinchFrames: 16,
-  knockbackSpeed: 2.4,
-  knockbackDecay: 0.86,
+  // Mega Man X3's knockback (owner, 2 Dec 2026: "Use mmx3 feel"): a steady
+  // shove of 138/256 px a step with a 2 px/step hop, and control back after
+  // 32 steps — about 17px in all.
+  flinchFrames: 32,
+  knockbackSpeed: 0.539,
+  knockbackDecay: 1,
+  knockbackHop: 2,
   chargeFullMs: 550,
   chargedDamageMult: 2.0,
   chargedSizeMult: 1.5,
@@ -180,11 +194,19 @@ export const FEEL = {
   // (precise) and near-misses that clip the helmet visibly miss (fair).
   playerHitbox:      { w: 12, h: 22, offX: 6, offY: 2 },
   playerHitboxSlide: { w: 16, h: 11, offX: 4, offY: 13 },
+  // The part of him that can be HURT is 2px shorter at the top than the box he
+  // stands and lands with, so a shot that skims the helmet misses (owner's pick,
+  // 2 Dec 2026: "Shorter hurt area: trim the helmet"). Same feet, same width.
+  // Sliding uses the slide box for both.
+  playerHurtbox:     { w: 12, h: 20, offX: 6, offY: 4 },
 
   // Player shots get a slightly GENEROUS box so hits connect when they look
   // close. Enemy shots get a slightly STINGY one for the same reason, inverted.
   playerBulletPad: 1,
   enemyBulletPad: -1,
+  // Spikes hurt only from this far below their tips, so grazing a point does
+  // not count (owner's pick, 2 Dec 2026: "3px").
+  spikeTipInset: 3,
 
   // Ground collision is narrower still, so you can stand with your boots
   // visually overhanging a ledge — the classic landing-on-a-sliver feel.
@@ -196,10 +218,11 @@ export const FEEL = {
   // amount away for free, which quietly made every ledge in the game two
   // dozen pixels taller than it looked.
   //
-  // Rank 0 is not zero: one pixel of slack absorbs the sub-pixel case where
-  // the box lands exactly on the plane. Anything more and the edge stops
-  // being where it appears to be.
-  cliffGrabDepth: [1, 8, 16, 24],   // rank 0..3, in px (24 = one player height)
+  // Rank 0 catches 3px and snaps straight up with no hang, by the owner's call
+  // (2 Dec 2026): "Rank zero should be 3px, with no animation, and rank 1-3 will
+  // unlock unique animations depending on how far from the corner you were".
+  // Those animations wait for their art.
+  cliffGrabDepth: [3, 8, 16, 24],   // rank 0..3, in px (24 = one player height)
   // Ranks 1-3 hang on the wall before hauling up, so a save READS as a save
   // rather than as the floor twitching. A quarter second, per the tracker.
   cliffStickFrames: 15,
@@ -341,14 +364,14 @@ export const FEEL_GROUPS = {
   Jump: ['gravity', 'maxFallSpeed', 'jumpVelocity', 'jumpCutMult', 'jumpBufferFrames', 'coyoteFrames'],
   DoubleJump: ['doubleJumpPauseFrames', 'doubleJumpHeightMult', 'maxAirActions'],
   Slide: ['slideDurationFrames', 'slideHeightMult'],
-  Combat: ['invulnFrames', 'flinchFrames', 'knockbackSpeed', 'chargeFullMs'],
+  Combat: ['invulnFrames', 'invulnBlinkFrames', 'invulnWarnFrames', 'flinchFrames', 'knockbackSpeed', 'knockbackHop', 'chargeFullMs'],
   Camera: ['camDeadzone', 'camLerp'],
   Difficulty: ['rampSeconds', 'rampEnemyHp', 'rampEnemyCount', 'rampEliteChance'],
   Minions: ['spawnTotal', 'spawnWindowSeconds', 'spawnGapSeconds', 'eliteWeightMult', 'eliteChanceBase', 'eliteHpMult'],
   // `pickupExp` used to be listed here and has never existed in FEEL — a dead
   // key the overlay would have silently rendered as undefined.
   Pickups: ['pickupChance', 'expDropChance', 'pickupHeal', 'pickupMagnetRange', 'pickupMagnetSpeed'],
-  Hazards: ['hazardDamage', 'beamSpeed', 'respawnInvulnFrames'],
+  Hazards: ['hazardDamage', 'beamSpeed', 'respawnInvulnFrames', 'spikeTipInset'],
   Exp: ['expPerLevel', 'expDropBias', 'expOrbsBoss'],
   Run: ['hpMax', 'comboDecayFrames', 'comboMax'],
   Bosses: ['doorIntervalSeconds', 'bossLayerHpMult'],

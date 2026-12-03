@@ -30,6 +30,38 @@ export function hitboxOf(p) {
 }
 
 /**
+ * The part of the player that can be HURT: the collision box with the top of
+ * the helmet trimmed off (FEEL.playerHurtbox). Every "did this hit him?" check
+ * uses this one; landing, walls and pits use hitboxOf. Sliding keeps the slide box.
+ */
+export function hurtboxOf(p) {
+  if (p.sliding) return hitboxOf(p);
+  const hb = FEEL.playerHurtbox;
+  return { x: p.x + hb.offX, y: p.y + hb.offY, w: hb.w, h: hb.h };
+}
+
+/** The part of a spike bed that hurts: all of it but the top few pixels of points. */
+export const spikeHurtbox = (s) =>
+  ({ x: s.x, y: s.y + FEEL.spikeTipInset, w: s.w, h: s.h - FEEL.spikeTipInset });
+
+/**
+ * Which hazard the player is in this step, if any: `{ pit: true }`, the spike
+ * bed he is in, or null.
+ *
+ * A PIT ALWAYS COUNTS, even inside the protection after a hit (owner, 2 Dec
+ * 2026: skipping its damage "is a bug"), but only once: not again while the
+ * beam is carrying him out. A SPIKE BED COUNTS ONLY WHEN HE IS NOT PROTECTED
+ * (owner, 2 Dec 2026: "let a flashing hero touch spikes"), as in Mega Man X3,
+ * and only below its tips.
+ */
+export function hazardTouch(p, spikes, isProtected, pitY) {
+  if (p.y > pitY && !p.beam) return { pit: true };
+  if (isProtected) return null;
+  const hb = hurtboxOf(p);
+  return spikes.find((s) => overlaps(hb, spikeHurtbox(s))) || null;
+}
+
+/**
  * Is there solid ground under this world x?
  * Terrain is a list of {x1,x2} spans; the gaps between them are pits.
  */

@@ -49,7 +49,14 @@ function tryGrab(rank, depth) {
   return { caught: p.onGround, held };
 }
 
-test('rank 0 catches nothing — a ledge is where it looks like it is', () => {
+/**
+ * RANK 0 CATCHES A SLIVER, WITH NO HANG (owner, 2 Dec 2026: "Rank zero should be
+ * 3px, with no animation"). The hang belongs to ranks 1-3.
+ */
+test('rank 0 catches only a sliver, with no hang — a ledge is where it looks like it is', () => {
+  const inside = tryGrab(0, FEEL.cliffGrabDepth[0] - 1);
+  assert.equal(inside.caught, true, 'rank 0 should catch just inside its own reach');
+  assert.equal(inside.held, 0, 'rank 0 snaps up without hanging on the wall');
   assert.equal(tryGrab(0, 6).caught, false);
   assert.equal(tryGrab(0, 20).caught, false);
 });
@@ -282,4 +289,60 @@ test('a stationary platform does not move the player', () => {
   step(p, w, { moveDir: 0 });
   assert.ok(p.onGround);
   assert.equal(p.x, before, 'no vx on the surface means no drift');
+});
+
+/**
+ * THE HURTBOX IS THE COLLISION BOX WITH THE HELMET TRIMMED (owner's pick, 2 Dec
+ * 2026). Same feet and width, so landing and walls cannot tell the difference;
+ * a shorter top, so a shot that skims the helmet misses. A relationship, so the
+ * trim itself stays free to move.
+ */
+test('the hurtbox is the collision box with a shorter top, and a slide keeps the slide box', () => {
+  const p = player(100);
+  const hit = Phys.hitboxOf(p), hurt = Phys.hurtboxOf(p);
+  assert.equal(hurt.x, hit.x);
+  assert.equal(hurt.w, hit.w);
+  assert.equal(hurt.y + hurt.h, hit.y + hit.h, 'the same feet');
+  assert.ok(hurt.y > hit.y, 'the top is trimmed');
+  p.sliding = true;
+  assert.deepEqual(Phys.hurtboxOf(p), Phys.hitboxOf(p));
+});
+
+/**
+ * THE HAZARD RULES (owner, 2 Dec 2026). A pit's damage is never skipped, even
+ * inside the protection after a hit, but it lands once; spikes do nothing while
+ * he flashes; and grazing the tips of a spike bed does not count.
+ */
+const PIT_Y = 248;
+const bed = () => ({ x: 90, y: GROUND_Y - 7, w: 40, h: 7 });
+
+test('a pit costs its damage even while he is protected, but only once', () => {
+  const p = player(100);
+  p.y = PIT_Y + 4;
+  assert.deepEqual(Phys.hazardTouch(p, [], true, PIT_Y), { pit: true });
+  p.beam = { phase: 'up' };
+  assert.equal(Phys.hazardTouch(p, [], true, PIT_Y), null, 'not again while the beam carries him');
+});
+
+test('spikes do nothing while he flashes, even standing in them', () => {
+  const p = player(100);                      // standing, feet in the bed
+  assert.equal(Phys.hazardTouch(p, [bed()], true, PIT_Y), null);
+  assert.ok(Phys.hazardTouch(p, [bed()], false, PIT_Y), 'once the flashing ends they hurt');
+});
+
+test('grazing the tips of a spike bed does not count', () => {
+  const p = player(100), s = bed(), hb = FEEL.playerHurtbox;
+  p.y = (s.y + FEEL.spikeTipInset - 1) - (hb.offY + hb.h);   // feet among the points
+  assert.equal(Phys.hazardTouch(p, [s], false, PIT_Y), null);
+  p.y += 2;                                                    // feet just below them
+  assert.ok(Phys.hazardTouch(p, [s], false, PIT_Y));
+});
+
+/**
+ * CONTROL COMES BACK BEFORE THE PROTECTION RUNS OUT. A hit's shove has to end
+ * inside its own protection, or a second hit could land on a player who has
+ * not had a single step of control back to avoid it.
+ */
+test('a hit gives control back before its protection runs out', () => {
+  assert.ok(FEEL.flinchFrames < FEEL.invulnFrames);
 });

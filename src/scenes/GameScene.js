@@ -925,28 +925,16 @@ export default class GameScene extends Phaser.Scene {
     r.dist = Math.max(r.dist, (p.x - 80) / 8);
 
     // HAZARDS. Pits and spikes deal the same massive damage and then beam you
-    // out — never an instant kill. The beam fires even during i-frames: a hit
-    // may be ignored, but you still cannot be left inside a pit or standing on
-    // spikes.
-    const box = Phys.hitboxOf(p);
-    if (p.y > VIEW_H + 24) {
-      this.hurt(p.x, this.hazardDamage());
+    // out — never an instant kill. A pit's damage lands even inside the
+    // protection after a hit, so a knockback into a pit costs both hits; spikes
+    // do nothing while he flashes. The rules are Phys.hazardTouch's.
+    const box = Phys.hitboxOf(p), hurtBox = Phys.hurtboxOf(p);
+    // The Granite Form's statue is immune to spikes.
+    const hz = Phys.hazardTouch(p, r.stoneArmor > 0 ? [] : this.world.spikes, r.invuln > 0, VIEW_H + 24);
+    if (hz) {
+      if (hz.pit) this.hurt(p.x, this.hazardDamage(), true);
+      else this.hurt(hz.x + hz.w / 2, this.hazardDamage());
       this.beamOut();
-    } else {
-      // The Granite Form's statue is immune to spikes.
-      for (const s of r.stoneArmor > 0 ? [] : this.world.spikes) {
-        if (Phys.overlaps(box, s)) {
-          // Check BEFORE hurt(), which sets the i-frames itself.
-          const landed = r.invuln === 0;
-          this.hurt(s.x + s.w / 2, this.hazardDamage());
-          // Beam only if the hit actually registered, or if you are standing in
-          // them. Clipping a spike mid-jump while already invulnerable should
-          // not stop you dead — you are passing through, not stuck, and killing
-          // the jump there reads as the game eating your input.
-          if (landed || p.onGround) this.beamOut();
-          break;
-        }
-      }
     }
 
     Arena.stepShake(this.shake);
@@ -1049,7 +1037,7 @@ export default class GameScene extends Phaser.Scene {
     this.intent.firePressed = false;
     this.intent.fireReleased = false;
 
-    this.stepMinions(box);
+    this.stepMinions(hurtBox);
     this.stepPickups(box);
     this.stepBullets();
     this.stepBoss();
@@ -1870,7 +1858,7 @@ export default class GameScene extends Phaser.Scene {
 
     // enemy shots hitting the player — nothing did this before, so a boss
     // could not actually land a hit no matter what it fired
-    const pbox = Phys.hitboxOf(this.player);
+    const pbox = Phys.hurtboxOf(this.player);
     for (const b of this.bullets) {
       if (!b.enemy || b.life <= 0) continue;
       if (!Phys.overlaps(this.bulletBox(b), pbox)) continue;
@@ -2235,7 +2223,7 @@ export default class GameScene extends Phaser.Scene {
     // Contact damage. `contactDamage` lets a boss whose whole attack IS its
     // body — Tempest Man flies at you and never fires — cost more to touch
     // than one whose body is incidental.
-    const box = Phys.hitboxOf(this.player);
+    const box = Phys.hurtboxOf(this.player);
     if (this.run.invuln === 0 && !this.run.held && Phys.overlaps(box, { x: b.x, y: b.y, w: b.w, h: b.h })) {
       this.hurt(b.x + b.w / 2, b.contactDamage || 1);
     }
@@ -2254,7 +2242,7 @@ export default class GameScene extends Phaser.Scene {
       ending: b !== this.boss,   // he is dead and this is his room winding down
       boss: b,
       player: this.player,
-      playerBox: Phys.hitboxOf(this.player),
+      playerBox: Phys.hurtboxOf(this.player),
       layer: b.layer,
       arena: this.arena,
       floorY: GROUND_Y,
@@ -2554,9 +2542,10 @@ export default class GameScene extends Phaser.Scene {
     return Math.max(1, Math.ceil(FEEL.hazardDamage * this.run.hazardMult));
   }
 
-  hurt(sourceX, amount = 1) {
+  /** `force` lands the hit even inside the protection after a hit: a pit's damage, which is never skipped. */
+  hurt(sourceX, amount = 1, force = false) {
     const r = this.run, p = this.player;
-    if (r.invuln > 0) return;
+    if (r.invuln > 0 && !force) return;
     // Strike Gauntlet's "damage reduction during attack animations". Rounded up
     // so a reduction can never turn a real hit into a free one — armour should
     // make a trade survivable, not make you immune while mashing.
@@ -2587,7 +2576,7 @@ export default class GameScene extends Phaser.Scene {
     // A statue is never knocked back.
     if (!stone) {
       p.knockbackVx = dir * FEEL.knockbackSpeed;
-      p.vy = Math.min(p.vy, -1.6);
+      p.vy = Math.min(p.vy, -FEEL.knockbackHop);
     }
     if (r.hp <= 0) {
       if (r.revivesLeft > 0) { r.revivesLeft--; r.hp = 3; r.invuln = 150; }
@@ -3269,7 +3258,9 @@ export default class GameScene extends Phaser.Scene {
 
     // player — flashes while invulnerable
     const wctx = this.weaponCtx();
-    if (!(r.invuln > 0 && Math.floor(r.frame / 3) % 2 === 0)) {
+    // The blink while protected, twice as fast for its last few steps.
+    const blink = FEEL.invulnBlinkFrames / (r.invuln <= FEEL.invulnWarnFrames ? 2 : 1);
+    if (!(r.invuln > 0 && Math.floor(r.frame / blink) % 2 === 0)) {
       const p = this.player;
       // A weapon mid-move may pose his whole body (Simon's Whip's body sheet);
       // with nothing drawn for it he is drawn as himself.
@@ -3390,12 +3381,12 @@ export default class GameScene extends Phaser.Scene {
     const thin = 1 / RENDER_SCALE;
     const show = (b, colour) => { g.lineStyle(thin, colour, 1); g.strokeRect(sx(b.x), sy(b.y), b.w, b.h); };
     const RED = 0xFF2121, GREEN = 0x21FF42, GOLD = 0xFFCE42;
-    show(Phys.hitboxOf(this.player), RED);
+    show(Phys.hurtboxOf(this.player), RED);
     for (const e of this.foes()) if (e.hp > 0) show(e, RED);
     for (const b of this.bullets) if (b.life > 0) show(this.bulletBox(b), GREEN);
     for (const b of this.run.meleeBoxes || []) show(b, GREEN);
     for (const b of this.run.bossBoxes || []) show(b, GREEN);
-    if (!this.arena) for (const s of this.world.spikes) show(s, GREEN);
+    if (!this.arena) for (const s of this.world.spikes) show(Phys.spikeHurtbox(s), GREEN);
     for (const q of this.pickups) show(q, GOLD);
     for (const d of this.world.doors) if (d.alive) show({ x: d.x, y: d.y - d.h, w: d.w, h: d.h }, GOLD);
   }

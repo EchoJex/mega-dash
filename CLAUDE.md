@@ -1,7 +1,7 @@
 # MEGA DASH — Project Context
 
 A mobile-first, landscape-only 2D side-scrolling platformer.
-**16-bit (SNES-era) visuals and SNES-era chiptune music on Mega Man 2 feel · Vampire Survivors levelling and meta progression.**
+**16-bit (SNES-era) visuals and SNES-era chiptune music on Mega Man X3's walk, jump and knockback (Mega Man 2's until 2 Dec 2026) · Vampire Survivors levelling and meta progression.**
 
 Stack: **Phaser 3 + Vite**, wrapped by **Capacitor** for Android. One codebase ships
 the Android APK and the Windows app. The browser is a development surface only.
@@ -438,6 +438,12 @@ gives *precise* (predictable damage) and *fair* (near-misses visibly miss).
 
 Player shots get a slightly generous box; enemy shots a slightly stingy one. Ground
 probing is inset so you can stand with boots overhanging a ledge.
+
+**The player's hurtbox is his collision box with the helmet trimmed** (`FEEL.playerHurtbox`,
+the owner's pick of 2 Dec 2026): the same feet and width, 2 px shorter at the top, so a shot
+that skims the helmet misses. Every "did this hit him?" check uses `hurtboxOf`; landing,
+walls and pits use `hitboxOf`; a slide uses the slide box for both. The dev overlay's red
+outline is the hurtbox.
 
 ### 5. Asset abstraction — placeholders swap to art with no code changes
 `src/systems/assets.js`. Every drawable resolves to a placeholder shape **or** real art
@@ -885,12 +891,18 @@ hazards *and* layer-2 attacks. Both elementally themed.
 
 Pits and spikes deal the same **massive damage** (`FEEL.hazardDamage`), never an instant
 kill, and then **beam** you out: straight up past the top of the screen, then back down at
-the leftmost on-screen spot clear of walls, spikes and pits. The 90-step invulnerability
-flicker is kept in full — its countdown is frozen while the beam travels.
+the leftmost on-screen spot clear of walls, spikes and pits. The invulnerability flicker
+(60 steps at base, owner 2 Dec 2026; Armor Plate adds 15 a rank) is kept in full — its
+countdown is frozen while the beam travels.
 
-Spikes beam you only when the hit actually **lands**, or when you are **grounded** in them,
-so you cannot stroll across a spike bed on invulnerability, and clipping one mid-jump while
-already invulnerable does not stop you. A pit always beams: there is no floor to return to.
+**A pit always costs its damage, even inside the protection after a hit** (owner, 2 Dec 2026:
+skipping it "is a bug. Fix it"), so a knockback into a pit costs both hits — once, since the
+beam is carrying him after. **Spikes do nothing while he flashes, standing or jumping**
+(owner, 2 Dec 2026: "let a flashing hero touch spikes", as in Mega Man X3); once the flashing
+ends, standing in them hurts and beams. This replaced the old rule that you could not stroll
+across a spike bed on invulnerability. **Spikes hurt only from 3 px below their tips**
+(`FEEL.spikeTipInset`). `hazardTouch` in `systems/physics.js` is the one rule, and
+`tests/physics.test.js` holds it. A pit always beams: there is no floor to return to.
 
 ---
 
@@ -1387,14 +1399,29 @@ Proto → Blaze → Tempest came first; after those the order is the owner's cal
 
 ### What the numbers in `config/feel.js` actually are
 
-The core MOTION constants — walk, jump, gravity, terminal velocity, slide speed and
-duration — are classic NES Mega Man values, converted from that game's 8.8 fixed-point.
-They feel fine for now, but they are a reference, not a law: **the owner wants to be able to
-model the physics on other games too**, so changing them to match another game's feel is a
-legitimate request, made deliberately rather than as a nudge.
+**Walking, jumping, top falling speed and a hit's knockback are Mega Man X3's values**
+(owner, 2 Dec 2026: "Implement mmx3 feels", "Use mmx3 feel"), converted from that game's 8.8
+fixed-point: walk 1.5, jump 5.0, top fall 5.75, knockback 0.539 a step for 32 steps with a
+2 px hop. Gravity (0.25) is the same in both games, and the slide keeps NES Mega Man's speed
+(2.31) and length. They are a reference, not a law: **the owner wants to be able to model
+the physics on other games too**, so changing them to match another game's feel is a
+legitimate request, made deliberately rather than as a nudge. Pit widths and platform
+heights are worked out from the live jump, so they follow on their own.
 
 **Everything else in that file is an untested placeholder** until it is tuned — damage,
 HP, cooldowns, drop rates, the ramp.
+
+### Fairness picks — the owner's 44 decisions of 2 Dec 2026
+
+The owner went through a fairness checklist built from three AI answers on Mega Man X3-style
+fairness and decided every item. **`design/fairness-picks.md` keeps their picks and notes word
+for word**, the follow-up answers, and which batch builds what. Batch 1 (movement, jump
+forgiveness, hurtbox, spikes, what happens after a hit) is built. Batch 2 is the bosses,
+batch 3 the minions and the screen; the boss-damage rule is waiting for the owner to go
+through it in detail. **The owner's principle, in their words:** "Best practices for meta
+progression roguelite is that health is extremely limited and damage received is likewise
+overly punishing until meta progression starts to dampen it down to a traditional game".
+Read that file before building anything from batch 2 or 3.
 
 ### Run progression — as built
 
