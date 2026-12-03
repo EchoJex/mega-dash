@@ -1022,7 +1022,7 @@ other field, and it becomes a thing to build rather than a thing to read.
 - **upgrade growth module** `[ready]` Zone: head. 5 ranks, from 100 Chips, each rank x1.5 the last. Increases Chips earned per run by 15% per level.
 - **upgrade cont. integration** `[ready]` Zone: head. 5 ranks, from 100 Chips, each rank x1.55 the last. Increases EXP collected by 15% per level.
 - **upgrade might core** `[ready]` Zone: arms. 6 ranks, from 107 Chips, each rank x1.45 the last. Increases all weapon damage by 10% per level.
-- **upgrade cliff edge mastery** `[ready]` Zone: legs. 3 ranks, from 110 Chips, each rank x2 the last. Catches a ledge you fall past, from a third of a body below per level.
+- **upgrade cliff edge mastery** `[wip]` Zone: legs. 3 ranks, from 110 Chips, each rank x2 the last. Catches a ledge you fall past, from a third of a body below per level. 2 Dec 2026, fairness picks: "Rank zero should be 3px, with no animation, and rank 1-3 will unlock unique animations depending on how far from the corner you were". Settled: rank 0 catches from 3px below and snaps straight up; the rank 1-3 animations wait for their art.
 - **upgrade armor plate** `[ready]` Zone: core. 4 ranks, from 130 Chips, each rank x1.5 the last. Increases invulnerability after a hit by 15 frames per level.
 - **upgrade luck chip** `[ready]` Zone: head. 4 ranks, from 140 Chips, each rank x1.5 the last. Increases pickup drop rate by 5% per level.
 - **upgrade env. shield** `[ready]` Zone: none. 3 ranks, from 150 Chips, each rank x1.6 the last. Decreases player damage-over-time by 20% per level (rank 1: DOT can't kill).
