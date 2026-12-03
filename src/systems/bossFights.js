@@ -40,7 +40,7 @@ import { FEEL } from '../config/feel.js';
  * arena.js must never import THIS file.
  */
 import { BEAT_LEN as BEAT, wallSpikeRows, WALL_SPIKE_R } from './arena.js';
-import { clipOf, areaAt, pointAt } from './frame-data.js';
+import { clipOf, areaAt, pointAt, hitAt } from './frame-data.js';
 import { TSUNAMI, tsunamiFrame } from './tsunami.js';
 import { zigStart, zigStep } from './zigzag.js';
 /** One second, for durations that are real seconds rather than beats. */
@@ -1682,9 +1682,9 @@ function playClip(b, name, restart = false) {
   b.clipT = 0;
 }
 
-/** The world box a clip's hit frame covers, from where he stands and faces. */
-function strikeArea(b, name) {
-  return areaAt(strikeClip(name).hits[0], b.x + b.w / 2, b.y + b.h, b.facing || 1);
+/** The world box the hit area showing at step `t` covers, from where he stands and faces. */
+function strikeArea(b, name, t) {
+  return areaAt(hitAt(strikeClip(name), t), b.x + b.w / 2, b.y + b.h, b.facing || 1);
 }
 
 /**
@@ -1843,7 +1843,7 @@ function strikeAttack(layer) {
       case 'jab': {
         face = fs.dir;
         b.y = groundY;
-        if (t === c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'jab'))) {
+        if (t === c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'jab', t))) {
           ctx.hurt(bcx, STRIKE_ATK.jabDamage);
         }
         if (!ended) break;
@@ -1872,7 +1872,7 @@ function strikeAttack(layer) {
         b.y = groundY;
         clamp();
         fs.left -= STRIKE_ATK.lungeSpeed;
-        if (!fs.hit && t >= c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'lunge'))) {
+        if (!fs.hit && t >= c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'lunge', t))) {
           fs.hit = true;
           ctx.hurt(bcx, STRIKE_ATK.lungeDamage);
         }
@@ -1905,7 +1905,7 @@ function strikeAttack(layer) {
           fs.chase--;
           fs.vy = STRIKE_ATK.riseVy * 0.8;
         }
-        if (t >= c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'rise'))) {
+        if (t >= c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'rise', t))) {
           ctx.hurt(bcx, STRIKE_ATK.riseDamage);
         }
         if (b.y >= groundY) {
@@ -1950,7 +1950,7 @@ function strikeAttack(layer) {
         if (b.x <= ctx.bounds.x0) { b.x = ctx.bounds.x0; fs.dir = 1; }
         if (b.x + b.w >= ctx.bounds.x1) { b.x = ctx.bounds.x1 - b.w; fs.dir = -1; }
         face = fs.dir;
-        if (t >= c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'spin'))) {
+        if (t >= c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'spin', t))) {
           ctx.hurt(bcx, STRIKE_ATK.spinDamage);
         }
         if (--fs.t > 0) break;

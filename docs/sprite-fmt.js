@@ -404,7 +404,10 @@ export function checkFrameData(doc, spec) {
       }
     }
     if (kind === 'hit' || kind === 'travel') {
-      if (rects.length !== 1) out.push(`${name} needs exactly one frame with a hit area (hit=x,y,w,h); it has ${rects.length}`);
+      // A travel clip may give a later frame its own area, so it hurts only where that frame is drawn.
+      if (kind === 'hit' ? rects.length !== 1 : !rects.length) {
+        out.push(`${name} needs ${kind === 'hit' ? 'exactly' : 'at least'} one frame with a hit area (hit=x,y,w,h); it has ${rects.length}`);
+      }
       if (bares.length) out.push(`${name}: a bare 'hit' means nothing here — give it a hit area`);
     } else if (kind === 'lash') {
       if (rects.length !== 2) out.push(`${name} needs exactly two frames with a hit area (hit=x,y,w,h); it has ${rects.length}`);

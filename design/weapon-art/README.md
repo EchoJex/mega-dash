@@ -74,7 +74,9 @@ note      Drawn by Claude Design ...   one line of credit (see section 7)
   lasts the sum of its holds.
 - **`hit=x,y,w,h`** marks the frame a move **connects on**: the blow lands on that
   frame's first step, and the rectangle — left, top, width, height, in this sheet's own
-  pixels — is everything it hits. A move that hits has exactly one such frame.
+  pixels — is everything it hits. A move that hits has exactly one such frame, except a
+  move that carries a boss (a `travel` clip): it keeps hurting, and any later frame whose
+  drawing changes shape gives its own `hit=` rectangle, so it hurts only where it is drawn.
 - **A bare `hit`** (no rectangle) marks frames that hurt while they show, along a shape
   the code works out (a spike's slanted line). Only "grow" clips use it.
 - **`spawn=x,y`** is where something comes out on that frame: the dust where the hammer
@@ -91,7 +93,8 @@ note      Drawn by Claude Design ...   one line of credit (see section 7)
 
 - file names, the `# id` line and `grid`;
 - every clip the brief lists, under the same name — none added, none removed;
-- exactly one hit area on each move that hits; on a spike, its `hit` frames first;
+- exactly one hit area on each move that hits (a boss's `travel` move: at least one); on a
+  spike, its `hit` frames first;
 - every hit area, spawn point and the pivot inside the sheet;
 - at most 15 colours per sheet, each key declared once.
 
@@ -122,7 +125,9 @@ that breaks one is refused with the reason.
   spikes, sand) are **behind him.** Layering follows ordinary 2D practice (`design/design-system/README.md`,
   Sizes and draw order) — keep the player readable.
 - **A hit area covers what you drew where the blow lands, plus a pixel.** The player's
-  attacks are slightly generous; never smaller than the drawing. For a swing, cover the
+  attacks are slightly generous; never smaller than the drawing. **A boss's are the
+  opposite: exactly what is drawn, or a pixel smaller, and never past the drawing on any
+  frame they hurt** (owner, 2 Dec 2026). For a swing, cover the
   head where it is on the hit frame and where it was the frame before — the sweep the eye
   sees. It must not reach further than the drawing does by more than that pixel.
 - **His body changes pose only through a BODY SHEET** (`weapon-<weapon>-body.sprite`),

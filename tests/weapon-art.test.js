@@ -73,6 +73,36 @@ test('a weapon sheet loads held by its pivot, and draws in a band that exists', 
  * `jab`, frame 2 — so a weapon whose clip names ended in numbers would be
  * read back as different clips from the ones the game plays.
  */
+/**
+ * A BOSS'S ATTACK NEVER REACHES PAST HIS DRAWING (owner's fairness picks, 2 Dec
+ * 2026: "bosses exact or a pixel smaller"). Every edge of a hit area has to touch
+ * the drawing on every frame it is live: its own frame, and for a travel clip
+ * each frame up to the next one that draws its own area, the loop wrapping round.
+ */
+test('a boss hit area never reaches past his drawing on any frame it is live', () => {
+  const bad = [];
+  for (const w of weaponSheets().filter((s) => s.boss)) {
+    const doc = parse(readFileSync(source(w.id), 'utf8'));
+    for (const [clip, kind] of Object.entries(w.clips)) {
+      if (kind !== 'hit' && kind !== 'travel') continue;
+      const fr = doc.frames.filter((f) => f.action === clip);
+      let area = kind === 'travel' ? [...fr].reverse().find((f) => f.hit)?.hit : null;
+      for (const f of fr) {
+        if (f.hit) area = f.hit;
+        else if (kind === 'hit') continue;
+        if (!area || f.rows.every((r) => /^\.*$/.test(r))) continue;
+        const { x, y, w: aw, h } = area, ink = (c, r) => (f.rows[r]?.[c] ?? '.') !== '.';
+        const xs = [...Array(aw).keys()].map((i) => x + i), ys = [...Array(h).keys()].map((i) => y + i);
+        if (!xs.some((c) => ink(c, y)) || !xs.some((c) => ink(c, y + h - 1))
+          || !ys.some((r) => ink(x, r)) || !ys.some((r) => ink(x + aw - 1, r))) {
+          bad.push(`${w.id} ${clip} ${f.index}: the area ${x},${y},${aw},${h} reaches past the drawing`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
 test('no weapon clip name ends in a digit', () => {
   for (const w of weaponSheets()) {
     for (const name of Object.keys(w.clips)) {

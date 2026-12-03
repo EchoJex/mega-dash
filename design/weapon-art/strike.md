@@ -97,7 +97,7 @@ Steps are 1/60 of a second. Frames are listed by how many steps each shows; **bo
 | rise | travel | **6** · 6 | 12 | 0 | 40, 1, 21×41 | — |
 | blast | once | 7 · 7 · 6 · 8 | 28 | — | — | 81, 33 |
 | spinReady | once | 10 · 12 | 22 | — | — | — |
-| spin | travel | **5** · 5 · 5 · 5 | 20 | 0 | 14, 40, 68×14 | — |
+| spin | travel | **5** · **5** · **5** · **5** | 20 | 0 then 5 then 10 then 15 | 14, 40, 68×14 then 26, 40, 44×14 then 14, 40, 68×14 then 26, 40, 44×14 | — |
 
 Clip kinds: **hit** plays once; exactly one frame carries hit=x,y,w,h — the step it connects and its hit area; **loop** loops for as long as the move lasts; no hit; **once** plays once, and its length is how long the thing lasts; no hit; **grow** plays once; starts with frames marked with a bare hit (they hurt), then frames without (they stand); **lash** plays once; exactly two frames carry hit=x,y,w,h — the first hurts lightly while it shows, the second is the main hit and its area is the tip; **still** a single frame; no hit; **travel** loops while the move carries him; exactly one frame carries hit=x,y,w,h — from the step that frame first shows, that area hurts until the move ends.
 

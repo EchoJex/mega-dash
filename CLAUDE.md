@@ -597,7 +597,10 @@ the dev tracker (`design/TRACKER.md`), one per phase:
 ahead, so the owner can run several weapons and bosses at once without losing track. A
 handoff that comes back and goes in the same session ticks the last two together.
 
-**Hit areas follow the drawing, a pixel generous**, like the player's shots.
+**A weapon's hit areas follow the drawing, a pixel generous**, like the player's shots. **A boss's
+are exact or a pixel smaller, never past what is drawn on any frame they hurt** (owner's fairness
+picks, 2 Dec 2026), and a `travel` clip may give a later frame its own area (`hitAt` in
+`systems/frame-data.js`); `tests/weapon-art.test.js` holds every boss sheet to it.
 
 **Played on the game's clock, not Phaser's.** `ActorLayer.drawCell` takes the cell the
 weapon's step says, held by the sheet's pivot and mirrored about it for facing left, so a
@@ -1416,9 +1419,10 @@ HP, cooldowns, drop rates, the ramp.
 The owner went through a fairness checklist built from three AI answers on Mega Man X3-style
 fairness and decided every item. **`design/fairness-picks.md` keeps their picks and notes word
 for word**, the follow-up answers, and which batch builds what. Batch 1 (movement, jump
-forgiveness, hurtbox, spikes, what happens after a hit) is built. Batch 2 is the bosses,
-batch 3 the minions and the screen; the boss-damage rule is waiting for the owner to go
-through it in detail. **The owner's principle, in their words:** "Best practices for meta
+forgiveness, hurtbox, spikes, what happens after a hit) is built. Batch 2 is the bosses: the
+hit areas, the blocked-shot spark and the arrival check are built; the boss-damage rule, the
+warning schedule and the sim's blind spots wait on the owner. Batch 3 is the minions and the
+screen. **The owner's principle, in their words:** "Best practices for meta
 progression roguelite is that health is extremely limited and damage received is likewise
 overly punishing until meta progression starts to dampen it down to a traditional game".
 Read that file before building anything from batch 2 or 3.

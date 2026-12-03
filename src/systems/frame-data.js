@@ -53,6 +53,17 @@ export function areaAt(h, px, py, facing) {
   return { x: facing < 0 ? px - h.x - h.w : px + h.x, y: py + h.y, w: h.w, h: h.h };
 }
 
+/**
+ * The hit area showing at `step` of a clip that loops: the last frame at or
+ * before it that drew one (before the first, the loop's last still shows).
+ */
+export function hitAt(c, step) {
+  const s = step % c.total;
+  let h = c.hits[c.hits.length - 1];
+  for (const x of c.hits) if (x.step <= s) h = x;
+  return h;
+}
+
 /** A point drawn on the sheet (a spawn), put in the world the same way. */
 export function pointAt(s, px, py, facing) {
   return { x: facing < 0 ? px - s.x : px + s.x, y: py + s.y };
