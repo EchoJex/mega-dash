@@ -1209,6 +1209,13 @@ placeholders. Weapon choice is about *utility*, not power: if you add projectile
 **Don't deliberate over how different two weapons are.** Playtesters will say when two feel
 the same.
 
+**A BOSS TAKES EVERY HIT, AND EACH HIT BOX KEEPS ITS OWN 30 STEPS** (owner's fairness picks,
+2 Dec 2026, the tracker's `boss hits`): a bullet, swing or cloud may hit the same boss once per
+30 steps unless its weapon's design says otherwise, and different weapons, drones, Burn and
+Poison all add up. There is no protection after a hit, unlike Mega Man X. Every weapon built so
+far hits a target once per bullet or swing; a new weapon that leaves something out (a beam, a
+lingering cloud) follows the 30 steps unless its design says how often it hits.
+
 **NO WEAPON MAY BE THE META. Never gate world content behind one weapon.** Hidden pathways,
 breakable terrain, unreachable ledges and secret rooms are all fair game — but every one of
 them must be openable **more than one way**, and at least one of those ways must need no
@@ -1419,10 +1426,10 @@ HP, cooldowns, drop rates, the ramp.
 The owner went through a fairness checklist built from three AI answers on Mega Man X3-style
 fairness and decided every item. **`design/fairness-picks.md` keeps their picks and notes word
 for word**, the follow-up answers, and which batch builds what. Batch 1 (movement, jump
-forgiveness, hurtbox, spikes, what happens after a hit) is built. Batch 2 is the bosses: the
-hit areas, the blocked-shot spark and the arrival check are built; the boss-damage rule, the
-warning schedule and the sim's blind spots wait on the owner. Batch 3 is the minions and the
-screen. **The owner's principle, in their words:** "Best practices for meta
+forgiveness, hurtbox, spikes, what happens after a hit) is built. Batch 2 (the bosses) is
+built as far as the owner took it: hit areas, the blocked-shot spark, the arrival check, the
+boss-hit rule and the warning schedule; the sim's checks for unavoidable damage and the 18-px
+safe spot are parked by the owner. Batch 3 is the minions and the screen. **The owner's principle, in their words:** "Best practices for meta
 progression roguelite is that health is extremely limited and damage received is likewise
 overly punishing until meta progression starts to dampen it down to a traditional game".
 Read that file before building anything from batch 2 or 3.
@@ -1629,6 +1636,17 @@ rhythm without reading the hazard trying to kill you.
 
 **The owner dropped the power cables from Volt Man's design (17 Oct 2026)**, and they are gone from
 his room; the purple bolts strike from the ceiling at the old cable spots (owner, 23 Nov 2026).
+
+**EVERY BOSS MOVE'S WIND-UP LASTS AT LEAST THE RUN'S WARNING** (owner's fairness picks, 2 Dec
+2026, the tracker's `boss warnings`): 60 steps at the start of a run, falling evenly to 24 by
+minute 35 (`FEEL.bossWarnStart`/`Floor`/`Minutes`, `warnSteps` in `bossFights.js`, read from
+`run.frame`). A longer wind-up keeps its length. A code-timed wind-up simply waits longer; **a
+drawn one is played slower** (the owner's pick): `slowFor` spreads the clip's steps before the
+blow over the warning and puts `b.slow` on the boss, `bossStep` (in `frame-data.js`) turns his
+clip clock into the picture to show, and `clipLen` is how long the clip now really lasts. This is
+the one place a boss's drawing does not set his timing. Only the first jab of a chain is wound
+up; each of the Grass boss's vine tries has its own aim. A dev run's boss picker starts a run, so
+its fights show the start-of-run 60. The room's own hazards are not covered.
 
 **`arena.dim` is the room losing power; `arena.flash` is something in it going off.** They
 are opposite gestures and must stay separate. **Anything that EMITS light draws after the

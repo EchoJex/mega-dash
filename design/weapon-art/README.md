@@ -127,7 +127,11 @@ that breaks one is refused with the reason.
 - **A hit area covers what you drew where the blow lands, plus a pixel.** The player's
   attacks are slightly generous; never smaller than the drawing. **A boss's are the
   opposite: exactly what is drawn, or a pixel smaller, and never past the drawing on any
-  frame they hurt** (owner, 2 Dec 2026). For a swing, cover the
+  frame they hurt** (owner, 2 Dec 2026).
+- **A boss's wind-up is played slower early in a run** (owner, 2 Dec 2026): the frames before a
+  blow are spread over at least 60 steps at the start of a run, and over less as it goes on, down
+  to 24 by minute 35. Draw each wind-up so it still reads when every frame of it is held up to
+  five times longer: a clear pose, not a blur of in-betweens. For a swing, cover the
   head where it is on the hit frame and where it was the frame before — the sweep the eye
   sees. It must not reach further than the drawing does by more than that pixel.
 - **His body changes pose only through a BODY SHEET** (`weapon-<weapon>-body.sprite`),

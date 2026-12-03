@@ -19,7 +19,7 @@
  * the plain water was.
  */
 import W from '../data/tempest-water.json' with { type: 'json' };
-import { clipOf, frameAt } from './frame-data.js';
+import { clipOf, frameAt, bossStep, clipLen } from './frame-data.js';
 
 const SHEET = 'boss:tempest:body';
 const PV = { x: 32, y: 56 };            // his sheet's pivot
@@ -47,7 +47,7 @@ export function drawTempestWater(g, b, px, py, floorY = Infinity) {
   let c, i;
   try {
     c = clipOf(SHEET, b.clip || 'idle');
-    i = frameAt(c, b.clip ? Math.max(0, b.clipT - 1) : b.anim, true);
+    i = frameAt(c, b.clip ? bossStep(b) : b.anim, true);
   } catch { return false; }
   const sp = c.spawns.find((s) => s.frame === i);
   if (!sp) return false;
@@ -77,7 +77,7 @@ export function drawTempestWater(g, b, px, py, floorY = Infinity) {
   const clip = b.clip || 'idle';
   let gas = 0;
   if (clip === 'dive') gas = 1;
-  else if (clip === 'tell' && b.clipT > c.total - 10) gas = 0.4;
+  else if (clip === 'tell' && b.clipT > clipLen(c, b) - 10) gas = 0.4;
   if (gas) for (const n of W.RCS) puff(put, n, ty, step, gas);
 
   if (!j || j.len <= 0) return true;

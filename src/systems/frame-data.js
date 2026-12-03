@@ -64,6 +64,21 @@ export function hitAt(c, step) {
   return h;
 }
 
+/**
+ * The step of his drawing a boss shows. A drawn wind-up "played slower" (owner's
+ * fairness picks, 2 Dec 2026) carries `b.slow = { lead, len }`: the clip's first `lead`
+ * steps are spread over `len`, and the rest plays at its own speed. `clipT` has already
+ * counted the step just played, hence the 1.
+ */
+export function bossStep(b) {
+  const t = Math.max(0, b.clipT - 1), s = b.slow;
+  if (!s) return t;
+  return t < s.len ? (t * s.lead) / s.len : t - s.len + s.lead;
+}
+
+/** How many steps a boss's clip really lasts, its slowed wind-up included. */
+export const clipLen = (c, b) => c.total + (b.slow ? b.slow.len - b.slow.lead : 0);
+
 /** A point drawn on the sheet (a spawn), put in the world the same way. */
 export function pointAt(s, px, py, facing) {
   return { x: facing < 0 ? px - s.x : px + s.x, y: py + s.y };

@@ -40,7 +40,7 @@ import { FEEL } from '../config/feel.js';
  * arena.js must never import THIS file.
  */
 import { BEAT_LEN as BEAT, wallSpikeRows, WALL_SPIKE_R } from './arena.js';
-import { clipOf, areaAt, pointAt, hitAt } from './frame-data.js';
+import { clipOf, areaAt, pointAt, hitAt, clipLen } from './frame-data.js';
 import { TSUNAMI, tsunamiFrame } from './tsunami.js';
 import { zigStart, zigStep } from './zigzag.js';
 /** One second, for durations that are real seconds rather than beats. */
@@ -109,7 +109,7 @@ function coreAttack(layer) {
         if (b.x + b.w >= ctx.bounds.x1) { b.x = ctx.bounds.x1 - b.w; fs.dir = -1; }
         if (--fs.t <= 0) {
           fs.mode = 'windup';
-          fs.t = CORE.windupFrames;
+          fs.t = warnFor(ctx, CORE.windupFrames);
           // L1 only ever spreads; L2/L3 choose between the two patterns.
           fs.pattern = layer === 1 || Math.random() < 0.5 ? 'spread' : 'string';
         }
@@ -392,7 +392,7 @@ function blazeAttack(layer) {
         b.y += ((ctx.floorY - b.h) - b.y) * 0.15;     // settle back to the floor
         if (b.x <= ctx.bounds.x0) { b.x = ctx.bounds.x0; fs.dir = 1; }
         if (b.x + b.w >= ctx.bounds.x1) { b.x = ctx.bounds.x1 - b.w; fs.dir = -1; }
-        if (--fs.t <= 0) { fs.mode = 'windup'; fs.t = BLAZE.windup; }
+        if (--fs.t <= 0) { fs.mode = 'windup'; fs.t = warnFor(ctx, BLAZE.windup); }
         break;
       }
 
@@ -825,7 +825,7 @@ function tempestAttack(layer) {
       case 'squat': {
         jet = [false];
         fs.dir = -nearWall;
-        if (fs.t >= clipOf(TEMPEST_SHEET, 'squat').total) to('dash');
+        if (fs.t >= clipLen(clipOf(TEMPEST_SHEET, 'squat'), b)) to('dash');
         break;
       }
       case 'dash': {
@@ -841,7 +841,7 @@ function tempestAttack(layer) {
       case 'tell': {
         jet = [true, 0, 1];
         b.facing = pcx > bcx ? 1 : -1;
-        if (fs.t < clipOf(TEMPEST_SHEET, 'tell').total) break;
+        if (fs.t < clipLen(clipOf(TEMPEST_SHEET, 'tell'), b)) break;
         fs.tx = Math.max(ctx.bounds.x0, Math.min(ctx.bounds.x1 - b.w, pcx - b.w / 2));
         fs.dir = fs.tx + b.w / 2 >= bcx ? 1 : -1;
         to('dive');
@@ -881,7 +881,8 @@ function tempestAttack(layer) {
     if (fs.mode !== 'tell') b.facing = fs.dir;
     // For the picture: how full the tank is, 1 to 0. Empty shows the red X.
     b.tank = fs.tank / full;
-    playClip(b, TEMPEST_CLIP[fs.mode]);
+    const wind = fs.mode === 'squat' || fs.mode === 'tell';
+    playClip(b, TEMPEST_CLIP[fs.mode], false, wind ? slowFor(ctx, clipOf(TEMPEST_SHEET, TEMPEST_CLIP[fs.mode]).total) : null);
     b.clipT++;
   };
 }
@@ -1673,14 +1674,50 @@ const STRIKE_ATK = {
  * is not animation: speeds, distances, damage, and how often he chooses what.
  */
 const STRIKE_SHEET = 'boss:strike:body';
+
+/**
+ * HIS WIND-UPS, played slower early in a run (owner's fairness picks, 2 Dec 2026): each
+ * names how much of its clip comes before the blow. The blast's is up to its release.
+ */
+const STRIKE_WINDUPS = {
+  jabReady: (c) => c.total, lean: (c) => c.total, riseReady: (c) => c.total,
+  spinReady: (c) => c.total, blast: (c) => c.spawns[0].step,
+};
 const strikeClip = (name) => clipOf(STRIKE_SHEET, name);
 
-/** Show `name` from its first frame — or carry on, if it is already showing. Any boss with a body sheet. */
-function playClip(b, name, restart = false) {
+/**
+ * Show `name` from its first frame — or carry on, if it is already showing. Any boss with
+ * a body sheet. `slow` (from `slowFor`) plays a drawn wind-up slower; see `bossStep`.
+ */
+function playClip(b, name, restart = false, slow = null) {
   if (!restart && b.clip === name) return;
   b.clip = name;
   b.clipT = 0;
+  b.slow = slow;
 }
+
+/**
+ * THE LEAST WIND-UP A BOSS MOVE MAY HAVE AT THIS POINT OF THE RUN (owner's fairness
+ * picks, 2 Dec 2026): FEEL.bossWarnStart steps at the start, falling evenly to
+ * FEEL.bossWarnFloor by minute FEEL.bossWarnMinutes. A move whose own wind-up (`base`)
+ * is longer keeps it. `frames` is the run's age in steps.
+ */
+export function warnSteps(frames, base = 0) {
+  const k = Math.min(1, frames / (FEEL.bossWarnMinutes * 3600));
+  return Math.max(base, Math.round(FEEL.bossWarnStart + (FEEL.bossWarnFloor - FEEL.bossWarnStart) * k));
+}
+const warnFor = (ctx, base) => warnSteps(ctx.run?.frame ?? 0, base);
+
+/**
+ * A DRAWN WIND-UP PLAYED SLOWER, by the owner's pick: when the clip's first `lead`
+ * steps (all of a wind-up clip, or up to a move's release) are shorter than the run's
+ * warning, they are spread over it. Null when the drawing is already long enough.
+ */
+function slowFor(ctx, lead) {
+  const len = warnFor(ctx, lead);
+  return len > lead ? { lead, len } : null;
+}
+
 
 /** The world box the hit area showing at step `t` covers, from where he stands and faces. */
 function strikeArea(b, name, t) {
@@ -1734,7 +1771,11 @@ function strikeAttack(layer) {
     const overhead = (p.y + 24) < b.y + b.h * 0.4 && gap < STRIKE_ATK.reach * 1.4;
     const atWall = () => b.x <= ctx.bounds.x0 || b.x + b.w >= ctx.bounds.x1;
     const clamp = () => { b.x = Math.max(ctx.bounds.x0, Math.min(ctx.bounds.x1 - b.w, b.x)); };
-    const go = (mode, clip, dir = fs.dir) => { fs.mode = mode; fs.dir = dir; playClip(b, clip, true); };
+    const go = (mode, clip, dir = fs.dir) => {
+      fs.mode = mode; fs.dir = dir;
+      const lead = STRIKE_WINDUPS[clip]?.(strikeClip(clip));
+      playClip(b, clip, true, lead ? slowFor(ctx, lead) : null);
+    };
     const toStalk = () => {
       fs.mode = 'stalk';
       fs.t = rnd(...STRIKE_ATK.rest[layer]);
@@ -1744,7 +1785,7 @@ function strikeAttack(layer) {
     if (!b.clip) playClip(b, 'idle');
     const t = b.clipT;                 // this step's place in the clip showing
     const c = strikeClip(b.clip);
-    const ended = t + 1 >= c.total;    // this is the clip's last step
+    const ended = t + 1 >= clipLen(c, b);   // this is the clip's last step
     if (fs.cool > 0) fs.cool--;
     let face = b.facing || toward;
 
@@ -1920,7 +1961,7 @@ function strikeAttack(layer) {
         face = fs.dir;
         b.y = groundY;
         const sp = c.spawns[0];
-        if (sp && t === sp.step) {
+        if (sp && t === (b.slow ? b.slow.len : sp.step)) {
           const o = pointAt(sp, bcx, b.y + b.h, face);
           const v = aimAt(o.x, o.y, p.x + 12, p.y + 12);
           ctx.shoot({
@@ -2147,7 +2188,10 @@ function thornAttack(layer) {
       const d = aimAt(ox, oy, x, y), nx = -d.y * THORN_ATK.pair / 2, ny = d.x * THORN_ATK.pair / 2;
       return [{ x0: ox + nx, y0: oy + ny, x1: x + nx, y1: y + ny }, { x0: ox - nx, y0: oy - ny, x1: x - nx, y1: y - ny }];
     };
-    const startAim = () => { fs.mode = 'aim'; fs.t = Math.max(8, Math.round(thornClip('aim').total / speedK)); };
+    const startAim = () => {
+      fs.mode = 'aim';
+      fs.t = fs.aimLen = warnFor(ctx, Math.max(8, Math.round(thornClip('aim').total / speedK)));
+    };
     const toFall = () => { fs.mode = 'fall'; fs.vy = 0; b.vines = null; };
     b.vines = null;
 
@@ -2236,7 +2280,7 @@ function thornAttack(layer) {
         b.vines = pairOf(o.x, o.y, at.x, at.y);
         if (d > sp) break;
         fs.n++;
-        if (at.on === 'tile') { fs.mode = 'throw'; playClip(b, 'throw', true); break; }
+        if (at.on === 'tile') { fs.mode = 'throw'; playClip(b, 'throw', true, slowFor(ctx, thornClip('throw').spawns[0].step)); break; }
         fs.tries--;
         fs.mode = 'cling'; fs.t = at.on === 'floor' ? 10 : thornClip('cling').total;
         playClip(b, 'cling', true);
@@ -2304,8 +2348,8 @@ function thornAttack(layer) {
         b.facing = pcx < bcx ? -1 : 1;
         b.vines = pairOf(arm().x, arm().y, fs.tile.x, fs.tile.y);
         const c = thornClip('throw'), sp = c.spawns[0];
-        if (b.clipT + 1 >= c.total) { fs.tile.fwd = 0; toFall(); break; }
-        if (b.clipT !== sp.step) break;
+        if (b.clipT + 1 >= clipLen(c, b)) { fs.tile.fwd = 0; toFall(); break; }
+        if (b.clipT !== (b.slow ? b.slow.len : sp.step)) break;
         const o = pointAt(sp, bcx, b.y + b.h, b.facing);
         const n = THORN_ATK.kunai[layer] || 3;
         let base = Math.atan2(pcy - o.y, pcx - o.x);
@@ -2334,9 +2378,10 @@ function thornAttack(layer) {
       }
     }
     b.x = Math.max(wallL, Math.min(wallR - b.w, b.x));
-    // Publish the clip for GameScene to draw. The aim plays faster at layer 3,
-    // so its picture is stretched to the steps the tell actually lasts.
-    playClip(b, THORN_CLIP[fs.mode] || 'idle');
+    // Publish the clip for GameScene to draw. The aim lasts what the run's warning and
+    // layer 3's speed-up make it, so its picture is fitted to the steps it really takes.
+    playClip(b, THORN_CLIP[fs.mode] || 'idle', false,
+      fs.mode === 'aim' ? { lead: thornClip('aim').total, len: fs.aimLen } : null);
     b.clipT++;
   };
 }

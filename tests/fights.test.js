@@ -10,7 +10,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FIGHTS, fightFor, hasFight, BOSS_BURN_SCALE, faceAfterRear } from '../src/systems/bossFights.js';
+import { FIGHTS, fightFor, hasFight, BOSS_BURN_SCALE, faceAfterRear, warnSteps } from '../src/systems/bossFights.js';
 import { BOSSES, BOSS_BY_ID, PLAYABLE_BOSSES, makeBossBag } from '../src/data/bosses.js';
 import { hasLadder } from '../src/data/weapons.js';
 import * as Attr from '../src/systems/attributes.js';
@@ -362,6 +362,33 @@ test('Tempest Man attacks with his jetpack, never with a projectile', () => {
  * THE WATER BOSS'S DRAWING SETS HIS TIMING (tools/art/tempest.mjs says the
  * rules in words for the brief). Read from frame data, so a redraw passes.
  */
+/**
+ * BOSS WARNINGS (owner's fairness picks, 2 Dec 2026): a wind-up lasts at least the run's
+ * warning, which starts at bossWarnStart and falls evenly to bossWarnFloor by minute
+ * bossWarnMinutes. A longer wind-up keeps its length, and a slowed drawing still shows
+ * every picture in order, the move landing on the step that follows the wind-up.
+ */
+test('boss warnings start long, fall to the floor, and never cut a longer wind-up', async () => {
+  const { bossStep, clipLen } = await import('../src/systems/frame-data.js');
+  const end = FEEL.bossWarnMinutes * 3600;
+  assert.equal(warnSteps(0), FEEL.bossWarnStart);
+  assert.equal(warnSteps(end), FEEL.bossWarnFloor);
+  assert.equal(warnSteps(end * 2), FEEL.bossWarnFloor, 'it never falls below the floor');
+  assert.ok(warnSteps(end / 2) < warnSteps(0) && warnSteps(end / 2) > warnSteps(end), 'it falls on the way');
+  assert.equal(warnSteps(0, FEEL.bossWarnStart + 30), FEEL.bossWarnStart + 30, 'a longer wind-up keeps its length');
+  // A 12-step drawn wind-up spread over 60, in a 20-step clip.
+  const b = { clipT: 0, slow: { lead: 12, len: 60 } }, c = { total: 20 };
+  assert.equal(clipLen(c, b), 68);
+  let last = -1;
+  for (let t = 1; t <= 68; t++) {
+    b.clipT = t;
+    assert.ok(bossStep(b) >= last, 'the pictures play in order');
+    last = bossStep(b);
+  }
+  b.clipT = 61;
+  assert.equal(bossStep(b), 12, 'the first picture after the wind-up shows the step it lands');
+});
+
 test("Water boss: his waits last as long as his drawn clips, and every move names a drawn clip", async () => {
   const { clipOf } = await import('../src/systems/frame-data.js');
   const K = 'boss:tempest:body';
@@ -373,8 +400,10 @@ test("Water boss: his waits last as long as his drawn clips, and every move name
     assert.equal(c.hits.length, 0, `${name}: nothing on his sheet hits`);
     assert.equal(c.spawns.length, c.holds.length, `${name}: every frame marks the tank bar's corner`);
   }
-  // Every layer: each mode lasts what its clip says, and names a clip he has.
+  // Every layer: each mode lasts what its clip says, and names a clip he has. A wind-up
+  // (the tell, the squat) lasts at least the run's warning (owner's fairness picks).
   const timed = { tell: 'tell', hop: 'hop', squat: 'squat' };
+  const windup = new Set(['tell', 'squat']);
   for (const layer of [1, 2, 3]) {
     const h = harness('tempest', layer), seen = new Set(), spans = {};
     let was = null, since = 0;
@@ -389,7 +418,8 @@ test("Water boss: his waits last as long as his drawn clips, and every move name
       if (m !== was) { if (timed[was]) spans[was] = i - since; since = i; was = m; }
     }
     for (const [mode, clip] of Object.entries(timed)) {
-      if (spans[mode] !== undefined) assert.equal(spans[mode], clipOf(K, clip).total, `L${layer} ${mode} lasts its drawn clip`);
+      const drawn = clipOf(K, clip).total, want = windup.has(mode) ? warnSteps(0, drawn) : drawn;
+      if (spans[mode] !== undefined) assert.equal(spans[mode], want, `L${layer} ${mode} lasts its drawn clip, or the warning`);
     }
     assert.ok(seen.has('refill') && seen.has('hop') && seen.has('climb'), `L${layer} lands, refills and hops`);
     assert.equal(seen.has('land'), layer < 3, 'layers 1 and 2 set down gently; layer 3 never does');
@@ -1406,10 +1436,13 @@ test('Grass boss L1: walking at base speed just outruns the first vine, not the 
     const h = thornAt(1);
     h.boss.x = 40; h.boss.facing = 1;
     h.player.x = 150;
-    let tryAt = null;
+    let tryAt = null, walk = false;
     runThorn(h, 1, 1500, () => {
-      h.player.vx = vx;
-      h.player.x = Math.min(VIEW_W - 60, h.player.x + vx);
+      // He walks away from the moment the boss starts aiming, so how long the
+      // aim lasts (the run's warning) cannot run him into the room's far wall.
+      walk = walk || h.boss.fs.mode === 'aim';
+      h.player.vx = walk ? vx : 0;
+      h.player.x = Math.min(VIEW_W - 60, h.player.x + h.player.vx);
       h.ctx.playerBox = { x: h.player.x + 6, y: FLOOR - 22, w: 12, h: 22 };
       if (h.held.length) { tryAt = h.boss.fs.n + 1; return false; }
     });

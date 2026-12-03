@@ -317,6 +317,13 @@ export const FEEL = {
   // ── Boss encounters ──────────────────────────────────────────────────
   doorIntervalSeconds: 60,
   bossLayerHpMult: 0.35, // +35% HP per layer above 1
+  // BOSS WARNINGS (owner's fairness picks, 2 Dec 2026): every boss move's wind-up lasts at
+  // least bossWarnStart steps at the start of a run, falling evenly to bossWarnFloor by
+  // minute bossWarnMinutes; a move whose own wind-up is longer keeps it. A drawn wind-up is
+  // played slower to fit ("Play the wind-up slower"). `warnSteps` in bossFights.js.
+  bossWarnStart: 60,
+  bossWarnFloor: 24,
+  bossWarnMinutes: 35,
 
   // ── Re-quip wheel ────────────────────────────────────────────────────
   // Swiping from the RE-QUIP button drops into slow motion rather than a hard
@@ -374,6 +381,6 @@ export const FEEL_GROUPS = {
   Hazards: ['hazardDamage', 'beamSpeed', 'respawnInvulnFrames', 'spikeTipInset'],
   Exp: ['expPerLevel', 'expDropBias', 'expOrbsBoss'],
   Run: ['hpMax', 'comboDecayFrames', 'comboMax'],
-  Bosses: ['doorIntervalSeconds', 'bossLayerHpMult'],
+  Bosses: ['doorIntervalSeconds', 'bossLayerHpMult', 'bossWarnStart', 'bossWarnFloor', 'bossWarnMinutes'],
   Requip: ['requipSlowScale', 'requipSlowInFrames', 'requipSlowOutFrames'],
 };

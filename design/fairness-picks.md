@@ -58,17 +58,13 @@ Four notes needed one more answer each. The owner's replies, word for word:
 | Boss attacks never reach past their drawing | checked every drawn boss move on every frame it hurts. One broke it: the Fighting boss's spin kept its arms-out area while two of its four pictures show the arms turned in, so it hurt 12 px past the drawing each side. Those frames now carry their own area (`hitAt`), and `tests/weapon-art.test.js` holds every boss sheet to the rule. |
 | A spark and a "tink" when a shot does nothing | a shot his guard or bag blocks now flashes a white four-ray spark and plays a high ping on the step it lands |
 | A breath of about 60 steps after the boss lands | checked: he slides into place for 79–90 steps after the warp lets go, and nothing in the room can hurt you until he is there; then his first move still has its own warning. Nothing needed building. |
+| The boss-damage rule | the owner picked "Each hit box: 30 steps" from four readings: each bullet, swing or cloud may hit the same boss once per 30 steps unless its weapon says otherwise. Every weapon so far already hits a target once, so nothing changed; it is the rule for future lingering things. |
+| Every boss attack's warning, 60 → 24 by minute 35 | built. Each wind-up lasts at least the run's warning; the drawn ones (the Fighting boss's four, the Water boss's squat, the Grass boss's aim and kunai throw) are played slower, the owner's pick. Already long enough: the Water boss's dive tell (90), the Fire boss's flood (210), the Electric boss's whole beats (120). |
 
-**Waiting on the owner:**
-
-- The boss-damage rule ("Separate damage from different sources by 30 steps..."): the detailed
-  review asked for.
-- Every boss attack's warning, 60 → 24 steps over the first 35 minutes: how to lengthen a wind-up
-  that is drawn (the Fighting boss's jab wind-up is drawn 12 steps long).
-- Unavoidable damage 0% and the 18-px safe spot: `npm run sim` cannot judge them yet. Its stand-in
-  player only sees enemy shots, the boss's body, room hazards and lava, so it is blind to punches,
-  floor tiles, bolts, vines, the tsunami and Hot ground, and its "no way out" test tries seven
-  simple moves. Its numbers were the same before this morning's changes.
+**Parked by the owner (2 Dec 2026):** unavoidable damage 0% and the 18-px safe spot. `npm run sim`
+cannot judge them yet: its stand-in player only sees enemy shots, the boss's body, room hazards
+and lava, so it is blind to punches, floor tiles, bolts, vines, the tsunami and Hot ground, and its
+"no way out" test tries seven simple moves. Its numbers were the same before batch 1.
 
 ## Batch 3 — the minions and the screen (not built yet)
 

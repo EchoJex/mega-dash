@@ -48,7 +48,7 @@ import {
 import { makeArenaArt } from '../systems/arena-art/index.js';
 import { makeAreaArt, hasAreaArt } from '../systems/area-art/index.js';
 import { bossSheet } from '../data/weapon-art.js';
-import { clipOf, cellAt } from '../systems/frame-data.js';
+import { clipOf, cellAt, bossStep } from '../systems/frame-data.js';
 
 /**
  * How far into the arena track the room's clock starts: the boss door's whole
@@ -3220,7 +3220,7 @@ export default class GameScene extends Phaser.Scene {
         // names, on the fight's own clock, held by the floor under his
         // middle and mirrored to face the player. The rest stay rectangles.
         const sheet = bossSheet(b.id);
-        const cell = sheet ? cellAt(clipOf(sheet, b.clip || 'idle'), b.clip ? Math.max(0, b.clipT - 1) : b.anim, true) : -1;
+        const cell = sheet ? cellAt(clipOf(sheet, b.clip || 'idle'), b.clip ? bossStep(b) : b.anim, true) : -1;
         const drawn = cell >= 0 && L.boss.drawCell({
           id: sheet, x: sx(b.x + b.w / 2), y: sy(b.y + b.h), cell, facing: b.facing ?? -1,
         });
