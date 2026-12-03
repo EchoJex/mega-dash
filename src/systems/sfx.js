@@ -229,6 +229,9 @@ const SOUNDS = {
               { wave: 'square', f0: 1047, dur: 0.16, vol: 0.22, delay: 0.27 }],
   requip:    [{ wave: 'triangle', f0: 700, f1: 1200, dur: 0.07, vol: 0.16 }],
   select:    [{ wave: 'square', f0: 900, dur: 0.04, vol: 0.14 }],
+  // A shot that does nothing: a high metal ping (owner's fairness picks, 2 Dec 2026).
+  tink:      [{ wave: 'square', f0: 2200, f1: 2600, dur: 0.05, vol: 0.13 },
+              { wave: 'triangle', f0: 3300, dur: 0.08, vol: 0.07 }],
   door:      [{ wave: 'triangle', f0: 180, f1: 900, dur: 0.5, vol: 0.22, decay: 'flat' }],
   warp:      [{ wave: 'sine', f0: 1200, f1: 120, dur: 0.55, vol: 0.20 }],
   beam:      [{ wave: 'sine', f0: 200, f1: 1600, dur: 0.35, vol: 0.18 }],

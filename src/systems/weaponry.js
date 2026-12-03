@@ -3275,6 +3275,14 @@ function crumble(fx, s) {
  */
 export function drawPuff(g, q, cx) {
   const t = q.life / q.max;
+  // A spark: a four-ray star that shrinks, on whole pixels. A blocked shot.
+  if (q.spark) {
+    const r = Math.ceil(4 * t), x = Math.round(cx), y = Math.round(q.y);
+    g.fillStyle(q.color, 1);
+    g.fillRect(x - r, y, r * 2 + 1, 1);
+    g.fillRect(x, y - r, 1, r * 2 + 1);
+    return;
+  }
   // A cloud: solid until its last `fade` steps, so what changes behind it is
   // hidden, then gone fast.
   if (q.cloud) {

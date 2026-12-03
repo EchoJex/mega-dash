@@ -1971,10 +1971,13 @@ export default class GameScene extends Phaser.Scene {
         // around is a second thing to dodge arriving from a direction nothing
         // else in the game shoots from, and the stance already does its job by
         // denying the damage. Denial is legible; a surprise return shot is not.
+        // A blocked shot sparks and tinks on the step it lands, so it never
+        // looks like a miss (owner's fairness picks, 2 Dec 2026).
         if (e.guard > 0) {
           e.guard = 0;
           b.life = -1;
-          sfx('select', { pitch: 0.7 });
+          Wpn.puff(this.fx, { x: b.x, y: b.y, w: 8, life: 4, color: 0xFFFFFF, spark: true });
+          sfx('tink');
           break;
         }
 

@@ -49,15 +49,26 @@ Four notes needed one more answer each. The owner's replies, word for word:
 - **Cliff Edge Mastery ranks 1–3** "will unlock unique animations depending on how far from the
   corner you were": the catch already knows how deep it was; the animations wait for their art.
 
-## Batch 2 — the bosses (not built yet)
+## Batch 2 — the bosses
 
-- Boss attacks never reach past their drawing: exact, or a pixel smaller.
-- Every boss attack's warning: 60 → 24 steps over the first 35 minutes of a run.
-- Unavoidable damage 0% on every built boss, read from `npm run sim`.
-- Every attack leaves an 18-px safe spot.
-- A breath of about 60 steps after the boss lands, before his first attack.
-- A spark and a "tink" when a shot does nothing.
-- The boss-damage rule: waiting for the owner's detailed review.
+**Built 2 Dec 2026:**
+
+| pick | what changed |
+|---|---|
+| Boss attacks never reach past their drawing | checked every drawn boss move on every frame it hurts. One broke it: the Fighting boss's spin kept its arms-out area while two of its four pictures show the arms turned in, so it hurt 12 px past the drawing each side. Those frames now carry their own area (`hitAt`), and `tests/weapon-art.test.js` holds every boss sheet to the rule. |
+| A spark and a "tink" when a shot does nothing | a shot his guard or bag blocks now flashes a white four-ray spark and plays a high ping on the step it lands |
+| A breath of about 60 steps after the boss lands | checked: he slides into place for 79–90 steps after the warp lets go, and nothing in the room can hurt you until he is there; then his first move still has its own warning. Nothing needed building. |
+
+**Waiting on the owner:**
+
+- The boss-damage rule ("Separate damage from different sources by 30 steps..."): the detailed
+  review asked for.
+- Every boss attack's warning, 60 → 24 steps over the first 35 minutes: how to lengthen a wind-up
+  that is drawn (the Fighting boss's jab wind-up is drawn 12 steps long).
+- Unavoidable damage 0% and the 18-px safe spot: `npm run sim` cannot judge them yet. Its stand-in
+  player only sees enemy shots, the boss's body, room hazards and lava, so it is blind to punches,
+  floor tiles, bolts, vines, the tsunami and Hot ground, and its "no way out" test tries seven
+  simple moves. Its numbers were the same before this morning's changes.
 
 ## Batch 3 — the minions and the screen (not built yet)
 
