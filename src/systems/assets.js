@@ -646,14 +646,31 @@ function drawTidal(g, b) {
   }
 }
 
+/**
+ * READABLE SHOTS (owner's fairness picks, 2 Dec 2026, built 9 Dec 2026): an enemy shot carries a
+ * near-black `rim`, drawn as four copies of its shape a pixel out each way behind it (the same rim
+ * an elite minion wears), and a light `core` in its centre. With both, either the rim or the core
+ * clears 3:1 against any backdrop at all; tests/contrast.test.js holds every enemy shot to it.
+ */
 export function drawProjectile(g, b, frame) {
+  if (b.rim && b.shape && b.shape !== 'bolt') {
+    for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+      shapeOf(g, { ...b, x: b.x + dx, y: b.y + dy }, frame, hexNum(b.rim));
+    }
+  }
+  shapeOf(g, b, frame, null);
+}
+
+/** One shot's shape. `ink`, when given, paints the whole shape in that one colour (its rim). */
+function shapeOf(g, b, frame, ink) {
+  const fill = (c, a = 1) => g.fillStyle(ink ?? c, ink == null ? a : 1);
   const c = hexNum(b.color);
   const r = b.radius;
-  g.fillStyle(c, 1);
+  fill(c);
   switch (b.shape) {
     case 'wheel':
       g.fillCircle(b.x, b.y, r);
-      g.fillStyle(0xffce00, 1);
+      fill(b.core ? hexNum(b.core) : 0xffce00);
       g.fillRect(b.x - r * 0.3, b.y - r * 0.3, r * 0.6, r * 0.6);
       break;
     case 'stream':
@@ -689,7 +706,7 @@ export function drawProjectile(g, b, frame) {
       break;
     case 'orb':
       g.fillCircle(b.x, b.y, r);
-      g.fillStyle(0xffffff, 0.5);
+      fill(0xffffff, 0.5);
       g.fillCircle(b.x - r * 0.3, b.y - r * 0.3, r * 0.35);
       break;
     case 'swarm':
@@ -703,7 +720,7 @@ export function drawProjectile(g, b, frame) {
       break;
     case 'wisp':
       for (let i = 0; i < 3; i++) {
-        g.fillStyle(c, 1 - i * 0.3);
+        fill(c, 1 - i * 0.3);
         g.fillCircle(b.x - i * r * 0.7, b.y, r * (1 - i * 0.22));
       }
       break;
@@ -722,12 +739,16 @@ export function drawProjectile(g, b, frame) {
       // A near-black rim, for a shot that must read against a busy or
       // same-coloured room — the art direction's outline on anything that can
       // touch you. Only shots that ask for one get it.
-      if (b.rim) {
+      if (b.rim && !ink) {
         g.fillStyle(hexNum(b.rim), 1);
         g.fillRect(b.x - r - 1, b.y - r * 0.5 - 1, r * 2 + 2, r + 2);
         g.fillStyle(c, 1);
       }
       g.fillRect(b.x - r, b.y - r * 0.5, r * 2, r);
+      if (b.core && !ink) {
+        g.fillStyle(hexNum(b.core), 1);
+        g.fillRect(b.x - r * 0.5, b.y - r * 0.25, r, r * 0.5);
+      }
   }
 }
 

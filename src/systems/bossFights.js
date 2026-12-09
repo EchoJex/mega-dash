@@ -85,7 +85,7 @@ const CORE = {
  * the phone, 5 Oct 2026). Red is the colour that room keeps for warnings, and
  * the rim is the art direction's outline on anything that can touch you.
  */
-const CORE_SHOT = { color: '#FF4A31', rim: '#080810' };
+const CORE_SHOT = { color: '#FF4A31', rim: '#080810', core: '#FFBDAD' };
 
 function coreShot(ctx, vx, vy, homing) {
   const b = ctx.boss;
@@ -412,7 +412,7 @@ function blazeAttack(layer) {
           ctx.shoot({
             x: b.x + b.w / 2, y: b.y + b.h * 0.5,
             vx: Math.cos(th) * BLAZE.speed, vy: Math.sin(th) * BLAZE.speed,
-            radius: 3, damage: 1, color: b.primary, shape: 'wheel',
+            radius: 3, damage: 1, color: b.primary, rim: '#080810', core: '#FFCE00', shape: 'wheel',
             gravity: BLAZE.gravity, bounce: BLAZE.bounce[layer],
             climbs: true, hot: BLAZE.hotFrames, burn: FEEL.burnFrames,
           });
@@ -1095,7 +1095,7 @@ function voltBolt(ctx, layer, th, shallow) {
   ctx.shoot({
     x: b.x + b.w / 2, y: b.y + b.h * 0.45,
     vx: Math.cos(th) * VOLT.speed, vy: Math.sin(th) * VOLT.speed,
-    radius: 3, damage: 2, color: b.primary, shape: 'spark',
+    radius: 3, damage: 2, color: b.primary, rim: '#080810', shape: 'spark',
     // `zigT` must be seeded: GameScene counts it down with `--b.zigT`, and an
     // unseeded bolt flies dead straight forever.
     zigzag: VOLT.zig, zigT: VOLT.zig, zigAngle: shallow ? 0.5 : 0.75,
@@ -1967,7 +1967,7 @@ function strikeAttack(layer) {
           ctx.shoot({
             x: o.x, y: o.y,
             vx: v.x * STRIKE_ATK.blastSpeed, vy: v.y * STRIKE_ATK.blastSpeed,
-            radius: 4, damage: 2, color: b.primary, shape: 'spark', life: 240,
+            radius: 4, damage: 2, color: b.primary, rim: '#080810', shape: 'spark', life: 240,
           });
         }
         if (ended) toStalk();

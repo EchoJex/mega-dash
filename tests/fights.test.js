@@ -1555,3 +1555,35 @@ test('Wet and resting sand put out Hot; only the Rock weapon makes the Fire boss
   const { elementOf } = await import('../src/data/weapons.js');
   assert.equal(BOSS_FLINCH.blaze, elementOf('granite_form'), 'the Granite Form (and its stones) flinch him');
 });
+
+/**
+ * READABLE SHOTS (owner's fairness picks, 2 Dec 2026, built 9 Dec 2026): every enemy shot has a
+ * near-black rim and a light centre, so either clears 3:1 against ANY backdrop (a background
+ * darker than luminance 0.11 loses to the centre, a lighter one to the rim). Shots are collected
+ * by playing every built fight, plus the minions' shots in GameScene.
+ */
+test('every enemy shot has a near-black rim and a light centre', async () => {
+  const { readFileSync } = await import('node:fs');
+  const chan = (c) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
+  const lum = (hex) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * chan(n >> 16) + 0.7152 * chan((n >> 8) & 255) + 0.0722 * chan(n & 255); };
+  const specs = new Map();
+  for (const [id, f] of Object.entries(FIGHTS)) {
+    for (const kind of ['attack', 'hazard']) {
+      for (const layer of [1, 2, 3]) {
+        if (!f[kind][layer]) continue;
+        const h = harness(id, layer);
+        for (let i = 0; i < 3000; i++) { h.boss.anim++; f[kind][layer].step(h.ctx); Arena.stepArena(h.arena); }
+        for (const s of h.shots) specs.set(`${id} ${s.shape || 'bolt'} ${s.color}`, s);
+      }
+    }
+  }
+  const scene = readFileSync(new URL('../src/scenes/GameScene.js', import.meta.url), 'utf8');
+  for (const m of scene.matchAll(/spawnEnemyShot\(\{[^}]*?color: '(#[0-9A-Fa-f]{6})'(?:, rim: '(#[0-9A-Fa-f]{6})')?/g)) {
+    specs.set(`minion ${m[1]}`, { color: m[1], rim: m[2] });
+  }
+  assert.ok(specs.size >= 4, 'the fights still fire shots this check can see');
+  for (const [name, s] of specs) {
+    assert.ok(s.rim && lum(s.rim) <= 0.01, `${name}: needs a near-black rim`);
+    assert.ok(lum(s.core || s.color) >= 0.43, `${name}: its centre is too dark to read on a dark room`);
+  }
+});

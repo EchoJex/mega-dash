@@ -60,7 +60,7 @@ function colours() {
   const C = [];
   const c = (name, value, usage) => C.push({ name, value: hex(value), usage });
 
-  const [warn] = lit('src/systems/bossFights.js', /const CORE_SHOT = \{ color: '(#[0-9A-Fa-f]{6})', rim: '(#[0-9A-Fa-f]{6})' \}/, "Proto Mk0's shot colour (CORE_SHOT)");
+  const [warn] = lit('src/systems/bossFights.js', /const CORE_SHOT = \{ color: '(#[0-9A-Fa-f]{6})', rim: '(#[0-9A-Fa-f]{6})'(?:, core: '#[0-9A-Fa-f]{6}')? \}/, "Proto Mk0's shot colour (CORE_SHOT)");
   c('outline', BOSSES[0].outline, 'The near-black outline the existing art uses round characters and bullets, and the rim round a boss\'s shots. How new art is outlined is Design\'s call.');
   c('warning-red', warn, "Proto Mk0's shots and his turrets' shots, always with a one-pixel outline rim; also the bunker's alarm light and warning marks. Red is kept for warnings in his room.");
   c('elite-outline', ELITE_OUTLINE, 'Replaces outline on an elite minion. The only thing that tells an elite from its base minion.');
