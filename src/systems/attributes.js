@@ -416,6 +416,21 @@ export function surfacePatch(id, cx, outline, surfaceY, frames = TERRAIN_FRAMES,
   return makePatch(id, Math.round(cx - w / 2), surfaceY - 3, w, PATCH_H, frames, source);
 }
 
+/**
+ * PUTTING OUT HOT (the Fire boss's `arena` field: "Wet cancels out Hot, sand from the quake hammer
+ * cancels out Hot"). A Hot patch that a Wet patch overlaps, or that a resting grain of the Quake
+ * Hammer's sand lies on, is gone. Nothing lays Wet yet, so that half is tested with a stand-in.
+ */
+export function douseHot(patches, sand = []) {
+  for (let i = patches.length - 1; i >= 0; i--) {
+    const p = patches[i];
+    if (p.id !== 'hot') continue;
+    const wet = patches.some((q) => q.id === 'wet' && q.x < p.x + p.w && q.x + q.w > p.x && q.y < p.y + p.h && q.y + q.h > p.y);
+    const sanded = sand.some((g) => g.y >= g.gy && g.x >= p.x && g.x <= p.x + p.w && Math.abs(g.gy - p.y) <= 6);
+    if (wet || sanded) patches.splice(i, 1);
+  }
+}
+
 export function stepPatches(list) {
   for (let i = list.length - 1; i >= 0; i--) {
     const p = list[i];

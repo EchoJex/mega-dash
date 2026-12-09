@@ -1532,3 +1532,26 @@ test('the FLASH+SHAKE switch: off means no shake and a faint flash, on changes n
     assert.ok(Arena.flashAlpha(flash) > 0 && Arena.flashAlpha(flash) <= Arena.FAINT_FLASH, 'OFF: a faint tint that still warns');
   } finally { mix.flashShake = was; }
 });
+
+/**
+ * THE FIRE BOSS'S ROOM, the rest of his `arena` field (owner, 21 Oct 2026; finished 9 Dec 2026):
+ * Wet and the Quake Hammer's sand put out Hot, and the Granite Form makes him flinch.
+ */
+test('Wet and resting sand put out Hot; only the Rock weapon makes the Fire boss flinch', async () => {
+  const { BOSS_FLINCH } = await import('../src/systems/bossFights.js');
+  const hot = () => Attr.makePatch('hot', 100, 181, 30, 4);
+  const withWet = [hot(), Attr.makePatch('wet', 120, 181, 20, 4)];
+  Attr.douseHot(withWet);
+  assert.ok(!withWet.some((p) => p.id === 'hot'), 'Wet over Hot puts it out');
+  const sanded = [hot()];
+  Attr.douseHot(sanded, [{ x: 110, y: 183, gy: 183 }]);
+  assert.equal(sanded.length, 0, 'a grain of sand lying on it puts it out');
+  const falling = [hot()];
+  Attr.douseHot(falling, [{ x: 110, y: 120, gy: 183 }]);
+  assert.equal(falling.length, 1, 'a grain still falling does not');
+  const apart = [hot()];
+  Attr.douseHot(apart, [{ x: 300, y: 183, gy: 183 }]);
+  assert.equal(apart.length, 1, 'nor does one lying elsewhere');
+  const { elementOf } = await import('../src/data/weapons.js');
+  assert.equal(BOSS_FLINCH.blaze, elementOf('granite_form'), 'the Granite Form (and its stones) flinch him');
+});

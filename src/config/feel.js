@@ -105,6 +105,9 @@ export const FEEL = {
   // The dev HUD turns the most enemy shots ever on screen gold above this ("alert me").
   shotAlert: 10,
 
+  // How long a boss's attacks stop when he flinches (BOSS_FLINCH in bossFights.js). Placeholder.
+  bossFlinchSteps: 20,
+
   // ── Combat ───────────────────────────────────────────────────────────
   // Pits and spikes deal the SAME massive damage rather than an instant kill.
   // A mistake should be brutal and recoverable, not a run ended by one pixel.

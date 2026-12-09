@@ -2387,6 +2387,13 @@ function thornAttack(layer) {
 }
 
 /** Bosses that stay burned longer than anyone else: Thorn Man, twice as long (his arena furniture field). */
+/**
+ * A boss that FLINCHES when hit by one element: his attacks stop for `FEEL.bossFlinchSteps` while
+ * his room's hazards carry on. The Fire boss's `arena` field: "Dealing damage to the boss with the
+ * granite form or the granite form stones applies flinch" (the Granite Form is the Rock weapon).
+ */
+export const BOSS_FLINCH = { blaze: 'Rock' };
+
 export const BOSS_BURN_SCALE = { thorn: 2 };
 
 const THORN_HAZ = {

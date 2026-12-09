@@ -27,7 +27,7 @@ import {
 import { UPGRADES, applyUpgrades, chipsBreakdown } from '../data/upgrades.js';
 import { save, persist, recordBossKill } from '../systems/save.js';
 import { ELITE_OUTLINE } from '../data/minions.js';
-import { fightFor, BOSS_BURN_SCALE } from '../systems/bossFights.js';
+import { fightFor, BOSS_BURN_SCALE, BOSS_FLINCH } from '../systems/bossFights.js';
 import * as Terrain from '../systems/terrain.js';
 import * as Phys from '../systems/physics.js';
 import * as Minions from '../systems/minions.js';
@@ -1101,6 +1101,7 @@ export default class GameScene extends Phaser.Scene {
     // rule the fire button follows.
     if (this.jumpEvent) { this.jumpEvent = false; Wpn.notify(ctx, ids, 'jump'); }
     Wpn.stepFx(this.fx);
+    if (this.arena) Attr.douseHot(this.arena.patches, this.fx.sand);
     // Boss deaths outlive `this.boss` by design — the body keeps coming apart
     // after the fight is over, which is the whole point of it.
     const dying = this.deaths.length;
@@ -1221,6 +1222,7 @@ export default class GameScene extends Phaser.Scene {
     // What the hit was made of, for a weakness death (bossDeath.js). A hit
     // with no element leaves the last one alone.
     if (opts.element) e.lastHitElement = opts.element;
+    if (e.isBoss && opts.element && BOSS_FLINCH[e.id] === opts.element) e.flinch = FEEL.bossFlinchSteps;
     this.run.lastDamaged = e;
     // A BOSS IS NEVER MOVED BY A HIT. Its position is driven by a state machine
     // that patrols to arena bounds and perches on platforms; shoving it would
@@ -2236,7 +2238,9 @@ export default class GameScene extends Phaser.Scene {
     // TWO CONCURRENT LOOPS, always layer-synced. They run independently on
     // their own timers — the hazard loop keeps firing no matter what the boss
     // itself is doing, which is the whole point of having both.
-    this.stepFight(b, 'attack');
+    // A flinch (BOSS_FLINCH) stops his attacks only; the room carries on.
+    if (b.flinch > 0) b.flinch--;
+    else this.stepFight(b, 'attack');
     this.stepFight(b, 'hazard');
 
     // Contact damage. `contactDamage` lets a boss whose whole attack IS its
