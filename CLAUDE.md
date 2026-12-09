@@ -1115,20 +1115,24 @@ Slot count and simultaneity are **meta progression**, bought in the Hub as two i
 Upgrades. Rank 1 is cheap (25 Chips) rather than free. `MASTERY` in `systems/loadout.js` is
 the table.
 
-| rank | offensive | defensive |
+| rank | offensive (owner's ladder, 9 Dec 2026) | defensive |
 |---|---|---|
-| **0** | sidearm only, welded into its position | no defensive slots |
-| **1** | a special slot opens — it **or** the sidearm is live, never both | one slot |
-| **2** | both live at once; the second position is still the sidearm | two slots, only one live |
-| **3** | the second position is freed — two specials, and the sidearm can be traded away | two slots, both live |
+| **0** | slot 1 only, the sidearm welded into it | no defensive slots |
+| **1** | still slot 1 only, holding the sidearm **or** a special | one slot |
+| **2** | slot 2 opens; only one of the two runs at a time | two slots, only one live |
+| **3** | both run at once; two specials, the sidearm traded away, if you like | two slots, both live |
+
+**The sidearm is always equippable** (owner, 9 Dec 2026: "sidearm shall always be equippable. A
+new game starts with it equipped in slot one"): it is welded only at rank 0, waits on its bench dot
+otherwise, and an offensive row left empty gets it back in slot 1.
 
 **The first weapon won of a class opens that class's rank 1 for free, for good** (owner, 11 Nov 2026;
 `giftFirstSlot`): weapons last only for the run, so a first boss win before any purchase used to pay
 out a weapon that could never be used. The banner adds NEW SLOT OPEN. Chips buy ranks 2 and 3, or
 rank 1 early.
 
-At 0/0 only the sidearm's slot shows. Offensive rank 1 moves the sidearm to slot 2 and
-leaves slot 1 empty until a boss falls. Where a rank caps how many may run, the mid-fight
+At 0/0 only the sidearm's slot shows. At offensive rank 1 a won special is a choice: it can
+take slot 1 in the sidearm's place. Where a rank caps how many may run, the mid-fight
 tap becomes a radio switch. **The offensive row is never left with no live weapon**;
 defensive may be.
 
@@ -1173,8 +1177,8 @@ around its disc on the ring, or around its module if it auto-equipped — and no
 **fan out from the centre as they unlock**, each landing where it will eventually live, so
 the order never changes — the Blaze Wheel is always left of the Volt Spark — and players
 remember relative position. A clear gap separates the offensive top half from the defensive
-bottom half. The sidearm keeps a **fixed dot above the ring**, its bench, which appears only
-once rank 3 lets it be traded away.
+bottom half. The sidearm keeps a **fixed dot above the ring**, its bench, which appears whenever
+it is not in a slot (from offensive rank 1).
 
 **A weapon with an idle picture shows it** (its held sheet's `rest` frame, at true size) on the
 ring and in its slot; the rest keep their coloured disc until their art lands. **An equipped

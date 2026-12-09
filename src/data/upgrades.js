@@ -157,16 +157,9 @@ export const UPGRADES = [
   /**
    * OFFENSIVE MASTERY — how much of the offensive row you are allowed to use.
    *
-   * A new save carries the sidearm and nothing else, in a single welded
-   * position. That is the honest floor: every special weapon in the game is
-   * still earned from a boss, still levels, still shows up on cards, and simply
-   * has nowhere to go until this is bought. The ladder gives back one
-   * restriction at a time — a slot, then the right to run both at once, then
-   * the sidearm's own position.
-   *
-   * Rank 2 is the one that looks smallest and is not: your thumb can only aim
-   * one offensive weapon at a time either way, but at rank 1 switching to the
-   * special SILENCES the sidearm, and at rank 2 it does not.
+   * The owner's ladder (9 Dec 2026, in systems/loadout.js): rank 0 is the sidearm welded into
+   * slot 1; rank 1 lets slot 1 hold the sidearm OR a special; rank 2 opens slot 2 with one of
+   * the two running at a time; rank 3 runs both.
    *
    * RANK 1 IS DELIBERATELY VERY CHEAP on both mastery ladders — cheaper than
    * anything else in the Hub. Without it a player earns weapons they physically
@@ -175,7 +168,7 @@ export const UPGRADES = [
    * where you are buying convenience rather than access.
    */
   { id: 'offensive_mastery', zone: 'arms', name: 'OFFENSIVE MASTERY', color: '#DE1018', mastery: true, maxLv: 3, cost: 25, mult: 3.4,
-    desc: () => 'Rank 1 opens an offensive slot (it or the side arm); rank 2 runs both at once; rank 3 frees the side arm slot too',
+    desc: () => 'Rank 1 lets slot 1 hold a special instead of the side arm; rank 2 opens slot 2, one running at a time; rank 3 runs both',
     apply: (r, l) => { r.offRank = l; } },
   /**
    * DEFENSIVE MASTERY — the same ladder without a sidearm to work around.

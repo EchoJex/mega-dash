@@ -14,12 +14,17 @@
  * holding the sidearm and no defensive row at all; everything past that is
  * earned.
  *
- *   OFFENSIVE
- *     0  sidearm only — one position, and the sidearm is welded into it
- *     1  a special slot opens, but only ONE of it and the sidearm can be live;
- *        the press-and-hold toggles which
- *     2  both are live at once — the second position is still the sidearm
- *     3  the second position is freed, so two specials can be carried
+ *   OFFENSIVE — the owner's ladder of 9 Dec 2026, in their words: "sidearm shall always be
+ *   equippable. A new game starts with it equipped in slot one. This would be offence lvl 0. off
+ *   lvl 1 allows for Either Sidearm OR unlocked weapon, but still no Slot 2. Off lvl 2 unlocks
+ *   Slot 2 but only one offensive weapon active at a time, and then level 3 is when 1 to 2
+ *   offencive slots can be active at a time"
+ *     0  slot 1 only, and the sidearm is welded into it
+ *     1  still slot 1 only, but it holds the sidearm OR a special
+ *     2  slot 2 opens; only one of the two runs at a time (the press-and-hold picks which)
+ *     3  both run at once
+ *   The sidearm is never welded past rank 0 and is always on its bench to equip again, and the
+ *   offensive row is never left empty: if nothing is in it, the sidearm goes back into slot 1.
  *
  *   DEFENSIVE
  *     0  no defensive row
@@ -66,15 +71,13 @@ export const CLASSES = [OFFENSIVE, DEFENSIVE];
  *   active  how many of them may be running at the same time
  *   pin     the position the sidearm is welded into, or -1 for none
  *
- * `pin` is what makes the offensive ladder work without a second mechanism:
- * ranks 0-2 keep the sidearm in a fixed position that cannot be traded away,
- * and rank 3 simply stops pinning it.
+ * `pin` welds the sidearm into slot 1 at rank 0 only; from rank 1 it is a weapon like any other.
  */
 export const MASTERY = {
   [OFFENSIVE]: [
     { slots: 1, active: 1, pin: 0 },
-    { slots: 2, active: 1, pin: 1 },
-    { slots: 2, active: 2, pin: 1 },
+    { slots: 1, active: 1, pin: -1 },
+    { slots: 2, active: 1, pin: -1 },
     { slots: 2, active: 2, pin: -1 },
   ],
   [DEFENSIVE]: [
@@ -127,11 +130,9 @@ export function makeLoadout(rank = {}) {
       [DEFENSIVE]: clampRank(rank[DEFENSIVE] ?? 0),
     },
   };
-  // THE SIDEARM STARTS IN A SLOT. Below rank 3 reconcile would weld it there
-  // anyway; at rank 3 nothing pins it, and seeding it here is what makes
-  // trading it away a decision the player makes rather than a slot they have to
-  // go and fill. Seeded ONCE, at construction — reconcile must never put it
-  // back, or dropping it at rank 3 would be impossible.
+  // THE SIDEARM STARTS IN SLOT 1 ("A new game starts with it equipped in slot one"). At rank 0
+  // reconcile welds it there anyway; above it nothing pins it, and seeding it here is what makes
+  // trading it away a decision the player makes rather than a slot they have to go and fill.
   if (pinnedAt(lo, OFFENSIVE) < 0 && slotCount(lo, OFFENSIVE) > 0) {
     lo[OFFENSIVE][0] = SIDEARM_ID;
     markOn(lo, SIDEARM_ID);
@@ -264,6 +265,11 @@ function reconcile(lo) {
     // toggleEnabled does and deliberately so: a deliberate press-and-hold means
     // "run this one instead", but a weapon arriving in a slot must not silently
     // switch off the weapon you were already using.
+    // THE SIDEARM IS ALWAYS THERE TO FALL BACK ON (owner, 9 Dec 2026): an offensive row with
+    // nothing in it gets the sidearm back in its first position. Only when EMPTY, so trading the
+    // sidearm away for a special stays possible.
+    if (cls === OFFENSIVE && n > 0 && !slots.slice(0, n).some(Boolean)) slots[0] = SIDEARM_ID;
+
     const cap = activeCap(lo, cls);
     let on = enabledIn(lo, cls);
     while (on.length > cap) { lo.disabled.add(on[on.length - 1]); on = enabledIn(lo, cls); }
@@ -373,7 +379,7 @@ export function unequip(lo, id) {
 
 /**
  * The weapons the fire button can currently use: whichever offensive slots are
- * filled and switched on, which at ranks 0-2 always includes the sidearm.
+ * filled and switched on.
  * Order is stable, because the re-quip swipe aims at positions in this list.
  */
 export const firables = (lo) =>

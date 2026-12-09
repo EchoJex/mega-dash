@@ -372,32 +372,34 @@ test('a new save carries the sidearm, one welded slot, and no defensive row', ()
   assert.equal(Loadout.slotsOf(lo, OFFENSIVE)[0], SIDEARM_ID);
 });
 
-test('each offensive rank lifts exactly one restriction', () => {
+test('each offensive rank lifts exactly one restriction (the owner\'s ladder, 9 Dec 2026)', () => {
   const a = specialsOfClass(OFFENSIVE)[0];
 
-  // Rank 1: a slot opens, but only one of it and the sidearm may run.
+  // Rank 1: still slot 1 only, but it holds the sidearm OR a special.
   const r1 = Loadout.makeLoadout({ [OFFENSIVE]: 1 });
-  assert.equal(Loadout.autoEquip(r1, a), 0);
-  assert.equal(Loadout.slotsOf(r1, OFFENSIVE)[1], SIDEARM_ID, 'slot 2 is still the sidearm');
-  assert.equal(Loadout.firables(r1).length, 1, 'rank 1 runs one at a time');
-  // The press-and-hold moves that one live position between the two.
-  Loadout.toggleEnabled(r1, a);
-  assert.deepEqual(Loadout.firables(r1), [a], 'switching one on switches the other off');
-  Loadout.toggleEnabled(r1, SIDEARM_ID);
-  assert.deepEqual(Loadout.firables(r1), [SIDEARM_ID]);
-  // ...and can never leave the fire button pointed at nothing.
-  Loadout.toggleEnabled(r1, SIDEARM_ID);
-  assert.equal(Loadout.firables(r1).length, 1, 'the offensive row is never empty');
+  assert.equal(Loadout.slotCount(r1, OFFENSIVE), 1, 'still no slot 2');
+  assert.deepEqual(Loadout.firables(r1), [SIDEARM_ID], 'a run starts with the sidearm in slot 1');
+  assert.equal(Loadout.autoEquip(r1, a), -1, 'a drop becomes a decision, not an automatic swap');
+  assert.equal(Loadout.tradeableSlots(r1, OFFENSIVE), 1);
+  Loadout.equip(r1, a, 0);
+  assert.deepEqual(Loadout.firables(r1), [a], 'the special takes slot 1 in place of the sidearm');
+  Loadout.unequip(r1, a);
+  assert.deepEqual(Loadout.firables(r1), [SIDEARM_ID], 'an empty row gets the sidearm back');
 
-  // Rank 2: both run at once, second position still the sidearm.
+  // Rank 2: slot 2 opens, one running at a time.
   const r2 = Loadout.makeLoadout({ [OFFENSIVE]: 2 });
-  Loadout.autoEquip(r2, a);
-  assert.deepEqual(Loadout.firables(r2), [a, SIDEARM_ID]);
-  assert.equal(Loadout.tradeableSlots(r2, OFFENSIVE), 1);
+  assert.equal(Loadout.autoEquip(r2, a), 1, 'slot 2 is free');
+  assert.equal(Loadout.firables(r2).length, 1, 'only one runs');
+  Loadout.toggleEnabled(r2, a);
+  assert.deepEqual(Loadout.firables(r2), [a], 'switching one on switches the other off');
+  Loadout.toggleEnabled(r2, a);
+  assert.equal(Loadout.firables(r2).length, 1, 'the offensive row is never left with nothing live');
 
-  // Rank 3: the sidearm's position is freed and can be traded away.
-  const [x, y] = specialsOfClass(OFFENSIVE);
+  // Rank 3: both run at once, and the sidearm can be traded away entirely.
   const r3 = maxed();
+  Loadout.autoEquip(r3, a);
+  assert.deepEqual(Loadout.firables(r3), [SIDEARM_ID, a], 'rank 3 runs both');
+  const [x, y] = specialsOfClass(OFFENSIVE);
   Loadout.equip(r3, x, 0);
   Loadout.equip(r3, y, 1);
   assert.deepEqual(Loadout.firables(r3), [x, y], 'rank 3 may drop the sidearm entirely');
@@ -506,11 +508,11 @@ test('benching or disabling the live weapon falls back to something firable', ()
   Loadout.equip(lo, b, 1);
   assert.equal(Loadout.normaliseActive(lo, a), SIDEARM_ID, 'a benched weapon cannot stay live');
 
-  // An offensive row with nothing in it resolves to null, which draws as
-  // NULL_WEAPON and fires nothing, rather than throwing mid-frame.
+  // An offensive row emptied gets the sidearm back ("sidearm shall always be equippable"),
+  // so the fire button is never pointed at nothing.
   const bare = Loadout.makeLoadout({ [OFFENSIVE]: 3 });
   Loadout.unequip(bare, SIDEARM_ID);
-  assert.equal(Loadout.normaliseActive(bare, SIDEARM_ID), null);
+  assert.equal(Loadout.normaliseActive(bare, SIDEARM_ID), SIDEARM_ID);
 });
 
 /**
