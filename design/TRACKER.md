@@ -437,8 +437,8 @@ where each one stands.
 - **weapon** `[ready]` Defensive; Mario cape/leaf raccoon tail. white puffs of smoke emerge when falling, significantly reducing fall speed and significantly increasing midair horizontal movement
 - **weapon Lv1** `[ready]` Up to 1 puffs while falling, each one cancelling vertical velocity, and separated by a very brief time
 - **weapon Lv3** `[wip]` Up to 3 puffs. Puffs pull in nearby enemies underneath player with a small radius during initial frames, then push them straight downward for moderate damage when player midair jumps after a puff has occurred.
-- **weapon Lv6** `[wip]` Lv7+: can ride your own tornado for limited flight.
-- **weapon Lv10** `[wip]` The tornado becomes steerable in flight and returns carried projectiles at whoever fired them.
+- **weapon Lv6** `[wip]` Cape swirl (pitch B, Mario's Cape, picked 9 Dec 2026): each puff swirls the cape and turns nearby enemies around, as the Cape does in Smash, so a Gunner mid-burst fires the wrong way.
+- **weapon Lv10** `[wip]` Cape flight, as in Super Mario World: a running jump and steady puffs keep you flying for a few seconds.
 - **weapon art** `[deferred]` [ ] ready for design · [ ] back from design · [ ] in game
 - **boss art** `[deferred]` [ ] ready for design · [ ] back from design · [ ] in game
 - **world pieces** `[deferred]` [ ] in game
