@@ -651,10 +651,10 @@ where each one stands.
 - **attack L3** `[wip]` The boss merges into the darkness and is untargetable while the room is dark, surfacing only to attack.
 - **weapon class** `[ready]` Defensive
 - **weapon** `[wip]` Defensive; Sinister Stare acts like the bug swarm, only it is a light black, semi-transparent, sparkly cloud. Instead of damaging the target it touches, it makes that target move confused, like Pac-Man's Clyde, with its scatter corner being the spot it spawned in from.
-- **weapon Lv1** `[wip]` While active enemies will fire projectiles slightly less frequently and when pursuing the player will pause very briefly at random times
-- **weapon Lv3** `[ready]` Slight increase in pause duration and frequency
-- **weapon Lv6** `[ready]`  creates shadow trails that damage enemies and lifesteal.
-- **weapon Lv10** `[wip]` Ultimate: temporary “Dark Mode” with increased damage and lifesteal.
+- **weapon Lv1** `[wip]` The cloud, as the weapon field says: a target it touches moves confused, like Pac-Man's Clyde, with its scatter corner being the spot it spawned in from. (Pitch B, Bayonetta's Witch Time, picked 9 Dec 2026; the old cloak's Lv1, Lv3 and Lv6 are replaced by it.)
+- **weapon Lv3** `[wip]` Witch Time: an enemy attack that only just misses you stops every confused enemy in time for a moment.
+- **weapon Lv6** `[wip]` Stopped enemies take extra damage.
+- **weapon Lv10** `[wip]` A near miss slows the whole screen for two seconds while you keep full speed.
 - **weapon art** `[deferred]` [ ] ready for design · [ ] back from design · [ ] in game
 - **boss art** `[deferred]` [ ] ready for design · [ ] back from design · [ ] in game
 - **world pieces** `[ready]` [x] in game
