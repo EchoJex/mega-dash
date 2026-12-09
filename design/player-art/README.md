@@ -49,3 +49,22 @@ the visor should glow).
 > dark room and on the menu grid. Ask me a question or two in each variant's thread.
 
 **On the canvas (1 Dec 2026).** At the owner's ask the six variants were drawn by Claude here rather than in Claude Design, by `variants.py` (same poses as today, so they compare fairly), and put on the "Player and Lab Robot Variants" canvas: https://claude.ai/artifact/LLMUHhyn9LeyGAeoBEmGyi. The owner picks in each board's comment thread.
+
+**Picked: A (9 Dec 2026).** The owner picked variant A: the robot dome, a dark visor with one
+cyan eye, and robot-blue joints. Claude put it on every frame that shows him, the same way
+`variants.py` drew it on the canvas: today's 22 frames in `design/sprites/player.sprite` (his
+blink dims the eye), and his poses in the Simon's Whip and Draco-Blaster body sheets, where an
+arm raised in front of his face stays in front. His colours are 13, all SNES colours.
+
+Step 2 is still to do when the owner wants it: Claude Design draws the full sheet in look A,
+with a smoother run and idle. (The three new poses from 29 Nov, hurt flinch, ledge grab and
+beam in and out, wait until the game has a move that plays each.) Paste this into Claude
+Design, with the repository linked:
+
+> Using the MEGA DASH design system, read `design/player-art/README.md` in the repository. The
+> owner picked look A for the player (robot dome, dark visor, one cyan eye, robot-blue joints),
+> and `design/sprites/player.sprite` already wears it on all 22 frames. Redraw that sheet in look
+> A, better: a smoother run and idle, the same clip names, holds you may change, 24 × 24 frames
+> standing on the bottom row, up to 15 SNES colours, facing right. Keep the white suit with the
+> #39BDFF accent and no arm cannon. Show every clip at game speed beside today's sheet, on a dark
+> room and on the menu grid, and hand back one zip holding the .sprite file and a HANDOFF.md.

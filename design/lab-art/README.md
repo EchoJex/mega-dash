@@ -36,3 +36,7 @@ upgrades are bought (the owner's call).
 > short HANDOFF.md.
 
 **On the canvas (1 Dec 2026).** At the owner's ask the robot was redrawn by hand in code by Claude, `robot.py`, as one drawing painted three ways (faithful, bold, dithered), and put on the "Player and Lab Robot Variants" canvas beside the player variants: https://claude.ai/artifact/LLMUHhyn9LeyGAeoBEmGyi, each also shown in the game's own Lab. The pick replaces `public/lab/robot.png`.
+
+**The owner's call (9 Dec 2026): the robot stays as it is.** In their words: "these look like
+crap. the build 1285 version looks great. the player sprite is what needed a little bit of a
+glow-up". None of the three is picked, and `public/lab/robot.png` does not change.
