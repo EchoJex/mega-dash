@@ -176,11 +176,14 @@ export function stepPlayer(p, world, input, groundY) {
 
   // ── Vertical resolution ────────────────────────────────────────────
   p.onGround = false;
+  p.standOn = null;
   const box = hitboxOf(p);
 
   // one-way platforms: only solid when falling onto them from above
   for (const pl of world.platforms) {
     if (p.vy < 0) break;
+    // The platform he just dropped through (`dropThrough` below) is no floor until he is clear of it.
+    if (pl === p.dropThrough) continue;
     if (overlaps(box, pl) && box.y + box.h - p.vy <= pl.y + 2) {
       p.y = pl.y - (box.h + (p.sliding ? FEEL.playerHitboxSlide.offY : FEEL.playerHitbox.offY));
       p.vy = 0;
@@ -204,9 +207,12 @@ export function stepPlayer(p, world, input, groundY) {
        * resolution above re-seating the player each frame.
        */
       if (pl.vx) p.x += pl.vx;
+      p.standOn = pl;
       break;
     }
   }
+  // Once last step's feet are below its top, the landing test above can no longer catch him on it.
+  if (p.dropThrough && box.y + box.h - p.vy > p.dropThrough.y + 2) p.dropThrough = null;
 
   // solid ground, but only where a span actually exists — the gaps are pits.
   // Probed at an inset from the sprite edges so you can stand with boots
@@ -327,6 +333,22 @@ function settleOnGround(p, groundY) {
   p.airActions = FEEL.maxAirActions;
   p.djPause = 0;
   p.cliffStick = null;
+}
+
+/**
+ * DROP THROUGH (owner, 9 Dec 2026): the movement stick's centre dot, or S / Down on a keyboard,
+ * held while jump is pressed steps him off the one-way platform underfoot. A climb's walkways stay
+ * solid, in the owner's words they "will prevent extreme fall heights", and solid ground has nothing
+ * to drop through, so both refuse and the press stays an ordinary jump: never a dead input.
+ */
+export function dropThrough(p) {
+  const pl = p.standOn;
+  if (!p.onGround || !pl || pl.walk) return false;
+  p.dropThrough = pl;
+  p.onGround = false;
+  p.coyote = 0;          // a deliberate drop is not walking off a ledge: no jump back up from mid-air
+  p.jumpBuffer = 0;
+  return true;
 }
 
 /** Queue a jump. Buffered so a slightly-early press still lands. */

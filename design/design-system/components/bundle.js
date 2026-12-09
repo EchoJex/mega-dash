@@ -47,7 +47,7 @@ var MegaDash1201 = (() => {
   var { createElement, Fragment, useState, useEffect, useRef, useMemo, useCallback } = React;
 
   // design/design-system/parts/core/game.js
-  var FONT_CHARS = ` ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,:;-+/\\()[]!?'"<>=%*#_|·×→◀▶◸◹`;
+  var FONT_CHARS = ` ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,:;-+/\\()[]!?'"<>=%*#_|·×→◀▶◸◹▲`;
   var CELL_W = 6;
   var LINE_PITCH = 9;
   var MENU_GRID = { "ground": ["#000810", "#080818", "#081021"], "line": ["#081021", "#101829", "#182131"], "major": ["#182129", "#212939", "#293142"], "step": 7 };

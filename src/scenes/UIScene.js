@@ -4,7 +4,7 @@
  * LAYOUT
  *   1 top-left      energy pips, score, level + EXP bar
  *   2 top-right     pause
- *   3 bottom-left   movement: four buttons  ◀  ◸  ◹  ▶  · drag down = slide
+ *   3 bottom-left   movement: a half-circle stick  ◀ ◸ ▲ ◹ ▶  and a centre dot (hold + jump = drop)
  *   4 bottom-right  [] jump   () shoot, hold to charge
  *   between them    RE-QUIP — the radial weapon wheel
  *
@@ -12,10 +12,10 @@
  * arithmetic. What is pressable is exactly what is drawn, which is the only way
  * a touch layout is honest on a phone.
  *
- * The two diagonal buttons walk like their outer neighbour today and set
- * `diagInput` on the player. Nothing consumes it yet — it exists because several
- * special weapons are planned to fire from a standing diagonal, and the input
- * has to be a distinct press before a weapon can read it.
+ * The stick's two diagonals walk like their outer neighbour and set `diagInput`
+ * on the player ('ul', 'ur'); straight up stands still and sets 'u'. The
+ * Simon's Whip and Torrent Cannon read the diagonals; 'u' is reserved, as the
+ * diagonals once were, for weapons that will fire straight up.
  *
  * THE RE-QUIP WHEEL — TWO WHEELS, NOT ONE CONTROL WITH TWO MOODS
  * -------------------------------------------------------------
@@ -122,6 +122,7 @@ import Phaser from 'phaser';
 import { VIEW_H, viewWidthOf, DISPLAY_DIAG, BUILD } from '../config/display.js';
 import { fitCamera, label, plate, inkFor } from '../systems/text.js';
 import { CELL_W } from '../systems/font.js';
+import { stickPart, STICK_DIRS } from '../systems/stick.js';
 import { FEEL } from '../config/feel.js';
 import { parkMusic, unparkMusic, dropParkedMusic, TRACK } from '../systems/music.js';
 import {
@@ -136,7 +137,6 @@ import { sfx, unlockAudio } from '../systems/sfx.js';
 import { installDevTools } from './devTools.js';
 import { menuBackdrop } from '../systems/menu-backdrop.js';
 
-const SLIDE_DEADZONE = 14; // virtual px of downward drag before a slide fires
 const SWIPE_DEADZONE = 10; // virtual px of travel before a re-quip tap becomes a swipe
 /**
  * How long the Active wheel holds slow motion with nothing decided.
@@ -172,11 +172,18 @@ const vpt = (scene, p) => scene.cameras.main.getWorldPoint(p.x, p.y);
  * constantly. A symmetric margin small enough to be "mild" sideways is far too
  * small vertically, which is what kept cancelling holds mid-jump.
  *
- * Downward is unbounded: there is nothing below the pads but the screen edge,
- * and the slide gesture is a deliberate drag that way.
+ * Downward is unbounded: there is nothing below the pads but the screen edge.
  */
 const GRACE_X = 10;
 const GRACE_UP = 34;
+
+/**
+ * THE MOVEMENT STICK'S SIZE (owner, 9 Dec 2026): a true half circle about 100 px across, picked
+ * over a 25 px half-oval knowing it covers the ground line in the bottom-left corner. Its centre
+ * sits a dot's height above the screen edge, so the whole centre dot shows, with short straight
+ * sides below the arch. The dot is what a thumb holds to stand still and arm the drop.
+ */
+const STICK_R = 50, STICK_DOT = 10;
 
 /**
  * THE PADS ARE SEE-THROUGH, with a thin yellow border — the owner's call of
@@ -395,36 +402,20 @@ export default class UIScene extends Phaser.Scene {
     this.cards = null;
 
     /**
-     * CONTROL LAYOUT — bigger pads, and each one is a real button.
+     * CONTROL LAYOUT — every control is a real button you can see.
      *
-     * The movement strip is four adjacent buttons rather than an invisible band
-     * split by arithmetic, so what you can press is exactly what you can see.
-     * The two diagonals are their own buttons, not decorations: several special
-     * weapons are planned to fire from a standing diagonal, so the input has to
-     * exist as a distinct press before the weapons can use it.
+     * The action pads are 25px, and deliberately short. GROUND_Y sits at VIEW_H-40, so anything
+     * taller starts covering the ground itself. The movement stick is the one exception, by the
+     * owner's pick (9 Dec 2026): a half circle about 100 px across (STICK_R).
+     * Losing a hold is handled by GRACE_UP, not by a taller button.
      */
-    // 25px, and deliberately short. GROUND_Y sits at VIEW_H-40, so anything
-    // taller starts covering the ground itself — and reading ground elevation and
-    // the hazards sitting on it matters more than thumb comfort. The size this
-    // layout needed came from WIDTH and from the pads being visible at all.
-    // Losing the hold is handled by GRACE_UP, not by a taller button.
     this.padH = 25;
     const padY = VIEW_H - this.padH;
-    // Sized proportionally then clamped, so all three clusters plus the gap
-    // between them still fit at the narrowest supported virtual width (320) and
-    // do not sprawl at the widest (480).
+    // Sized proportionally then clamped, so every cluster plus the gap between them still fits
+    // at the narrowest supported virtual width (320) and does not sprawl at the widest (480).
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.floor(v)));
-    const colW = clamp(w * 0.115, 36, 48);
-    this.z3 = { x: 0, y: padY, w: colW * 4, h: this.padH };
-
-    // dir is what movement does now; diag is recorded for the weapons that will
-    // read it later. The two inner buttons walk like their outer neighbour.
-    this.moveBtns = [
-      { x: 0,        w: colW, dir: -1, diag: null, glyph: '◀' },
-      { x: colW,     w: colW, dir: -1, diag: 'ul', glyph: '◸' },
-      { x: colW * 2, w: colW, dir: 1,  diag: 'ur', glyph: '◹' },
-      { x: colW * 3, w: colW, dir: 1,  diag: null, glyph: '▶' },
-    ].map((b) => ({ ...b, y: padY, h: this.padH }));
+    this.stick = { cx: STICK_R, cy: VIEW_H - STICK_DOT - 2, r: STICK_R };
+    this.z3 = { x: 0, y: this.stick.cy - STICK_R, w: STICK_R * 2, h: VIEW_H - (this.stick.cy - STICK_R) };
 
     const actW = clamp(w * 0.17, 52, 78);
     this.z4 = { x: w - actW * 2, y: padY, w: actW * 2, h: this.padH };
@@ -533,78 +524,110 @@ export default class UIScene extends Phaser.Scene {
   }
 
   /**
-   * Zone 3 — four directional buttons plus drag-down-to-slide.
+   * Zone 3 — the movement stick (owner, 9 Dec 2026): ◀ ◸ ▲ ◹ ▶ round a half circle, and a dot.
    *
-   * The finger may slide BETWEEN the four movement buttons freely: they are one
-   * control drawn as four keys, and re-aiming without lifting is how you turn
-   * around mid-fight. Leaving the strip (plus GRACE) releases. That is the
-   * middle ground between the two failure modes — an unlimited grip that never
-   * lets go, and a per-button `pointerout` that dropped movement whenever a
-   * thumb drifted, which read as momentum dying in mid-air.
+   * The finger may slide anywhere on it without lifting: re-aiming without lifting is how you turn
+   * around mid-fight. It lets go only when the finger lifts, or wanders well off the half circle
+   * (GRACE_UP past its rim), never by a per-sector `pointerout`, which dropped movement whenever a
+   * thumb drifted. Holding the centre dot stands still and arms the drop: a jump then steps off the
+   * platform underfoot instead (GameScene.doJump). The newest finger owns the stick, so planting a
+   * second thumb and lifting the first keeps walking.
    *
-   * Downward drag is exempt from the release check, because the slide gesture is
-   * a deliberate drag toward the bottom edge of the screen.
+   * Drawn pixel by pixel in the pad yellow, see-through like every pad; the slice under the thumb
+   * brightens and its glyph fades so it hides as little of the playfield as possible.
    */
   bindZone3() {
-    const z = this.z3;
-    this.moveBtns.forEach((b) => this.mkPad(b, b.glyph));
-    let owner = null, startY = 0, slid = false, tapT = 0, active = null;
+    const S = this.stick;
+    const g = this.add.graphics();
+    const glyphs = STICK_DIRS.map((d, i) => {
+      const a = Math.PI - (i + 0.5) * Math.PI / 5, r = S.r * 0.64;
+      return label(this, Math.round(S.cx + Math.cos(a) * r), Math.round(S.cy - Math.sin(a) * r), d.glyph,
+        { scale: 2, color: '#5AADD6', origin: 0.5 }).setAlpha(0.95);
+    });
+    const up = (v) => Math.max(0, S.cy - v.y);
+    const dist = (v) => Math.hypot(v.x - S.cx, up(v));
+    let owner = null, part = null, tapT = 0;
 
-    const btnAt = (v) => this.moveBtns.find((b) => v.x >= b.x && v.x < b.x + b.w)
-      || (v.x < z.x ? this.moveBtns[0] : this.moveBtns[this.moveBtns.length - 1]);
+    // Every pixel of the outline, tagged with the slices it borders, so a lit slice is drawn bright.
+    const pts = new Map();
+    const put = (x, y, tags) => {
+      const k = `${x},${y}`;
+      pts.set(k, [...(pts.get(k) || []), ...tags]);
+    };
+    for (let x = -S.r; x <= S.r; x++) {
+      const y = Math.round(Math.sqrt(S.r * S.r - x * x));
+      put(S.cx + x, S.cy - y, [stickPart(x, y, -1)]);
+    }
+    for (let y = 0; y <= S.r; y++) {
+      const x = Math.round(Math.sqrt(S.r * S.r - y * y));
+      put(S.cx + x, S.cy - y, [stickPart(x, y, -1)]);
+      put(S.cx - x, S.cy - y, [stickPart(-x, y, -1)]);
+    }
+    for (let y = S.cy + 1; y < VIEW_H; y++) { put(S.cx - S.r, y, [0]); put(S.cx + S.r, y, [4]); }
+    for (let k = 1; k <= 4; k++) {
+      const a = Math.PI - k * Math.PI / 5;
+      for (let t = STICK_DOT + 1; t < S.r; t++) {
+        put(Math.round(S.cx + Math.cos(a) * t), Math.round(S.cy - Math.sin(a) * t), [k - 1, k]);
+      }
+    }
+    for (let i = 0; i < 64; i++) {
+      const a = i * Math.PI / 32;
+      put(Math.round(S.cx + Math.cos(a) * STICK_DOT), Math.round(S.cy - Math.sin(a) * STICK_DOT), ['dot']);
+    }
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) put(S.cx + dx, S.cy + dy, ['dot']);
 
-    const aim = (b) => {
-      if (active && active !== b) this.litPad(active, false);
-      active = b;
-      this.litPad(b, true);
-      this.game_.setMove(b.dir);
-      this.game_.player.diagInput = b.diag;
+    const paint = () => {
+      g.clear();
+      for (const lit of [false, true]) {
+        g.fillStyle(PAD_EDGE, lit ? 1 : PAD_EDGE_ALPHA);
+        for (const [k, tags] of pts) {
+          if (tags.includes(part) !== lit) continue;
+          const [x, y] = k.split(',').map(Number);
+          g.fillRect(x, y, 1, 1);
+        }
+      }
+      glyphs.forEach((t, i) => t.setAlpha(i === part ? 0.3 : 0.95));
+    };
+
+    const aim = (pt) => {
+      if (pt === part) return;
+      part = pt;
+      paint();
+      const d = STICK_DIRS[pt];
+      this.game_.setMove(d ? d.dir : 0);
+      this.game_.player.diagInput = d ? d.diag : null;
+      this.game_.setDrop(pt === 'dot');
     };
 
     const release = () => {
       owner = null;
-      if (active) this.litPad(active, false);
-      active = null;
-      this.game_.setMove(0);
-      this.game_.player.diagInput = null;
+      aim(null);
     };
 
-    this.moveBtns.forEach((b) => b.rect.on('pointerdown', (p) => {
-      /**
-       * THE NEWEST FINGER OWNS THE STRIP — it does not queue behind the old one.
-       *
-       * This used to `return` when another finger already held it, which broke
-       * the ordinary two-thumb reversal: plant ▶ while ◀ is still down, lift ◀,
-       * and the player stopped dead with a thumb still on a direction. The
-       * second press was discarded, then the first release cleared movement.
-       *
-       * Handing ownership over instead needs nothing else: the release handler
-       * already ignores a pointer that is not the owner, so the lifted thumb
-       * passes through silently and the planted one keeps walking.
-       */
-      owner = p.id; slid = false; tapT = performance.now();
-      startY = vpt(this, p).y;
-      aim(b);
-    }));
+    const hit = this.add.rectangle(this.z3.x, this.z3.y, this.z3.w, this.z3.h, 0x101021, 0)
+      .setOrigin(0).setInteractive({ useHandCursor: true });
+    hit.on('pointerdown', (p) => {
+      const v = vpt(this, p);
+      if (dist(v) > S.r + 1) return;       // what is pressable is exactly what is drawn
+      owner = p.id; tapT = performance.now();
+      aim(stickPart(v.x - S.cx, S.cy - v.y, STICK_DOT));
+    });
 
     this.input.on('pointermove', (p) => {
       if (p.id !== owner || !p.isDown) return;
       const v = vpt(this, p);
-      if (!slid && v.y - startY > SLIDE_DEADZONE) { slid = true; this.game_.toggleSlide(); }
-      // Sliding down toward the screen edge must not count as leaving the strip,
-      // and neither must ordinary upward thumb roll off a 25px pad.
-      const left = v.x < z.x - GRACE_X || v.x > z.x + z.w + GRACE_X || v.y < z.y - GRACE_UP;
-      if (left) { release(); return; }
-      aim(btnAt(v));
+      if (dist(v) > S.r + GRACE_UP) { release(); return; }
+      aim(stickPart(v.x - S.cx, S.cy - v.y, STICK_DOT));
     });
 
     this.onRelease((p) => {
       if (owner === null || p.id !== owner) return;
-      const quick = !slid && performance.now() - tapT < 150;
+      const quick = performance.now() - tapT < 150;
       release();
       // a quick tap while sliding cancels the slide
       if (quick && this.game_.player.sliding) this.game_.toggleSlide();
     });
+    paint();
   }
 
   /**

@@ -256,7 +256,7 @@ export default class GameScene extends Phaser.Scene {
       if (!this.intent.fireHeld) return;
       this.endFire();
     });
-    this.keys = this.input.keyboard.addKeys('A,D,W,LEFT,RIGHT');
+    this.keys = this.input.keyboard.addKeys('A,D,W,S,LEFT,RIGHT,DOWN');
 
     /**
      * THE ACTIVE WHEEL ON A KEYBOARD. Q or E opens it; then Q/E/Z/C pick a
@@ -521,7 +521,7 @@ export default class GameScene extends Phaser.Scene {
     this.status = Attr.makeStatus();
     this.fx = Wpn.makeFx();
     this.deaths = [];
-    this.intent = { moveDir: 0, jumpHeld: false, fireHeld: false, fireStart: 0 };
+    this.intent = { moveDir: 0, jumpHeld: false, fireHeld: false, fireStart: 0, dropHeld: false };
 
     /**
      * DEV — THE GRANTED RE-QUIP WINDOW.
@@ -645,6 +645,7 @@ export default class GameScene extends Phaser.Scene {
     this.intent.moveDir = 0;
     this.intent.fireHeld = false;
     this.intent.jumpHeld = false;
+    this.intent.dropHeld = false;
   }
 
   stepWarp(delta) {
@@ -841,7 +842,7 @@ export default class GameScene extends Phaser.Scene {
     if (k.D.isDown || k.RIGHT.isDown) kb = 1;
     const moveDir = kb !== 0 ? kb : this.intent.moveDir;
     // ANY INPUT AT ALL this step. The Granite Form hardens on its absence.
-    r.inputActive = moveDir !== 0 || this.intent.jumpHeld || this.intent.fireHeld || k.W.isDown;
+    r.inputActive = moveDir !== 0 || this.intent.jumpHeld || this.intent.fireHeld || k.W.isDown || this.dropHeld();
     r.moveInput = moveDir;
 
     // DIAGONAL AIM ON A KEYBOARD. The touch pads have had up-left and up-right
@@ -852,8 +853,10 @@ export default class GameScene extends Phaser.Scene {
     // W rather than UP, because UP is jump. Only set from the keyboard when a
     // key is actually down, so a touch player's diagonal is never cleared by a
     // keyboard that nobody is touching.
-    if (k.W.isDown && kb !== 0) p.diagInput = kb < 0 ? 'ul' : 'ur';
-    else if (k.W.isDown || kb !== 0) p.diagInput = null;
+    // W alone is straight up ('u'), like the stick's U: reserved, as the diagonals were, for
+    // weapons that will read it.
+    if (k.W.isDown) p.diagInput = kb < 0 ? 'ul' : kb > 0 ? 'ur' : 'u';
+    else if (kb !== 0) p.diagInput = null;
 
     const wasOnGround = p.onGround;
     const fallVy = p.vy;
@@ -2614,6 +2617,7 @@ export default class GameScene extends Phaser.Scene {
   clearInput() {
     const p = this.player;
     this.intent.moveDir = 0;
+    this.intent.dropHeld = false;
     this.intent.jumpHeld = false;
     this.intent.fireHeld = false;
     this.intent.firePressed = false;
@@ -2792,6 +2796,9 @@ export default class GameScene extends Phaser.Scene {
     // Granite Form from Lv6): the weapon is told on its next step.
     if (r?.planted && !r.jumpBreaks) return;
     if (r?.jumpBreaks) r.jumpBreak = true;
+    // The stick's centre dot, or S / Down, held: step off the platform underfoot instead of jumping.
+    // Physics refuses on solid ground and on a climb's walkways, and then this is an ordinary jump.
+    if (this.dropHeld() && Phys.dropThrough(p)) return;
     if (this.tryCancelIntoSlide()) return;
     this.intent.jumpHeld = true;
     if (p.onGround) { p.jumpFromY = p.y; this.jumpTapFrame = r.frame; }
@@ -2871,6 +2878,9 @@ export default class GameScene extends Phaser.Scene {
     return started;
   }
   setMove(dir) { this.intent.moveDir = dir; }
+  /** The stick's centre dot, held. */
+  setDrop(on) { this.intent.dropHeld = on; }
+  dropHeld() { return !!this.intent?.dropHeld || !!this.keys?.S?.isDown || !!this.keys?.DOWN?.isDown; }
 
   /**
    * Fire is EDGE-TRACKED, not just held.

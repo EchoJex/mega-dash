@@ -346,3 +346,24 @@ test('grazing the tips of a spike bed does not count', () => {
 test('a hit gives control back before its protection runs out', () => {
   assert.ok(FEEL.flinchFrames < FEEL.invulnFrames);
 });
+
+test('the centre dot + jump drops through a platform, never a walkway or the ground', () => {
+  const plat = { x: 0, y: 140, w: 200, h: 5 };
+  const w = { groundSpans: [{ x1: 0, x2: 200 }], platforms: [plat] };
+  const p = player(100);
+  p.y = 140 - 24; p.onGround = false;
+  for (let i = 0; i < 5; i++) step(p, w, { moveDir: 0 });
+  assert.equal(p.standOn, plat, 'standing on the platform');
+  assert.ok(Phys.dropThrough(p), 'a platform can be dropped through');
+  for (let i = 0; i < 60; i++) step(p, w, { moveDir: 0 });
+  assert.ok(p.onGround && p.standOn === null, 'he fell past it and landed on the ground');
+  assert.equal(p.dropThrough, null, 'and the platform is a floor again');
+  assert.equal(Phys.dropThrough(p), false, 'the ground refuses: the press stays a jump');
+
+  const walk = { x: 0, y: 140, w: 200, h: 5, walk: true };
+  const q = player(100);
+  q.y = 140 - 24; q.onGround = false;
+  for (let i = 0; i < 5; i++) step(q, { groundSpans: [{ x1: 0, x2: 200 }], platforms: [walk] }, { moveDir: 0 });
+  assert.equal(q.standOn, walk);
+  assert.equal(Phys.dropThrough(q), false, 'a climb walkway stays solid');
+});

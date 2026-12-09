@@ -1454,9 +1454,10 @@ been beaten at every layer, the run ends at once on a victory screen.
 
 | | keyboard | touch |
 |---|---|---|
-| walk | `A` / `D`, arrows | left pads |
-| aim up | `W` | the ↖ ↗ pads |
+| walk | `A` / `D`, arrows | the stick's ◀ ▶ (and ◸ ◹) |
+| aim up | `W` (alone: straight up) | the stick's ◸ ▲ ◹ |
 | jump | `SPACE` | jump pad |
+| drop through a platform | hold `S` or `DOWN`, press `SPACE` | hold the stick's centre dot, press jump |
 | slide | **double-tap jump** | **double-tap jump** |
 | fire | `RSHIFT` (either shift) | fire pad |
 | pause | `ESC` / `ENTER` | the `||` plate |
@@ -1465,9 +1466,19 @@ been beaten at every layer, the run ends at once on a victory screen.
 
 **The touch pads are 25px tall, see-through, each with a thin yellow border**, by the
 owner's call (17 Oct 2026), so the ground behind them stays visible. Touch has four zones —
-movement as four real buttons, jump and fire on separate pads you can hold together. **A
-held press ends only when the finger lifts**, tracked at scene level, never by a zone's
+the movement stick, jump and fire on separate pads you can hold together, and RE-QUIP between.
+**A held press ends only when the finger lifts**, tracked at scene level, never by a zone's
 `pointerout`: a thumb drifting off a pad is normal on a phone.
+
+**MOVEMENT IS ONE HALF-CIRCLE STICK** (owner, 9 Dec 2026: "a single 5 point half circle (L,
+UL,U,UR,R) stick plus a central dot that when held and jump is asserted allows for drop down from
+platforms"). The owner picked a true half circle about 100 px across (`STICK_R` in `UIScene.js`)
+over a 25 px half-oval, knowing it covers the ground line in the bottom-left corner. `stickPart` in
+`systems/stick.js` says which fifth a thumb is on. ▲ stands still and sets `diagInput` to `'u'`,
+reserved for weapons that will fire straight up. **Holding the centre dot and pressing jump drops
+through the one-way platform underfoot** (`dropThrough` in `physics.js`); a climb's walkways stay
+solid (the owner's pick: they "will prevent extreme fall heights"), and on solid ground the press is
+an ordinary jump. The old drag-down-to-slide gesture is gone, by the owner's pick.
 
 **The slide has no key of its own on either surface.** Both get it from the double-tap,
 which is why jump is on Space, a key a person will actually double-tap.
