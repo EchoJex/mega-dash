@@ -1044,7 +1044,10 @@ Each attribute has a terrain form and a character form, e.g. **Hot** (terrain) /
   weapon's never burns you. This holds for every attribute, by the owner's call.
 - **Terrain forms last 5 seconds** unless laid again or the design says otherwise
   (`TERRAIN_FRAMES`). Blaze Man's attacks are one such exception: their Hot lasts 1.5 s.
-- **A terrain patch is as wide as the shot that left it**, unless the design says otherwise.
+- **A terrain patch is as long as the outline of the thing that left it** (owner, 1 and 8 Dec 2026):
+  a ball's circumference, a block's perimeter, and for a drawn picture the visible edge pixels of
+  its largest single piece (`surfacePatch`, `ballOutline`, `boxOutline`, `artOutline` in
+  `systems/attributes.js`), centred under the source, unless the design says otherwise.
 - **Flinch and knockback are NOT attributes.** They are part of every hit regardless of
   element. Do not model them as status effects.
 

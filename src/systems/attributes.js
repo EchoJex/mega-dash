@@ -366,19 +366,55 @@ export function makePatch(id, x, y, w, h, frames = TERRAIN_FRAMES, source = 'bos
 /**
  * A patch laid down BY something, ON the surface it landed on.
  *
- * THE MARK IS THE SIZE OF THE THING THAT MADE IT. This exists so that rule lives
- * in one place: the two call sites (a falling rock crumbling, a fireball
- * bouncing) each used to compute their own footprint and each got it wrong in a
- * different direction — a radius-3 fireball stamped 16px, a 12px rock stamped
- * 20px. Both looked and hurt wider than the thing you were watching, which is
- * the same unfairness the sprite-box/collision-box split exists to prevent.
+ * THE MARK IS AS LONG AS THE OUTLINE OF THE THING THAT MADE IT, by the owner's `terrain width`
+ * field (1 Dec 2026, "circumference, not diameter") and their answers of 8 Dec 2026: "i meant total
+ * perimeter length, which for a fireball would be circumfrence, but for say a hypothetical sloshy
+ * water balloon would be total perimeter", and "for more complex polygons, count the number of
+ * contiguous visible pixels on the perimeter of the largest singular piece of the art". It replaced
+ * "as wide as the source", the fix for marks that once felt too big; the field now says otherwise,
+ * and the field wins.
  *
- * `srcX`/`srcW` are the SOURCE's own horizontal extent. The patch sits 3px into
- * the surface so it reads as scorched ground rather than a floating bar.
+ * One place, so every mark-maker measures the same way: `cx` is the source's centre and `outline`
+ * its outline length, from ballOutline (a round shot), boxOutline (a block) or artOutline (a drawn
+ * picture). The mark is centred under the source and sits 3px into the surface, so it reads as
+ * scorched ground rather than a floating bar.
  */
 const PATCH_H = 4;
-export const surfacePatch = (id, srcX, srcW, surfaceY, frames = TERRAIN_FRAMES, source = 'boss') =>
-  makePatch(id, srcX, surfaceY - 3, Math.max(2, srcW), PATCH_H, frames, source);
+export const ballOutline = (r) => Math.round(2 * Math.PI * r);
+export const boxOutline = (w, h) => 2 * (w + h);
+
+/**
+ * The outline of a drawn picture: the visible pixels round the edge of its largest single piece.
+ * `rows` is the picture as strings, any character but '.' or ' ' visible. A piece is pixels that
+ * touch, corners included; an edge pixel has a see-through (or off-picture) side neighbour.
+ */
+export function artOutline(rows) {
+  const on = (x, y) => y >= 0 && y < rows.length && x >= 0 && x < rows[y].length && !'. '.includes(rows[y][x]);
+  const seen = new Set();
+  let best = 0, bestEdge = 0;
+  for (let y = 0; y < rows.length; y++) for (let x = 0; x < rows[y].length; x++) {
+    if (!on(x, y) || seen.has(`${x},${y}`)) continue;
+    let size = 0, edge = 0;
+    const todo = [[x, y]];
+    seen.add(`${x},${y}`);
+    while (todo.length) {
+      const [px, py] = todo.pop();
+      size++;
+      if (!on(px - 1, py) || !on(px + 1, py) || !on(px, py - 1) || !on(px, py + 1)) edge++;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const k = `${px + dx},${py + dy}`;
+        if (on(px + dx, py + dy) && !seen.has(k)) { seen.add(k); todo.push([px + dx, py + dy]); }
+      }
+    }
+    if (size > best) { best = size; bestEdge = edge; }
+  }
+  return bestEdge;
+}
+
+export function surfacePatch(id, cx, outline, surfaceY, frames = TERRAIN_FRAMES, source = 'boss') {
+  const w = Math.max(2, Math.round(outline));
+  return makePatch(id, Math.round(cx - w / 2), surfaceY - 3, w, PATCH_H, frames, source);
+}
 
 export function stepPatches(list) {
   for (let i = list.length - 1; i >= 0; i--) {

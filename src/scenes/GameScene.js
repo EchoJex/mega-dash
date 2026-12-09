@@ -1173,12 +1173,13 @@ export default class GameScene extends Phaser.Scene {
           && feet >= s.y - 2 && feet <= s.y + s.h + 2),
       shake: (mag, dur) => { this.shake = { mag, dur, t: dur }; },
       puff: (spec) => Wpn.puff(this.fx, spec),
-      patch: (id, x, w, surfaceY, frames) => {
+      // `cx` is the source's centre and `outline` its outline length (see surfacePatch).
+      patch: (id, cx, outline, surfaceY, frames) => {
         if (!this.arena) return;
         // `source: 'player'` is what makes you immune to your own Hot — see
         // patchAt() in systems/attributes.js.
         Attr.addPatch(this.arena.patches,
-          Attr.surfacePatch(id, x, w, surfaceY, frames, 'player'));
+          Attr.surfacePatch(id, cx, outline, surfaceY, frames, 'player'));
       },
       sfx: (name, opts) => sfx(name, opts),
       // Lifesteal. Capped at the same ceiling an E-Tank respects, so no weapon
@@ -1537,11 +1538,10 @@ export default class GameScene extends Phaser.Scene {
           }
         }
         if (landed !== null) {
-          // A rock leaves a rock-wide scorch — see surfacePatch for why the
-          // footprint is derived rather than padded.
+          // A rock leaves a scorch as long as its outline — see surfacePatch.
           if (h.leaves) {
             Attr.addPatch(a.patches,
-              Attr.surfacePatch(h.leaves, h.x, h.w, landed, FEEL.hotLingerFrames));
+              Attr.surfacePatch(h.leaves, h.x + h.w / 2, Attr.boxOutline(h.w, h.h), landed, FEEL.hotLingerFrames));
           }
           a.hazards.splice(i, 1);
         }
@@ -1723,7 +1723,7 @@ export default class GameScene extends Phaser.Scene {
             b.vx = Math.max(-6, Math.min(6, b.vx * b.roll.drag));
             if (b.hot && this.arena) {
               Attr.addPatch(this.arena.patches,
-                Attr.surfacePatch('hot', b.x - b.radius, b.radius * 2, under, b.hot, 'player'));
+                Attr.surfacePatch('hot', b.x, Attr.ballOutline(b.radius), under, b.hot, 'player'));
             }
             if (b.roll.left <= 0 || Math.abs(b.vx) < 0.15) b.life = -1;
           }
@@ -1735,10 +1735,9 @@ export default class GameScene extends Phaser.Scene {
         if (b.y + b.radius >= floor) {
           b.y = floor - b.radius;
           if (b.hot && this.arena) {
-            // The trail is the width of the fireball that left it, not a fixed
-            // 16px stamp under a 6px shot.
+            // The trail is as long as the fireball's outline (see surfacePatch).
             Attr.addPatch(this.arena.patches,
-              Attr.surfacePatch('hot', b.x - b.radius, b.radius * 2, floor, b.hot));
+              Attr.surfacePatch('hot', b.x, Attr.ballOutline(b.radius), floor, b.hot));
           }
           if (b.crawls) {
             // Tempest Man's water keeps travelling along the floor until it

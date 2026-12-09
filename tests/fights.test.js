@@ -856,24 +856,23 @@ test('Blaze Man attack Hot is 1.5 seconds on every layer, and shorter than the h
 });
 
 /**
- * THE MARK IS THE SIZE OF THE THING THAT MADE IT.
- *
- * Both hot-laying call sites go through surfacePatch precisely so this cannot
- * drift apart again — a radius-3 fireball stamping a 16px patch is an invisible
- * hitbox, and the owner spotted it as "the patches feel too big for the size of
- * the things that were applying the attribute".
+ * THE MARK IS AS LONG AS THE OUTLINE OF THE THING THAT MADE IT (the `terrain width` field and the
+ * owner's answers of 8 Dec 2026). Every hot-laying place goes through surfacePatch so they cannot
+ * drift apart.
  */
-test('a surface patch is exactly as wide as its source', () => {
-  const rock = Attr.surfacePatch('hot', 100, 15, 184, 300);      // a 15px rock
-  assert.equal(rock.w, 15);
-  assert.equal(rock.x, 100);
+test('a surface patch is as long as its source\'s outline, centred under it', () => {
+  const rock = Attr.surfacePatch('hot', 107, Attr.boxOutline(12, 12), 184, 300);   // a 12 x 12 rock
+  assert.equal(rock.w, 48);
+  assert.equal(rock.x + rock.w / 2, 107, 'centred on the rock');
 
-  const radius = 3;                                              // a Blaze fireball
-  const ball = Attr.surfacePatch('hot', 50 - radius, radius * 2, 184, 90);
-  assert.equal(ball.w, 6, 'a 6px fireball leaves a 6px mark');
-  assert.equal(ball.x + ball.w / 2, 50, 'centred on the source');
+  const ball = Attr.surfacePatch('hot', 50, Attr.ballOutline(3), 184, 90);          // a 6px fireball
+  assert.equal(ball.w, 19, 'a 6px fireball leaves a 19px mark: its circumference');
+  assert.ok(Math.abs(ball.x + ball.w / 2 - 50) <= 0.5, 'centred on the fireball');
 
-  // Both sit ON the surface rather than floating above or sinking below it.
+  // A drawn picture counts the edge pixels of its largest piece only.
+  const art = ['####....', '####..#.', '####....', '####....'];
+  assert.equal(Attr.artOutline(art), 12, 'a 4 x 4 block has 12 edge pixels; the lone speck is ignored');
+
   for (const p of [rock, ball]) {
     assert.ok(p.y < 184 && p.y + p.h > 184 - 4, 'the patch must sit in the surface');
   }
