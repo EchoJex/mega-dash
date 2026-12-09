@@ -124,7 +124,27 @@ if (buildable) {
   console.log(`\n${buildable} design fields are [draft]: the owner has finished them and`);
   console.log(`they are waiting to be built. ${unready} more are [wip] and must be left alone.`);
 } else if (unready) {
-  console.log(`\nNothing is [draft], so there is nothing to build. ${unready} fields are`);
-  console.log(`[wip] — the owner is still writing them.`);
+  console.log(`\nNo slice design field is [draft]. ${unready} fields are [wip] — the owner is still`);
+  console.log(`writing them.`);
 }
+
+/**
+ * EVERY GREEN LIGHT, WHEREVER IT IS. The counts above only see a boss's 13 design fields, so on
+ * 8 Dec 2026 the board said "nothing to build" while nine fields elsewhere (SYSTEMS, attributes,
+ * art lines) had been [draft] for a week. This lists every [draft] field in the whole tracker.
+ */
+const drafts = draftFields(md);
+console.log(drafts.length
+  ? `[draft] anywhere in the tracker, waiting to be built (${drafts.length}):\n${drafts.map((d) => `  ${d}`).join('\n')}`
+  : 'Nothing anywhere in the tracker is [draft].');
 console.log('');
+
+function draftFields(doc) {
+  const out = [];
+  for (const sec of doc.sections) {
+    for (const item of sec.items || []) {
+      for (const f of fieldsOf(item)) if (f.mark === 'draft') out.push(`${sec.title} › ${item.title ?? '(top)'} › ${f.label}`);
+    }
+  }
+  return out;
+}

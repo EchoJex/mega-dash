@@ -38,6 +38,12 @@ if [ -n "$bugs" ]; then
 $bugs"
 fi
 
+# GREEN LIGHTS: every [draft] field, wherever it is. The slice board once missed nine for a week.
+drafts="$(grep -o '^- \*\*[^*]*\*\* `\[draft\]`' design/TRACKER.md 2>/dev/null | sed 's/^- \*\*\([^*]*\)\*\*.*/\1/' | paste -sd, -)"
+if [ -n "$drafts" ]; then
+  note="${note:+$note }GREEN LIGHTS — these tracker fields are [draft], the owner's go-ahead to build (npm run status says where each is): $drafts"
+fi
+
 if [ -n "$note" ]; then
   # node builds the JSON so a quote or a line break in a bug's words cannot
   # break it — a hook with invalid JSON fails silently.

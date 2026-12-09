@@ -2010,7 +2010,10 @@ export default class UIScene extends Phaser.Scene {
     // IN THE ACTIVE WHEEL THE RING IS SCENERY. Nothing on it can be taken mid-fight, so
     // nothing on it answers a touch.
     if (this.mode === 'active') {
-      if (s.kind !== 'slot' || s.rankLocked || !s.id) return;
+      // A tap on the dimmed ring is a tap well outside the 2x2 grid: it closes the wheel, as the
+      // owner's `Active wheel` field says.
+      if (s.kind !== 'slot') { this.closeWheel(); return; }
+      if (s.rankLocked || !s.id) return;
       this.toggleSlot(s);
       this.closeWheel();
       return;
