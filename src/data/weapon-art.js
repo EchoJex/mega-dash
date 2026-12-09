@@ -248,6 +248,8 @@ export const WEAPON_ART = {
    * layer-2 kunai throw from a tile; its spawn point is where, and on which
    * step, the kunai leave. `cling` is how long he clings to a wall or the
    * ceiling between tries. The rest loop while that part of the fight lasts.
+   * `kneel` is him on his knees, the one picture his weakness deaths are made
+   * from (bossDeath.js); until it is drawn they use his hunched `aim` pose.
    */
   thorn: {
     boss: true,
@@ -256,7 +258,7 @@ export const WEAPON_ART = {
         grid: { w: 64, h: 64 }, layer: 'boss', heldBy: 'the floor under the middle of him',
         clips: {
           idle: 'loop', aim: 'once', shoot: 'loop', zip: 'loop', cling: 'once',
-          hold: 'loop', toss: 'loop', throw: 'once', fall: 'loop',
+          hold: 'loop', toss: 'loop', throw: 'once', fall: 'loop', kneel: 'still',
         },
       },
     },

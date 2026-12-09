@@ -4,8 +4,7 @@ Read `design/weapon-art/README.md` first: it says how drawn art with its own tim
 this game, what you may change and what to hand back. This page is Thorn Man himself, the
 Grass boss.
 
-**His sheet is a placeholder.** The plain block he is drawn as today, with his two shuriken
-added, has been painted into it. The sheet, its size, its pivot, every clip, every hold
+**His sheet is finished art** (drawn 4 Nov 2026), all but one new frame, `kneel`. The sheet, its size, its pivot, every clip, every hold
 and every spawn point are real: the game plays them exactly as drawn. To see him, play a dev
 build and pick THORN in the dev menu's BOSS PICKER. BOSS LAYER L2 and L3 show the tile
 grapple and the kunai.
@@ -29,9 +28,19 @@ thorny ground cover that grows taller than the player and stands in front of him
 square Phillips-head tiles sit in the background; one comes forward when he grapples to it.
 At layer 3, two seed pods grow in the floor corners.
 
-**The game draws the vines themselves**, from the spawn point to wherever they reach. It
-also draws his two weakness deaths in plain shapes for now: ash and grey petals for Fire,
-dry leaves and a thin trunk for Poison. Neither is on this sheet.
+**The game draws the vines themselves**, from the spawn point to wherever they reach.
+
+**His two weakness deaths are made from one picture of him, `kneel`** (9 Dec 2026). In the
+owner's words, killed by Fire he will "fall to his knees and otherwise limp. Frame by frame
+slowly fade all colors on the boss to ash grey, then blow away like grey cherry blossom
+petals"; killed by Poison he will "fall to his knees and otherwise limp. Frame by frame slowly
+fade all greens on the boss to dry brown, then anything that was originally green gets blown
+off like rustling leaves in the fall, leaving a very thin, tree trunk-like silhouette that
+blends in well with the background". The game makes the fade and the blowing away itself from
+`kneel`: it steps each colour toward its own shade of grey (or each green toward its own shade
+of brown), then takes him away a few pixels at a time from the top, and draws the petals and
+leaves. So `kneel` is the one picture to draw: him on his knees, slumped and limp. Until it is
+drawn the game uses his hunched `aim` pose.
 
 ## Every move, and the clip that shows it
 
@@ -45,7 +54,8 @@ dry leaves and a thin trunk for Poison. Neither is on this sheet.
 | `hold` | holding the player on the vine, then reeling him in |
 | `toss` | throwing the player diagonally into the far wall |
 | `throw` | layer 2 and 3: the leaf-kunai throw from a tile; the kunai leave from its spawn point |
-| `fall` | dropping back to the floor after the last try |
+| `fall` | dropping back to the floor after the last try, and falling from a wall or the ceiling when he dies |
+| `kneel` | **still to draw**: on his knees, slumped and limp, the picture his weakness deaths are made from (above). Keep every green part green and every other part not green: the Poison death blows away exactly what is green, and what is left (his brown body, his steel shuriken) should read as a thin, dead tree trunk |
 
 ## The look
 
@@ -72,7 +82,7 @@ the game really plays.
 
 | file | size | pivot (the pixel the game holds it by) | drawn | clips |
 |---|---|---|---|---|
-| [`boss-thorn-body.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/boss-thorn-body.sprite) | 64×64 | 32, 60 — the floor under the middle of him | in place of the boss | idle, aim, shoot, zip, cling, hold, toss, throw, fall |
+| [`boss-thorn-body.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/boss-thorn-body.sprite) | 64×64 | 32, 60 — the floor under the middle of him | in place of the boss | idle, aim, shoot, zip, cling, hold, toss, throw, fall, kneel |
 
 ### Every clip, frame by frame
 
@@ -91,6 +101,7 @@ Steps are 1/60 of a second. Frames are listed by how many steps each shows; **bo
 | toss | loop | 6 | 6 | — | — | — |
 | throw | once | 12 · 8 | 20 | — | — | 52, 27 |
 | fall | loop | 6 | 6 | — | — | — |
+| kneel | still | 20 | 20 | — | — | — |
 
 Clip kinds: **hit** plays once; exactly one frame carries hit=x,y,w,h — the step it connects and its hit area; **loop** loops for as long as the move lasts; no hit; **once** plays once, and its length is how long the thing lasts; no hit; **grow** plays once; starts with frames marked with a bare hit (they hurt), then frames without (they stand); **lash** plays once; exactly two frames carry hit=x,y,w,h — the first hurts lightly while it shows, the second is the main hit and its area is the tip; **still** a single frame; no hit; **travel** loops while the move carries him; exactly one frame carries hit=x,y,w,h — from the step that frame first shows, that area hurts until the move ends.
 
@@ -109,6 +120,20 @@ Worked out from the weapon's ladder; `npm test` checks every one, and a handoff 
 <!-- /generated:contract -->
 
 ## Handing this boss to Claude Design
+
+**The one picture still to draw is `kneel`** (above). Paste this into Claude Design, with the
+repository linked:
+
+```text
+Draw one more frame for MEGA DASH's Thorn Man, the Grass boss: [kneel 1] in
+https://github.com/EchoJex/mega-dash/blob/main/design/sprites/boss-thorn-body.sprite
+(the frame is there, blank and marked status=wip). Read
+https://github.com/EchoJex/mega-dash/blob/main/design/weapon-art/thorn.md first: it says what
+`kneel` is for and what the game does with it. Every other frame of the sheet is finished art
+the owner approved: leave them exactly as they are, and draw `kneel` in the same style and
+colours, facing right, on the same pivot. Show the owner the frame beside his idle pose, and
+when they approve, hand back one zip holding the .sprite file and a HANDOFF.md note.
+```
 
 <!-- generated:prompt -->
 Every sheet of the THORN MAN is finished art, so there is no prompt to paste.

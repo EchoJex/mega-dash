@@ -1678,7 +1678,9 @@ this boss's ARENA reacts to in a way no other type does. They change how the bos
 room reacts — **nothing multiplies damage**. Thorn Man (Grass) is weak to **Fire** and
 **Poison**: Hot keeps his ground cover down three times as long, Poison makes it grow back
 slowly, wilts his seed pods and steepens his kunai, and each has its own weakness death
-(`WEAKNESS_DEATH` in `systems/bossDeath.js`). Nothing deals Poison yet, so the Poison half is
+(`WEAKNESS_DEATH` in `systems/bossDeath.js`), made on his drawing from one `kneel` picture
+(his hunched `aim` until Design draws it): `bakeDeath` turns it, once, into a stepped colour
+fade and a blow-away, and the game shows one picture a step. Nothing deals Poison yet, so the Poison half is
 tested with a faked Poison hit. Bug was dropped by the owner; that code is dormant behind `bugsPersist` in
 `arena.js`, not deleted. Strike Man (Fighting) is weak to **Psychic**: a psychic hit lifts a
 training bag and drops it on him.

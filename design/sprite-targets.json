@@ -3837,7 +3837,8 @@
         "hold": "loop",
         "toss": "loop",
         "throw": "once",
-        "fall": "loop"
+        "fall": "loop",
+        "kneel": "still"
       },
       "frames": [
         "idle",
@@ -3848,7 +3849,8 @@
         "hold",
         "toss",
         "throw",
-        "fall"
+        "fall",
+        "kneel"
       ]
     },
     "boss-tempest-body": {
@@ -3899,7 +3901,7 @@
       "h": 40
     }
   },
-  "moveSpeed": 1.375,
+  "moveSpeed": 1.5,
   "fudge": {
     "w": 0.7,
     "h": 1,

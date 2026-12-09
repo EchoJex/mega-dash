@@ -1410,6 +1410,54 @@ test('Grass boss: Fire and Poison kills play his weakness deaths, from the floor
 });
 
 /**
+ * HIS WEAKNESS DEATHS ON HIS DRAWING: one picture of him is turned once into a
+ * colour fade (to ash grey, or the greens to dry brown) and a blow-away. Held
+ * here on a small made-up picture: an outline ring, green inside, one brown pixel.
+ */
+test('Grass boss: his weakness death pictures fade to ash or dry brown, then blow away', async () => {
+  const Death = await import('../src/systems/bossDeath.js');
+  const { onGrid } = await import('../src/systems/snes.js');
+  const w = 6, h = 6, px = new Uint8ClampedArray(w * h * 4);
+  const put = (x, y, hex) => { const o = (y * w + x) * 4, n = parseInt(hex.slice(1), 16); px.set([n >> 16, (n >> 8) & 255, n & 255, 255], o); };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) put(x, y, x % 5 && y % 5 ? '#29AD18' : '#080810');
+  put(2, 4, '#5A4231');                                   // a brown pixel against the bottom edge
+  const hex = (f, i) => '#' + [0, 1, 2].map((c) => f[i * 4 + c].toString(16).padStart(2, '0')).join('').toUpperCase();
+  const shows = (f) => { let n = 0; for (let i = 3; i < f.length; i += 4) n += f[i] ? 1 : 0; return n; };
+
+  for (const kind of ['ash', 'leaves']) {
+    const pics = Death.bakeDeath(px, w, h, kind);
+    assert.equal(pics.length, Death.DEATH_CELLS, `${kind}: one picture per cell`);
+    assert.deepEqual([...pics[0]], [...px], `${kind}: the first picture is him as drawn`);
+    const faded = pics[Death.FADE_STEPS];
+    for (let i = 0; i < w * h; i++) {
+      const c = hex(faded, i), was = hex(px, i);
+      assert.ok(onGrid(c), `${kind}: ${c} is not a SNES colour`);
+      if (was === '#080810') assert.equal(c, '#080810', `${kind}: the outline keeps its colour`);
+      else if (kind === 'ash') assert.ok(c.slice(1, 3) === c.slice(3, 5) && c.slice(3, 5) === c.slice(5), `${kind}: ${was} became ${c}, not grey`);
+      else if (was === '#5A4231') assert.equal(c, was, 'leaves: only the greens change');
+      else { const [r, g, b] = [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16)); assert.ok(r > g && g > b, `leaves: ${was} became ${c}, not brown`); }
+    }
+    for (let s = Death.FADE_STEPS + 1; s < pics.length; s++) assert.ok(shows(pics[s]) <= shows(pics[s - 1]), `${kind}: a blow step put pixels back`);
+    const end = pics[pics.length - 1];
+    if (kind === 'ash') assert.equal(shows(end), 0, 'ash: all of him blows away');
+    else {
+      assert.ok(end[(4 * w + 2) * 4 + 3], 'leaves: the brown stays, a thin trunk');
+      assert.ok(end[(5 * w + 2) * 4 + 3], 'leaves: the outline beside the brown stays');
+      assert.equal(end[(0 * w + 0) * 4 + 3], 0, 'leaves: an outline with nothing left to outline goes');
+      for (let i = 0; i < w * h; i++) if (hex(px, i) === '#29AD18') assert.equal(end[i * 4 + 3], 0, 'leaves: every green blows away');
+    }
+  }
+
+  // Over a whole death the picture only moves forward, from him as drawn to the last one.
+  const d = Death.makeDeath({ ...BOSS_BY_ID.thorn, x: 100, y: 40, w: 32, h: 43 }, 'Fire', FLOOR);
+  const seen = [];
+  while (Death.stepDeath(d)) if (d.down != null) seen.push(Death.deathCell(d));
+  assert.equal(seen[0], 0);
+  assert.equal(seen[seen.length - 1], Death.DEATH_CELLS - 1);
+  assert.ok(seen.every((c, i) => !i || c >= seen[i - 1]), 'the pictures never step back');
+});
+
+/**
  * HIS DRAWING SETS HIS TIMING (boss-thorn-body.sprite). Whatever Claude Design
  * redraws, the vines must still leave from one point in front of him and the
  * kunai from one point, and his tell must still be a tell.

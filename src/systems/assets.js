@@ -372,6 +372,28 @@ export class ActorLayer {
     return s;
   }
 
+  /**
+   * A sheet made while the game runs from one cell of another (a boss's weakness death,
+   * bossDeath.js): `fn(px, w, h)` turns the cell's pixels into a list of pictures its size,
+   * which become sheet `key`, held by the same pivot. Made once; after that it is only shown.
+   */
+  bakeCells(key, fromId, cell, fn) {
+    const { textures } = this.scene;
+    if (textures.exists(key)) return key;
+    const def = MANIFEST[fromId];
+    if (!def) return null;                  // no drawing: the caller's plain shapes stand in
+    const w = def.frameW, h = def.frameH;
+    const probe = textures.createCanvas(`${key}:probe`, w, h);
+    probe.drawFrame(fromId, cell, 0, 0);
+    const pics = fn(probe.getData(0, 0, w, h).data, w, h);
+    textures.remove(probe);
+    const ct = textures.createCanvas(key, w * pics.length, h);
+    pics.forEach((px, i) => { ct.putData(new ImageData(px, w, h), i * w, 0); ct.add(i, 0, i * w, 0, w, h); });
+    ct.refresh();
+    MANIFEST[key] = { ...def, file: null, anims: {}, holds: {}, sfx: null };
+    return key;
+  }
+
   /** Background helper: a TileSprite that scrolls at the entry's parallax rate. */
   drawBackground(viewW, viewH, camX, fallbackColor) {
     const def = MANIFEST.background;

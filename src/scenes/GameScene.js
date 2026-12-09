@@ -3275,15 +3275,23 @@ export default class GameScene extends Phaser.Scene {
     // Over the sprites for the same reason the player's flash is: a death that
     // drew behind the body would be invisible the day bosses have art.
     // A boss with a drawn sheet flashes his own idle picture (see bossDeath.js);
-    // a rectangle boss is flashed by the death itself.
+    // a rectangle boss is flashed by the death itself. A weakness death on his
+    // drawing falls with his `fall` picture, then plays the pictures bakeDeath made.
     for (const d of this.deaths) {
-      const sheet = d.kind === 'generic' ? bossSheet(d.id) : null;
-      const cell = sheet ? cellAt(clipOf(sheet, 'idle'), d.t, true) : -1;
-      const { fill, alpha } = Death.look(d);
-      const drawn = cell >= 0 && L.boss.drawCell({
-        id: sheet, x: sx(d.x + d.w / 2), y: sy(d.y + d.h), cell, facing: d.facing, alpha, fill,
-      });
-      if (!drawn) Death.drawDeath(L.boss.gAboveSprites, sx, d, sy);
+      const sheet = bossSheet(d.id);
+      const at = { x: sx(d.x + d.w / 2), y: sy(d.y + d.h), facing: d.facing };
+      let drawn = null;
+      if (sheet && d.kind === 'generic') {
+        const cell = cellAt(clipOf(sheet, 'idle'), d.t, true);
+        drawn = cell >= 0 && L.boss.drawCell({ ...at, id: sheet, cell, ...Death.look(d) });
+      } else if (sheet && d.down == null) {
+        drawn = L.boss.drawCell({ ...at, id: sheet, cell: cellAt(clipOf(sheet, 'fall'), d.t, true) });
+      } else if (sheet) {
+        const id = L.boss.bakeCells(`${sheet}:${d.kind}`, sheet, Death.kneelCell(sheet),
+          (px, w, h) => Death.bakeDeath(px, w, h, d.kind));
+        drawn = L.boss.drawCell({ ...at, id, cell: Death.deathCell(d), alpha: Death.bodyAlpha(d) });
+      }
+      if (!drawn || d.kind !== 'generic') Death.drawDeath(L.boss.gAboveSprites, sx, d, sy, !!drawn);
     }
 
     // player — flashes while invulnerable

@@ -24,6 +24,9 @@ export function clipOf(key, name) {
   return c;
 }
 
+/** True when a sheet has a clip by that name (for a clip that is optional, like a boss's `kneel`). */
+export const hasClip = (key, name) => !!FRAME_DATA[key]?.clips?.[name];
+
 /** Which frame of a clip shows on `step`: wrapped for a loop, held on the last otherwise. */
 export function frameAt(c, step, loop = false) {
   let t = Math.max(0, Math.floor(step));
