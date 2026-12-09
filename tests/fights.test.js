@@ -1567,16 +1567,29 @@ test('every enemy shot has a near-black rim and a light centre', async () => {
   const chan = (c) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
   const lum = (hex) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * chan(n >> 16) + 0.7152 * chan((n >> 8) & 255) + 0.0722 * chan(n & 255); };
   const specs = new Map();
-  for (const [id, f] of Object.entries(FIGHTS)) {
-    for (const kind of ['attack', 'hazard']) {
-      for (const layer of [1, 2, 3]) {
-        if (!f[kind][layer]) continue;
-        const h = harness(id, layer);
-        for (let i = 0; i < 3000; i++) { h.boss.anim++; f[kind][layer].step(h.ctx); Arena.stepArena(h.arena); }
-        for (const s of h.shots) specs.set(`${id} ${s.shape || 'bolt'} ${s.color}`, s);
+  const { makeRng } = await import('../src/systems/rng.js');
+  const orig = Math.random;
+  // Seeded, so a shot a fight fires only now and then (the Fighting boss's blast) is seen
+  // every run, not one run in ten.
+  try {
+    for (const [id, f] of Object.entries(FIGHTS)) {
+      for (const kind of ['attack', 'hazard']) {
+        for (const layer of [1, 2, 3]) {
+          if (!f[kind][layer]) continue;
+          for (const seed of [1, 2, 3, 4]) {
+            Math.random = makeRng(seed);
+            const h = harness(id, layer);
+            for (let i = 0; i < 3000; i++) {
+              // He crosses the room now and then, so a move kept for a far player gets its turn.
+              h.player.x = Math.floor(i / 300) % 2 ? VIEW_W - 40 : 16;
+              h.boss.anim++; f[kind][layer].step(h.ctx); Arena.stepArena(h.arena);
+            }
+            for (const s of h.shots) specs.set(`${id} ${s.shape || 'bolt'} ${s.color}`, s);
+          }
+        }
       }
     }
-  }
+  } finally { Math.random = orig; }
   const scene = readFileSync(new URL('../src/scenes/GameScene.js', import.meta.url), 'utf8');
   for (const m of scene.matchAll(/spawnEnemyShot\(\{[^}]*?color: '(#[0-9A-Fa-f]{6})'(?:, rim: '(#[0-9A-Fa-f]{6})')?/g)) {
     specs.set(`minion ${m[1]}`, { color: m[1], rim: m[2] });
@@ -1586,4 +1599,20 @@ test('every enemy shot has a near-black rim and a light centre', async () => {
     assert.ok(s.rim && lum(s.rim) <= 0.01, `${name}: needs a near-black rim`);
     assert.ok(lum(s.core || s.color) >= 0.43, `${name}: its centre is too dark to read on a dark room`);
   }
+});
+
+// Two places spell each sound's name: the table in sfx.js and every place that plays it. A name
+// left behind plays nothing and says nothing, so this holds every name the code asks for to the table.
+test('every sound the game asks for by name exists', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const { SFX_NAMES } = await import('../src/systems/sfx.js');
+  const asked = new Set();
+  for (const dir of ['../src/systems/', '../src/scenes/']) {
+    const url = new URL(dir, import.meta.url);
+    for (const f of readdirSync(url).filter((n) => n.endsWith('.js'))) {
+      for (const m of readFileSync(new URL(f, url), 'utf8').matchAll(/\bsfx\('([a-zA-Z]+)'/g)) asked.add(m[1]);
+    }
+  }
+  assert.ok(asked.size >= 10, 'the check still finds the places that play sounds');
+  for (const name of asked) assert.ok(SFX_NAMES.includes(name), `sfx('${name}') has no sound in sfx.js`);
 });

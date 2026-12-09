@@ -681,6 +681,7 @@ function shapeOf(g, b, frame, ink) {
       for (let i = 0; i < 3; i++) {
         g.fillRect(b.x - r + i * r, b.y + (i % 2 ? -r : r) * 0.6, r, r * 0.5);
       }
+      if (b.core && !ink) { fill(hexNum(b.core)); g.fillRect(b.x, b.y - r * 0.6, r, r * 0.5); }
       break;
     case 'lash':
       g.fillRect(b.x - r * 2, b.y - r * 0.35, r * 4, r * 0.7);

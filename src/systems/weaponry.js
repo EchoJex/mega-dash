@@ -270,7 +270,7 @@ function droneShot(st, L, lv, ctx, target) {
   st.clip--;
   const m = mountPoint(ctx.player);
   const dmg = dmgOf('nullfire_drone', lv, ctx) * (L.dmgMult ?? 1);
-  ctx.sfx('shoot', { pitch: 1.4 });
+  ctx.sfx('laser', { pitch: 1.4 });
 
   if (L.skyward) {
     // Lv10: "fires straight up instead of auto aiming; each bullet targets a
@@ -340,7 +340,7 @@ const blaze = {
     if (live >= L.maxLive) return false;
     if (st.cool > 0) return false;
     st.cool = coolOf(L.cooldown, ctx);
-    ctx.sfx('shootBig', { pitch: 0.85 });
+    ctx.sfx('fireball', { pitch: 1.2 });
 
     const m = mountPoint(ctx.player, 6, 0);
     const dmg = dmgOf('blaze_wheel', lv, ctx);
@@ -460,7 +460,7 @@ const torrent = {
       st.diving = true;
       st.idle = 0;
       ctx.player.vy = L.diveSpeed;
-      ctx.sfx('shootBig', { pitch: 0.7 });
+      ctx.sfx('splash', { pitch: 0.9 });
       return;
     }
 
@@ -498,7 +498,7 @@ const torrent = {
 function burst(ctx, lv, L, y, scale) {
   const p = ctx.player;
   const w = L.burstW * scale;
-  ctx.sfx('shoot', { pitch: 0.6 });
+  ctx.sfx('splash', { pitch: 1.3 });
   const box = { x: p.x + 12 - w / 2, y: y - 12, w, h: 16 };
   for (const e of enemiesIn(ctx, box)) {
     ctx.hitEnemy(e, dmgOf('torrent_cannon', lv, ctx) * (L.burstDmgMult ?? 1), {
@@ -583,7 +583,7 @@ const volt = {
     if (st.cool > 0) return false;
     const L = ladderAt('volt_spark', lv);
     st.cool = coolOf(L.cooldown, ctx);
-    ctx.sfx('shoot', { pitch: 1.8 });
+    ctx.sfx('zap', { pitch: 1.3 });
 
     const p = ctx.player;
     const x0 = p.facing > 0 ? p.x + 14 : p.x + 10, y0 = p.y + 13;
@@ -847,7 +847,7 @@ const strike = {
     const chainN = Math.max(1, Math.round(L.jabChain * (ctx.run.cdMult ?? 1)));
     st.chain = (st.chain % chainN) + 1;
     st.chainTimer = L.chainWindow;
-    ctx.sfx('shoot', { pitch: 1.2 + st.chain * 0.1 });
+    ctx.sfx('punch', { pitch: 1.2 + st.chain * 0.1 });
 
     const p = ctx.player;
     p.x += L.jabLunge * p.facing;            // the jab's own small step in
@@ -871,7 +871,7 @@ function punchBox(p, reach) {
 function finisher(st, lv, ctx, L) {
   st.anim = L.finFrames;
   st.chain = 0;
-  ctx.sfx('shootBig', { pitch: 0.9 });
+  ctx.sfx('punch', { pitch: 0.7, dur: 1.5 });
   st.lunge = {
     left: L.lungeDist,
     // `stopAfter` is how many enemies the lunge passes through before it
@@ -2413,7 +2413,7 @@ const thorn = {
     const L = ladderAt('simons_whip', lv);
     st.cool = coolOf(L.cooldown, ctx);
     const p = ctx.player;
-    ctx.sfx('shoot', { pitch: 0.7 });
+    ctx.sfx('whip');
     // "Affected by diagonal inputs" from Lv3. `diagInput` is the reserved
     // up-left / up-right hook; below Lv3 the crack is flat whatever is held.
     const up = !!L.diagonal && (p.diagInput === 'ul' || p.diagInput === 'ur');
@@ -2482,7 +2482,7 @@ function tossMinion(st, lv, ctx, L, e) {
   (st.tossed || (st.tossed = [])).push({
     e, ram: live, dmg: dmgOf('simons_whip', lv, ctx) * L.tossDmgMult,
   });
-  ctx.sfx('shootBig', { pitch: 0.95 });
+  ctx.sfx('whip', { pitch: 0.95 });
 }
 
 /**

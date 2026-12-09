@@ -94,6 +94,7 @@ function coreShot(ctx, vx, vy, homing) {
     vx, vy, radius: 2.5, damage: 1,
     ...CORE_SHOT, shape: 'bolt', homing,
   });
+  ctx.sfx('laser', { pitch: 0.8 });
 }
 
 function coreAttack(layer) {
@@ -215,6 +216,7 @@ function coreHazard(layer) {
           vx: Math.cos(th) * CORE_HAZ.speed, vy: Math.sin(th) * CORE_HAZ.speed,
           radius: 2, damage: 1, ...CORE_SHOT, shape: 'bolt',
         });
+        ctx.sfx('laser', { pitch: 1.2 });
       });
       if (hs.left <= 0) hs.t = CORE_HAZ.cooldown[layer];
       return;
@@ -417,6 +419,7 @@ function blazeAttack(layer) {
             climbs: true, hot: BLAZE.hotFrames, burn: FEEL.burnFrames,
           });
         }
+        ctx.sfx('fireball');
         fs.mode = 'patrol';
         fs.t = rnd(...BLAZE.rest[layer]);
         break;
@@ -793,7 +796,7 @@ function tempestAttack(layer) {
       case 'land': {
         jet = [true, 0, 1];
         b.y = Math.min(floorTop, b.y + TEMPEST.landSpeed);
-        if (b.y >= floorTop) to('refill');
+        if (b.y >= floorTop) { to('refill'); ctx.sfx('splash', { pitch: 0.8 }); }
         break;
       }
 
@@ -810,7 +813,7 @@ function tempestAttack(layer) {
       // is his drawn `hop`, then he climbs.
       case 'hop': {
         jet = [true, 0, 1];
-        if (fs.t >= clipOf(TEMPEST_SHEET, 'hop').total) to('climb');
+        if (fs.t >= clipOf(TEMPEST_SHEET, 'hop').total) { to('climb'); ctx.sfx('splash', { pitch: 1.5, dur: 0.6 }); }
         break;
       }
       case 'climb': {
@@ -825,7 +828,7 @@ function tempestAttack(layer) {
       case 'squat': {
         jet = [false];
         fs.dir = -nearWall;
-        if (fs.t >= clipLen(clipOf(TEMPEST_SHEET, 'squat'), b)) to('dash');
+        if (fs.t >= clipLen(clipOf(TEMPEST_SHEET, 'squat'), b)) { to('dash'); ctx.sfx('splash', { pitch: 1.2 }); }
         break;
       }
       case 'dash': {
@@ -864,6 +867,7 @@ function tempestAttack(layer) {
         }
         ctx.shake(3, 24);
         to('slam');
+        ctx.sfx('splash', { pitch: 0.55, dur: 2.5 });
         break;
       }
 
@@ -1092,6 +1096,7 @@ const VOLT = {
 
 function voltBolt(ctx, layer, th, shallow) {
   const b = ctx.boss;
+  ctx.sfx('zap');
   ctx.shoot({
     x: b.x + b.w / 2, y: b.y + b.h * 0.45,
     vx: Math.cos(th) * VOLT.speed, vy: Math.sin(th) * VOLT.speed,
@@ -1241,7 +1246,7 @@ function voltHazard() {
       }
     }
     if (onBeat && c === 13) ctx.sfx('charge', { pitch: 0.7 });
-    if (onBeat && c === 14) { ctx.sfx('shootBig', { pitch: 0.5 }); ctx.flash(6); }
+    if (onBeat && c === 14) { ctx.sfx('zap', { pitch: 0.5, dur: 2 }); ctx.flash(6); }
   };
 }
 
@@ -1497,7 +1502,7 @@ function strikeHazard(layer) {
             h.vy = (dy / d) * STRIKE_HAZ.throwSpeed - 1.2;   // a lob, not a dart
             h.damage = STRIKE_HAZ.throwDamage;
             h.diesOnHit = true;
-            ctx.sfx('shootBig', { pitch: 0.6 });
+            ctx.sfx('punch', { pitch: 0.6 });
           } else {
             h.mode = 'swing';
           }
@@ -1565,7 +1570,7 @@ function strikeHazard(layer) {
             knockDown(b, Math.sign(hx - bcx) || (px > bcx ? 1 : -1));
           }
           ctx.shake(2, 12);
-          ctx.sfx('shootBig', { pitch: 0.4 });
+          ctx.sfx('punch', { pitch: 0.4, dur: 2 });
           a.hazards.splice(i, 1);
           hs.respawn.push({ i: h.bagIndex ?? 0, t: STRIKE_HAZ.returnFrames });
         }
@@ -1903,7 +1908,7 @@ function strikeAttack(layer) {
         fs.left = STRIKE_ATK.lungeDist;
         fs.hit = false;
         go('lunge', 'lunge');
-        ctx.sfx('shootBig', { pitch: 0.7 });
+        ctx.sfx('punch', { pitch: 0.8 });
         break;
       }
 
@@ -1967,7 +1972,7 @@ function strikeAttack(layer) {
           ctx.shoot({
             x: o.x, y: o.y,
             vx: v.x * STRIKE_ATK.blastSpeed, vy: v.y * STRIKE_ATK.blastSpeed,
-            radius: 4, damage: 2, color: b.primary, rim: '#080810', shape: 'spark', life: 240,
+            radius: 4, damage: 2, color: b.primary, rim: '#080810', core: '#FFCEAD', shape: 'spark', life: 240,
           });
         }
         if (ended) toStalk();
@@ -2227,7 +2232,7 @@ function thornAttack(layer) {
         const sp = Math.max(THORN_ATK.vineSpeed, Math.hypot(tx - o.x, ty - o.y) / steps);
         fs.vine = { ox: o.x, oy: o.y, x: o.x, y: o.y, dx: d.x, dy: d.y, sp, toTile: null };
         fs.mode = 'shoot';
-        ctx.sfx('shoot', { pitch: 0.6 });
+        ctx.sfx('whip', { pitch: 0.7 });
         break;
       }
 
@@ -2339,7 +2344,7 @@ function thornAttack(layer) {
         const o = arm(), d = aimAt(o.x, o.y, fs.tile.x, fs.tile.y);
         fs.vine = { ox: o.x, oy: o.y, x: o.x, y: o.y, dx: d.x, dy: d.y, toTile: fs.tile };
         fs.mode = 'shoot';
-        ctx.sfx('shoot', { pitch: 0.6 });
+        ctx.sfx('whip', { pitch: 0.7 });
         break;
       }
 
@@ -2362,7 +2367,7 @@ function thornAttack(layer) {
             radius: 3, damage: THORN_ATK.kunaiDamage, color: '#B5DE5A', rim: '#080810', shape: 'bolt', life: 240,
           });
         }
-        ctx.sfx('shoot', { pitch: 1.3 });
+        ctx.sfx('throw');
         break;
       }
 
@@ -2640,7 +2645,7 @@ function stepPods(a, ctx) {
         pd.state = 'gone';
         ctx.patch('hot', pd.x - 12, a.floorY - 4, pd.w + 24, 4, THORN_POD.hot, { source: 'player' });
         ctx.flash(12, cx / (a.x1 - a.x0), 0.5);
-        ctx.sfx('shootBig', { pitch: 0.6 });
+        ctx.sfx('fireball', { pitch: 0.6, dur: 1.5 });
         return;
       }
       // The spores: five, fanned upward and out.

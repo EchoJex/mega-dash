@@ -260,6 +260,21 @@ const SOUNDS = {
               { wave: 'sine', f0: 19, f1: 9, dur: 1.6, vol: 0.15, decay: 'flat' }],
   lava:      [{ wave: 'noise', dur: 1.6, vol: 0.14, decay: 'flat' }],
   turret:    [{ wave: 'square', f0: 420, f1: 300, dur: 0.05, vol: 0.12 }],
+  // ELEMENT SOUNDS (owner, 9 Dec 2026: the six built slices get sounds of their own): each built
+  // boss's attacks and its weapon share one voice, so a sound says which element made it.
+  laser:     [{ wave: 'square', f0: 1400, f1: 700, dur: 0.06, vol: 0.15 }],                     // Typeless
+  fireball:  [{ wave: 'noise', dur: 0.16, vol: 0.16 },
+              { wave: 'sawtooth', f0: 260, f1: 120, dur: 0.16, vol: 0.14 }],                     // Fire
+  splash:    [{ wave: 'noise', dur: 0.22, vol: 0.16 },
+              { wave: 'triangle', f0: 700, f1: 180, dur: 0.14, vol: 0.14 }],                     // Water
+  zap:       [{ wave: 'sawtooth', f0: 1800, f1: 500, dur: 0.07, vol: 0.14 },
+              { wave: 'square', f0: 2400, f1: 900, dur: 0.05, vol: 0.08, delay: 0.03 }],         // Electric
+  whip:      [{ wave: 'noise', dur: 0.04, vol: 0.18 },
+              { wave: 'square', f0: 1600, f1: 400, dur: 0.06, vol: 0.12 }],                      // Grass
+  throw:     [{ wave: 'noise', dur: 0.09, vol: 0.10 },
+              { wave: 'triangle', f0: 900, f1: 1500, dur: 0.08, vol: 0.08 }],                    // Grass kunai
+  punch:     [{ wave: 'noise', dur: 0.07, vol: 0.20 },
+              { wave: 'square', f0: 180, f1: 60, dur: 0.10, vol: 0.18 }],                        // Fighting
 };
 
 /**
