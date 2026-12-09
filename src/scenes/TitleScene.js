@@ -79,7 +79,7 @@ export default class TitleScene extends Phaser.Scene {
       this.btn(w - 34, 12, 'DEV', () => this.scene.start('DevMenu'), '#F7D629');
     }
     // The other top corner, mirroring DEV. Present in every launch.
-    const audio = this.btn(38, 12, 'AUDIO', () => this.scene.launch('Audio'));
+    const audio = this.btn(38, 12, 'OPTIONS', () => this.scene.launch('Audio'));
     // CREDITS sits just right of AUDIO, because the far corner is DEV's.
     const track = this.died && !this.won ? TRACK.gameOver : TRACK.menu;
     const cr = plate(this, 0, 12, 'CREDITS', { color: '#5AADD6', padX: 8, padY: 4 });

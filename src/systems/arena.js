@@ -26,6 +26,7 @@ import { hexNum } from './assets.js';
 import { snesLevel } from './snes.js';
 import * as Attr from './attributes.js';
 import { TSUNAMI } from './tsunami.js';
+import { mix } from './sfx.js';
 
 /**
  * The Water boss's layer-3 wall spike balls, as the heights of their middles.
@@ -562,12 +563,23 @@ export function clampToArena(arena, p, w = 24) {
  * three distinct strengths.
  */
 export function shakeOffset(shake) {
-  if (!shake || shake.t <= 0) return { x: 0, y: 0 };
+  if (!shake || shake.t <= 0 || !mix.flashShake) return { x: 0, y: 0 };
   const mag = shake.mag * (shake.t / shake.dur);
   return {
     x: Math.round((Math.random() * 2 - 1) * mag),
     y: Math.round((Math.random() * 2 - 1) * mag),
   };
+}
+
+/**
+ * A room's full-screen flash. Squared, so a flash bang blinds hard and then clears quickly rather
+ * than fading out through a long grey haze. With FLASH AND SHAKE off it is only a faint tint, so a
+ * flash that warns of danger still warns.
+ */
+export const FAINT_FLASH = 0.15;
+export function flashAlpha(a) {
+  const t = a.flash / (a.flashN || 10);
+  return Math.min(mix.flashShake ? 0.95 : FAINT_FLASH, a.flashHard * t * t);
 }
 
 export function stepShake(shake) {

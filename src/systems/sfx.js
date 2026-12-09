@@ -46,7 +46,10 @@ const SFX_HEADROOM = 0.32;
  * had to overwrite to mean "off".
  */
 const MIX_KEY = 'megadash_audio_v1';
-export const MIX_DEFAULTS = Object.freeze({ master: 0.8, bgm: 0.7, sfx: 1, bgmOn: true, sfxOn: true });
+// `flashShake` is not sound, but it is a per-device comfort setting like these, kept in the same
+// place: OFF stops the screen shake and softens a room's full-screen flash to a faint tint
+// (owner's fairness picks, 2 Dec 2026: "Shake and flashes kept small, with a setting to turn them off").
+export const MIX_DEFAULTS = Object.freeze({ master: 0.8, bgm: 0.7, sfx: 1, bgmOn: true, sfxOn: true, flashShake: true });
 export const mix = { ...MIX_DEFAULTS };
 try {
   const saved = JSON.parse(localStorage.getItem(MIX_KEY) || '{}');

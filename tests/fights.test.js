@@ -1510,3 +1510,25 @@ test('every built room winds down after its boss dies, whenever he dies', () => 
     }
   }
 });
+
+/**
+ * FLASH+SHAKE (owner's fairness picks, 2 Dec 2026): OFF gives no shake at all and only a faint
+ * flash, and ON leaves today's behaviour untouched.
+ */
+test('the FLASH+SHAKE switch: off means no shake and a faint flash, on changes nothing', async () => {
+  const { mix } = await import('../src/systems/sfx.js');
+  const Arena = await import('../src/systems/arena.js');
+  const shake = { mag: 3, dur: 24, t: 24 };
+  const flash = { flash: 10, flashN: 10, flashHard: 0.92 };
+  const was = mix.flashShake;
+  try {
+    mix.flashShake = true;
+    assert.equal(Arena.flashAlpha(flash), 0.92, 'ON: the flash as designed');
+    let moved = false;
+    for (let i = 0; i < 50; i++) { const o = Arena.shakeOffset(shake); if (o.x || o.y) moved = true; }
+    assert.ok(moved, 'ON: the room shakes');
+    mix.flashShake = false;
+    for (let i = 0; i < 50; i++) assert.deepEqual(Arena.shakeOffset(shake), { x: 0, y: 0 });
+    assert.ok(Arena.flashAlpha(flash) > 0 && Arena.flashAlpha(flash) <= Arena.FAINT_FLASH, 'OFF: a faint tint that still warns');
+  } finally { mix.flashShake = was; }
+});

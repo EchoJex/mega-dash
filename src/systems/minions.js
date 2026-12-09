@@ -278,6 +278,41 @@ function stepStopGo(e, player, groundY, slow) {
   if (e.y + e.h > groundY - 2) e.y = groundY - 2 - e.h;
 }
 
+/**
+ * FAIRNESS (owner, 2 Dec 2026; scope picked 9 Dec 2026). A minion fires only once it has been on
+ * screen `FEEL.shotOnScreenSteps` steps in a row, and never while it sits in a bottom corner under
+ * a thumb (`FEEL.thumbCorner`). `view` is the camera's rectangle in world pixels; `watch` runs every
+ * step before anything fires.
+ */
+export function watch(list, view) {
+  for (const e of list) {
+    const on = e.x + e.w > view.x && e.x < view.x + view.w && e.y + e.h > view.y && e.y < view.y + view.h;
+    e.seen = on ? (e.seen || 0) + 1 : 0;
+  }
+}
+
+export function mayFire(e, view) {
+  if ((e.seen || 0) < FEEL.shotOnScreenSteps) return false;
+  const sx = e.x + e.w / 2 - view.x, sy = e.y + e.h / 2 - view.y, T = FEEL.thumbCorner;
+  return !(sy > T.y && (sx < T.w || sx > view.w - T.w));
+}
+
+/**
+ * STAGGERED, so two of a kind that fires never fire on the same step: a new one's cycle starts at
+ * least `FEEL.staggerSteps` from every live one's. Only kinds that fire (`burstEvery`) are moved.
+ */
+export function stagger(e, others) {
+  const d = e.def;
+  if (!d.burstEvery) return;
+  const cycle = d.moveFrames + d.stopFrames, gap = FEEL.staggerSteps;
+  const phases = others.filter((o) => o !== e && o.def.id === d.id && o.hp > 0).map((o) => o.anim % cycle);
+  const start = e.anim % cycle;
+  for (let k = 0; k * gap < cycle; k++) {
+    const at = (start + k * gap) % cycle;
+    if (phases.every((ph) => Math.min(Math.abs(at - ph), cycle - Math.abs(at - ph)) >= gap)) { e.anim = at; return; }
+  }
+}
+
 /** Drop anything well behind the camera or already dead. */
 export function pruneMinions(list, camX, camY = null) {
   // A climb's view moves both ways, so there a minion goes once it is well off any side of it.

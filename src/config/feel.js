@@ -92,6 +92,19 @@ export const FEEL = {
   slideDurationFrames: 26,
   slideHeightMult: 0.47,    // collision box shrinks, letting you pass low gaps
 
+  // ── Minion fairness (owner's fairness picks, 2 Dec 2026; scope picked 9 Dec 2026) ──
+  // "Nothing fires from off-screen: 20+ steps on screen first."
+  shotOnScreenSteps: 20,
+  // "No threat first appears below y 160 in the two bottom corners", where the thumbs rest
+  // (the 4 Dec research: an 80-90 px thumb on a 6-6.7 inch phone). A minion sitting in either
+  // corner holds its fire. Ground walkers still enter as before, by the owner's pick.
+  thumbCorner: { w: 90, y: 160 },
+  // Two minions of a kind that fires never share a firing step: at least this far apart.
+  // Placeholder value.
+  staggerSteps: 15,
+  // The dev HUD turns the most enemy shots ever on screen gold above this ("alert me").
+  shotAlert: 10,
+
   // ── Combat ───────────────────────────────────────────────────────────
   // Pits and spikes deal the SAME massive damage rather than an instant kill.
   // A mistake should be brutal and recoverable, not a run ended by one pixel.

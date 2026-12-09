@@ -426,6 +426,8 @@ export default class UIScene extends Phaser.Scene {
 
     // HP is drawn as pips in this.g; the text picks up below it
     this.hud = label(this, 4, 15, '', { color: '#DEEFFF' });
+    // Dev HUD only: the most enemy shots ever on screen this run, in gold once past FEEL.shotAlert.
+    this.shotAlert = label(this, 4, 42, '', { color: '#F7D629' });
 
     // zone 2 — pause
     this.mkTap(w - 20, 2, 18, 12, '||', () => this.togglePause());
@@ -732,7 +734,7 @@ export default class UIScene extends Phaser.Scene {
       y += t.height + 3;
     };
     btn('RESUME', '#5AADD6', () => this.closePause());
-    btn('AUDIO', '#5AADD6', () => this.scene.launch('Audio'));
+    btn('OPTIONS', '#5AADD6', () => this.scene.launch('Audio'));
     btn('ABORT RUN', '#BD4242', () => this.abortRun());
     note('ends the run and banks your Chips', '#6B5A5A');
     // The route back to every dial there used to be a button for. Said out
@@ -2324,8 +2326,9 @@ export default class UIScene extends Phaser.Scene {
     // note that gets misread as balance data.
     const diag = DEV.enabled && DEV.debugHud && !this.mode
       ? `\nb${BUILD} s${gm.seed} ${DISPLAY_DIAG.scale}x `
-        + `${DISPLAY_DIAG.cssW}x${DISPLAY_DIAG.cssH} dpr${DISPLAY_DIAG.dpr.toFixed(2)}`
+        + `${DISPLAY_DIAG.cssW}x${DISPLAY_DIAG.cssH} dpr${DISPLAY_DIAG.dpr.toFixed(2)} sh${r.maxShots || 0}`
       : '';
+    this.shotAlert.setText(diag && (r.maxShots || 0) > FEEL.shotAlert ? `TOO MANY SHOTS: ${r.maxShots}` : '');
     this.hud.setText(
       `SC ${String(Math.floor(r.score)).padStart(6, '0')}  Lv${r.level}` +
         (DEV.enabled ? '  [DEV]' : '') + '\n' +

@@ -5,7 +5,7 @@ import { mix, setMix, sfx } from '../systems/sfx.js';
 import { menuBackdrop } from '../systems/menu-backdrop.js';
 
 /**
- * AUDIO — master, music and effects. One overlay, opened from the title screen
+ * OPTIONS — master, music and effects, and the FLASH+SHAKE switch. One overlay, opened from the title screen
  * and from the pause menu, so the two can never offer different settings.
  *
  * It is a SCENE laid over whichever one opened it rather than a panel inside
@@ -27,6 +27,8 @@ const ROWS = [
   { name: 'MASTER', vol: 'master' },
   { name: 'MUSIC', vol: 'bgm', on: 'bgmOn' },
   { name: 'SFX', vol: 'sfx', on: 'sfxOn' },
+  // A switch with no slider: screen shake and big flashes (owner's fairness picks, 2 Dec 2026).
+  { name: 'FLASH+SHAKE', on: 'flashShake' },
 ];
 const STEP = 0.05;
 
@@ -38,12 +40,12 @@ export default class AudioScene extends Phaser.Scene {
     this.cx = cx;
     fitCamera(this, w);
     menuBackdrop(this, w).setInteractive();
-    label(this, cx, 28, 'AUDIO', { scale: 2, color: '#5AADD6', origin: 0.5 });
+    label(this, cx, 28, 'OPTIONS', { scale: 2, color: '#5AADD6', origin: 0.5 });
 
     this.rows = [];
-    ROWS.forEach((def, i) => this.buildRow(def, cx, 66 + i * 30));
+    ROWS.forEach((def, i) => this.buildRow(def, cx, 62 + i * 28));
 
-    const { rect } = plate(this, cx, 170, 'BACK', { color: '#5AADD6', padX: 10, padY: 4 });
+    const { rect } = plate(this, cx, 182, 'BACK', { color: '#5AADD6', padX: 10, padY: 4 });
     rect.on('pointerdown', () => this.close());
     this.backRect = rect;
 
@@ -73,10 +75,12 @@ export default class AudioScene extends Phaser.Scene {
     const row = { def, y };
     label(this, cx - 138, y - 3, def.name, { color: '#DEEFFF' });   // left-aligned, centred on y
     if (def.on) {
-      const { rect, txt } = plate(this, cx - 62, y, 'OFF', { color: '#5AADD6', padX: 5, padY: 3 });
+      // A switch alone sits where the sliders start, clear of its longer name.
+      const { rect, txt } = plate(this, def.vol ? cx - 62 : cx - 20, y, 'OFF', { color: '#5AADD6', padX: 5, padY: 3 });
       rect.on('pointerdown', () => this.flip(row));
       row.switchRect = rect; row.switchTxt = txt;
     }
+    if (!def.vol) { this.rows.push(row); this.paint(row); return; }   // a switch alone
     row.x0 = cx - 36; row.x1 = cx + 94;
     const bw = row.x1 - row.x0;
     this.add.rectangle(row.x0, y, bw, 4, 0x182939).setOrigin(0, 0.5);
@@ -92,16 +96,15 @@ export default class AudioScene extends Phaser.Scene {
   }
 
   paint(row) {
-    const v = mix[row.def.vol];
     const live = row.def.on ? mix[row.def.on] : true;
+    if (row.switchTxt) row.switchTxt.setText(live ? 'ON' : 'OFF').setTint(live ? 0x29AD18 : 0xBD4242);
+    if (!row.def.vol) return;
+    const v = mix[row.def.vol];
     row.fill.width = Math.max(0.001, (row.x1 - row.x0) * v);
     row.fill.fillColor = live ? 0x5AADD6 : 0x29394a;
     row.knob.x = row.x0 + (row.x1 - row.x0) * v;
     row.knob.fillColor = live ? 0xDEEFFF : 0x4a5a6b;
     row.pct.setText(`${Math.round(v * 100)}%`).setTint(live ? 0xDEEFFF : 0x4A5A6B);
-    if (row.switchTxt) {
-      row.switchTxt.setText(live ? 'ON' : 'OFF').setTint(live ? 0x29AD18 : 0xBD4242);
-    }
   }
 
   set(row, v) {
@@ -128,7 +131,7 @@ export default class AudioScene extends Phaser.Scene {
 
   nudge(d) {
     const row = this.rows[this.at];
-    if (!row) return;
+    if (!row?.def.vol) return;
     this.set(row, mix[row.def.vol] + d);
     sfx('select');
   }

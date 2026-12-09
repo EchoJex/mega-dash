@@ -2078,7 +2078,10 @@ export default class GameScene extends Phaser.Scene {
       const rule = (DEV.enabled && DEV.spawnRule) || FEEL.spawnRule;
       if (Minions.spawnReady(this.spawner, rule, alive, total)) {
         const m = Minions.trySpawn(this.world, this.cam.x, this.viewW, r.frame, GROUND_Y, this.upcoming, this.cam.y || 0);
-        if (m && alive + m.weight <= total) { this.minions.push(m); Minions.spawned(this.spawner, m.weight); }
+        if (m && alive + m.weight <= total) {
+          Minions.stagger(m, this.minions);
+          this.minions.push(m); Minions.spawned(this.spawner, m.weight);
+        }
       }
     }
 
@@ -2100,10 +2103,14 @@ export default class GameScene extends Phaser.Scene {
       e.hp -= dot;
       if (e.hp <= 0) this.killMinion(e);
     }
-    // THE GUNNER'S BURST: three small shots at once, fanned ahead of it the way it faces.
+    // THE GUNNER'S BURST: three small shots at once, fanned ahead of it the way it faces. Never
+    // from off screen or from under a thumb (Minions.mayFire): that burst is simply skipped.
+    const view = { x: this.cam.x, y: this.cam.y || 0, w: this.viewW, h: VIEW_H };
+    Minions.watch(this.minions, view);
     for (const e of this.minions) {
       if (!e.burst) continue;
       e.burst = false;
+      if (!Minions.mayFire(e, view)) continue;
       const d = e.def, dir = Math.sign(e.vx) || -1;
       for (const lean of [-d.burstFan, 0, d.burstFan]) {
         this.spawnEnemyShot({
@@ -2114,6 +2121,13 @@ export default class GameScene extends Phaser.Scene {
       }
       sfx('shoot', { pitch: 0.6 });
     }
+
+    // THE MOST ENEMY SHOTS EVER ON SCREEN this run, for the dev HUD ("alert me if it goes over 10").
+    let shots = 0;
+    for (const b of this.bullets) {
+      if (b.enemy && b.x > view.x && b.x < view.x + view.w && b.y > view.y && b.y < view.y + view.h) shots++;
+    }
+    r.maxShots = Math.max(r.maxShots || 0, shots);
 
     // A SEALED ROOM HOLDS ITS MINIONS TOO. Everything a minion knows about the
     // world says "drift left off the edge of the screen", which is right in the
@@ -2340,7 +2354,7 @@ export default class GameScene extends Phaser.Scene {
       summon: (kind, x, y, cap = 99) => {
         if (this.minions.filter((m) => m.hp > 0 && m.def.kind === kind).length >= cap) return null;
         const m = Minions.spawnAt(kind, x, y, this.run.frame, false, this.boss);
-        if (m) { m.summoned = true; this.minions.push(m); }
+        if (m) { m.summoned = true; Minions.stagger(m, this.minions); this.minions.push(m); }
         return m;
       },
       // Move the player without going through the hit path. Tempest Man's
@@ -3364,11 +3378,7 @@ export default class GameScene extends Phaser.Scene {
     // world layer and WITHOUT the shake offset: light does not shake, and a
     // flash that moved would read as a second impact.
     if (this.arena?.flash > 0) {
-      const a = this.arena;
-      // Squared, so a flash bang blinds hard and then clears quickly rather
-      // than fading out through a long grey haze.
-      const t = a.flash / (a.flashN || 10);
-      L.player.g.fillStyle(0xBDD6FF, Math.min(0.95, a.flashHard * t * t));
+      L.player.g.fillStyle(0xBDD6FF, Arena.flashAlpha(this.arena));
       L.player.g.fillRect(0, 0, this.viewW, VIEW_H);
     }
 
