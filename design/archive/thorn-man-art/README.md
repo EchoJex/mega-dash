@@ -7,10 +7,12 @@ armour, idle look 04 with small brown tool pouches strapped to his thigh, and st
 vine-spring arms (look 05, fewer turns) ending in shuriken. His single eye is one glowing slit in
 his hood. This canvas is also where the owner set the rule that every boss has a single eye.
 
-**Picked but not in the game yet** (no sheet for them): tile #3 and leaf kunai #4.
+**Tile #3 and seed pod B are in the game** (10 Dec 2026), taken from this canvas's own painter:
+`design/sprites/boss-thorn-tile.sprite` and `boss-thorn-pod.sprite`. **Leaf kunai #4 waits for
+seven more directions** (owner, 10 Dec 2026): it is the `right` frame of
+`design/sprites/boss-thorn-kunai.sprite`, and the game keeps its plain kunai until the set is drawn.
 
-**Picked later: seed pod B, the smaller egg** (owner, 11 Nov 2026: "Seed pod B"). Not in the game
-yet, like the tile and the kunai. How it got there: the seed pod. The owner asked for "the original bulb, but with the low movement
+**Seed pod B, the smaller egg, was picked later** (owner, 11 Nov 2026: "Seed pod B"). How it got there: the seed pod. The owner asked for "the original bulb, but with the low movement
 leafy base", Claude asked which of two bulbs that meant (A, the round ribbed first bulb; B, the
 smaller egg), and the last word is "show me these two side by side". That row is on `pages/Props.dc.html`.
 

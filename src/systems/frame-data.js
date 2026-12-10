@@ -12,6 +12,7 @@
  * measured from the sheet's pivot, facing right.
  */
 import FRAME_DATA from '../data/frame-data.json' with { type: 'json' };
+import { DIRS } from '../data/weapon-art.js';
 
 /**
  * One clip's data. THROWS when it is missing rather than limping on: the
@@ -50,6 +51,11 @@ export function cellAt(c, step, loop = false) {
   for (let i = frameAt(c, step, loop); i >= 0; i--) if (c.ship[i]) return c.cells[i];
   return -1;
 }
+
+/** Which of the eight ways (DIRS) something flying along (vx, vy) points nearest to. */
+export const dirOf = (vx, vy) => DIRS[(Math.round(Math.atan2(vy, vx) / (Math.PI / 4)) + 8) % 8];
+/** The cell for something flying along (vx, vy): its sheet's clip for that way. */
+export const dirCell = (key, vx, vy) => cellAt(clipOf(key, dirOf(vx, vy)), 0);
 
 /** A clip's hit area, put in the world at pivot (px, py), mirrored when facing left. */
 export function areaAt(h, px, py, facing) {

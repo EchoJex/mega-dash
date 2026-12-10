@@ -27,6 +27,7 @@ import { snesLevel } from './snes.js';
 import * as Attr from './attributes.js';
 import { TSUNAMI } from './tsunami.js';
 import { mix } from './sfx.js';
+import { clipOf, cellAt } from './frame-data.js';
 
 /**
  * The Water boss's layer-3 wall spike balls, as the heights of their middles.
@@ -479,26 +480,35 @@ const FURNITURE = {
  * His vines are brown with a near-black edge, so they read against his green
  * room — a boss's shots must show against his own room.
  */
-export function drawGrapple(g, arena, boss, sx, sy) {
+export function drawGrapple(L, arena, boss, sx, sy) {
+  const g = L.boss.g;
+  // Tile #3, the mossy stone (owner, 4 Nov 2026), its full 16 px: faint in the
+  // background, solid once it has come forward. Behind him, on the world layer.
   for (const t of arena.tiles || []) {
-    const s = 6 + Math.round(2 * t.fwd), x = Math.round(sx(t.x) - s / 2), y = Math.round(sy(t.y) - s / 2);
-    g.fillStyle(0xA5A594, 0.3 + 0.7 * t.fwd);
-    g.fillRect(x, y, s, s);
-    g.fillStyle(0x080810, 0.3 + 0.7 * t.fwd);       // the Phillips cross
-    g.fillRect(x + Math.floor(s / 2) - 1, y + 1, 2, s - 2);
-    g.fillRect(x + 1, y + Math.floor(s / 2) - 1, s - 2, 2);
+    L.world.drawCell({ id: TILE, cell: 0, x: sx(t.x), y: sy(t.y), alpha: 0.3 + 0.7 * t.fwd }, (gg) => {
+      const x = Math.round(sx(t.x) - 4), y = Math.round(sy(t.y) - 4);
+      gg.fillStyle(0xA5A594, 0.3 + 0.7 * t.fwd);
+      gg.fillRect(x, y, 8, 8);
+    });
   }
   for (const pd of arena.pods || []) {
-    if (pd.state === 'gone') continue;
+    if (pd.state === 'gone' || pd.state === 'dead') continue;   // burst: nothing until it regrows
     const cx = sx(pd.x + pd.w / 2), base = sy(pd.y + pd.h);
-    const r = Math.max(2, Math.round((pd.w / 2) * (pd.state === 'wilted' ? 0.7 : Math.max(0.25, pd.grow))));
-    // Wilted by Poison: browns and tans. Otherwise his green, a brown cap.
-    g.fillStyle(0x080810, 1);
-    g.fillCircle(cx, base - r, r + 1);
-    g.fillStyle(pd.state === 'wilted' ? 0x8C6B39 : 0x29AD18, 1);
-    g.fillCircle(cx, base - r, r);
-    g.fillStyle(pd.state === 'wilted' ? 0xC6A57B : 0x5A4231, 1);
-    g.fillRect(cx - Math.round(r / 2), base - r * 2, r, Math.max(1, Math.round(r / 3)));
+    // Seed pod B, the egg (owner, 11 Nov 2026). It rises out of the soil as it
+    // grows, top first, and breathes; wilted by Poison, its greens turn brown.
+    const wilted = pd.state === 'wilted';
+    const id = wilted ? L.minions.bakeCells(POD_WILTED, POD, 0, wiltPod) ?? POD : POD;
+    const drop = wilted ? 0 : Math.round((1 - Math.max(0.25, pd.grow)) * POD_TALL);
+    L.minions.drawCell({
+      id, x: cx, y: base + drop, crop: drop ? 32 - drop : null,
+      cell: wilted ? 0 : cellAt(clipOf(POD, 'breathe'), arena.t || 0, true),
+    }, (gg) => {
+      const r = Math.max(2, Math.round((pd.w / 2) * (wilted ? 1 : Math.max(0.25, pd.grow))));
+      gg.fillStyle(0x080810, 1);
+      gg.fillCircle(cx, base - r, r + 1);
+      gg.fillStyle(wilted ? 0x8C6B39 : 0x29AD18, 1);
+      gg.fillCircle(cx, base - r, r);
+    });
     // The vine: one zigzag of segments, a leaf on every fourth joint,
     // alternating sides. Plain shapes until Claude Design draws it.
     const pts = pd.pts || [];
@@ -522,6 +532,20 @@ export function drawGrapple(g, arena, boss, sx, sy) {
     g.lineStyle(1, 0x7B5A31, 1);
     g.lineBetween(sx(v.x0), sy(v.y0), sx(v.x1), sy(v.y1));
   }
+}
+
+/** The Grass room's picked pieces (design/sprites/boss-thorn-{tile,pod}.sprite). */
+const TILE = 'boss:thorn:tile', POD = 'boss:thorn:pod', POD_WILTED = 'boss:thorn:pod:wilted';
+const POD_TALL = 25;   // the egg's drawn height, leaves to tip: how far down it starts
+/** Poison's wilt, "to browns and tans" (his hazard L3 field): each of the egg's greens, swapped. */
+export const WILT = { 0xB5EF7B: 0xDEC694, 0x5ACE4A: 0xC6A57B, 0x29AD18: 0x8C6B39, 0x187B18: 0x6B4A29, 0x104A10: 0x422918 };
+export function wiltPod(px) {
+  const out = new Uint8ClampedArray(px);
+  for (let i = 0; i < out.length; i += 4) {
+    const to = WILT[(out[i] << 16) | (out[i + 1] << 8) | out[i + 2]];
+    if (to != null) { out[i] = to >> 16; out[i + 1] = (to >> 8) & 255; out[i + 2] = to & 255; }
+  }
+  return [out];
 }
 
 /** Which bosses have their arena furniture built. Read by `npm run status`. */

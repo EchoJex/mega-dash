@@ -4,7 +4,8 @@ Read `design/weapon-art/README.md` first: it says how drawn art with its own tim
 this game, what you may change and what to hand back. This page is Thorn Man himself, the
 Grass boss.
 
-**His sheet is finished art** (drawn 4 Nov 2026), all but one new frame, `kneel`. The sheet, its size, its pivot, every clip, every hold
+**His sheet is finished art** (drawn 4 Nov 2026), all but one new frame, `kneel`. His room's
+tile and seed pod are finished art too; his leaf kunai needs seven more directions (below). The sheet, its size, its pivot, every clip, every hold
 and every spawn point are real: the game plays them exactly as drawn. To see him, play a dev
 build and pick THORN in the dev menu's BOSS PICKER. BOSS LAYER L2 and L3 show the tile
 grapple and the kunai.
@@ -41,6 +42,22 @@ blends in well with the background". The game makes the fade and the blowing awa
 of brown), then takes him away a few pixels at a time from the top, and draws the petals and
 leaves. So `kneel` is the one picture to draw: him on his knees, slumped and limp. Until it is
 drawn the game uses his hunched `aim` pose.
+
+## His room's pieces
+
+Picked on the Thorn Man Art canvas and in the game since 10 Dec 2026:
+
+- **The tile** (`boss-thorn-tile.sprite`), tile #3, the mossy stone: faint in the background,
+  solid when it comes forward for him to grapple to.
+- **The seed pod** (`boss-thorn-pod.sprite`), pod B, the egg with the leafy base: it rises out
+  of the soil as it grows, top first, and breathes. When Poison wilts it, the game swaps each of
+  its greens for a brown or a tan (`WILT` in `src/systems/arena.js`), so keep its greens green.
+- **The leaf kunai** (`boss-thorn-kunai.sprite`), kunai #4, the bamboo leaf. The game never
+  turns a picture, and a kunai can fly any way, so the owner asked for **eight pictures, one for
+  each direction** (10 Dec 2026). The picked leaf is in the `right` frame; `downright`, `down`,
+  `downleft`, `left`, `upleft`, `up` and `upright` are blank. The game shows each kunai in the
+  picture nearest the way it flies, and keeps its plain shape for any direction not drawn yet.
+  Every frame is `wip` until the set is drawn, so the plain kunai stays until then.
 
 ## Every move, and the clip that shows it
 
@@ -83,6 +100,9 @@ the game really plays.
 | file | size | pivot (the pixel the game holds it by) | drawn | clips |
 |---|---|---|---|---|
 | [`boss-thorn-body.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/boss-thorn-body.sprite) | 64×64 | 32, 60 — the floor under the middle of him | in place of the boss | idle, aim, shoot, zip, cling, hold, toss, throw, fall, kneel |
+| [`boss-thorn-tile.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/boss-thorn-tile.sprite) | 16×16 | 8, 8 — its middle | behind the player | idle |
+| [`boss-thorn-pod.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/boss-thorn-pod.sprite) | 32×32 | 16, 32 — the floor under its middle | behind the player | breathe |
+| [`boss-thorn-kunai.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/boss-thorn-kunai.sprite) | 16×16 | 8, 8 — its middle | behind the player | right, downright, down, downleft, left, upleft, up, upright |
 
 ### Every clip, frame by frame
 
@@ -103,6 +123,31 @@ Steps are 1/60 of a second. Frames are listed by how many steps each shows; **bo
 | fall | loop | 6 | 6 | — | — | — |
 | kneel | still | 20 | 20 | — | — | — |
 
+**boss-thorn-tile**
+
+| clip | kind | frames (steps each) | lasts | connects on step | hit area | spawn point |
+|---|---|---|---|---|---|---|
+| idle | still | 5 | 5 | — | — | — |
+
+**boss-thorn-pod**
+
+| clip | kind | frames (steps each) | lasts | connects on step | hit area | spawn point |
+|---|---|---|---|---|---|---|
+| breathe | loop | 15 · 15 · 15 · 15 | 60 | — | — | — |
+
+**boss-thorn-kunai**
+
+| clip | kind | frames (steps each) | lasts | connects on step | hit area | spawn point |
+|---|---|---|---|---|---|---|
+| right | still | 5 | 5 | — | — | — |
+| downright | still | 5 | 5 | — | — | — |
+| down | still | 5 | 5 | — | — | — |
+| downleft | still | 5 | 5 | — | — | — |
+| left | still | 5 | 5 | — | — | — |
+| upleft | still | 5 | 5 | — | — | — |
+| up | still | 5 | 5 | — | — | — |
+| upright | still | 5 | 5 | — | — | — |
+
 Clip kinds: **hit** plays once; exactly one frame carries hit=x,y,w,h — the step it connects and its hit area; **loop** loops for as long as the move lasts; no hit; **once** plays once, and its length is how long the thing lasts; no hit; **grow** plays once; starts with frames marked with a bare hit (they hurt), then frames without (they stand); **lash** plays once; exactly two frames carry hit=x,y,w,h — the first hurts lightly while it shows, the second is the main hit and its area is the tip; **still** a single frame; no hit; **travel** loops while the move carries him; exactly one frame carries hit=x,y,w,h — from the step that frame first shows, that area hurts until the move ends.
 
 ### What the code holds the drawing to
@@ -121,8 +166,9 @@ Worked out from the weapon's ladder; `npm test` checks every one, and a handoff 
 
 ## Handing this boss to Claude Design
 
-**The one picture still to draw is `kneel`** (above). Paste this into Claude Design, with the
-repository linked:
+**Two jobs are left, and they can go to Claude Design separately:** the `kneel` frame, and the
+kunai's seven other directions. For `kneel`, paste this into Claude Design, with the repository
+linked:
 
 ```text
 Draw one more frame for MEGA DASH's Thorn Man, the Grass boss: [kneel 1] in
@@ -133,6 +179,21 @@ https://github.com/EchoJex/mega-dash/blob/main/design/weapon-art/thorn.md first:
 the owner approved: leave them exactly as they are, and draw `kneel` in the same style and
 colours, facing right, on the same pivot. Show the owner the frame beside his idle pose, and
 when they approve, hand back one zip holding the .sprite file and a HANDOFF.md note.
+```
+
+For the kunai:
+
+```text
+Draw the leaf kunai for MEGA DASH's Thorn Man, the Grass boss, in eight directions:
+https://github.com/EchoJex/mega-dash/blob/main/design/sprites/boss-thorn-kunai.sprite
+Read the "His room's pieces" section of
+https://github.com/EchoJex/mega-dash/blob/main/design/weapon-art/thorn.md first. The `right`
+frame holds the bamboo leaf the owner picked: keep it as it is. Draw the same kunai pointing
+down-right, down, down-left, left, up-left, up and up-right, each in its own frame, centred
+on the same pivot, in the same colours (a 16x16 grid, the near-black #080810 outline). The game
+never rotates a picture, so each direction is its own drawing; keep the diagonals the same
+length as the straight ones. Show the owner all eight in a ring, and when they approve, mark
+every frame status=ready and hand back one zip holding the .sprite file and a HANDOFF.md note.
 ```
 
 <!-- generated:prompt -->

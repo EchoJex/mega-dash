@@ -366,6 +366,9 @@ export class ActorLayer {
     s.setOrigin((flip ? def.frameW - px : px) / def.frameW, py / def.frameH);
     s.setPosition(Math.round(actor.x), Math.round(actor.y));
     s.setAlpha(actor.alpha ?? 1);
+    // `crop` shows only the picture's top rows — a seed pod rising out of the soil.
+    if (actor.crop != null) s.setCrop(0, 0, def.frameW, actor.crop);
+    else if (s.isCropped) s.setCrop();
     // `fill` paints the whole picture one colour — a boss's death flash.
     if (actor.fill != null) s.setTintFill(actor.fill);
     else s.setTint(actor.tint ?? 0xFFFFFF);

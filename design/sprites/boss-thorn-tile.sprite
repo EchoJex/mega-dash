@@ -1,0 +1,32 @@
+# boss-thorn-tile
+grid      16x16
+fudge     0.70 x 1.00
+pivot     8 8
+palette   0 #080810 outline
+palette   1 #B5EF7B leaf highlight
+palette   2 #5ACE4A leaf light
+palette   3 #29AD18 green (Thorn Man primary)
+palette   4 #187B18 green shade
+palette   5 #9C9484 stone light
+palette   6 #6B6B5A stone
+palette   7 #181018 stone crack
+palette   8 #4A4239 stone shade
+note      Drawn by Claude (Claude Design) at the owner's request, 2026-11-04: tile #3, MOSSY STONE, picked on the Thorn Man Art canvas. Taken from the canvas's own painter, colours snapped to SNES, 2026-12-10.
+
+[idle 1] status=ready hold=5
+.00000000000000.
+0111111111111120
+0133233233233240
+0245245345245240
+0545646775645640
+0556658775656680
+0568888776888680
+0568777777777580
+0568777777777580
+0566556775555680
+0566668775666680
+0566668775666680
+0566668775666680
+0566666556666680
+0688888888888880
+.00000000000000.

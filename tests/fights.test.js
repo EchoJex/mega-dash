@@ -1664,3 +1664,26 @@ test('every sound the game asks for by name exists', async () => {
   assert.ok(asked.size >= 10, 'the check still finds the places that play sounds');
   for (const name of asked) assert.ok(SFX_NAMES.includes(name), `sfx('${name}') has no sound in sfx.js`);
 });
+
+test('Grass boss: a kunai shows the picture for the way it flies, and a wilted pod has no green left', async () => {
+  const { dirOf } = await import('../src/systems/frame-data.js');
+  const { DIRS } = await import('../src/data/weapon-art.js');
+  const FRAME_DATA = (await import('../src/data/frame-data.json', { with: { type: 'json' } })).default;
+  const way = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  way.forEach(([x, y], i) => assert.equal(dirOf(x, y), DIRS[i], `(${x}, ${y})`));
+  assert.equal(dirOf(2.8, 0.5), 'right', 'a kunai a little below level still points right');
+  // Every way has its own frame, in that order, so a drawn frame lands on its own direction.
+  DIRS.forEach((d, i) => assert.deepEqual(FRAME_DATA['boss:thorn:kunai'].clips[d].cells, [i], d));
+
+  // Poison's wilt swaps every colour of the egg but its outline, and leaves the outline alone.
+  const { readFileSync } = await import('node:fs');
+  const { parse } = await import('../docs/sprite-fmt.js');
+  const pod = parse(readFileSync(new URL('../design/sprites/boss-thorn-pod.sprite', import.meta.url), 'utf8'));
+  for (const c of pod.palette) {
+    const n = parseInt(c.hex.slice(1), 16);
+    const [out] = Arena.wiltPod(new Uint8ClampedArray([n >> 16, (n >> 8) & 255, n & 255, 255]));
+    const after = (out[0] << 16) | (out[1] << 8) | out[2];
+    if (c.hex === '#080810') assert.equal(after, n, 'the outline stays');
+    else assert.ok(Arena.WILT[n] === after && after !== n, `${c.hex} must wilt to a brown`);
+  }
+});

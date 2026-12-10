@@ -48,7 +48,7 @@ import {
 import { makeArenaArt } from '../systems/arena-art/index.js';
 import { makeAreaArt, hasAreaArt } from '../systems/area-art/index.js';
 import { bossSheet } from '../data/weapon-art.js';
-import { clipOf, cellAt, bossStep } from '../systems/frame-data.js';
+import { clipOf, cellAt, bossStep, dirCell } from '../systems/frame-data.js';
 
 /**
  * How far into the arena track the room's clock starts: the boss door's whole
@@ -3185,15 +3185,17 @@ export default class GameScene extends Phaser.Scene {
 
     for (const b of this.bullets) {
       const cx = sx(b.x), cy = sy(b.y);
-      L.bullets.draw(
-        {
-          ...b, id: `shot:${b.weapon}`,
-          x: cx - b.radius, y: cy - b.radius, w: b.radius * 2, h: b.radius * 2,
-          facing: Math.sign(b.vx) || 1,
-          palette: { primary: b.color, secondary: b.color },
-        },
-        (gg, a) => drawProjectile(gg, { ...a, x: cx, y: cy }, r.frame),
-      );
+      const a = {
+        ...b, id: `shot:${b.weapon}`,
+        x: cx - b.radius, y: cy - b.radius, w: b.radius * 2, h: b.radius * 2,
+        facing: Math.sign(b.vx) || 1,
+        palette: { primary: b.color, secondary: b.color },
+      };
+      const plain = (gg) => drawProjectile(gg, { ...a, x: cx, y: cy }, r.frame);
+      // A shot with a sheet of its own (`art`, the Grass boss's kunai) shows the
+      // picture for the way it flies; a way not drawn yet keeps the plain shape.
+      if (b.art) L.bullets.drawCell({ id: b.art, x: cx, y: cy, cell: dirCell(b.art, b.vx, b.vy) }, plain);
+      else L.bullets.draw(a, plain);
     }
 
     /**
@@ -3220,7 +3222,7 @@ export default class GameScene extends Phaser.Scene {
       );
     }
 
-    if (this.arena) Arena.drawGrapple(L.boss.g, this.arena, this.boss, sx, sy);
+    if (this.arena) Arena.drawGrapple(L, this.arena, this.boss, sx, sy);
     if (this.boss) {
       const b = this.boss;
       /**

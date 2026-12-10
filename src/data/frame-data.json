@@ -1081,6 +1081,191 @@
       }
     }
   },
+  "boss:thorn:kunai": {
+    "grid": {
+      "w": 16,
+      "h": 16
+    },
+    "pivot": {
+      "x": 8,
+      "y": 8
+    },
+    "clips": {
+      "right": {
+        "holds": [
+          5
+        ],
+        "cells": [
+          0
+        ],
+        "ship": [
+          false
+        ],
+        "total": 5,
+        "hits": [],
+        "spawns": []
+      },
+      "downright": {
+        "holds": [
+          5
+        ],
+        "cells": [
+          1
+        ],
+        "ship": [
+          false
+        ],
+        "total": 5,
+        "hits": [],
+        "spawns": []
+      },
+      "down": {
+        "holds": [
+          5
+        ],
+        "cells": [
+          2
+        ],
+        "ship": [
+          false
+        ],
+        "total": 5,
+        "hits": [],
+        "spawns": []
+      },
+      "downleft": {
+        "holds": [
+          5
+        ],
+        "cells": [
+          3
+        ],
+        "ship": [
+          false
+        ],
+        "total": 5,
+        "hits": [],
+        "spawns": []
+      },
+      "left": {
+        "holds": [
+          5
+        ],
+        "cells": [
+          4
+        ],
+        "ship": [
+          false
+        ],
+        "total": 5,
+        "hits": [],
+        "spawns": []
+      },
+      "upleft": {
+        "holds": [
+          5
+        ],
+        "cells": [
+          5
+        ],
+        "ship": [
+          false
+        ],
+        "total": 5,
+        "hits": [],
+        "spawns": []
+      },
+      "up": {
+        "holds": [
+          5
+        ],
+        "cells": [
+          6
+        ],
+        "ship": [
+          false
+        ],
+        "total": 5,
+        "hits": [],
+        "spawns": []
+      },
+      "upright": {
+        "holds": [
+          5
+        ],
+        "cells": [
+          7
+        ],
+        "ship": [
+          false
+        ],
+        "total": 5,
+        "hits": [],
+        "spawns": []
+      }
+    }
+  },
+  "boss:thorn:pod": {
+    "grid": {
+      "w": 32,
+      "h": 32
+    },
+    "pivot": {
+      "x": 16,
+      "y": 32
+    },
+    "clips": {
+      "breathe": {
+        "holds": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "cells": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ship": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "total": 60,
+        "hits": [],
+        "spawns": []
+      }
+    }
+  },
+  "boss:thorn:tile": {
+    "grid": {
+      "w": 16,
+      "h": 16
+    },
+    "pivot": {
+      "x": 8,
+      "y": 8
+    },
+    "clips": {
+      "idle": {
+        "holds": [
+          5
+        ],
+        "cells": [
+          0
+        ],
+        "ship": [
+          true
+        ],
+        "total": 5,
+        "hits": [],
+        "spawns": []
+      }
+    }
+  },
   "weapon:draco_blaster:beam": {
     "grid": {
       "w": 32,

@@ -40,6 +40,9 @@
  */
 
 /** Every crack Simon's Whip plays: three lengths, tilted up from Lv3, and low during a slide. */
+/** The eight ways a thrown thing can point, clockwise from right (the screen's y grows downward). */
+export const DIRS = ['right', 'downright', 'down', 'downleft', 'left', 'upleft', 'up', 'upright'];
+
 export const WHIP_CLIPS = [
   'crack', 'crackLong', 'crackLonger', 'crackUpLong', 'crackUpLonger',
   'slidingCrack', 'slidingCrackLong', 'slidingCrackLonger',
@@ -260,6 +263,16 @@ export const WEAPON_ART = {
           idle: 'loop', aim: 'once', shoot: 'loop', zip: 'loop', cling: 'once',
           hold: 'loop', toss: 'loop', throw: 'once', fall: 'loop', kneel: 'still',
         },
+      },
+      // His room's picked pieces (owner, 4 and 11 Nov 2026; in the game 10 Dec): the tile he
+      // grapples to, faint until it comes forward, and the seed pod, which rises out of the
+      // floor as it grows and breathes. The leaf kunai waits for eight directions.
+      tile: { grid: { w: 16, h: 16 }, layer: 'world', heldBy: 'its middle', clips: { idle: 'still' } },
+      pod: { grid: { w: 32, h: 32 }, layer: 'minions', heldBy: 'the floor under its middle', clips: { breathe: 'loop' } },
+      // One picture for each of the eight ways a kunai can fly (owner, 10 Dec 2026).
+      kunai: {
+        grid: { w: 16, h: 16 }, layer: 'bullets', heldBy: 'its middle',
+        clips: Object.fromEntries(DIRS.map((d) => [d, 'still'])),
       },
     },
   },

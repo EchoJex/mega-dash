@@ -450,6 +450,54 @@
       ]
     }
   },
+  "boss:thorn:pod": {
+    "file": "boss-thorn-pod.png",
+    "frameW": 32,
+    "frameH": 32,
+    "anchor": "pivot",
+    "pivot": [
+      16,
+      32
+    ],
+    "tintable": false,
+    "anims": {
+      "breathe": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "holds": {
+      "breathe": [
+        15,
+        15,
+        15,
+        15
+      ]
+    }
+  },
+  "boss:thorn:tile": {
+    "file": "boss-thorn-tile.png",
+    "frameW": 16,
+    "frameH": 16,
+    "anchor": "pivot",
+    "pivot": [
+      8,
+      8
+    ],
+    "tintable": false,
+    "anims": {
+      "idle": [
+        0
+      ]
+    },
+    "holds": {
+      "idle": [
+        5
+      ]
+    }
+  },
   "gunner": {
     "file": "gunner.png",
     "frameW": 16,

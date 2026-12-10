@@ -2364,7 +2364,7 @@ function thornAttack(layer) {
           const ang = base + (i - (n - 1) / 2) * THORN_ATK.kunaiSpread;
           ctx.shoot({
             x: o.x, y: o.y, vx: Math.cos(ang) * THORN_ATK.kunaiSpeed, vy: Math.sin(ang) * THORN_ATK.kunaiSpeed,
-            radius: 3, damage: THORN_ATK.kunaiDamage, color: '#B5DE5A', rim: '#080810', shape: 'bolt', life: 240,
+            radius: 3, damage: THORN_ATK.kunaiDamage, color: '#B5DE5A', rim: '#080810', shape: 'bolt', life: 240, art: 'boss:thorn:kunai',
           });
         }
         ctx.sfx('throw');

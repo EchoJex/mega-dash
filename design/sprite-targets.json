@@ -3853,6 +3853,80 @@
         "kneel"
       ]
     },
+    "boss-thorn-tile": {
+      "label": "THORN MAN · TILE",
+      "cls": "weapon",
+      "key": "boss:thorn:tile",
+      "weapon": "thorn",
+      "sheet": "tile",
+      "boss": "thorn",
+      "layer": "world",
+      "grid": {
+        "w": 16,
+        "h": 16
+      },
+      "box": null,
+      "clips": {
+        "idle": "still"
+      },
+      "frames": [
+        "idle"
+      ]
+    },
+    "boss-thorn-pod": {
+      "label": "THORN MAN · POD",
+      "cls": "weapon",
+      "key": "boss:thorn:pod",
+      "weapon": "thorn",
+      "sheet": "pod",
+      "boss": "thorn",
+      "layer": "minions",
+      "grid": {
+        "w": 32,
+        "h": 32
+      },
+      "box": null,
+      "clips": {
+        "breathe": "loop"
+      },
+      "frames": [
+        "breathe"
+      ]
+    },
+    "boss-thorn-kunai": {
+      "label": "THORN MAN · KUNAI",
+      "cls": "weapon",
+      "key": "boss:thorn:kunai",
+      "weapon": "thorn",
+      "sheet": "kunai",
+      "boss": "thorn",
+      "layer": "bullets",
+      "grid": {
+        "w": 16,
+        "h": 16
+      },
+      "box": null,
+      "clips": {
+        "right": "still",
+        "downright": "still",
+        "down": "still",
+        "downleft": "still",
+        "left": "still",
+        "upleft": "still",
+        "up": "still",
+        "upright": "still"
+      },
+      "frames": [
+        "right",
+        "downright",
+        "down",
+        "downleft",
+        "left",
+        "upleft",
+        "up",
+        "upright"
+      ]
+    },
     "boss-tempest-body": {
       "label": "TEMPEST MAN · BODY",
       "cls": "weapon",
