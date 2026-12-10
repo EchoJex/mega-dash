@@ -1686,4 +1686,17 @@ test('Grass boss: a kunai shows the picture for the way it flies, and a wilted p
     if (c.hex === '#080810') assert.equal(after, n, 'the outline stays');
     else assert.ok(Arena.WILT[n] === after && after !== n, `${c.hex} must wilt to a brown`);
   }
+
+  // A shot that touches the egg hits it: its box is the drawing's, every breath included,
+  // standing on the floor and centred under it (owner, 10 Dec 2026).
+  let x0 = 99, x1 = -1, y0 = 99;
+  for (const f of pod.frames) f.rows.forEach((row, y) => [...row].forEach((ch, x) => {
+    if (ch !== '.') { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); }
+  }));
+  const room = Arena.makeArena(BOSS_BY_ID.thorn, 3, VIEW_W, FLOOR);
+  for (const pd of room.pods) {
+    assert.deepEqual([pd.w, pd.h], [x1 + 1 - x0, pod.pivot.y - y0], 'the box is the egg as drawn');
+    assert.equal(pd.y + pd.h, room.floorY, 'it stands on the floor');
+    assert.equal(pd.x + pd.w / 2 - pod.pivot.x + x0, pd.x, 'centred under its drawing');
+  }
 });

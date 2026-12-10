@@ -1417,7 +1417,11 @@ Proto → Blaze → Tempest came first; after those the order is the owner's cal
 - **Build** (Claude implements `[draft]`) is as far along as design lets it be.
   `hasFight` decides whether a boss is in a playtester's game at all, so an unfinished slice
   cannot leak into a playtest.
-- **Art and music** run fully in parallel and block nothing.
+- **Art and music** run fully in parallel and block nothing. **But readying a boss or a weapon
+  for Claude Design waits on the owner's creative baselines** (10 Dec 2026, of the Fire, Electric
+  and Typeless bodies and the Nullfire Drone, Blaze Wheel, Torrent Cannon, Volt Spark and Strike
+  Gauntlet art contracts: "all of these things are awaiting additional creative baselines").
+  Don't offer that prep as work that needs nothing from them.
 - **Later, once there is something to tune against:** the physics-tuning overlay
   (`FEEL_GROUPS` exists to drive it) and the palette spacing pass. Balance can start
   whenever there are fights to compare; `npm run sim` is the instrument.

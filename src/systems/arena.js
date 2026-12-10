@@ -461,11 +461,13 @@ const FURNITURE = {
      * Each is something the player can shoot — it joins the list of things a
      * weapon can hit, after the boss — and the hazard grows, fires and kills
      * them. `isBoss` keeps a weapon from knocking one about or reeling it in.
+     * Its box is the whole egg as drawn, so any shot that touches it hits
+     * (owner, 10 Dec 2026).
      */
     if (layer >= 3) {
-      const S = 16, hp = 40;
-      a.pods = [a.x0 + 18, a.x1 - 18 - S].map((x) => ({
-        x, y: floorY - S, w: S, h: S, hp, maxHp: hp, lastHp: hp,
+      const hp = 40;
+      a.pods = [a.x0 + 26, a.x1 - 26].map((cx) => ({
+        x: cx - POD_W / 2, y: floorY - POD_TALL, w: POD_W, h: POD_TALL, hp, maxHp: hp, lastHp: hp,
         grow: 0, pts: null, state: 'grow', wait: 0,
         isPod: true, isBoss: true, status: {},
       }));
@@ -536,7 +538,9 @@ export function drawGrapple(L, arena, boss, sx, sy) {
 
 /** The Grass room's picked pieces (design/sprites/boss-thorn-{tile,pod}.sprite). */
 const TILE = 'boss:thorn:tile', POD = 'boss:thorn:pod', POD_WILTED = 'boss:thorn:pod:wilted';
-const POD_TALL = 25;   // the egg's drawn height, leaves to tip: how far down it starts
+// The egg as drawn, leaves to tip and side to side, every breath included: its box, and
+// how far down it starts when it rises out of the soil.
+export const POD_W = 20, POD_TALL = 25;
 /** Poison's wilt, "to browns and tans" (his hazard L3 field): each of the egg's greens, swapped. */
 export const WILT = { 0xB5EF7B: 0xDEC694, 0x5ACE4A: 0xC6A57B, 0x29AD18: 0x8C6B39, 0x187B18: 0x6B4A29, 0x104A10: 0x422918 };
 export function wiltPod(px) {
