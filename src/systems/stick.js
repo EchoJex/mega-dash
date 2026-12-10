@@ -21,3 +21,16 @@ export function stickPart(dx, up, dotR) {
   const a = Math.atan2(h, dx);                       // 0 is straight right, PI straight left
   return 4 - Math.min(4, Math.floor(a / (Math.PI / 5)));
 }
+
+/**
+ * THUMB ROCKING (owner, bug of build 1292): which action pads a thumb at `v` holds. Jump and
+ * Shoot touch, Jump on the left. On the `seam` (8 px, the owner's pick) where they meet a thumb
+ * holds BOTH, so one rocked across presses Shoot before Jump lets go, as on an NES pad.
+ * `within` is the pads' own slack (UIScene.within); outside it a thumb holds nothing.
+ */
+export function padsAt(jump, fire, v, within, seam = 8) {
+  const out = [];
+  if (within(jump, v) && v.x < fire.x + seam / 2) out.push('jump');
+  if (within(fire, v) && v.x >= fire.x - seam / 2) out.push('fire');
+  return out;
+}

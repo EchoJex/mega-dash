@@ -58,6 +58,7 @@ export const FEEL = {
   // (2 Dec 2026); 6 is the 0.1 s SpriteCook's jump articles use. Zero them if
   // you disagree.
   jumpBufferFrames: 6,    // press registered this early before landing
+  fireBufferSteps: 8,     // a shot pressed this early before the weapon is ready fires when it is (bug 1292)
   coyoteFrames: 6,        // jump still allowed this soon after leaving a ledge
 
   // ── Double jump ──────────────────────────────────────────────────────

@@ -1063,7 +1063,10 @@ definitions; they live there once, never repeated in each boss's slice.
 `src/data/minions.js` — three today: **SPIGLET** (ground, walks its span and turns at pit
 edges), **PIXIE** (air, drifts left while tracking your altitude; DRIFTER until the owner renamed
 it, 10 Nov 2026) and **GUNNER** (air, owner 10 Nov 2026: "average
-horizontal, slow vertical, moving for 3s then stopping briefly", `move: 'stopGo'`). **On every third stop the Gunner fires three small shots at once, fanned ahead of it** (owner, 10 Nov 2026: "a small 3 round burst every 3 pause cycles", and "ahead, fanned out"); it is drawn in full colour, and each area's copy shades its body from that boss's colour (`tools/shade.mjs`), with a black eye in the Fire area (`eye` in `data/minions.js`). **No enemy stops inside the player or turns on the spot after passing through him** (owner, bug of build 1242): the Gunner keeps its heading `turnWide` pixels past him, peeling away from his height, before it comes about. A spawn
+horizontal, slow vertical, moving for 3s then stopping briefly", `move: 'stopGo'`). **On every third stop the Gunner fires three small shots at once, fanned ahead of it** (owner, 10 Nov 2026: "a small 3 round burst every 3 pause cycles", and "ahead, fanned out"); it is drawn in full colour, and each area's copy shades its body from that boss's colour (`tools/shade.mjs`), with a black eye in the Fire area (`eye` in `data/minions.js`). **No flier settles in the no-fly band** (owner, bug of build 1292): from `noFlyMin` (4) to
+`noFlyMax` (18) px above his standing shot line, where a standing shot passes under and a jump shot
+over; it takes the shot line or just above the band instead, with no pause (`laneTarget`).
+**No enemy stops inside the player or turns on the spot after passing through him** (owner, bug of build 1242): the Gunner keeps its heading `turnWide` pixels past him, peeling away from his height, before it comes about. A spawn
 picks evenly among the minions of its plane (`pickOf`). The roster will grow. Bosses are events; minions are weather.
 
 The minion palette is **unrelated to the boss palette** and carries no spacing constraint
@@ -1476,8 +1479,15 @@ been beaten at every layer, the run ends at once on a victory screen.
 **The touch pads are 25px tall, see-through, each with a thin yellow border**, by the
 owner's call (17 Oct 2026), so the ground behind them stays visible. Touch has four zones —
 the movement stick, jump and fire on separate pads you can hold together, and RE-QUIP between.
-**A held press ends only when the finger lifts**, tracked at scene level, never by a zone's
-`pointerout`: a thumb drifting off a pad is normal on a phone.
+**A held press ends when the finger lifts or slides off its pad**, tracked at scene level, never
+by a zone's `pointerout`, which a thumb drifting a little would trip.
+
+**JUMP AND SHOOT ROCK LIKE AN NES PAD** (owner, bug of build 1292): a thumb's pads follow it.
+Sliding onto a pad presses it, sliding off lets it go (off Jump cuts the rise), and on the 8 px
+seam where they touch it holds both (`padsAt` in `systems/stick.js`). Rocking back onto Jump
+jumps again, so a quick Jump-Shoot-Jump rock is a double tap and slides. **A shot pressed up to
+`FEEL.fireBufferSteps` (8) before a plain fire-while-held weapon is ready fires when it is**;
+a charge or a long press keeps its own rules.
 
 **MOVEMENT IS ONE HALF-CIRCLE STICK** (owner, 9 Dec 2026: "a single 5 point half circle (L,
 UL,U,UR,R) stick plus a central dot that when held and jump is asserted allows for drop down from

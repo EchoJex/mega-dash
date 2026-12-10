@@ -1288,13 +1288,18 @@ export default class GameScene extends Phaser.Scene {
   stepFireInput(held) {
     const r = this.run;
     if (this.intent.firePressed) r.fireConsumed = false;
+    // THE SHOT BUFFER (owner, bug of build 1292): a press keeps for FEEL.fireBufferSteps, so a
+    // tap shorter than a step, or one made while the weapon is still cooling, fires the moment
+    // it can. Only for the plain fire-while-held weapons; a charge or a long press has its own say.
+    r.fireBuffer = this.intent.firePressed ? FEEL.fireBufferSteps : Math.max(0, (r.fireBuffer || 0) - 1);
+    const wants = this.intent.fireHeld || r.fireBuffer > 0;
     if (r.heldActive) return;   // held by a vine: "unable to act"
 
     const id = r.activeWeapon;
     const beh = Wpn.hasRuntime(id) ? Wpn.RUNTIME[id] : null;
 
     if (!beh?.fire) {
-      if (this.intent.fireHeld && r.cooldown === 0) this.fire(false);
+      if (wants && r.cooldown === 0) { this.fire(false); if (r.cooldown > 0) r.fireBuffer = 0; }
       if (this.intent.fireReleased) this.releaseFire();
       return;
     }
@@ -1309,7 +1314,7 @@ export default class GameScene extends Phaser.Scene {
       return;
     }
     if (!beh.longPress) {
-      if (this.intent.fireHeld) Wpn.fireActive(ctx, id, held);
+      if (wants && Wpn.fireActive(ctx, id, Math.max(1, held))) r.fireBuffer = 0;
       return;
     }
     // A weapon may declare its OWN hold length (none does today; the Quake

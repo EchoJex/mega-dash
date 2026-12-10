@@ -122,7 +122,7 @@ import Phaser from 'phaser';
 import { VIEW_H, viewWidthOf, DISPLAY_DIAG, BUILD } from '../config/display.js';
 import { fitCamera, label, plate, inkFor } from '../systems/text.js';
 import { CELL_W } from '../systems/font.js';
-import { stickPart, STICK_DIRS } from '../systems/stick.js';
+import { stickPart, STICK_DIRS, padsAt } from '../systems/stick.js';
 import { FEEL } from '../config/feel.js';
 import { parkMusic, unparkMusic, dropParkedMusic, TRACK } from '../systems/music.js';
 import {
@@ -641,7 +641,7 @@ export default class UIScene extends Phaser.Scene {
    * turning a held jump into a held shot mid-air is never what you meant.
    */
   bindZone4() {
-    const held = new Map(); // pointer id -> button
+    const held = new Map(); // pointer id -> the pads it holds
     this.actBtns.forEach((b) => this.mkPad(b, b.glyph));
     // THE FIRE PAD SHOWS THE AIMED WEAPON'S COOLDOWN (owner, 22 Oct 2026): a
     // dark fill over the pad that drains away as the weapon comes ready, with
@@ -649,28 +649,31 @@ export default class UIScene extends Phaser.Scene {
     const fb = this.actBtns.find((b) => b.id === 'fire');
     this.fireCd = this.add.rectangle(fb.x + 1, fb.y + 1, fb.w - 2, 0, 0x080810, 0.6).setOrigin(0);
 
-    const start = (b, p) => {
-      if (held.has(p.id) || b.owner != null) return;
-      held.set(p.id, b); b.owner = p.id;
-      this.litPad(b, true);
-      if (b.id === 'jump') this.game_.doJump(); else this.game_.beginFire();
+    /**
+     * A THUMB'S PADS FOLLOW IT (owner, bug of build 1292): sliding onto a pad presses it,
+     * sliding off lets it go (letting go of Jump early cuts the rise, as lifting does), and on
+     * the seam between them it holds both (`padsAt`). A pad another thumb holds is left alone.
+     */
+    const byId = Object.fromEntries(this.actBtns.map((b) => [b.id, b]));
+    const press = (b, on) => {
+      this.litPad(b, on);
+      if (b.id === 'jump') { if (on) this.game_.doJump(); else this.game_.endJump(); }
+      else if (on) this.game_.beginFire(); else this.game_.endFire();
     };
-
-    const stop = (p) => {
-      const b = held.get(p.id);
-      if (!b) return;
-      held.delete(p.id); b.owner = null;
-      this.litPad(b, false);
-      // releasing jump early cuts the rise — that is variable jump height
-      if (b.id === 'jump') this.game_.endJump(); else this.game_.endFire();
+    const hold = (p, ids) => {
+      const had = held.get(p.id) || new Set(), now = new Set();
+      for (const id of ids) {
+        const b = byId[id];
+        if (had.has(id)) now.add(id);
+        else if (b.owner == null) { b.owner = p.id; now.add(id); press(b, true); }
+      }
+      for (const id of had) if (!now.has(id)) { byId[id].owner = null; press(byId[id], false); }
+      if (now.size) held.set(p.id, now); else held.delete(p.id);
     };
-
-    this.actBtns.forEach((b) => b.rect.on('pointerdown', (p) => start(b, p)));
-    this.input.on('pointermove', (p) => {
-      const b = held.get(p.id);
-      if (b && p.isDown && !UIScene.within(b, vpt(this, p))) stop(p);
-    });
-    this.onRelease(stop);
+    const at = (p) => padsAt(byId.jump, byId.fire, vpt(this, p), UIScene.within);
+    this.actBtns.forEach((b) => b.rect.on('pointerdown', (p) => hold(p, at(p))));
+    this.input.on('pointermove', (p) => { if (held.has(p.id) && p.isDown) hold(p, at(p)); });
+    this.onRelease((p) => hold(p, []));
   }
 
   // ── Pause ───────────────────────────────────────────────────────────
