@@ -483,9 +483,8 @@ weapon's dust and debris (`effects`) draw behind. **Draw order is not a fixed ru
 owner's call (17 Oct 2026): it follows ordinary 2D practice (the design system's
 *Sizes and draw order*, `design/design-system/README.md`).
 
-**The player is a fixed white suit with a #39BDFF accent**, in look A since 9 Dec 2026 (the
-owner's pick of six variants, `design/player-art/`): a white robot dome, a dark visor with one
-cyan eye, and robot-blue joints. He has no arm cannon (owner, 18 Oct 2026): his front arm ends in a hand. His 13 colours are declared in `design/sprites/player.sprite`;
+**The player is a fixed white suit with a #39BDFF accent** on the visor and the
+helmet fin. He has no arm cannon (owner, 18 Oct 2026): his front arm ends in a hand. His 12 colours are declared in `design/sprites/player.sprite`;
 `PLAYER_PALETTE` in `config/display.js` is only the placeholder fallback. He was blue for
 the whole placeholder era; the owner's sheet arrived white and **the art wins.**
 
@@ -498,6 +497,10 @@ also like the shadow on the far hand"). Only a LIVE weapon is in a hand. `handOf
 `systems/weaponry.js` is the one rule. **Being workshopped with the whip and the hammer only**
 (the two weapons with a held sheet); each held weapon has a `rest` picture for between moves.
 Both hands are drawn from one point for now, so a hand never moves where a move hits.
+
+**No new look has been picked for him** (owner, 10 Dec 2026: "i never asserted a new player look, i
+only had variant art generated"). Look A was put on him on 9 Dec from an answer in a question batch
+and taken off the next day; the six variants in `design/player-art/` are for review only.
 
 **Equipping a weapon never recolours him** — that was scrubbed and does not come back. What
 he carries is shown as weapon hardware drawn on him (so far the Nullfire Drone, the Torrent
@@ -810,7 +813,6 @@ Claude or a generator made:
 | Tempest Man's body and water, as picked on the "Tempest Man Art" canvas — body 16 with the tank behind him and its bar, every clip including the new `slam`; jet G and its foam; the charge's rear water and bow wave; thrusters A's gas; the tsunami (wave 6) | sprite, and room art drawn in code | Claude | 2026-11-16 | `design/sprites/boss-tempest-body.sprite`, `src/data/tempest-water.json`, `src/systems/arena-art/tempest-wave.js` |
 | the player, six variants for review and not in the game — A to C from the Lab robot's white shell, D to F improving today's player, each in five poses | sprite | Claude | 2026-12-01 | `design/player-art/variants/player-{a-f}.sprite`, drawn by `design/player-art/variants.py` |
 | the Lab's robot, three variants for review and not in the game — one hand-drawn picture from the owner's robot, painted faithful, bold and dithered. None was picked: the robot stays as it is (owner, 9 Dec 2026) | picture, drawn in code | Claude | 2026-12-01 | `design/lab-art/robot.py` |
-| the player in look A, the owner's pick — the robot dome, dark visor and one cyan eye, and robot-blue joints, on all 22 frames and on his poses in the Simon's Whip and Draco-Blaster body sheets | sprite | Claude | 2026-12-09 | `design/sprites/player.sprite`, `design/sprites/weapon-{simons_whip,draco_blaster}-body.sprite` |
 
 **The OpenGameArt tracks are not on the list**, because they are not AI-made. The title
 track ("8Bit Title Screen" by Joth, CC0) and the game over and credits tracks ("Hero

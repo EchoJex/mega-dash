@@ -124,7 +124,7 @@ Worked out from the weapon's ladder; `npm test` checks every one, and a handoff 
 - **every crack clip** has two hit frames: the first (the overhead swing) hurts lightly everything in its area while it shows; the second is the crack, and its area is the TIP — the only part that catches. The shaft is the straight line from the pivot to the middle of the tip's area.
 - **the tip reaches further with level**: crack < crackLong < crackLonger, measured from the pivot.
 - **every crack reaches a minion standing against his front**, standing or sliding, at every length: a 12-pixel minion on the floor just past his hand is hit by the tip or the shaft. **The swing's area stays behind his hand**, so that minion takes the crack and not the light hit (one crack pays a target once).
-- **the body sheet** has exactly the whip's clips, frame counts and holds, on the same paper and pivot, and uses only the player's own colours. It is drawn in place of him while he cracks.
+- **the body sheet** has exactly the whip's clips, frame counts and holds, on the same paper and pivot, and uses only the player's own twelve colours. It is drawn in place of him while he cracks.
 - **crackUp…** points up and forward; **slidingCrack…** is the crack during a slide, his hand 6 pixels above the floor rather than 12.
 <!-- /generated:contract -->
 

@@ -118,10 +118,10 @@ export const PLAYER_SPRITE_H = 24;
 /**
  * THE PLAYER'S COLOURS, FIXED FOREVER — the placeholder's three.
  *
- * The real sheet is 16-bit now: thirteen colours declared in the palette lines of
+ * The real sheet is 16-bit now: twelve colours declared in the palette lines of
  * `design/sprites/player.sprite` and baked into `public/sprites/player.png` —
- * a white suit, cool grey shading, a #39BDFF accent, and since 9 Dec 2026 the
- * owner's look A: a robot dome, a dark visor with one cyan eye, blue joints. These three are the suit's white, its mid-grey and the shared outline, so
+ * a white suit, cool grey shading and a #39BDFF accent on the visor, muzzle and
+ * fin. These three are the suit's white, its mid-grey and the shared outline, so
  * the fallback still looks like him. The suit used to be recoloured live from
  * whichever weapon was equipped; that is scrubbed, and a live recolour must
  * never come back — a Phaser tint multiplies a baked sprite and wrecks it, and
