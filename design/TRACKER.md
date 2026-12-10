@@ -437,8 +437,8 @@ where each one stands.
 - **weapon** `[ready]` Defensive; Mario cape/leaf raccoon tail. white puffs of smoke emerge when falling, significantly reducing fall speed and significantly increasing midair horizontal movement
 - **weapon Lv1** `[ready]` Up to 1 puffs while falling, each one cancelling vertical velocity, and separated by a very brief time
 - **weapon Lv3** `[wip]` Up to 3 puffs. Puffs pull in nearby enemies underneath player with a small radius during initial frames, then push them straight downward for moderate damage when player midair jumps after a puff has occurred.
-- **weapon Lv6** `[wip]` Cape swirl (pitch B, Mario's Cape, picked 9 Dec 2026): each puff swirls the cape and turns nearby enemies around, as the Cape does in Smash, so a Gunner mid-burst fires the wrong way.
-- **weapon Lv10** `[wip]` Cape flight, as in Super Mario World: a running jump and steady puffs keep you flying for a few seconds.
+- **weapon Lv6** `[wip]` Lv7+: can ride your own tornado for limited flight.
+- **weapon Lv10** `[wip]` The tornado becomes steerable in flight and returns carried projectiles at whoever fired them.
 - **weapon art** `[deferred]` [ ] ready for design · [ ] back from design · [ ] in game
 - **boss art** `[deferred]` [ ] ready for design · [ ] back from design · [ ] in game
 - **world pieces** `[deferred]` [ ] in game
@@ -651,10 +651,10 @@ where each one stands.
 - **attack L3** `[wip]` The boss merges into the darkness and is untargetable while the room is dark, surfacing only to attack.
 - **weapon class** `[ready]` Defensive
 - **weapon** `[wip]` Defensive; Sinister Stare acts like the bug swarm, only it is a light black, semi-transparent, sparkly cloud. Instead of damaging the target it touches, it makes that target move confused, like Pac-Man's Clyde, with its scatter corner being the spot it spawned in from.
-- **weapon Lv1** `[wip]` The cloud, as the weapon field says: a target it touches moves confused, like Pac-Man's Clyde, with its scatter corner being the spot it spawned in from. (Pitch B, Bayonetta's Witch Time, picked 9 Dec 2026; the old cloak's Lv1, Lv3 and Lv6 are replaced by it.)
-- **weapon Lv3** `[wip]` Witch Time: an enemy attack that only just misses you stops every confused enemy in time for a moment.
-- **weapon Lv6** `[wip]` Stopped enemies take extra damage.
-- **weapon Lv10** `[wip]` A near miss slows the whole screen for two seconds while you keep full speed.
+- **weapon Lv1** `[wip]` While active enemies will fire projectiles slightly less frequently and when pursuing the player will pause very briefly at random times
+- **weapon Lv3** `[ready]` Slight increase in pause duration and frequency
+- **weapon Lv6** `[ready]`  creates shadow trails that damage enemies and lifesteal.
+- **weapon Lv10** `[wip]` Ultimate: temporary “Dark Mode” with increased damage and lifesteal.
 - **weapon art** `[deferred]` [ ] ready for design · [ ] back from design · [ ] in game
 - **boss art** `[deferred]` [ ] ready for design · [ ] back from design · [ ] in game
 - **world pieces** `[ready]` [x] in game
