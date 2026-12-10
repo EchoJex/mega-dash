@@ -43,6 +43,7 @@ import { BEAT_LEN as BEAT, wallSpikeRows, WALL_SPIKE_R } from './arena.js';
 import { clipOf, areaAt, pointAt, hitAt, clipLen } from './frame-data.js';
 import { TSUNAMI, tsunamiFrame } from './tsunami.js';
 import { zigStart, zigStep } from './zigzag.js';
+import { hitRects, KIND } from './shapes.js';
 /** One second, for durations that are real seconds rather than beats. */
 const SEC = 60;
 
@@ -1744,11 +1745,18 @@ export function faceAfterRear(b, pb) {
 }
 
 /** Does a box overlap the player's? Local, because a fight sees only its ctx. */
-const boxHitsPlayer = (ctx, r) => {
-  ctx.run?.bossBoxes?.push(r);   // seen by the dev overlay
-  const p = ctx.playerBox;
-  return p.x < r.x + r.w && p.x + p.w > r.x && p.y < r.y + r.h && p.y + p.h > r.y;
+const boxHitsPlayer = (ctx, area) => {
+  const rects = Array.isArray(area) ? area : [area];
+  for (const r of rects) ctx.run?.bossBoxes?.push(r);   // seen by the dev overlay
+  // The art-collision trial: against his drawing (`playerShape`) where the game hands it over.
+  return (ctx.playerShape || [ctx.playerBox]).some((p) => rects.some(
+    (r) => p.x < r.x + r.w && p.x + p.w > r.x && p.y < r.y + r.h && p.y + p.h > r.y));
 };
+
+/** A strike's hit area: in the game (the trial) fitted to his fist's picture, 5% small; otherwise the drawn box. */
+const strikeShape = (ctx, b, name, t) => (ctx.playerShape
+  ? hitRects(STRIKE_SHEET, strikeClip(name), hitAt(strikeClip(name), t), b.x + b.w / 2, b.y + b.h, b.facing || 1, KIND)
+  : strikeArea(b, name, t));
 
 /** A player shot closing on him at body height — the thing he back-dashes from. */
 function shotIncoming(ctx, b) {
@@ -1889,7 +1897,7 @@ function strikeAttack(layer) {
       case 'jab': {
         face = fs.dir;
         b.y = groundY;
-        if (t === c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'jab', t))) {
+        if (t === c.hits[0].step && boxHitsPlayer(ctx, strikeShape(ctx, b, 'jab', t))) {
           ctx.hurt(bcx, STRIKE_ATK.jabDamage);
         }
         if (!ended) break;
@@ -1918,7 +1926,7 @@ function strikeAttack(layer) {
         b.y = groundY;
         clamp();
         fs.left -= STRIKE_ATK.lungeSpeed;
-        if (!fs.hit && t >= c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'lunge', t))) {
+        if (!fs.hit && t >= c.hits[0].step && boxHitsPlayer(ctx, strikeShape(ctx, b, 'lunge', t))) {
           fs.hit = true;
           ctx.hurt(bcx, STRIKE_ATK.lungeDamage);
         }
@@ -1951,7 +1959,7 @@ function strikeAttack(layer) {
           fs.chase--;
           fs.vy = STRIKE_ATK.riseVy * 0.8;
         }
-        if (t >= c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'rise', t))) {
+        if (t >= c.hits[0].step && boxHitsPlayer(ctx, strikeShape(ctx, b, 'rise', t))) {
           ctx.hurt(bcx, STRIKE_ATK.riseDamage);
         }
         if (b.y >= groundY) {
@@ -1996,7 +2004,7 @@ function strikeAttack(layer) {
         if (b.x <= ctx.bounds.x0) { b.x = ctx.bounds.x0; fs.dir = 1; }
         if (b.x + b.w >= ctx.bounds.x1) { b.x = ctx.bounds.x1 - b.w; fs.dir = -1; }
         face = fs.dir;
-        if (t >= c.hits[0].step && boxHitsPlayer(ctx, strikeArea(b, 'spin', t))) {
+        if (t >= c.hits[0].step && boxHitsPlayer(ctx, strikeShape(ctx, b, 'spin', t))) {
           ctx.hurt(bcx, STRIKE_ATK.spinDamage);
         }
         if (--fs.t > 0) break;

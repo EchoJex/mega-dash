@@ -46,9 +46,10 @@ import {
   playerClip, hexNum, MANIFEST,
 } from '../systems/assets.js';
 import { makeArenaArt } from '../systems/arena-art/index.js';
-import { makeAreaArt, hasAreaArt } from '../systems/area-art/index.js';
+import { makeAreaArt, hasAreaArt, doorShape } from '../systems/area-art/index.js';
 import { bossSheet } from '../data/weapon-art.js';
 import { clipOf, cellAt, bossStep, dirCell } from '../systems/frame-data.js';
+import * as Shapes from '../systems/shapes.js';
 
 /**
  * How far into the arena track the room's clock starts: the boss door's whole
@@ -812,6 +813,11 @@ export default class GameScene extends Phaser.Scene {
   step() {
     const r = this.run, p = this.player;
     r.frame++;
+    // Which of his pictures is showing, and for how many steps: the art-collision trial tests
+    // hits against the picture on screen, so the picture runs on the game's clock.
+    const nowClip = playerClip(p);
+    if (nowClip !== p.clipName) { p.clipName = nowClip; p.clipT = 0; } else p.clipT++;
+    this.shapeCache = new Map();
     /**
      * REBUILT EVERY FRAME, exactly like `arena.push`. Thorn Man's ground cover
      * writes it while the player is standing in overgrowth and never clears it,
@@ -974,7 +980,7 @@ export default class GameScene extends Phaser.Scene {
       // The wrap door only exists once the boss is down.
       for (const d of this.world.doors) {
         if (!d.alive) continue;
-        const on = Phys.overlaps(box, { x: d.x, y: d.y - d.h, w: d.w, h: d.h });
+        const on = Shapes.touch(Shapes.boxSet(box), doorShape(this.arena.boss?.id, d, 'exit'));
         // A door that spawned under the player arms only once they step off it.
         if (!d.armed) { if (!on) d.armed = true; continue; }
         if (on) {
@@ -1009,7 +1015,7 @@ export default class GameScene extends Phaser.Scene {
 
       // walking into the boss door warps you to its arena
       for (const d of this.world.doors) {
-        if (d.alive && Phys.overlaps(box, { x: d.x, y: d.y - d.h, w: d.w, h: d.h })) {
+        if (d.alive && Shapes.touch(Shapes.boxSet(box), doorShape(this.upcoming?.id, d, 'boss'))) {
           d.alive = false;
           this.warpToArena(this.upcoming);
           return;
@@ -1146,6 +1152,8 @@ export default class GameScene extends Phaser.Scene {
       // Minions and the boss are one list to a weapon: nothing in the ladders
       // distinguishes them except Frost Guard, which checks `isBoss` itself.
       enemies: this.foes(),
+      // The art-collision trial: a drawn hit area is tested against the enemy's drawing, 5% big.
+      shapeOf: (e) => (e.isBoss || e.def ? this.foeShape(e, Shapes.GENEROUS) : Shapes.boxSet(e)),
       arena: this.arena,
       // Live solid platforms — what Simon's Whip's grapple can catch. The
       // same list physics stands the player on, so a vine can never grab a
@@ -1206,6 +1214,49 @@ export default class GameScene extends Phaser.Scene {
    * pods in the Grass boss's room. The boss comes before the pods, because a
    * weapon that looks for "the boss" takes the first thing marked as one.
    */
+  // ── THE ART-COLLISION TRIAL (systems/shapes.js) ─────────────────────────
+  /** His body for anything that would hurt him: the picture showing, 5% small. Movement keeps its own box. */
+  playerHurt() {
+    const p = this.player;
+    const box = { x: p.x, y: p.y + (p.sliding ? 12 : 0), w: 24, h: p.sliding ? 12 : 24 };
+    return Shapes.artRects('player', Shapes.frameAt('player', p.clipName, p.clipT || 0), { box, facing: p.facing }, Shapes.KIND)
+      ?? Shapes.boxSet(Phys.hurtboxOf(p));
+  }
+
+  /** An enemy's body: its picture this step if it has one, else the box it is drawn as. Kept for the step. */
+  foeShape(e, k) {
+    const key = k > 1 ? 'big' : 'small';
+    let both = this.shapeCache?.get(e);
+    if (!both) { both = {}; this.shapeCache?.set(e, both); }
+    if (both[key]) return both[key];
+    let rects = null;
+    if (e.isBoss) {
+      const sheet = bossSheet(e.id);
+      const cell = sheet ? cellAt(clipOf(sheet, e.clip || 'idle'), e.clip ? bossStep(e) : e.anim, true) : -1;
+      if (cell >= 0) rects = Shapes.artRects(sheet, cell, { pivot: { x: e.x + e.w / 2, y: e.y + e.h }, facing: e.facing ?? -1 }, k);
+    } else if (e.def) {
+      const clip = e.def.kind === 'ground' ? 'walk' : 'fly';
+      rects = Shapes.artRects(e.id, Shapes.frameAt(e.id, clip, e.anim), { box: e, facing: Math.sign(e.vx) || 1 }, k);
+    }
+    return (both[key] = rects ?? Shapes.boxSet(e));
+  }
+
+  /** A shot: its drawing if it has one, else the disc it is drawn as. `k` is the favour. */
+  shotShape(b, k) {
+    const key = `shot:${b.weapon}`;
+    b.born ??= this.run.frame;
+    const f = Shapes.frameAt(key, 'fly', this.run.frame - b.born);
+    const box = { x: b.x - b.radius, y: b.y - b.radius, w: b.radius * 2, h: b.radius * 2 };
+    return (f >= 0 && Shapes.artRects(key, f, { box, facing: Math.sign(b.vx) || 1 }, k)) || Shapes.discRects(b.x, b.y, b.radius, k);
+  }
+
+  /** A pickup's drawing, 5% big, against the box he walks with. */
+  pickupTouch(box, p) {
+    const key = `pickup:${Pickups.pickupLook(p)}`;
+    const rects = Shapes.artRects(key, Shapes.frameAt(key, 'idle', p.anim), { box: p }, Shapes.GENEROUS) ?? Shapes.boxSet(p);
+    return Shapes.touch(Shapes.boxSet(box), rects);
+  }
+
   foes() {
     const list = this.boss ? [...this.minions, this.boss] : [...this.minions];
     for (const pd of this.arena?.pods || []) {
@@ -1869,10 +1920,10 @@ export default class GameScene extends Phaser.Scene {
 
     // enemy shots hitting the player — nothing did this before, so a boss
     // could not actually land a hit no matter what it fired
-    const pbox = Phys.hurtboxOf(this.player);
+    const hurtShape = this.playerHurt();
     for (const b of this.bullets) {
       if (!b.enemy || b.life <= 0) continue;
-      if (!Phys.overlaps(this.bulletBox(b), pbox)) continue;
+      if (!Shapes.touch(this.shotShape(b, Shapes.KIND), hurtShape)) continue;
 
       // A pressure shot PUSHES instead of hurting and does not expire on
       // contact — Tempest Man's water is an obstacle, not a bullet.
@@ -1956,6 +2007,7 @@ export default class GameScene extends Phaser.Scene {
     for (const b of this.bullets) {
       if (b.enemy || b.life <= 0) continue;
       const box = this.bulletBox(b);
+      const shot = this.shotShape(b, Shapes.GENEROUS);
       // Normalised to a NUMBER before the loop below decrements it. Not all
       // spawners set `pierce` (weaponry.js:1497 passes `L.pierce` straight
       // through, which is undefined for most rungs), and `undefined--` is NaN —
@@ -1970,7 +2022,7 @@ export default class GameScene extends Phaser.Scene {
       // The `hp <= 0` guard is what stops a pierce shot hitting a corpse.
       for (const e of targets) {
         if (e.hp <= 0 || b.hitSet?.has(e)) continue;
-        if (!Phys.overlaps(box, { x: e.x, y: e.y, w: e.w, h: e.h })) continue;
+        if (!Shapes.touch(shot, e.isBoss || e.def ? this.foeShape(e, Shapes.GENEROUS) : Shapes.boxSet(e))) continue;
 
         // A GUARD STANCE EATS THE FIRST SHOT IT TAKES, then drops. Strike Man's
         // layer-2 stance is the only user so far. Resolved before damage and
@@ -2152,7 +2204,7 @@ export default class GameScene extends Phaser.Scene {
 
     for (const e of this.minions) {
       if (e.hp <= 0) continue;
-      if (r.invuln === 0 && Phys.overlaps(box, { x: e.x, y: e.y, w: e.w, h: e.h })) {
+      if (r.invuln === 0 && Shapes.touch(this.playerHurt(), this.foeShape(e, Shapes.KIND))) {
         this.hurt(e.x + e.w / 2);
       }
     }
@@ -2182,6 +2234,7 @@ export default class GameScene extends Phaser.Scene {
     const r = this.run;
     const got = Pickups.stepPickups(
       this.pickups, this.player, box, GROUND_Y, this.world, r.magnetMult,
+      (p) => this.pickupTouch(box, p),
     );
     for (const p of got) {
       if (p.type === 'etank') {
@@ -2254,7 +2307,7 @@ export default class GameScene extends Phaser.Scene {
     // body — Tempest Man flies at you and never fires — cost more to touch
     // than one whose body is incidental.
     const box = Phys.hurtboxOf(this.player);
-    if (this.run.invuln === 0 && !this.run.held && Phys.overlaps(box, { x: b.x, y: b.y, w: b.w, h: b.h })) {
+    if (this.run.invuln === 0 && !this.run.held && Shapes.touch(this.playerHurt(), this.foeShape(b, Shapes.KIND))) {
       this.hurt(b.x + b.w / 2, b.contactDamage || 1);
     }
   }
@@ -2273,6 +2326,7 @@ export default class GameScene extends Phaser.Scene {
       boss: b,
       player: this.player,
       playerBox: Phys.hurtboxOf(this.player),
+      playerShape: this.playerHurt(),   // a boss's drawn hit area against his drawing
       layer: b.layer,
       arena: this.arena,
       floorY: GROUND_Y,
@@ -3152,7 +3206,7 @@ export default class GameScene extends Phaser.Scene {
     for (const p of this.pickups) {
       const style = Pickups.PICKUP_STYLE[p.type];
       L.pickups.draw(
-        { ...p, id: `pickup:${Pickups.pickupLook(p)}`, x: sx(p.x), y: sy(p.y), palette: style },
+        { ...p, clip: 'idle', t: p.anim, id: `pickup:${Pickups.pickupLook(p)}`, x: sx(p.x), y: sy(p.y), palette: style },
         (gg, a) => drawPickup(gg, a, style, r.frame),
       );
     }
@@ -3161,7 +3215,7 @@ export default class GameScene extends Phaser.Scene {
       const body = L.minions.draw({
         id: e.id, x: sx(e.x), y: sy(e.y), w: e.w, h: e.h,
         facing: Math.sign(e.vx) || 1,
-        clip: e.def.kind === 'ground' ? 'walk' : 'fly',
+        clip: e.def.kind === 'ground' ? 'walk' : 'fly', t: e.anim,
         palette: {
           primary: e.def.primary,
           secondary: e.def.secondary,
@@ -3186,7 +3240,7 @@ export default class GameScene extends Phaser.Scene {
     for (const b of this.bullets) {
       const cx = sx(b.x), cy = sy(b.y);
       const a = {
-        ...b, id: `shot:${b.weapon}`,
+        ...b, id: `shot:${b.weapon}`, clip: 'fly', t: r.frame - (b.born ?? r.frame),
         x: cx - b.radius, y: cy - b.radius, w: b.radius * 2, h: b.radius * 2,
         facing: Math.sign(b.vx) || 1,
         palette: { primary: b.color, secondary: b.color },
@@ -3321,7 +3375,7 @@ export default class GameScene extends Phaser.Scene {
         x: sx(p.x), y: sy(p.y + (p.sliding ? 12 : 0)),
         w: 24, h: p.sliding ? 12 : 24,
         facing: p.facing,
-        clip: playerClip(p),
+        clip: p.clipName ?? playerClip(p), t: p.clipT || 0,
         // THE PLAYER IS ALWAYS THIS BLUE. Equipping a weapon used to recolour
         // the suit from the source boss's palette; that is scrubbed. The suit
         // is the player's identity and does not change, and what you are
@@ -3424,14 +3478,19 @@ export default class GameScene extends Phaser.Scene {
     const thin = 1 / RENDER_SCALE;
     const show = (b, colour) => { g.lineStyle(thin, colour, 1); g.strokeRect(sx(b.x), sy(b.y), b.w, b.h); };
     const RED = 0xFF2121, GREEN = 0x21FF42, GOLD = 0xFFCE42;
-    show(Phys.hurtboxOf(this.player), RED);
-    for (const e of this.foes()) if (e.hp > 0) show(e, RED);
-    for (const b of this.bullets) if (b.life > 0) show(this.bulletBox(b), GREEN);
+    // The outlines are the fitted shapes the game really tests (systems/shapes.js).
+    const all = (rects, colour) => { for (const q of rects) show(q, colour); };
+    all(this.playerHurt(), RED);
+    for (const e of this.foes()) if (e.hp > 0) all(e.isBoss || e.def ? this.foeShape(e, Shapes.KIND) : [e], RED);
+    for (const b of this.bullets) if (b.life > 0) all(this.shotShape(b, b.enemy ? Shapes.KIND : Shapes.GENEROUS), GREEN);
     for (const b of this.run.meleeBoxes || []) show(b, GREEN);
     for (const b of this.run.bossBoxes || []) show(b, GREEN);
     if (!this.arena) for (const s of this.world.spikes) show(Phys.spikeHurtbox(s), GREEN);
-    for (const q of this.pickups) show(q, GOLD);
-    for (const d of this.world.doors) if (d.alive) show({ x: d.x, y: d.y - d.h, w: d.w, h: d.h }, GOLD);
+    for (const q of this.pickups) {
+      const key = `pickup:${Pickups.pickupLook(q)}`;
+      all(Shapes.artRects(key, Shapes.frameAt(key, 'idle', q.anim), { box: q }, Shapes.GENEROUS) ?? [q], GOLD);
+    }
+    for (const d of this.world.doors) if (d.alive) all(doorShape(this.arena ? this.arena.boss?.id : this.upcoming?.id, d, this.arena ? 'exit' : 'boss'), GOLD);
   }
 
   /** Open, move or close (null) the dev loupe: a second camera showing the world under `box`, `box.zoom` times bigger. */

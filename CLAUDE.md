@@ -429,7 +429,7 @@ AABB solver introduces drift and tunneling that is very hard to tune out.
 Phaser owns rendering, input, scenes, audio, asset pipeline. This file owns movement.
 **Do not "upgrade" to Arcade or Matter physics.**
 
-### 4. Sprite box ≠ collision box
+### 4. Sprite box ≠ collision box — for movement; hits follow the drawing (below)
 Collision boxes live in `config/feel.js`, sprite sizes in `systems/assets.js`, and they
 are deliberately different. The sprite changes silhouette constantly (arms
 swing, legs tuck, slide flattens); if the hitbox followed the art, vulnerability would
@@ -438,6 +438,17 @@ gives *precise* (predictable damage) and *fair* (near-misses visibly miss).
 
 Player shots get a slightly generous box; enemy shots a slightly stingy one. Ground
 probing is inset so you can stand with boots overhanging a ledge.
+
+**HITS FOLLOW THE DRAWINGS** (owner, 10 Dec 2026: "I love the results of the branch at
+collision. Commit." — the `test/art-collision` trial of 11 Nov, merged). For anything that hurts or
+gets hit, the box above is only the fallback: every frame of every drawn sheet carries up to five
+rectangles fitted wholly inside its visible pixels (`fitRects`, written to `src/data/art-shapes.json`
+by `npm run sprites:build`), then shrunk 5% for what hurts him and for his own body, grown 5% for
+what he shoots or picks up (`systems/shapes.js`, the owner's 10 Nov rule "always in the players
+favor"). A drawn hit area (a punch, a swing) is fitted to the pixels inside it the same way. Walking,
+landing, walls and pits keep the steady box, and **spike beds keep the 2 Dec spike rules**
+(`hazardTouch`), which came after the trial. A thing with no drawing keeps its box. The dev
+overlay outlines the rectangles the game really tests.
 
 **The player's hurtbox is his collision box with the helmet trimmed** (`FEEL.playerHurtbox`,
 the owner's pick of 2 Dec 2026): the same feet and width, 2 px shorter at the top, so a shot
