@@ -910,6 +910,8 @@ export default class GameScene extends Phaser.Scene {
         fallCap: r.glideFall,
         airControl: r.airControl,
       }, GROUND_Y);
+      // Where he stands, for the fliers' no-fly band (laneTarget in systems/minions.js).
+      if (p.onGround && !p.sliding) p.standY = p.y;
       if (this.world.climb && !this.arena) {
         Phys.stepClimbCamera(this.cam, p, this.viewW, this.world, VIEW_H);   // a tower: both ways, and up and down
       } else if (!this.arena) {

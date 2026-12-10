@@ -227,6 +227,31 @@ function stepGround(e, world, groundY, held, slow) {
   }
 }
 
+/**
+ * THE NO-FLY BAND (owner, bug of build 1292): a flier never settles in the strip just above the
+ * player's standing shot line, where a standing shot passes under it and a jump shot over it.
+ * The strip runs `noFlyMin` to `noFlyMax` pixels up from that line, which is his middle while he
+ * stands (`player.standY`, kept by GameScene; his shots leave 12 px down). When the height it
+ * is chasing falls inside, it takes a lane instead: the shot line, or just above the strip,
+ * whichever it is nearer, and keeps that lane until the chased height is clear of the strip by
+ * `LANE_SLACK`, so it never flips back and forth at an edge. No pause and no warning: it only
+ * changes where it is heading, at its usual speed. A lane above the top of the screen is no lane.
+ */
+const LANE_SLACK = 3;
+export function laneTarget(e, ty, player) {
+  const { noFlyMin: lo, noFlyMax: hi } = e.def;
+  if (lo == null || hi == null) return ty;
+  const shotY = (player.standY ?? player.y) + 12;
+  const top = shotY - hi, bottom = shotY - lo;          // screen y grows downward
+  if (ty < top - LANE_SLACK || ty > bottom + LANE_SLACK) { e.lane = null; return ty; }
+  if (!e.lane && ty > top && ty < bottom) {
+    const up = top - e.h / 2 - 1;
+    e.lane = up - e.h / 2 >= 8 && e.y + e.h / 2 < (top + bottom) / 2 ? 'up' : 'down';
+  }
+  if (!e.lane) return ty;
+  return e.lane === 'up' ? top - e.h / 2 - 1 : shotY;
+}
+
 function stepAir(e, player, groundY, held, slow) {
   if (held) return;
   if (e.def.move === 'stopGo') return stepStopGo(e, player, groundY, slow);
@@ -235,7 +260,7 @@ function stepAir(e, player, groundY, held, slow) {
   // Gentle altitude tracking: enough to make ignoring one a mistake, capped so
   // it arcs toward you and can be out-manoeuvred rather than simply landing on
   // your head.
-  const dy = player.y + 12 - (e.y + e.h / 2);
+  const dy = laneTarget(e, player.y + 12, player) - (e.y + e.h / 2);
   const track = Math.max(-e.def.trackMax, Math.min(e.def.trackMax, dy * e.def.trackStrength));
   e.y += (track + Math.sin(e.anim * e.def.bobRate) * e.def.bobAmp) * slow;
 
@@ -265,7 +290,7 @@ function stepStopGo(e, player, groundY, slow) {
     if (at === moveFrames + e.def.burstAt && e.stops % e.def.burstEvery === 0) e.burst = true;
     return;
   }
-  const dx = player.x + 12 - (e.x + e.w / 2), dy = player.y + 12 - (e.y + e.h / 2);
+  const dx = player.x + 12 - (e.x + e.w / 2), dy = laneTarget(e, player.y + 12, player) - (e.y + e.h / 2);
   if (!e.dir) e.dir = Math.sign(dx) || -1;
   const behind = dx !== 0 && Math.sign(dx) !== e.dir;      // he is behind it: it has gone through
   if (behind && Math.abs(dx) >= turnWide) e.dir = -e.dir;   // far enough past: come about

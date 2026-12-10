@@ -39,6 +39,9 @@ export const MINIONS = [
     speed: 0.72,          // drifts leftward faster than the player walks right
     trackStrength: 0.02,  // how hard it corrects toward the player's altitude
     trackMax: 0.5,        // ...and the cap, so it arcs instead of snapping
+    // The no-fly band (owner, bug of build 1292): it never settles between these heights, in
+    // pixels up from his standing shot line. null turns it off. See `laneTarget` in systems/minions.js.
+    noFlyMin: 4, noFlyMax: 18,
     bobAmp: 0.35,
     bobRate: 0.08,
   },
@@ -55,6 +58,7 @@ export const MINIONS = [
     hp: 3,
     speed: 1.0,           // along, toward the player
     climb: 0.3,           // up or down, toward the player's height
+    noFlyMin: 4, noFlyMax: 18,   // the no-fly band, as the Pixie's
     moveFrames: 180,      // "moving for 3s"
     stopFrames: 30,       // "then stopping briefly"
     turnWide: 48,         // how far past the player it flies before coming about: the wide U-turn

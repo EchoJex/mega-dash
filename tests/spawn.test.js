@@ -73,3 +73,33 @@ test('two gunners spawned together are moved apart so they never fire on the sam
   const g = Math.abs(a.anim % cycle - b.anim % cycle);
   assert.ok(Math.min(g, cycle - g) >= FEEL.staggerSteps, 'their cycles start apart');
 });
+
+// THE NO-FLY BAND (owner, bug of build 1292): a flier never settles 4 to 18 px above his standing
+// shot line; it takes the shot line or the lane just above the band, and stays out without pausing.
+test('fliers never settle in the no-fly band above his standing shot line', async () => {
+  const { MINIONS } = await import('../src/data/minions.js');
+  const M = await import('../src/systems/minions.js');
+  for (const def of MINIONS.filter((d) => d.kind === 'air')) {
+    assert.ok(def.noFlyMin < def.noFlyMax, `${def.id} has a band`);
+    // He stands with his shot line at 172 and his middle 10 px above it, inside the band
+    // (a small hop, or a step up). Start the flier at each height and let it settle.
+    const player = { x: 400, y: 150, standY: 160, onGround: false };
+    const shotY = 172, top = shotY - def.noFlyMax, bottom = shotY - def.noFlyMin;
+    for (const startY of [40, 100, 150, 156, 165, 175]) {
+      const e = { def, x: 300, y: startY, w: def.w, h: def.h, vx: 0, vy: 0, kbVx: 0, anim: 0, status: {} };
+      let inside = 0;
+      for (let i = 0; i < 900; i++) {
+        M.stepMinions([e], { segments: [], platforms: [] }, player, 184);
+        e.x = 300;                      // keep it beside him; only its height is under test
+        const cy = e.y + e.h / 2;
+        if (i > 600 && cy > top + 1 && cy < bottom - 1) inside++;
+      }
+      assert.equal(inside, 0, `${def.id} from y ${startY} settled inside the band`);
+    }
+    // Turned off, it chases his middle as before.
+    const off = { ...def, noFlyMin: null, noFlyMax: null };
+    const e = { def: off, x: 300, y: 100, w: def.w, h: def.h, vx: 0, vy: 0, kbVx: 0, anim: 0, status: {} };
+    for (let i = 0; i < 900; i++) { M.stepMinions([e], { segments: [], platforms: [] }, player, 184); e.x = 300; }
+    assert.ok(Math.abs(e.y + e.h / 2 - 162) < 8, `${def.id} with the band off still tracks him`);
+  }
+});
