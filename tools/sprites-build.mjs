@@ -316,8 +316,8 @@ for (const file of files) {
   }
   if (!Object.keys(a.sfx).length) delete a.sfx;
   art[t.key || id] = a;
-  // THE ART-COLLISION TRIAL: up to five rectangles fitted inside each picture's visible
-  // pixels, one set per frame (src/systems/fit-rects.js). A blank (wip) frame gets none.
+  // THE ART-COLLISION TRIAL: up to five rectangles fitted inside each picture's own
+  // non-see-through pixels, read from its .sprite file alone (nothing drawn over it counts), one set per frame (src/systems/fit-rects.js). A blank (wip) frame gets none.
   shapes[t.key || id] = doc.frames.map((f) => (shippable(f)
     ? fitRects(doc.w, doc.h, (x, y) => f.rows[y][x] !== '.') : []));
   // ...and each drawn hit area gets its own fit: up to five rectangles on the visible pixels

@@ -442,7 +442,7 @@ probing is inset so you can stand with boots overhanging a ledge.
 **HITS FOLLOW THE DRAWINGS** (owner, 10 Dec 2026: "I love the results of the branch at
 collision. Commit." — the `test/art-collision` trial of 11 Nov, merged). For anything that hurts or
 gets hit, the box above is only the fallback: every frame of every drawn sheet carries up to five
-rectangles fitted wholly inside its visible pixels (`fitRects`, written to `src/data/art-shapes.json`
+rectangles fitted wholly inside its own non-see-through pixels — read from its own sprite file, so nothing drawn over it changes them (owner, 10 Dec 2026) (`fitRects`, written to `src/data/art-shapes.json`
 by `npm run sprites:build`), then shrunk 5% for what hurts him and for his own body, grown 5% for
 what he shoots or picks up (`systems/shapes.js`, the owner's 10 Nov rule "always in the players
 favor"). A drawn hit area (a punch, a swing) is fitted to the pixels inside it the same way. Walking,
