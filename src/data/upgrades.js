@@ -77,7 +77,7 @@ export const UPGRADES = [
    * Every one of these hangs off plumbing that already existed — a multiplier
    * the run state was already carrying, or a single call site — which is why
    * they are cheap. None of them is weapon-specific: "no weapon may be the
-   * meta" applies to upgrades that quietly favour one just as much as it
+   * meta" applies to upgrades that quietly favor one just as much as it
    * applies to world content.
    */
   // VS's own *Growth*, which is EXP — not GROWTH MODULE below, which is Chips.
@@ -190,14 +190,14 @@ export const upgradeLevel = (save, id) => save.upgrades[id] || 0;
  * upgrades whose `zone` it names, cheapest first. OTHER holds the ones with no
  * zone. `y` is where the zone's pointer line leaves the robot picture, as a
  * share of its height (the CPU, CORE, WIRING and JOINTS lines of the owner's
- * picture); the colour is that line's.
+ * picture); the color is that line's.
  */
 export const ZONES = [
-  { id: 'head', name: 'HEAD', y: 0.098, colour: '#DE4A4A' },
-  { id: 'core', name: 'CORE', y: 0.413, colour: '#A5ADBD' },
-  { id: 'arms', name: 'ARMS', y: 0.539, colour: '#DE4A4A' },
-  { id: 'legs', name: 'LEGS', y: 0.81, colour: '#F7D629' },
-  { id: null, name: 'OTHER', y: null, colour: '#5AADD6' },
+  { id: 'head', name: 'HEAD', y: 0.098, color: '#DE4A4A' },
+  { id: 'core', name: 'CORE', y: 0.413, color: '#A5ADBD' },
+  { id: 'arms', name: 'ARMS', y: 0.539, color: '#DE4A4A' },
+  { id: 'legs', name: 'LEGS', y: 0.81, color: '#F7D629' },
+  { id: null, name: 'OTHER', y: null, color: '#5AADD6' },
 ];
 export const upgradesIn = (zone) =>
   UPGRADES.filter((u) => (u.zone ?? null) === zone.id).sort((a, b) => a.cost - b.cost);
@@ -208,7 +208,7 @@ export function applyUpgrades(save, run) {
 }
 
 /**
- * Score -> Chips at the end of a run, itemised so the results screen can show
+ * Score -> Chips at the end of a run, itemized so the results screen can show
  * the player where each Chip came from.
  *
  * Score converting at all is what lets meta progression start before the first

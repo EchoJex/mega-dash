@@ -5,15 +5,15 @@ this game, what you may change and what to hand back. This page is Tempest Man h
 Water boss.
 
 **His sheet is a placeholder.** The plain block he is drawn as today, with one white eye
-and his grey jetpack added, has been painted into it. The sheet, its size, its pivot, every clip and every hold
+and his gray jetpack added, has been painted into it. The sheet, its size, its pivot, every clip and every hold
 are real: the game plays them exactly as drawn. To see him, play a dev build and pick
 TEMPEST in the dev menu's BOSS PICKER. BOSS LAYER L2 and L3 show two and three dives in a row.
 
 ## What he is, in the owner's words
 
-"Blue yellow guy with a large grey hydro jet pack. The grey is NOT one of his three palette
-colours — blue, yellow and the shared outline spend all three. The jetpack is a separate
-object attached to his back, carrying its own greys, drawn whether or not he is thrusting."
+"Blue yellow guy with a large gray hydro jet pack. The gray is NOT one of his three palette
+colors — blue, yellow and the shared outline spend all three. The jetpack is a separate
+object attached to his back, carrying its own grays, drawn whether or not he is thrusting."
 
 His attacks, rewritten by the owner on 14 Nov 2026 (the tracker's `attack L1` to `attack L3` have the words):
 
@@ -32,7 +32,7 @@ what is left, black with a red X whenever it is empty.
 
 His room is a storm: dark cloud banks, lightning, heavy rain that changes direction, steel
 pipes in the upper corners pouring into ankle-deep water, and a central drain with a spike
-ball. It is dark blue and grey all over, so **he has to stand out against dark blue**: his
+ball. It is dark blue and gray all over, so **he has to stand out against dark blue**: his
 own blue is close to the room's. Lean on his yellow, a light rim, or bright shades.
 
 **Every boss has a single eye.** The owner's rule, in their words: "all bosses will have a
@@ -62,10 +62,10 @@ going the way he is not.
 
 ## The look
 
-- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours, colour ramps, the
+- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colors, color ramps, the
   near-black outline `#080810` round the outside.
-- His colours: primary `#105ABD` (blue), secondary `#F7C618` (yellow). Shades come from
-  those two. Grey is the jetpack's.
+- His colors: primary `#105ABD` (blue), secondary `#F7C618` (yellow). Shades come from
+  those two. Gray is the jetpack's.
 - About 1.5 times the player's height (the player is 24 pixels tall), a below-average build.
 - **He replaces his plain block**, hanging on the pivot. Draw him facing right; the game
   mirrors him to face the way he flies, and during `tell` to face the player.
@@ -110,14 +110,14 @@ Clip kinds: **hit** plays once; exactly one frame carries hit=x,y,w,h — the st
 
 Worked out from the weapon's ladder; `npm test` checks every one, and a handoff that breaks one is refused with the reason.
 
-- **he hangs on the pivot**, the point under the middle of him. His collision box (what the player's shots hit, and what hurts to touch) is 27 wide and 36 tall, centred on the pivot and standing on it; draw his body to fill about that. Touching him is the only way his own moves hurt, so what looks solid should be inside that box and what sticks out of it (spray, a scarf) should look like it would not hurt.
+- **he hangs on the pivot**, the point under the middle of him. His collision box (what the player's shots hit, and what hurts to touch) is 27 wide and 36 tall, centered on the pivot and standing on it; draw his body to fill about that. Touching him is the only way his own moves hurt, so what looks solid should be inside that box and what sticks out of it (spray, a scarf) should look like it would not hurt.
 - **three clips are waits, and their lengths are how long he waits**: `hop` is the wind-up before he lifts off the floor, `squat` the crouch before his layer-2 charge, and `tell` the 1.5 seconds he hangs in a corner before the layer-3 divebomb. `tell` is all the warning the divebomb gets, so it has to read at a glance.
 - **what each clip shows**: `fly` hovering and drifting; `land` setting down slowly on his jets; `refill` standing on the floor while the tank fills; `hop` then `climb` lifting off and rising; `squat` then `dash` the charge along the floor; `tell` then `dive` the divebomb, which ends on the floor and throws up a wave each way.
 - **nothing on this sheet hits or spawns**: no `hit=` and no `spawn=` on any frame.
-- **the jetpack is part of his body** (owner, 11 Nov 2026), drawn in every frame: "a large grey hydro jet pack", grey that is not one of his colours, with two nozzles. In each clip the nozzles point where the water goes in that move: down in `idle`, `tell`, `land`, `hop` and `climb`, out behind him in `fly`, `dive` and `dash`, and shut off in `refill` and `squat`.
+- **the jetpack is part of his body** (owner, 11 Nov 2026), drawn in every frame: "a large gray hydro jet pack", gray that is not one of his colors, with two nozzles. In each clip the nozzles point where the water goes in that move: down in `idle`, `tell`, `land`, `hop` and `climb`, out behind him in `fly`, `dive` and `dash`, and shut off in `refill` and `squat`.
 - **the game draws the water, not the pack.** It starts at 32, 47 in the sheet's pixels (the middle of him, three quarters of the way down) and runs about 30 pixels the way he is NOT going. It pushes the player and stops his shots, so it has to look like it comes out of the drawn nozzles: keep them within a few pixels of that point.
 - **he has a single eye** (the owner's rule for every boss, to be interpreted with very wide creativity).
-- **colours**: Tempest Man's blue `#105ABD` and yellow `#F7C618` with shades built from them and the near-black outline. Grey belongs to the jetpack only.
+- **colors**: Tempest Man's blue `#105ABD` and yellow `#F7C618` with shades built from them and the near-black outline. Gray belongs to the jetpack only.
 <!-- /generated:contract -->
 
 ## Handing this boss to Claude Design

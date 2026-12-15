@@ -52,10 +52,10 @@ export default class HubScene extends Phaser.Scene {
     best.x = w - 4 - best.width;
 
     // Robot in the middle, labels to its right, list window to its left; the
-    // whole group centred, the window as wide as the screen allows up to 200.
+    // whole group centered, the window as wide as the screen allows up to 200.
     const robot = this.add.image(0, TOP, 'lab-robot').setOrigin(0);
     const rw = robot.width, rh = robot.height;
-    const plates = ZONES.map((z) => plate(this, 0, 0, z.name, { color: z.colour, padX: 4, padY: 3, stroke: hexNum(z.colour) }));
+    const plates = ZONES.map((z) => plate(this, 0, 0, z.name, { color: z.color, padX: 4, padY: 3, stroke: hexNum(z.color) }));
     const labelW = Math.max(...plates.map((p) => p.rect.width));
     this.panelW = Math.min(200, w - 8 - 6 - rw - 4 - labelW);
     const x0 = Math.round((w - (this.panelW + 6 + rw + 4 + labelW)) / 2);
@@ -73,7 +73,7 @@ export default class HubScene extends Phaser.Scene {
       p.rect.setPosition(lx + p.rect.width / 2, y);
       p.txt.setPosition(lx + p.rect.width / 2, y);
       if (z.y !== null) {
-        lines.fillStyle(hexNum(z.colour), 1).fillRect(robot.x + rw, y, lx - robot.x - rw, 1);
+        lines.fillStyle(hexNum(z.color), 1).fillRect(robot.x + rw, y, lx - robot.x - rw, 1);
       }
       p.rect.on('pointerdown', () => this.openZone(z));
     });
@@ -150,7 +150,7 @@ export default class HubScene extends Phaser.Scene {
     for (const [z, p] of this.plates) p.rect.setFillStyle(z === this.zone ? 0x29314A : 0x101021, 1);
     this.hint.setVisible(!this.zone);
     this.head.setText(this.zone ? `${this.zone.name}  UPGRADES` : '');
-    if (this.zone) this.head.setTint(hexNum(this.zone.colour));
+    if (this.zone) this.head.setTint(hexNum(this.zone.color));
 
     const chars = Math.floor((this.panelW - 10) / ADV);
     for (const { u, t } of this.rows) {

@@ -32,7 +32,7 @@ import UIScene from '../scenes/UIScene.js';
 import { setMuted } from '../systems/sfx.js';
 import { FONT_KEY } from '../systems/font.js';
 import { runEncounter } from './runner.js';
-import { catalogue } from './catalogue.js';
+import { catalog } from './catalog.js';
 
 setMuted(true);
 
@@ -60,7 +60,7 @@ const game = new Phaser.Game({
  */
 globalThis.__sim = {
   ready: false,
-  catalogue,
+  catalog,
   run: (spec) => runEncounter(game, spec),
 };
 

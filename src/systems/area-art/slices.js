@@ -226,7 +226,7 @@ function habitat(r, ox) {
   }
 }
 
-const WATER_A = ['A', 'WET SLATE', 'Blue-grey slate shining wet along its edge, pale shards and a sea-stone arch.',
+const WATER_A = ['A', 'WET SLATE', 'Blue-gray slate shining wet along its edge, pale shards and a sea-stone arch.',
       material('strata', { deep: '#141c26', dark: '#2e3a48', base: '#4a5d74', mid: '#56697f', light: '#6a7e94', hi: '#e0f4ff', cap0: '#c8dce8', cap1: '#93aec4', void: '#06101c', thi: '#d8ecf4', tlight: '#8aa2b4', tdark: '#4a5e70' }, { wet: true })];
 const UNDERWATER_LAB = scrolling('UNDERWATER LAB', 'Looking out of a subsea laboratory through thick glass, algae on it and a few light cracks: kelp swaying, bubbles rising and deep-sea creatures gliding by outside. Scrolls in three layers behind a still sea.', LAB_LOOP,
   { rate: 0, fixed: (r) => { grad(r, 0, H, [[0, tn(tempest, 0.32)], [0.75, tn(tempest, 0.13)], [1, tn(tempest, 0.06)]]); for (const [x, a] of [[80, 1.75], [200, 1.6], [330, 1.45], [440, 1.65]]) beam(r, x, -10, a, 0.05, 220, tn(tempest, 0.42), 0.32); } },
@@ -279,7 +279,7 @@ export const S2 = (k) => tn(strike, k, 'secondary');
 /** The arena's crowd in three rows, each person jumping on their own beat, some with their arms up. */
 const CROWD_COLS = [tn(strike, 0.07), tn(strike, 0.055), tn(strike, 0.04)], CROWD_RIMS = [tn(strike, 0.3), tn(strike, 0.22), tn(strike, 0.16)];   // dark against the haze, lit on top by the spotlights
 function person(row, bob, arms) {
-  const r = new Raster(13, 18), col = CROWD_COLS[row], rim = CROWD_RIMS[row], x = 6, y = 5 - bob;   // (x, y): the head's centre
+  const r = new Raster(13, 18), col = CROWD_COLS[row], rim = CROWD_RIMS[row], x = 6, y = 5 - bob;   // (x, y): the head's center
   for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) if (i * i + j * j <= 9) r.set(x + i, y + j, j === -3 || (j === -2 && Math.abs(i) === 2) ? rim : col);
   fillRect(r, x - 4, y + 3, 9, 10 + bob, col); r.set(x - 4, y + 3, rim); r.set(x + 4, y + 3, rim);
   if (arms) for (let j = 0; j < 4; j++) { r.set(x - 5, y + 2 - j - bob, col); r.set(x + 5, y + 2 - j - bob, col); }
@@ -345,7 +345,7 @@ const BEAMS = {
     return out;
   },
 };
-const FIGHTING_B = ['B', 'RING CANVAS', 'Blue-grey ring canvas with an orange line, thumbtack spikes and a gym shutter.',
+const FIGHTING_B = ['B', 'RING CANVAS', 'Blue-gray ring canvas with an orange line, thumbtack spikes and a gym shutter.',
       material('concrete', { deep: '#22262e', dark: '#3e4656', base: '#56607a', light: '#6e7894', hi: '#c0c8e0', cap0: '#e8ecf4', cap1: '#b4bccc', tape: '#ea6a34', rust: '#7c2d12', thi: '#ffffff', tlight: '#c0c0d0', tdark: '#6a6a80' }, { tape: true, joint: 48, door: 'shutter', spikes: 'spears' })];
 const ARENA_CROWD = scrolling('ARENA CROWD', 'A packed arena in the dark: the crowd jumping and cheering, arms up, camera flashes going off, spotlights sweeping, banners overhead. Scrolls in two layers.', 240,
   { rate: 0.08, period: 480, fixed: (r, ox) => {
@@ -688,7 +688,7 @@ export const PICKED = {
   },
   drake: {
     // The owner picked the castle bricks in the first round, 5 Nov 2026: "i really like the castle one
-    // for dragon"; and on 9 Nov 2026 the great hall, with windows from their six colour sets: "Remove
+    // for dragon"; and on 9 Nov 2026 the great hall, with windows from their six color sets: "Remove
     // the picture in the middle, ensure the stained glass tile patterns are randomized, then put it
     // into the game and the Dragon world pieces art"; and later the same day, for the windows: "in total
     // one Red, one Blue, one Green, One Yellow, and one 'dragon'".

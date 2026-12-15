@@ -121,7 +121,7 @@ test('the generator keeps producing ground and never stalls', () => {
 });
 
 /**
- * Themes are flavour and must never be able to break the traversability
+ * Themes are flavor and must never be able to break the traversability
  * guarantee. This is the test that lets the theme numbers be tuned freely: any
  * value that would produce an uncrossable world fails the build instead of
  * shipping.

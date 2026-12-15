@@ -31,7 +31,7 @@ const pics = (list) => list.map(([n, w, h, paint]) => { const r = new Raster(w, 
 function ellipse(r, cx, cy, rx, ry, col, a = 255) {
   for (let j = -ry; j <= ry; j++) for (let i = -rx; i <= rx; i++) if ((i / rx) ** 2 + (j / ry) ** 2 <= 1) r.set(cx + i, cy + j, col, a);
 }
-/** A flame, `h` tall, at (x, base): white at the heart, then the given colours outwards. */
+/** A flame, `h` tall, at (x, base): white at the heart, then the given colors outwards. */
 function flame(r, x, base, h, cols) {
   for (let j = 0; j < h; j++) {
     const half = Math.round((1 - j / h) * 1.6);
@@ -212,7 +212,7 @@ const BLOOM_CUPS = {
     return out;
   },
 };
-/** A giant mushroom: a pale stem `h` tall from `base`, a domed cap `w` wide in colours C (dark, body, lit, spot), its gills glowing. */
+/** A giant mushroom: a pale stem `h` tall from `base`, a domed cap `w` wide in colors C (dark, body, lit, spot), its gills glowing. */
 function mushroom(r, x, base, h, w, C, seed) {
   const STEM = [c('#2a3460'), c('#4a5a90'), c('#7a8ac0')], top = base - h, capH = Math.round(w * 0.38);
   glow(r, x, top - 4, Math.round(w * 0.9), C[1], 0.3);
@@ -276,7 +276,7 @@ const roofLayer = (n, seed, extra = () => {}, cols = ROOF) => ({ rate: 0.15, per
 export const ROCK_MATERIALS = [
     ['A', 'GRANITE BLOCKS', 'Rough-cut granite blocks under a pale stone lip, stone shards and an arch of fitted stones.',
       material('bricks', { deep: '#1e1814', dark: '#3a302a', base: '#5c5048', alt: '#544840', light: '#786a60', hi: '#c8c0b4', cap0: '#d8d0c4', cap1: '#a8a096', thi: '#e8e4dc', tlight: '#a8a296', tdark: '#5a544c' }, { spikes: 'shards', door: 'arch' })],
-    ['B', 'QUARRY STRATA', 'Layered quarry rock in browns and greys, glistening violet crystals for spikes and an iron quarry gate.',
+    ['B', 'QUARRY STRATA', 'Layered quarry rock in browns and grays, glistening violet crystals for spikes and an iron quarry gate.',
       material('strata', { deep: '#1e1410', dark: '#46342a', base: '#664e40', mid: '#705848', light: '#7c6252', hi: '#e0c8b0', cap0: '#d8c0a8', cap1: '#b09480', void: '#100a08', thi: '#f0e0d0', tlight: '#a08070', tdark: '#5a4030', cry0: '#2e1458', cry1: '#6a34b8', cry2: '#a878f0', cry3: '#f4ecff' }, { spikes: 'crystals', door: 'gate' })],
     ['C', 'CUT SLABS', 'Smooth quarry slabs with saw-cut joints and a band of drill holes, iron rods and a steel hatch.',
       material('concrete', { deep: '#24201c', dark: '#423a34', base: '#605850', light: '#7c7268', hi: '#b8aea2', cap0: '#d8d0c4', cap1: '#aaa094', tape: '#3a342e', rust: '#6a4a2a', thi: '#e0d8cc', tlight: '#a89e92', tdark: '#5e554c' }, { tape: true, joint: 40, spikes: 'spears', door: 'hatch' })],
@@ -366,13 +366,13 @@ export { AMETHYST, AMETHYST_FAR, B, BAYER4, BLACK, BLOOD, BLOOMS, BLOOM_CUPS, BL
 export const drake = B('drake');
 export const Dr = (k) => tn(drake, k), Dd = (k) => tn(drake, k, 'secondary'), INDIGO = c('#3a2a6a'), VIOLET = c('#6a3a9a'), TEAL = c('#2a8a8a');
 export const GILT = [c('#8a6d10'), c('#c9a21e'), c('#f5d328')];
-export const GLASS = {   // the colours of each window's panes
+export const GLASS = {   // the colors of each window's panes
   ember: [c('#c3225d'), c('#e8503a'), c('#f5b030'), c('#7a1a3a'), c('#ff8a60')],
   dusk: [c('#6a3a9a'), c('#c3225d'), c('#2a8a8a'), c('#3a2a6a'), c('#e8a020')],
   sea: [c('#2a8a8a'), c('#3a6ab0'), c('#6a3a9a'), c('#1a4a6a'), c('#8ad0c8')],
   moon: [c('#3a4aa0'), c('#6a7ad0'), c('#2a2a6a'), c('#9a8ae0'), c('#c8d0f0')],
 };
-// THE GREAT HALL'S FIVE WINDOWS. The owner, 9 Nov 2026, after trying their six colour sets, went back
+// THE GREAT HALL'S FIVE WINDOWS. The owner, 9 Nov 2026, after trying their six color sets, went back
 // to the first five-window hall with nothing in the middle and asked for: "use the yellow one for
 // reference and color swap light yellow for light red, and yellow for red, then generate a Green one
 // and blue one (avoid colors associated with the draco-blaster weapon). in total one Red, one Blue,
@@ -448,7 +448,7 @@ export function stainedGlass(r, x0, y0, w, h, { cols, pointed = true, motif = nu
     for (let a = 0; a < TAU; a += 0.01) for (let d = 0; d < rr; d += 0.5) { const petal = Math.floor((a / TAU) * 8); r.set(Math.round(cx + Math.cos(a) * d), Math.round(cy + Math.sin(a) * d), Math.abs(((a / TAU) * 8) % 1 - 0.5) > 0.44 || Math.abs(d - rr * 0.5) < 0.6 ? c('#120a12') : [cols[0], cols[2], cols[4] || WHITE][petal % 3]); }
   }
 }
-/** Coloured light falling from a window to the floor, dithered so it stays pixel-crisp. */
+/** Colored light falling from a window to the floor, dithered so it stays pixel-crisp. */
 export function lightShaft(r, x0, x1, y0, y1, drift, col, a) {
   for (let y = y0; y < y1; y++) {
     const t = (y - y0) / (y1 - y0), l = Math.round(x0 + drift * t), rr = Math.round(x1 + drift * t + t * 10);
@@ -504,7 +504,7 @@ export const CHANDELIERS = {
     return out;
   },
 };
-export const GREAT_HALL = scrolling('GREAT HALL', 'A long great hall: tall stained-glass windows down the far wall throwing coloured light across it, pillars and dragon banners close by, torches flickering. Scrolls in two layers.', 240,
+export const GREAT_HALL = scrolling('GREAT HALL', 'A long great hall: tall stained-glass windows down the far wall throwing colored light across it, pillars and dragon banners close by, torches flickering. Scrolls in two layers.', 240,
       { rate: 0.1, period: 120 * HALL_ORDER.length, fixed: (r, ox) => {
         stoneWall(r, ox, 0, 178);
         for (let wx = Math.floor(ox / 120) * 120; wx < ox + W + 120; wx += 120) {

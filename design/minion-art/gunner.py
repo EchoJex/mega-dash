@@ -4,7 +4,7 @@ The owner's ask (10 Nov 2026), on the rotor drone: "create a new flying minion [
 this variant, redraw it with a full palette, and with 6 variants". Each is built from simple
 shapes, shaded from the top left, and outlined, so the six share one look and one palette.
 
-Keys whose palette name starts with "body" are the colour each area's copy turns into its boss's
+Keys whose palette name starts with "body" are the color each area's copy turns into its boss's
 primary (design/minion-art/render.mjs does it for the canvas). Everything else stays as drawn.
 """
 import math, os
@@ -83,7 +83,7 @@ def C(g, f):   # bubble canopy: a glass dome on a metal hull, the eye inside the
     rotor(g, 8, 0, f); g.disc(8, 6.5, 4, 3.5, '999')
     g.disc(8, 10.5, 5.5, 3); lens(g, 6, 5); gun(g, 2, 6, 12)
 
-def D(g, f):   # armoured: a squared-off hull with a long cannon
+def D(g, f):   # armored: a squared-off hull with a long cannon
     rotor(g, 9, 1, f)
     g.rect(5, 4, 12, 4, '1'); g.rect(4, 5, 12, 10, '2'); g.rect(4, 5, 4, 10, '1'); g.rect(5, 11, 12, 11, '3')
     g.rect(12, 5, 12, 11, '3'); lens(g, 5, 6); gun(g, 0, 7, 8)
@@ -111,10 +111,10 @@ def PICKED(g, f):
 
 
 NOTES = {
-    'a': 'ROTOR GUNNER: the rotor drone redrawn in full colour, its gun slung underneath',
+    'a': 'ROTOR GUNNER: the rotor drone redrawn in full color, its gun slung underneath',
     'b': 'TWIN GUNS: a wider pod with a gun at each side',
     'c': 'BUBBLE CANOPY: a glass dome on a metal hull, the eye inside the glass',
-    'd': 'ARMOURED: a squared-off hull and a long cannon',
+    'd': 'ARMORED: a squared-off hull and a long cannon',
     'e': 'TWIN ROTORS: two small rotors on arms, a small pod between them',
     'f': 'SPIKED: a round pod bristling with antennae',
 }
@@ -134,7 +134,7 @@ _, frames = variant('picked', PICKED)
 frames = ['\n'.join(row[::-1] for row in fr.split('\n')) for fr in frames]
 head = ['# gunner', 'grid      16x16', 'fudge     0.70 x 1.00'] + [f'palette   {k} {h} {n}' for k, h, n in PALETTE]
 head.append('note      The GUNNER, PICKED (owner, 10 Nov 2026): "everything about B, but the twin rotors of E". '
-            "Keys named body follow each area's boss colour; the lens is black in the Fire area. "
+            "Keys named body follow each area's boss color; the lens is black in the Fire area. "
             "Drawn by Claude at the owner's request, 2026-11-10.")
 body = [f'[fly {i + 1}] status=draft hold=4\n{fr}' for i, fr in enumerate(frames)]
 open(os.path.join(here, '..', '..', 'sprites', 'gunner.sprite'), 'w', newline='\n').write('\n'.join(head) + '\n\n' + '\n\n'.join(body) + '\n')

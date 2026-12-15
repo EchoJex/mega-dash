@@ -1,4 +1,4 @@
-# HANDOFF: SNES colour rules (owner, 1 Dec 2026)
+# HANDOFF: SNES color rules (owner, 1 Dec 2026)
 
 A rules change, not a drawing: there are no `.sprite` files in this handoff. Everything under "Requests" is a request for Claude Code, not a change already made.
 
@@ -6,56 +6,56 @@ A rules change, not a drawing: there are no `.sprite` files in this handoff. Eve
 
 On 1 Dec 2026 (Claude chat):
 
-- **Mega Dash aims for a SNES graphical feel. Every colour is an exact SNES hardware colour**, and a sprite has up to 15 colours plus see-through.
-- **Rooms keep the SNES background limit.** A room is built from 8 × 8 tiles, each tile uses one palette of up to 15 colours plus see-through, and a room has at most 8 palettes.
+- **Mega Dash aims for a SNES graphical feel. Every color is an exact SNES hardware color**, and a sprite has up to 15 colors plus see-through.
+- **Rooms keep the SNES background limit.** A room is built from 8 × 8 tiles, each tile uses one palette of up to 15 colors plus see-through, and a room has at most 8 palettes.
 - The same day, the design system page got the new words (version `1796145332-398e`):
   - README "The 16-bit look": two lines replaced.
-  - `rooms.md`: a new "Colours" section and a new colour check.
+  - `rooms.md`: a new "Colors" section and a new color check.
   - The Rooms and Sprites asset READMEs: one line each.
 - **Copy those words into `design/design-system/`** so the page and the repository agree. Otherwise the repository wins, and the old "snapping is optional" line comes back at the next sync.
 
 ## The rule in numbers
 
-- The SNES stores 15-bit BGR555 colour: 5 bits per channel. In hex, by bit replication (`c × 8 + floor(c ÷ 4)`, so 31 → `FF` and white stays `#FFFFFF`), each of R, G and B is one of:
+- The SNES stores 15-bit BGR555 color: 5 bits per channel. In hex, by bit replication (`c × 8 + floor(c ÷ 4)`, so 31 → `FF` and white stays `#FFFFFF`), each of R, G and B is one of:
   `00 08 10 18 21 29 31 39 42 4A 52 5A 63 6B 73 7B 84 8C 94 9C A5 AD B5 BD C6 CE D6 DE E7 EF F7 FF`
 - To snap a channel `v` (0–255): `c = round(v × 31 ÷ 255)`, then `c × 8 + floor(c ÷ 4)`. A channel moves 4 at most.
-- **An interpretation the owner should confirm:** a row-by-row gradient may change one palette colour or the backdrop per row. That is how SNES games used HDMA for sky and water gradients.
-- Screen effects the SNES itself could make may show colours no palette holds: brightness fades, mosaic, and colour-math translucency or shadow. Their output still lands on the 32 levels.
+- **An interpretation the owner should confirm:** a row-by-row gradient may change one palette color or the backdrop per row. That is how SNES games used HDMA for sky and water gradients.
+- Screen effects the SNES itself could make may show colors no palette holds: brightness fades, mosaic, and color-math translucency or shadow. Their output still lands on the 32 levels.
 
 ## Requests
 
-1. **One helper, used everywhere colours are defined in code.** For example a `snesSnap(hex)` used by whatever `npm run design:system` reads, by the sprite build, and by the per-boss minion recolours, so every token and baked sheet lands on the grid. The expected token values are in the table below.
-2. **Leave two pairs unsnapped until the owner picks.** These pairs merge into one colour when snapped:
+1. **One helper, used everywhere colors are defined in code.** For example a `snesSnap(hex)` used by whatever `npm run design:system` reads, by the sprite build, and by the per-boss minion recolors, so every token and baked sheet lands on the grid. The expected token values are in the table below.
+2. **Leave two pairs unsnapped until the owner picks.** These pairs merge into one color when snapped:
    - `menu-line` and `menu-glow`. Without a pick, the menu grid's fine lines vanish.
    - `ui-frame` and `ui-scrim`. Without a pick, the weapon wheel's frame blends into its veil.
 
    Show the owner the nearest distinct options from the "Merged pairs" table as variants on a canvas. Also, `menu-line-major` and `area-backdrop-gale` both become `#182129`. They're on different screens, so this is probably fine, but mention it.
-3. **Sprites.** Snap every palette colour in `design/sprites/*.sprite`. That includes the older three-colour kind, whose outline `#0A0A12` becomes `#080810`. Then run `npm run sprites:build`. A sprite with more than 15 colours plus see-through is reported, not cut down.
+3. **Sprites.** Snap every palette color in `design/sprites/*.sprite`. That includes the older three-color kind, whose outline `#0A0A12` becomes `#080810`. Then run `npm run sprites:build`. A sprite with more than 15 colors plus see-through is reported, not cut down.
 4. **Rooms: report, don't change.** For each of the seven drawn rooms, at 320 and 480 wide and at its worst moment (blackout, flood, storm), report:
    - how many pixels are off the grid;
-   - how many 8 × 8 tiles use more than 15 colours plus see-through;
+   - how many 8 × 8 tiles use more than 15 colors plus see-through;
    - how many distinct tile palettes the room needs.
 
    Redraws happen only from variants the owner picks.
-5. **Tests.** Add `tests/snes-colours.test.js`, checking that:
-   - every colour token and every `.sprite` palette colour is on the grid;
-   - every sprite has at most 15 colours plus see-through;
-   - once a room is redrawn, its renders keep every tile at 15 colours plus see-through or fewer, with at most 8 palettes.
+5. **Tests.** Add `tests/snes-colors.test.js`, checking that:
+   - every color token and every `.sprite` palette color is on the grid;
+   - every sprite has at most 15 colors plus see-through;
+   - once a room is redrawn, its renders keep every tile at 15 colors plus see-through or fewer, with at most 8 palettes.
 
    Run `tests/contrast.test.js` again after snapping: a 4-level shift can tip a pair under 2 : 1 or 4.5 : 1.
 6. **Effects on screen.** Either keep effects to palette swaps and fills, or add a final camera pass that snaps every pixel: `c5 = floor(c × 31 + 0.5)`, `out = (c5 × 8 + floor(c5 ÷ 4)) ÷ 255` per channel. Keep the pass inside the rooms' frame budget.
 
 ## Keep exactly as they are
 
-- **The player's look:** white with the cyan accent, never tinted. Snap his colours, nothing else.
-- **Every boss's two identity colours:** snap them, nothing else.
+- **The player's look:** white with the cyan accent, never tinted. Snap his colors, nothing else.
+- **Every boss's two identity colors:** snap them, nothing else.
 - **Gameplay:** sizes, hit boxes, movement and timing are untouched.
 
 ## Tracker lines I think should change
 
 Claude Code edits the tracker; `[draft]` stays the owner's word.
 
-- Art: "Snap every colour to the SNES grid (tokens, `.sprite` palettes, per-boss copies)".
+- Art: "Snap every color to the SNES grid (tokens, `.sprite` palettes, per-boss copies)".
 - Rooms: "Audit the seven drawn rooms against the SNES background limit; owner picks redraw variants".
 - Owner picks: "`menu-line` vs `menu-glow` and `ui-frame` vs `ui-scrim` after snapping".
 
@@ -166,7 +166,7 @@ From the design system's `tokens.json` (version `1796102067-3099`); 94 of 98 mov
 
 ## Merged pairs: nearest distinct options for the owner
 
-Each option keeps the other token at its plain snap and moves this one to the nearest SNES colour that differs from it (distance = largest channel change from today's value).
+Each option keeps the other token at its plain snap and moves this one to the nearest SNES color that differs from it (distance = largest channel change from today's value).
 
 | token | today | plain snap | nearest distinct options |
 |---|---|---|---|

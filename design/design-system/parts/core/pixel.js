@@ -18,8 +18,8 @@ export function assetUrl(path) {
 }
 
 /**
- * A Phaser stroke: a line `width` game pixels wide, centred on the edge of the rectangle
- * (or circle, with round) x, y, w, h. The game draws at its render density, so a centred
+ * A Phaser stroke: a line `width` game pixels wide, centered on the edge of the rectangle
+ * (or circle, with round) x, y, w, h. The game draws at its render density, so a centered
  * 1px stroke really does straddle the edge.
  */
 export function stroke({ x, y, w, h, width = 1, color, alpha = 1, round = false, key }) {

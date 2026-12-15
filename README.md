@@ -10,7 +10,7 @@
 > from the tool that edits it.
 
 A mobile-first, landscape-only 2D side-scrolling platformer.
-**16-bit (SNES-era) visuals and SNES-era chiptune music on Mega Man 2 feel · Vampire Survivors levelling and meta progression.**
+**16-bit (SNES-era) visuals and SNES-era chiptune music on Mega Man 2 feel · Vampire Survivors leveling and meta progression.**
 
 17 elemental robot masters, each  unlocking a special weapon. Procedurally generated
 platforming, hazards, and minion spawning between boss doors whose difficulty scales with time to prevent camping. Bosses you have beaten return harder, permanently. 
@@ -174,7 +174,7 @@ screen (the button beside AUDIO on the title screen):
   ([page](https://opengameart.org/content/8bit-title-screen)) — the title and menu music.
 - **"Hero Immortal"** by Trevor Lentz, [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
   ([page](https://opengameart.org/content/hero-immortal)) — the credits music, and the game over
-  music (its first 36 seconds, looped from 0:20). Those cuts are shared under the same licence.
+  music (its first 36 seconds, looped from 0:20). Those cuts are shared under the same license.
 
 ## Documentation
 

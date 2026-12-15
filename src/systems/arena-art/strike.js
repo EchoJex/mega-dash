@@ -6,7 +6,7 @@
  * Drawn by Claude at the owner's request, 4 Oct 2026 (Claude Design, "Boss
  * Arenas 16-bit v2", room 2f), and approved by the owner the same day.
  *
- * The bags are leather in his two colours, taped at the top, hung on chains
+ * The bags are leather in his two colors, taped at the top, hung on chains
  * from trolleys on the rails, and they swing when they turn round. A psychic
  * hit gives one a purple outline and haze. The bag's flashing top edge — the
  * warning that he is about to punch it — is the game's own and is kept.

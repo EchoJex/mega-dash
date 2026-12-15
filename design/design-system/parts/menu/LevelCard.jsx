@@ -14,7 +14,7 @@ function wrap(text, width) {
 }
 
 /**
- * One card of the level-up hand (src/scenes/UIScene.js buildCardPanel): its colour at 22% with a
+ * One card of the level-up hand (src/scenes/UIScene.js buildCardPanel): its color at 22% with a
  * 1px rim, the title at 26 and the sub-line at 52, each wrapped to the card's width.
  */
 export function LevelCard({ x = 0, y = 44, width = 64, height = 74, title, sub, tint = '#5CADD5', onPick, style }) {

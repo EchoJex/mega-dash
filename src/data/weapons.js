@@ -7,7 +7,7 @@
  * it may actually use set by Loadout Mastery. `cls` below is what decides which
  * pair a weapon competes for, and it is taken from the first word of that
  * weapon's tracker field — "Offensive; ..." / "Defensive; ...". It is not
- * flavour text.
+ * flavor text.
  *
  *   offensive  shares the fire button; the wheel picks which one is aimed. THE
  *              SIDEARM IS ONE OF THESE — it occupies a slot rather than riding
@@ -40,14 +40,14 @@
  *
  * PALETTE
  * -------
- * Each special weapon carries its source boss's colours, and they are used for
+ * Each special weapon carries its source boss's colors, and they are used for
  * its projectiles, its effects and its place on the re-quip wheel.
  *
- * THE PLAYER IS NOT ONE OF THOSE PLACES. Equipping a weapon used to recolour
+ * THE PLAYER IS NOT ONE OF THOSE PLACES. Equipping a weapon used to recolor
  * the suit live; that is scrubbed and the player is a fixed white forever (see
  * PLAYER_PALETTE in config/display.js). Do not reintroduce it — a protagonist
- * whose colour changes is one you have to re-find after every re-quip, and a
- * live tint is something placeholders do for free that real baked-colour art
+ * whose color changes is one you have to re-find after every re-quip, and a
+ * live tint is something placeholders do for free that real baked-color art
  * cannot.
  *
  * LEVELS
@@ -85,7 +85,7 @@ export const DEFENSIVE = 'defensive';
 export const SLOTS_PER_CLASS = 2;
 
 /**
- * PER-WEAPON LEVEL LADDERS — the real Lv 1/3/6/10 behaviour.
+ * PER-WEAPON LEVEL LADDERS — the real Lv 1/3/6/10 behavior.
  *
  * Keyed by weapon id, then by the level the rung takes effect on. `ladderAt`
  * MERGES every rung up to the current level in ascending order, so a rung only
@@ -162,7 +162,7 @@ const droneReload = (clip) => clip * EMERGENCY_PER_ROUND;
  *
  * A rung names a word and this table turns the word into a multiple of that
  * weapon's own base hit (`damageAtLevel`, the same number every other weapon
- * starts from). Dialling damage in later is changing these five numbers, not
+ * starts from). Dialing damage in later is changing these five numbers, not
  * hunting for multipliers through the ladders. Only the Quake Hammer speaks in
  * words so far; any rung may.
  */
@@ -271,7 +271,7 @@ export const WEAPON_LADDERS = {
      * one fireball radius in all directions" was 3.5px on a 224px screen, which
      * is a blast the size of the wheel and reads as nothing; the owner clarified
      * the intent. The wheel's radius is 3.5, so 3x that is a 21px-wide burst
-     * against a 24px-tall player — big enough to catch a neighbour, small enough
+     * against a 24px-tall player — big enough to catch a neighbor, small enough
      * that placement still matters.
      */
     10: {
@@ -428,7 +428,7 @@ export const WEAPON_LADDERS = {
 
   // ── QUAKE HAMMER — offensive, Ground ──────────────────────────────
   // King Dedede's hammer, from the owner's messages of 10 Oct 2026.
-  //   PRESS    the charge, from the first step, modelled on Dedede's Jet
+  //   PRESS    the charge, from the first step, modeled on Dedede's Jet
   //            Hammer; the hammer is held overhead the way he holds it for
   //            his forward smash. There is no minimum: a tap is a swing with
   //            no charge.
@@ -540,7 +540,7 @@ export const WEAPON_LADDERS = {
   // "Summons temporary bug allies that attack nearby enemies."
   //  Lv1  ONE ally, short duration; nearest minion, returning to the player
   //       briefly between targets.
-  //  Lv3  two allies, longer, prioritising whatever the player last damaged.
+  //  Lv3  two allies, longer, prioritizing whatever the player last damaged.
   //  Lv6  three, and every other one intercepts projectiles as a meat shield.
   //  Lv10 five that swarm the player as a shield and slowly respawn after
   //       tanking damage, plus a three-bug kamikaze converge on one enemy.
@@ -627,7 +627,7 @@ export const WEAPON_LADDERS = {
   // ── GALE VORTEX — defensive, Flying ───────────────────────────────
   // "White puffs of smoke energy when falling, significantly reducing fall
   //  speed and significantly increasing horizontal movement."
-  //  Lv1  up to 1 puff while falling, cancelling vertical velocity.
+  //  Lv1  up to 1 puff while falling, canceling vertical velocity.
   //  Lv3  up to 3 puffs, separated by a very brief time — ONLY the count, by
   //       the owner's word (3 Nov 2026); the rest of that rung (pulling
   //       enemies in, pushing them down) is still `[wip]` and not built.
@@ -716,7 +716,7 @@ export const WEAPON_LADDERS = {
   //  scaling: more ricochets + higher damage."
   //  Lv1  single blade, one ricochet, pierces the first enemy hit.
   //  Lv3  two ricochets, more pierce, and blades survive terrain corners.
-  // PARTIAL LADDER: Lv6's early recall and Lv10's armour mode are `[wip]`.
+  // PARTIAL LADDER: Lv6's early recall and Lv10's armor mode are `[wip]`.
   alloy_blade: {
     1: {
       cooldown: 20, speed: 3.4, bounces: 1, pierce: 1,
@@ -737,7 +737,7 @@ export const WEAPON_LADDERS = {
       every: 4, deg: 30, speed: 3.2, life: 30, roll: 0.94, r: 4, breathDmg: 'low',
     },
     // Lv3 Guile's Flash Kick on release: a crescent wall from just below his
-    // feet (`below`) to two head-heights over his head (`above`), travelling
+    // feet (`below`) to two head-heights over his head (`above`), traveling
     // straight forward `range` px. Nothing behind him.
     3: { wave: { below: 3, above: 16, speed: 3.5, range: 60, dmg: 'medium', knock: 3 } },
     // Lv6 Corrin's neutral B: hold to charge a blast that carries on past the
@@ -750,7 +750,7 @@ export const WEAPON_LADDERS = {
   },
 };
 
-/** True once a weapon has real per-level behaviour rather than a damage step. */
+/** True once a weapon has real per-level behavior rather than a damage step. */
 export const hasLadder = (id) => Object.prototype.hasOwnProperty.call(WEAPON_LADDERS, id);
 
 /**
@@ -875,7 +875,7 @@ const DEFS = [
   { id: 'volt_spark', name: 'VOLT SPARK', short: 'VOLT', cls: OFFENSIVE, boss: 'volt',
     cooldown: 12, projectiles: 1, shape: 'spark', speed: 3.6,
     desc: 'Fixed-range burst that chains between enemies and stuns.' },
-  // Offensive by behaviour rather than by a class word: the tracker's field
+  // Offensive by behavior rather than by a class word: the tracker's field
   // does not name one, and a whip you aim while standing still is not a thing
   // that runs itself. Confirmed if the owner ever writes the word.
   /**
@@ -918,7 +918,7 @@ const DEFS = [
     desc: 'Summons temporary bug allies that fight for you.' },
   // RENAMED AND RECLASSIFIED, confirmed by the owner, exactly as the Sinister
   // Stare was. Thrown boulders overlapped the Quake Hammer's swing and the Alloy
-  // Blade's throw; stone ARMOUR is the thing neither of them does. "Buster" also
+  // Blade's throw; stone ARMOR is the thing neither of them does. "Buster" also
   // sat one row from SIDE ARM in the wheel and read as a variant of it.
   //
   // THE ID STAYS `granite_form` — the join key for `BOSSES[].dropWeapon` and for
@@ -955,7 +955,7 @@ const DEFS = [
     desc: 'Cloak that dulls enemy aggro and blocks status effects.' },
   { id: 'alloy_blade', name: 'ALLOY BLADE', short: 'ALLOY', cls: OFFENSIVE, boss: 'alloy',
     cooldown: 20, projectiles: 1, shape: 'blade', speed: 3.4,
-    desc: 'Ricocheting metal blade that pierces armour.' },
+    desc: 'Ricocheting metal blade that pierces armor.' },
 ];
 
 export const WEAPONS = DEFS.map((d) => {
@@ -1009,7 +1009,7 @@ export const WHEEL_ORDER = WEAPONS.map((w) => w.id);
  * A weapon sits at the same place in its arc for the life of the save, so
  * reaching for it becomes muscle memory rather than a reading exercise. Locked
  * weapons keep their position under a padlock and unlocked-but-benched ones are
- * greyed, so the arc never reshuffles under your thumb as bosses fall. That
+ * grayed, so the arc never reshuffles under your thumb as bosses fall. That
  * property is the whole reason a radial menu is worth having, and it survived
  * the redesign even though the brainstorm only asked for the benched ones to be
  * shown.

@@ -25,7 +25,7 @@ export default class TitleScene extends Phaser.Scene {
 
     /**
      * THREE STATES, NOT TWO. A run that finished the game reads its own words
-     * and its own colour — landing on GAME OVER after beating all seventeen at
+     * and its own color — landing on GAME OVER after beating all seventeen at
      * every layer would be the game's worst-timed lie.
      *
      * A FINAL BOSS IS PLANNED TO OCCUPY THIS MOMENT after release. This screen
@@ -49,7 +49,7 @@ export default class TitleScene extends Phaser.Scene {
       ];
       stats.forEach((t, i) => label(this, cx, 80 + i * 11, t, { color: '#DEEFFF', origin: 0.5 }));
 
-      // The conversion, itemised. Score alone earns Chips, so even a run that
+      // The conversion, itemized. Score alone earns Chips, so even a run that
       // never reaches a boss still buys something in the Hub.
       const c = s.chipsEarned;
       if (c) {
@@ -59,7 +59,7 @@ export default class TitleScene extends Phaser.Scene {
         /**
          * 112/122, NOT 116/126. The breakdown line was running UNDER the first
          * button: both are origin 0.5, the plate is ~15px tall so its top edge
-         * sits at ~128, and a 126-centred line reaches ~130. Every run has
+         * sits at ~128, and a 126-centered line reaches ~130. Every run has
          * ended on a half-hidden line since the breakdown was added — found by
          * screenshotting the screen rather than by reading the numbers, which
          * is the whole reason CLAUDE.md says to render menu layout.
@@ -133,7 +133,7 @@ export default class TitleScene extends Phaser.Scene {
     t.on('pointerdown', () => {
       fired = false;
       timer = this.time.delayedCall(LONG_PRESS_MS, () => {
-        fired = true;                       // long-press wins; the tap is cancelled
+        fired = true;                       // long-press wins; the tap is canceled
         this.say(pickChannel() || 'Pick a build channel…');
       });
     });
@@ -180,8 +180,8 @@ export default class TitleScene extends Phaser.Scene {
     }
   }
 
-  btn(x, y, text, fn, colour = '#5AADD6') {
-    const { rect } = plate(this, x, y, text, { color: colour, padX: 8, padY: 4 });
+  btn(x, y, text, fn, color = '#5AADD6') {
+    const { rect } = plate(this, x, y, text, { color: color, padX: 8, padY: 4 });
     rect.on('pointerdown', fn);
     return rect;
   }

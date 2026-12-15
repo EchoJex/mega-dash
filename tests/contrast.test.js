@@ -3,7 +3,7 @@
  *
  * A pit is not drawn. It is the absence of a ground span, so what the player
  * actually sees is the BACKDROP showing through a gap in the GROUND. If those
- * two colours are close, the pit is invisible, and the first anyone hears about
+ * two colors are close, the pit is invisible, and the first anyone hears about
  * it is a playtest note saying a zone is unfair.
  *
  * The backdrop is derived from the coming boss's primary, so it moves whenever
@@ -14,7 +14,7 @@
  * ground over their own backdrop; their pits are held to these same floors in
  * tests/area-art.test.js. This file still covers every other slice.
  *
- * WHAT IS ASSERTED IS THE RELATIONSHIP, NEVER THE HEXES. Every colour in this
+ * WHAT IS ASSERTED IS THE RELATIONSHIP, NEVER THE HEXES. Every color in this
  * project is provisional and a test that pinned one would just fail whenever it
  * was nudged. This fails only when a change makes a zone UNREADABLE, which is
  * the regression worth a red build.

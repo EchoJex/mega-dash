@@ -21,7 +21,7 @@ export function textSize(str, scale = 1) {
 
 /**
  * Text in the game's 5×7 capitals, measured like the game's label().
- * Give x/y (game pixels) to place it absolutely; origin 0.5 centres the block on x/y.
+ * Give x/y (game pixels) to place it absolutely; origin 0.5 centers the block on x/y.
  */
 export function PixelText({
   children, text, x, y, origin = 0, scale = 1, color = 'var(--ui-ink)', alpha = 1,

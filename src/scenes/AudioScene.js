@@ -73,7 +73,7 @@ export default class AudioScene extends Phaser.Scene {
 
   buildRow(def, cx, y) {
     const row = { def, y };
-    label(this, cx - 138, y - 3, def.name, { color: '#DEEFFF' });   // left-aligned, centred on y
+    label(this, cx - 138, y - 3, def.name, { color: '#DEEFFF' });   // left-aligned, centered on y
     if (def.on) {
       // A switch alone sits where the sliders start, clear of its longer name.
       const { rect, txt } = plate(this, def.vol ? cx - 62 : cx - 20, y, 'OFF', { color: '#5AADD6', padX: 5, padY: 3 });

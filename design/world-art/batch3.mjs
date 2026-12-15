@@ -9,7 +9,7 @@
  * plates for Steel (i want a couple variants for the steel door though)", and for which door:
  * "both"): Dragon keeps the castle bricks, so its board offers only backdrops; Steel keeps the steel
  * plates, and its three "materials" are those plates with three new pairs of doors, a boss door and
- * an exit door each. Colours come from the boss's own primary and secondary, so an area still tells
+ * an exit door each. Colors come from the boss's own primary and secondary, so an area still tells
  * you whose door is coming; every floor keeps the game's contrast floors against every backdrop.
  *
  * The backdrops are written the way the game draws them (paint.js `scrolling`): what never moves
@@ -26,7 +26,7 @@ import { STYLES } from './variants.mjs';
 import { CASTLE, STEEL_PLATES } from '../../src/systems/area-art/materials.js';
 import { STEEL_LINE } from '../../src/systems/area-art/steel.js';
 import { Wv, Wd, SPIRIT, GRAVE_C, spiritFlame, ROTTEN_P, ROTTEN, RP, GRAVE_W, grave, towerWall, towerPillars, FOG } from '../../src/systems/area-art/tower.js';
-import { ARM_AT, Al, As, BEAT, BELT_Y, COPY_ROWS, CYAN, GOLD, HAZE, HOT, HOTS, ITEMS, MOVE, RIDE, SLAB, SLOT, SP, STEEL_C, UNIT, alloy, armPair, beltAt, blastDoor, bulkhead, copyAt, cycleOf, ease, feeder, frame, furnace, gate, hingedTable, item, ladle, lineWall, lookOf, mould, muted, paintCopy, paintPhases, press, rawBillet, repeatOf, rising, sequenceOf, slab, stamp, stationAt, steelDoors, thick, tipping, vaultDoor, walkPicture, walker, workOn } from '../../src/systems/area-art/steel.js';
+import { ARM_AT, Al, As, BEAT, BELT_Y, COPY_ROWS, CYAN, GOLD, HAZE, HOT, HOTS, ITEMS, MOVE, RIDE, SLAB, SLOT, SP, STEEL_C, UNIT, alloy, armPair, beltAt, blastDoor, bulkhead, copyAt, cycleOf, ease, feeder, frame, furnace, gate, hingedTable, item, ladle, lineWall, lookOf, mold, muted, paintCopy, paintPhases, press, rawBillet, repeatOf, rising, sequenceOf, slab, stamp, stationAt, steelDoors, thick, tipping, vaultDoor, walkPicture, walker, workOn } from '../../src/systems/area-art/steel.js';
 import { GREAT_HALL, CHANDELIERS, Dd, INDIGO, VIOLET, TEAL, DRAGON_MASK, Dr, GILT, GLASS, HALL_ORDER, HALL_WINDOWS, STONE, banner, dragonEye, drake, lightShaft, pillar, stainedGlass, stoneWall, torches, ROCK_MATERIALS, STAR_MEADOW, DARK_MATERIALS, TOTAL_ECLIPSE, AMETHYST, AMETHYST_FAR, B, BAYER4, BLACK, BLOOD, BLOOMS, BLOOM_CUPS, BLUE, CAP_CYAN, CAP_VIOLET, CYAN_GLOW, DEBRIS, K, KR, LANTERNS, LUMEN, MIST, NIGHT, R, ROOF, ROWS, RS, TAU, VAULT, VIOLET_GLOW, WARM, WHITE, WOOD, WORMS, WORM_COLS, bareTree, bellAt, caveWall, ceiling, cluster, crystal, crystalRow, dark, dripstones, eclipse, ellipse, flame, glints, glow, glowworms, granite, grass, lit, motes, mushroom, oneEye, pale, pics, roofLayer, shade, stem, threads, wormSpots } from '../../src/systems/area-art/batch3.js';
 
 const ROCK = {
@@ -317,8 +317,8 @@ const GHOST = {
   pick: { material: 'A', backdrops: [3] },
   extras: TOWER_PICTURES,
   materials: [
-    ['A', 'ROTTEN FLOORBOARDS', 'Warped grey-violet boards with iron nails, an iron railing for spikes and a heavy door bound in iron.', ROTTEN],
-    ['B', 'CRYPT STONE', 'Lavender-grey crypt bricks with ghostly green moss over the top, iron railings and a crypt gate.',
+    ['A', 'ROTTEN FLOORBOARDS', 'Warped gray-violet boards with iron nails, an iron railing for spikes and a heavy door bound in iron.', ROTTEN],
+    ['B', 'CRYPT STONE', 'Lavender-gray crypt bricks with ghostly green moss over the top, iron railings and a crypt gate.',
       material('bricks', { deep: '#16121e', dark: '#2e2a3a', base: '#565070', alt: '#4e4866', light: '#6e6888', hi: '#b8b0d0', cap0: '#c8c0e0', cap1: '#9a92b8', moss: '#7ad0a8', mossDark: '#3a7a60', void: '#0a0810', thi: '#d8d4e8', tlight: '#8a86a0', tdark: '#4a4660' }, { moss: true, spikes: 'spears', door: 'gate' })],
     ['C', 'CHAPEL TILES', 'Worn violet chapel tiles, shards of broken stained glass for spikes and an old chapel door.',
       material('tiles', { deep: '#1a1428', dark: '#2e2646', base: '#544a78', light: '#6c6094', hi: '#d8d0f0', cap0: '#e0d8f4', cap1: '#a898d0', void: '#0c0816', thi: '#f0e8ff', tlight: '#c0a8f0', tdark: '#6a4ab0', obs0: '#1a1030', obs1: '#4a3080', obs2: '#a68dd8', obs3: '#f0e8ff', iron: '#2a2236', ironLight: '#6a5a8a' }, { size: 8, spikes: 'glass', door: 'wood' })],
@@ -434,7 +434,7 @@ const DRAGON_SLICE = {
   materials: [CASTLE_C],
   backdrops: [
     GREAT_HALL,
-    still('ROSE WINDOW CHAPEL', 'The castle chapel: one great round window with a dragon at its heart, its colours falling across the pews, candles on the altar.', (r) => {
+    still('ROSE WINDOW CHAPEL', 'The castle chapel: one great round window with a dragon at its heart, its colors falling across the pews, candles on the altar.', (r) => {
       stoneWall(r, 0, 0, 178);
       glow(r, 240, 70, 90, c('#c3225d'), 0.2);
       const cx = 240, cy = 70, rad = 54;
@@ -455,11 +455,11 @@ const DRAGON_SLICE = {
       for (const x of [216, 228, 252, 264]) { fillRect(r, x, 132, 2, 8, c('#f0e8d8')); glow(r, x, 128, 8, c('#ffc060'), 0.4); flame(r, x, 131, 4, [c('#ffd070'), c('#e87830')]); }
       dark(r, 178, Dd(0.08));
     }),
-    still('ARMOURY GALLERY', 'A gallery lined with suits of armour between tall teal and violet windows, shields bearing the dragon\'s eye and crossed spears on the walls.', (r) => {
+    still('ARMORY GALLERY', 'A gallery lined with suits of armor between tall teal and violet windows, shields bearing the dragon\'s eye and crossed spears on the walls.', (r) => {
       stoneWall(r, 0, 0, 178, 1);
       for (let k = 0; k < 4; k++) { const x = 22 + k * 120; stainedGlass(r, x, 24, 30, 92, { cols: k % 2 ? GLASS.sea : GLASS.dusk, seed: 530 + k }); lightShaft(r, x + 4, x + 26, 116, 178, 14, k % 2 ? TEAL : VIOLET, 60); }
       for (let k = 0; k < 4; k++) {
-        const x = 82 + k * 120;   // a suit of armour on its plinth
+        const x = 82 + k * 120;   // a suit of armor on its plinth
         fillRect(r, x - 8, 160, 18, 18, STONE[2]); fillRect(r, x - 8, 160, 18, 1, STONE[3]);
         const ST = [c('#e8ecf0'), c('#a8b0bc'), c('#5a6270')];
         ellipse(r, x, 106, 5, 6, ST[1]); fillRect(r, x - 4, 105, 9, 2, ST[2]); r.set(x - 2, 105, c('#120a12')); r.set(x + 2, 105, c('#120a12'));   // the helm and its slit
@@ -600,7 +600,7 @@ const PHASE_PICTURES = ['step', 'flow'].flatMap((mode) => [
  * where all phases play in order with the entire assembly line loops with a new conveyor belt (this
  * would remove the progress based phase transitions)". So both are B, always moving, and muted: 1 is
  * the walk through the phases as before; 2 is the whole line, a ladle, a press and the four pairs of
- * arms once each, ending at its pit, then a new belt fed with empty moulds, and the whole line again.
+ * arms once each, ending at its pit, then a new belt fed with empty molds, and the whole line again.
  * The owner picked 1, 9 Nov 2026: "i hate 2, where the whole process repeats. lock in 1".
  */
 const MUTE = 0.42;
@@ -632,13 +632,13 @@ const STEEL = {
         for (let wx = Math.floor(ox / 120) * 120; wx < ox + W + 120; wx += 120) if (hash(mod(wx, 960), 0, 702) > 0.35) { const x = wx - ox + 20; for (let y = 160; y < 166; y++) for (let i = 0; i < 44; i++) r.set(x + i, y, y === 160 ? HOT[0] : i < 2 || i > 41 ? HOT[2] : HOT[1]); halo(r, x + 22, 162, 24, c('#ff8a30'), 0.3); }
         dark(r, 178, As(0.12));
       }, parts: [drift(703, 40, [Al(0.85), Al(0.7)], 150, -0.15)] }),
-    still('FOUNDRY', 'A great ladle tipping molten steel into a mould, the foundry lit orange, sparks flying.', (r) => {
+    still('FOUNDRY', 'A great ladle tipping molten steel into a mold, the foundry lit orange, sparks flying.', (r) => {
       fillRect(r, 0, 0, W, H, As(0.16));
       glow(r, 230, 130, 110, c('#ff8a30'), 0.28);
       for (const x of [140, 168]) for (let y = 0; y < 60; y++) if (y % 4 < 3) { r.set(x, y, As(0.4)); r.set(x + 1, y, As(0.3)); }   // the chains
       for (let j = 0; j < 40; j++) for (let i = 0; i < 70; i++) { const dx = i - 35, dy = j; if (dx * dx / (35 * 35) + dy * dy / (40 * 40) > 1) continue; r.set(120 + i + Math.floor(j * 0.6), 60 + j, i < 4 ? Al(0.6) : As(0.35)); }   // the ladle, tipped
       for (let y = 70; y < 160; y++) { const x = 196 + Math.floor((y - 70) * 0.25), w = 3 + Math.floor((y - 70) / 30); for (let i = -w; i <= w; i++) r.set(x + i, y, Math.abs(i) < w - 1 ? HOT[0] : HOT[1]); }
-      fillRect(r, 170, 158, 90, 20, As(0.3)); for (let i = 172; i < 258; i++) r.set(i, 158, Al(0.7)); for (let i = 190; i < 240; i++) { r.set(i, 160, HOT[1]); r.set(i, 161, HOT[2]); }   // the mould
+      fillRect(r, 170, 158, 90, 20, As(0.3)); for (let i = 172; i < 258; i++) r.set(i, 158, Al(0.7)); for (let i = 190; i < 240; i++) { r.set(i, 160, HOT[1]); r.set(i, 161, HOT[2]); }   // the mold
       for (let i = 0; i < 70; i++) { const a = hash(i, 0, 704) * Math.PI, d = 10 + hash(i, 1, 704) * 70; r.set(Math.round(220 + Math.cos(a) * d), Math.round(158 - Math.sin(a) * d * 0.7), hash(i, 2, 704) > 0.5 ? HOT[0] : HOT[1]); }
       dark(r, 178, As(0.1));
     }),

@@ -40,7 +40,7 @@ const STEP = 2;
 const PAD = 5;
 
 /**
- * How much a collision hurts the score. Enormous next to the offence terms on
+ * How much a collision hurts the score. Enormous next to the offense terms on
  * purpose: taking a hit costs a third of the health bar and 90 frames of
  * flicker, so almost no amount of extra damage is worth one.
  */
@@ -99,7 +99,7 @@ export class SimController {
      * The whole point of a utility controller is that it scores every action
      * available before picking one — so "could ANY input have avoided this?"
      * is already computed and thrown away. Keeping it turns unavoidable damage
-     * from a judgement call into a byproduct: if no candidate was clean, a hit
+     * from a judgment call into a byproduct: if no candidate was clean, a hit
      * on this frame was undodgeable, and that is the number that separates a
      * boss being unfair from a boss being hard.
      *

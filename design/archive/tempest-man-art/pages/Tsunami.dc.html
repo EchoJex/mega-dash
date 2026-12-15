@@ -18,7 +18,7 @@ button:focus-visible{outline:2px solid #f5d328;outline-offset:2px}
 <div style="width: 1280px; min-height: 1340px; box-sizing: border-box; padding: 40px; background: #060614; color: #ffffff; font-family: 'Mega Dash 5x7', monospace; display: flex; flex-direction: column; gap: 20px;">
 <h1 style="margin: 0; font-size: 28px; line-height: 32px; font-weight: 400;">TEMPEST MAN · ARENA FURNITURE 1 · THE TSUNAMI, STARTED FROM SCRATCH, THE WHOLE MOVE</h1>
 <p style="margin: 0; font-size: 14px; line-height: 20px; color: #f5d328; max-width: 1180px;">STARTED FROM SCRATCH (19 NOV 2026): A WAVE THAT LIVES, NOT A PICTURE. HE DIVEBOMBS, A SPLASH SHOOTS UP WHERE HE LANDS LIKE A CANNONBALL, AND A WAVE RUNS OUT EACH WAY. EACH ONE GROWS AS IT TRAVELS, CURLS NEAR ITS WALL AND STARTS TO CRASH JUST BEFORE THE SPIKES; A PLAYER CAUGHT THERE IS PINNED (RED HIT BOX) UNTIL IT DRAINS. THE TWO MIRROR EACH OTHER: THE LEFT ONE RUNS THE LONG WAY AND IS THE ONE THE PLAYER RIDES.</p>
-<p style="margin: 0; font-size: 14px; line-height: 20px; color: #c8ceda; max-width: 1180px;">THE PICTURES ARE SPRITECOOK SHEET B1, YOUR PICK WITH THE THICKER BACK AND SHORTER TAIL, AI-MADE (SPRITECOOK) AT YOUR REQUEST, 19 NOV 2026. ITS FOUR STAGES ARE CUT FROM THEIR BACKDROP, SHARE ONE 14-COLOUR PALETTE, AND ARE PRE-SCALED: 3 SPLASH, 7 RISING (44 TO 104 PX), 1 CURL (108 PX), 1 CRASH. THE WAVE PICKS ITS PICTURE BY HOW FAR IT HAS RUN TOWARD ITS WALL. THE PLAYER IS A STAND-IN WHO JUMPS ON A FIXED BEAT. THE SPEED BUTTON PLAYS IT AT FULL, HALF OR QUARTER SPEED; STEP +1 MOVES ON ONE STEP (1/60 S) A TAP. NOTHING HERE IS IN THE GAME YET.</p>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #c8ceda; max-width: 1180px;">THE PICTURES ARE SPRITECOOK SHEET B1, YOUR PICK WITH THE THICKER BACK AND SHORTER TAIL, AI-MADE (SPRITECOOK) AT YOUR REQUEST, 19 NOV 2026. ITS FOUR STAGES ARE CUT FROM THEIR BACKDROP, SHARE ONE 14-COLOR PALETTE, AND ARE PRE-SCALED: 3 SPLASH, 7 RISING (44 TO 104 PX), 1 CURL (108 PX), 1 CRASH. THE WAVE PICKS ITS PICTURE BY HOW FAR IT HAS RUN TOWARD ITS WALL. THE PLAYER IS A STAND-IN WHO JUMPS ON A FIXED BEAT. THE SPEED BUTTON PLAYS IT AT FULL, HALF OR QUARTER SPEED; STEP +1 MOVES ON ONE STEP (1/60 S) A TAP. NOTHING HERE IS IN THE GAME YET.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap;">
 <button type="button" onClick="{{ toggleBox }}" style="min-height: 44px; padding: 0 16px; background: #0d1420; color: #ffffff; border: 2px solid #5cadd5; font-family: 'Mega Dash 5x7', monospace; font-size: 14px; cursor: pointer;">{{ boxLabel }}</button>
 <button type="button" onClick="{{ togglePause }}" style="min-height: 44px; padding: 0 16px; background: #0d1420; color: #ffffff; border: 2px solid #5cadd5; font-family: 'Mega Dash 5x7', monospace; font-size: 14px; cursor: pointer;">{{ pauseLabel }}</button>
@@ -43,8 +43,8 @@ var T_HIT = TELL + DIVE_T, LOOP = T_HIT + 300;
 function hash(a, b, c) { var h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) % 1000 / 1000; }
 function total(fr) { return fr.reduce(function (n, f) { return n + f.hold; }, 0); }
 function pick(fr, t, loop) { if (loop) t %= total(fr); for (var i = 0; i < fr.length - 1; i++) { if (t < fr[i].hold) return fr[i]; t -= fr[i].hold; } return fr[fr.length - 1]; }
-// THE GAS: a small cone out of one nozzle, white at the mouth and grey further out, a little
-// different every 2 steps. Drawn in pale greys so it never reads as his water.
+// THE GAS: a small cone out of one nozzle, white at the mouth and gray further out, a little
+// different every 2 steps. Drawn in pale grays so it never reads as his water.
 function puff(dot, n, ty, step, scale) {
   var len = Math.max(3, Math.round(n.len * 1.6 * scale)), px = -n.dy, py = n.dx, flick = Math.floor(step / 2);
   for (var d = 1; d <= len; d++) {

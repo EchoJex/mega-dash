@@ -12,7 +12,7 @@
 import { VIEW_H } from '../config/display.js';
 import { Raster, ramp, pick } from './arena-art/pixels.js';
 
-/** Each colour runs from the screen's edge (first) to the glow in the middle (last). */
+/** Each color runs from the screen's edge (first) to the glow in the middle (last). */
 export const MENU_GRID = {
   ground: ['#000810', '#080818', '#081021'],
   // The lines were toned down to about half their measured brightness (owner,

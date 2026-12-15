@@ -46,7 +46,7 @@ function hash(a, b, c) { var h = (a * 374761393 + b * 668265263 + c * 2147483647
 // The body of the water: darker toward the floor, drawn on every other pixel so the room and the
 // player show through it.
 function bodyCol(u) { return u < 0.25 ? MID : u < 0.55 ? BLUE : u < 0.8 ? DEEP : DEEPER; }
-// One wave. `x0` its back edge, `h` its height now, growing toward the front (travelling right).
+// One wave. `x0` its back edge, `h` its height now, growing toward the front (traveling right).
 function wave(put, kind, x0, h, step) {
   var fl = Math.floor(step / 3), top = FLOOR - h;
   var see = kind === 'glass' ? 4 : 2;     // 1 pixel in `see` is drawn below the crest
@@ -121,7 +121,7 @@ class Component extends DCLogic {
     var self = this, st = this.state || {};
     return {
       cells: CLIPS.map(function (v, i) { return { id: i, name: v.name, desc: v.desc }; }),
-      flipLabel: st.flip ? 'TRAVELLING LEFT · TAP TO GO RIGHT' : 'TRAVELLING RIGHT · TAP TO GO LEFT',
+      flipLabel: st.flip ? 'TRAVELING LEFT · TAP TO GO RIGHT' : 'TRAVELING RIGHT · TAP TO GO LEFT',
       boxLabel: st.box ? 'HIDE HIT BOXES' : 'SHOW HIT BOXES',
       pauseLabel: st.paused ? 'PLAY' : 'PAUSE',
       toggleFlip: function () { self.setState({ flip: !st.flip }); },

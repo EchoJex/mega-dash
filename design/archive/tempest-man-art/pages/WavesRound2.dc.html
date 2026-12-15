@@ -181,7 +181,7 @@ class Component extends DCLogic {
     var self = this, st = this.state || {};
     return {
       cells: CLIPS.map(function (v, i) { return { id: i, name: v.name, desc: v.desc }; }),
-      flipLabel: st.flip ? 'TRAVELLING LEFT · TAP TO GO RIGHT' : 'TRAVELLING RIGHT · TAP TO GO LEFT',
+      flipLabel: st.flip ? 'TRAVELING LEFT · TAP TO GO RIGHT' : 'TRAVELING RIGHT · TAP TO GO LEFT',
       boxLabel: st.box ? 'HIDE HIT BOXES' : 'SHOW HIT BOXES',
       pauseLabel: st.paused ? 'PLAY' : 'PAUSE',
       toggleFlip: function () { self.setState({ flip: !st.flip }); },

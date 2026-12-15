@@ -3,8 +3,8 @@
 Read `design/weapon-art/README.md` first: it says how weapon art works in this game, what
 you may change and what to hand back. This page is the Granite Form itself.
 
-**Today every picture is a placeholder**: plain brown and grey blocks for the three
-statues, a grey circle with a turning mark for the boulder, and a small square for a loose
+**Today every picture is a placeholder**: plain brown and gray blocks for the three
+statues, a gray circle with a turning mark for the boulder, and a small square for a loose
 stone. The sheets, their sizes and their pivots are real: the game plays them now exactly
 as it will play the finished art. To see them, play a dev build with the Granite Form
 equipped (dev menu → WEAPONS: ALL), stand still for a second, or let go of everything in
@@ -48,9 +48,9 @@ hits an enemy, and it explodes there.
 
 ## The look
 
-- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours a sheet, colour ramps, the
+- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colors a sheet, color ramps, the
   near-black outline `#080810` round the outside.
-- Granite Man's colours: primary `#634239` (brown), secondary `#A5A594` (stone grey). Each
+- Granite Man's colors: primary `#634239` (brown), secondary `#A5A594` (stone gray). Each
   statue is carved from that rock: a treasure chest made of stone, an 8-bit Mega Man
   statue in his shooting pose, and the 2001 monolith (a plain upright slab).
 - **These replace the player while they hold**, standing exactly where his feet were. The
@@ -58,7 +58,7 @@ hits an enemy, and it explodes there.
 - The boulder's `roll` clip should visibly turn; it loops for as long as it rolls, and the
   game plays it faster or slower with the boulder's speed, so draw one even turn.
 - **The walker** stands and walks in place of him at Lv10: `stand` is one picture, `walk` a
-  loop of its three legs stepping in turn. Rock, in Granite Man's colours, not the player's.
+  loop of its three legs stepping in turn. Rock, in Granite Man's colors, not the player's.
 
 ## The contract
 
@@ -117,7 +117,7 @@ Worked out from the weapon's ladder; `npm test` checks every one, and a handoff 
 - **the rocker sheet** is the Lv10 walking form, the cut-stone boulder on three stubby, kneeless legs: `stand` is one still picture, `walk` loops while he walks at half his speed. It replaces him like the statue does.
 - **the boulder** is about 29 pixels across (1.2 times his size), and its `roll` clip loops while it rolls.
 - **nothing on these sheets hits by frame**: what the statue lands on and what the boulder rolls through is worked out from his body, so no frame carries a hit area.
-- **colours**: Granite Man's brown `#634239` and stone grey `#A5A594` with shades built from them, and the near-black outline.
+- **colors**: Granite Man's brown `#634239` and stone gray `#A5A594` with shades built from them, and the near-black outline.
 <!-- /generated:contract -->
 
 ## Handing this weapon to Claude Design

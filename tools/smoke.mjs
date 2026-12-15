@@ -9,7 +9,7 @@
  * The unit suite runs in ~0.1s against fake contexts, which is the right
  * standard for plumbing and the reason it gets run before every commit. But a
  * fake context can be WRONG in a way that hides a bug rather than finding one:
- * the boss harness in tests/fights.test.js was missing `anim`, every behaviour
+ * the boss harness in tests/fights.test.js was missing `anim`, every behavior
  * reading it produced NaN, the state machine wedged before reaching the line
  * that actually crashed, and the suite stayed green through a fight that dies
  * on the real thing within seconds. This caught that. Nothing else could have.

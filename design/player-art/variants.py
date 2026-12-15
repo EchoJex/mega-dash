@@ -91,7 +91,7 @@ TALL_FIN = [  # today's head, its fin raised into a crest
     '....00000000...',
 ]
 
-EXTRA = {   # up to three colours on top of today's twelve (15 is the most a sprite may have)
+EXTRA = {   # up to three colors on top of today's twelve (15 is the most a sprite may have)
     'robot': {'c': ('#151B33', 'visor glass'), 'd': ('#3A6CC8', 'robot blue'), 'e': ('#1E3C80', 'robot blue dark')},
     'selout': {'c': ('#2B3350', 'soft outline')},
     'glow': {'d': ('#2F64C8', 'joint glow'), 'e': ('#1C3A80', 'joint glow dark')},
@@ -111,7 +111,7 @@ def place_head(f, pose, head):
                 f[hy + y][hx + x] = k
 
 
-def recolour(f, swap):
+def recolor(f, swap):
     for row in f:
         for x, k in enumerate(row):
             row[x] = swap.get(k, k)
@@ -138,11 +138,11 @@ def variant(letter, pose):
     f = [r[:] for r in FRAMES[pose]]
     if letter in 'abc':
         place_head(f, pose, {'a': ROBOT_A, 'b': ROBOT_B, 'c': ROBOT_C}[letter])
-        recolour(f, {'6': 'd', '7': 'e'})
+        recolor(f, {'6': 'd', '7': 'e'})
     elif letter == 'd':
         selective_outline(f)
     elif letter == 'e':
-        recolour(f, {'6': 'd', '7': 'e'})
+        recolor(f, {'6': 'd', '7': 'e'})
         hx, hy = HEAD_AT[pose]                   # the visor glows brighter
         for y in range(hy + 4, hy + 6):
             for x in range(hx, hx + 15):

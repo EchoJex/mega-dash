@@ -18,7 +18,7 @@
  * `fire`, because they are never aimed — that is what makes the class a real
  * mechanical category rather than a label. See systems/loadout.js.
  *
- * PER-LEVEL BEHAVIOUR comes from WEAPON_LADDERS in data/weapons.js via
+ * PER-LEVEL BEHAVIOR comes from WEAPON_LADDERS in data/weapons.js via
  * `ladderAt`, which merges every rung up to the current level. A weapon reads
  * its numbers out of that object and never branches on the level directly, so
  * an unwritten rung degrades to the last written one instead of falling into a
@@ -46,8 +46,8 @@ export const LONG_PRESS_FRAMES = 24;
 
 const dist2 = (ax, ay, bx, by) => (ax - bx) ** 2 + (ay - by) ** 2;
 
-/** Centre of any actor with an x/y/w/h box. */
-export const centreOf = (e) => ({ x: e.x + e.w / 2, y: e.y + e.h / 2 });
+/** Center of any actor with an x/y/w/h box. */
+export const centerOf = (e) => ({ x: e.x + e.w / 2, y: e.y + e.h / 2 });
 
 /**
  * The closest live enemy to a point, skipping anything in `seen`.
@@ -60,7 +60,7 @@ export function nearestEnemy(ctx, x, y, seen = null, maxDist = Infinity) {
   let best = null, bestD = maxDist * maxDist;
   for (const e of ctx.enemies) {
     if (e.hp <= 0 || (seen && seen.has(e))) continue;
-    const c = centreOf(e);
+    const c = centerOf(e);
     const d = dist2(x, y, c.x, c.y);
     if (d < bestD) { bestD = d; best = e; }
   }
@@ -71,7 +71,7 @@ export function nearestEnemy(ctx, x, y, seen = null, maxDist = Infinity) {
 export function enemiesByRange(ctx, x, y, seen = null, maxDist = Infinity) {
   return ctx.enemies
     .filter((e) => e.hp > 0 && !(seen && seen.has(e)))
-    .map((e) => { const c = centreOf(e); return { e, d: dist2(x, y, c.x, c.y) }; })
+    .map((e) => { const c = centerOf(e); return { e, d: dist2(x, y, c.x, c.y) }; })
     .filter((r) => r.d <= maxDist * maxDist)
     .sort((a, b) => a.d - b.d)
     .map((r) => r.e);
@@ -167,7 +167,7 @@ function stepEchoes(ctx) {
     if (q.e.hp <= 0) continue;
     ctx.weaponId = q.id;
     ctx.hitEnemy(q.e, q.dmg, { from: q.from });
-    const c = centreOf(q.e);
+    const c = centerOf(q.e);
     ctx.puff({ x: c.x, y: c.y, w: q.e.w, life: 6, color: 0xF7F7FF });
   }
   ctx.weaponId = null;
@@ -188,14 +188,14 @@ function mountPoint(p, aheadX = 9, aboveY = -3) {
 /**
  * "A small gray drone hovers just above and in front of the player's shoulder.
  *  Very slowly refills the current clip when no enemies present. When clip is
- *  fully depleted indicate this emergency reload by making the drone dark grey
+ *  fully depleted indicate this emergency reload by making the drone dark gray
  *  and cease firing until clip reload completes. It continuously auto aims at
  *  the nearest enemy and auto fires, only if an enemy is on screen, a neutral
  *  bullet with clip cooldown = 1.5 * (clip_size / fire_rate)."
  *
  * THE DUTY CYCLE IS THE WEAPON. That formula is not arbitrary: firing a full
  * clip takes clip/rate seconds and reloading takes 1.5x that, so the drone is
- * live 40% of the time at EVERY level. Levelling it buys burst shape and
+ * live 40% of the time at EVERY level. Leveling it buys burst shape and
  * targeting, never uptime — which is why raising the clip size alone would be a
  * balance change and not a buff. Derive the reload, never hand-tune it.
  *
@@ -226,7 +226,7 @@ const drone = {
 
     const target = nearestEnemy(ctx, ctx.player.x + 12, ctx.player.y + 12);
 
-    // EMERGENCY RELOAD. Dark grey and silent until it completes, then full.
+    // EMERGENCY RELOAD. Dark gray and silent until it completes, then full.
     if (st.reload > 0) {
       st.reloading = true;
       if (--st.reload <= 0) { st.clip = L.clip; st.reloading = false; }
@@ -284,7 +284,7 @@ function droneShot(st, L, lv, ctx, target) {
 
   if (L.skyward) {
     // Lv10: "fires straight up instead of auto aiming; each bullet targets a
-    // different enemy, travelling in a wide arc with strong auto aim and
+    // different enemy, traveling in a wide arc with strong auto aim and
     // rapidly accelerating." The launch is vertical and the seek does the rest,
     // which is what produces the arc rather than a straight line to the target.
     const ranked = enemiesByRange(ctx, m.x, m.y);
@@ -300,7 +300,7 @@ function droneShot(st, L, lv, ctx, target) {
   }
 
   // Lv1-6: the DRONE aims, the bullet does not. It leaves on a locked heading.
-  const c = centreOf(target);
+  const c = centerOf(target);
   const dx = c.x - m.x, dy = c.y - m.y;
   const d = Math.hypot(dx, dy) || 1;
   shoot(ctx, {
@@ -386,7 +386,7 @@ const blaze = {
 
 // ── TORRENT CANNON — Water, defensive ────────────────────────────────
 /**
- * "Small grey two-nozzle jetpack with a blue layer on top that indicates a tank
+ * "Small gray two-nozzle jetpack with a blue layer on top that indicates a tank
  *  fill level. Rapidly self-refilling water supply when not producing weapon
  *  effects. Tank capacity and refill rate level scalable."
  *
@@ -626,7 +626,7 @@ function growBolt(b, ctx) {
   for (let n = 0; n < BOLT.perStep && !b.done; n++) {
     if (b.target) {
       if (b.target.hp <= 0) { b.done = true; break; }
-      const c = centreOf(b.target);
+      const c = centerOf(b.target);
       if (zigStep(pts, c.x, c.y, BOLT.seg, BOLT.zig)) { b.done = true; land(b.target, b.depth, zap, ctx); }
       continue;
     }
@@ -636,7 +636,7 @@ function growBolt(b, ctx) {
     const box = { x: Math.min(b.x0, tip.sx), y: b.y0 - 9, w: Math.abs(tip.sx - b.x0) + 1, h: 18 };
     const first = enemiesIn(ctx, box).sort((a, e) => b.facing * (a.x - e.x))[0];
     if (first) {
-      const c = centreOf(first);
+      const c = centerOf(first);
       pts.push({ x: c.x, y: c.y, sx: c.x, sy: c.y });
       zap.hits.add(first);
       b.done = true;
@@ -665,18 +665,18 @@ function land(e, depth, zap, ctx) {
 
   const width = (L.fanout || [])[depth];
   if (!width) return;
-  const c = centreOf(e);
+  const c = centerOf(e);
   // Distance to the nearest whole pixel, so near-equal jumps are a real tie
   // that the coin toss settles.
   const near = enemiesByRange(ctx, c.x, c.y, hits, L.chainRange);
   const rank = new Map(near.map((n) => {
-    const cn = centreOf(n);
+    const cn = centerOf(n);
     return [n, Math.round(Math.hypot(cn.x - c.x, cn.y - c.y)) + Math.random() * 0.5];
   }));
   near.sort((a, b) => (prev.has(a) - prev.has(b)) || (rank.get(a) - rank.get(b)));
   for (const n of near.slice(0, width)) {
     hits.add(n);                       // claimed now, so no other branch picks it
-    zap.bolts.push(newBolt(ctx, zap, c.x, c.y, n, depth + 1, Math.sign(centreOf(n).x - c.x) || 1));
+    zap.bolts.push(newBolt(ctx, zap, c.x, c.y, n, depth + 1, Math.sign(centerOf(n).x - c.x) || 1));
   }
 }
 
@@ -1363,7 +1363,7 @@ function distToSegment(px, py, ax, ay, bx, by) {
  * minion is moved just clear of that band, forward if its middle is in front
  * of the spike and back if it is behind. A walker turns round, as it does at
  * the lip of a pit; a pixie has nowhere else to go and simply presses
- * against it. Knockback into the spike is cancelled for the same reason.
+ * against it. Knockback into the spike is canceled for the same reason.
  */
 function blockBody(e, s, rad) {
   const band = spikeBand(e, s, rad);
@@ -1750,7 +1750,7 @@ export function drawDrakeHead(g, x, y, facing, { rear = 0, open = false, glow = 
   }
 }
 
-/** One breath puff, centre (x, y). `phase` 0 teal at the mouth, 1 violet, 2 indigo. */
+/** One breath puff, center (x, y). `phase` 0 teal at the mouth, 1 violet, 2 indigo. */
 export function drawDrakePuff(g, x, y, r, phase, a = 1) {
   g.fillStyle([DRAKE.teal, DRAKE.violet, DRAKE.indigo][phase], a);
   g.fillCircle(x, y, r);
@@ -1767,7 +1767,7 @@ export function drawDrakeWave(g, x, y, dir, h, frame = 0, a = 1) {
   }
 }
 
-/** The Lv6 blast, centre (x, y). */
+/** The Lv6 blast, center (x, y). */
 export function drawDrakeBlast(g, x, y, r, frame = 0) {
   g.fillStyle(DRAKE.violet, 1);
   g.fillCircle(x, y, r + (frame ? 0 : 1));
@@ -1889,7 +1889,7 @@ function drawDrakeArt(layers, sx, sy, ctx) {
  * "Summons temporary bug allies that attack nearby enemies."
  *  Lv1  ONE ally, short duration; "it attacks the nearest minion and must
  *       return to the player briefly between targets".
- *  Lv3  two allies with a longer duration, prioritising whatever the player
+ *  Lv3  two allies with a longer duration, prioritizing whatever the player
  *       last damaged.
  *  Lv6  three, and "every other bug spawned will prioritize intercepting
  *       projectiles as a meat shield".
@@ -1919,7 +1919,7 @@ const SWARM_PERSIST_CAP = 12;
  * THE PARENTHETICAL IS WHAT STOPS THE FORMULA EATING ITSELF. 10-2L is 8 at
  * Lv1 and reaches 0 at Lv5, which would be a divide by zero and then a
  * negative price; the floor of 3 is the stated maximum rate and it binds from
- * Lv4 up. So the ladder is 8, 6, 4, then 3 forever — levelling the weapon buys
+ * Lv4 up. So the ladder is 8, 6, 4, then 3 forever — leveling the weapon buys
  * a faster-growing swarm and then stops, rather than an unbounded one.
  */
 const bugPrice = (lv) => Math.max(3, 10 - 2 * lv);
@@ -1940,7 +1940,7 @@ const swarm = {
       }
       // "3 bugs simultaneously converge on an enemy and kamikaze." Sent from
       // the standing swarm, so the shield thins for as long as they are out —
-      // the attack costs defence, which is what keeps it from being free.
+      // the attack costs defense, which is what keeps it from being free.
       if (--st.kami <= 0) {
         const target = nearestEnemy(ctx, ctx.player.x + 12, ctx.player.y + 12);
         if (target) {
@@ -2075,14 +2075,14 @@ export function stepAllies(ctx) {
       const t = a.target;
       if (!t || t.hp <= 0) { a.role = 'shield'; a.target = null; }
       else {
-        const c = centreOf(t);
+        const c = centerOf(t);
         tx = c.x; ty = c.y;
         if (Math.hypot(c.x - a.x, c.y - a.y) < 7) {
           ctx.puff({ x: a.x, y: a.y, w: a.blastRadius * 2, life: 12, color: 0xB5DE29 });
           ctx.sfx('shootBig', { pitch: 1.3 });
           for (const e of ctx.enemies) {
             if (e.hp <= 0) continue;
-            const ec = centreOf(e);
+            const ec = centerOf(e);
             if (Math.hypot(ec.x - a.x, ec.y - a.y) > a.blastRadius) continue;
             ctx.hitEnemy(e, a.blastDamage, { from: a.x, knockback: 2 });
           }
@@ -2119,7 +2119,7 @@ export function stepAllies(ctx) {
      * `nearestEnemy` filled `tx` on every frame and the errand was dropped on
      * every frame. Thorn Man's whole "bug swarm prioritizes keeping all
      * overgrowth receded" clause had never once fired; the comment here already
-     * claimed the behaviour the code did not have.
+     * claimed the behavior the code did not have.
      *
      * Applied HERE rather than as an early return, so a bug on an errand still
      * moves with the same acceleration and still hurts whatever it flies into.
@@ -2129,11 +2129,11 @@ export function stepAllies(ctx) {
     if (job && !committed && a.regroup <= 0) { tx = job.x; ty = job.y; }
 
     if (tx === undefined) {
-      // Lv3 prioritises whatever the player last damaged; otherwise nearest.
+      // Lv3 prioritizes whatever the player last damaged; otherwise nearest.
       const focus = ctx.run.lastDamaged;
       const t = (focus && focus.hp > 0 && ctx.enemies.includes(focus))
         ? focus : nearestEnemy(ctx, a.x, a.y);
-      if (t) { const c = centreOf(t); tx = c.x; ty = c.y; }
+      if (t) { const c = centerOf(t); tx = c.x; ty = c.y; }
     }
     if (tx === undefined) { tx = ctx.player.x + 12; ty = ctx.player.y - 8; }
 
@@ -2219,7 +2219,7 @@ const psiOrb = {
         const gone = j.kind === 'shot' ? it.life <= 0
           : j.kind === 'bag' ? it.mode !== 'swing' : it.hp <= 0;
         if (gone) { o.mode = 'back'; return; }
-        const c = j.kind === 'shot' ? { x: it.x, y: it.y } : centreOf(it);
+        const c = j.kind === 'shot' ? { x: it.x, y: it.y } : centerOf(it);
         if (!fly(c.x, c.y)) return;
         if (j.kind === 'bag') {
           it.mode = 'psi';
@@ -2243,13 +2243,13 @@ const psiOrb = {
 
       if (o.mode === 'hold') {
         if (o.job.kind === 'enemy' && o.job.it.hp > 0) {
-          const c = centreOf(o.job.it);
+          const c = centerOf(o.job.it);
           o.x = c.x; o.y = c.y;
         }
         if (--o.t > 0) return;
         const target = nearestEnemy(ctx, o.x, o.y, new Set([o.job.it]));
         if (o.job.kind === 'shot' && L.throwShots && target) {
-          const c = centreOf(target), d = Math.hypot(c.x - o.x, c.y - o.y) || 1;
+          const c = centerOf(target), d = Math.hypot(c.x - o.x, c.y - o.y) || 1;
           shoot(ctx, {
             x: o.x, y: o.y, vx: ((c.x - o.x) / d) * L.throwSpeed, vy: ((c.y - o.y) / d) * L.throwSpeed,
             radius: Math.max(3, o.held.r), damage: dmgOf('psi_orb', lv, ctx) * L.throwMult,
@@ -2258,7 +2258,7 @@ const psiOrb = {
           ctx.sfx('shoot', { pitch: 1.3 });
         }
         if (o.job.kind === 'enemy' && L.throwEnemies && target && o.job.it.hp > 0) {
-          const e = o.job.it, c = centreOf(target), ec = centreOf(e);
+          const e = o.job.it, c = centerOf(target), ec = centerOf(e);
           const d = Math.hypot(c.x - ec.x, c.y - ec.y) || 1;
           ctx.spawn({
             x: ec.x, y: ec.y, vx: ((c.x - ec.x) / d) * L.throwSpeed, vy: ((c.y - ec.y) / d) * L.throwSpeed,
@@ -2630,14 +2630,14 @@ function thornProbe(st, lv, ctx, L, box) {
 /**
  * "White puffs of smoke energy when falling, significantly reducing fall speed
  *  and significantly increasing horizontal movement."
- *  Lv1 "up to 1 puffs while falling, each one cancelling vertical velocity and
+ *  Lv1 "up to 1 puffs while falling, each one canceling vertical velocity and
  *       separated by a very brief time."
  *
  * Lv3 adds only its puff count (3), by the owner's word of 3 Nov 2026; the rest
  * of Lv3, and Lv6 and Lv10, are `[wip]` and not built.
  *
  * IT SPENDS ITSELF AND REFILLS ON THE GROUND, which is what makes it a
- * defensive weapon and not flight. Three cancelled falls is a large safety net
+ * defensive weapon and not flight. Three canceled falls is a large safety net
  * over a pit and nothing at all in a fight you are winning on the floor — the
  * budget is the whole design, and it never asks for the fire button.
  */
@@ -2692,7 +2692,7 @@ const gale = {
  *    8bit megaman in shooting pose, a simple geometric monolith rectangle like
  *    from 2001". Once hardened it lasts until it wears off (`stoneFrames`
  *    after touching down); the player's own attacks still work.
- *  - EVERY CHANGE OF FORM is covered by a quickly fading puff. The armour
+ *  - EVERY CHANGE OF FORM is covered by a quickly fading puff. The armor
  *    starts on the first step; the picture changes `morphFrames` later.
  *  - STONES knocked loose by hits fall, bounce and roll to a stop like round
  *    pebbles. A shot striking one knocks it a medium distance along the
@@ -3045,7 +3045,7 @@ const eclipse = {
  *  Lv3  "two ricochets and increased pierce; blades survive contact with
  *        terrain corners."
  *
- * Lv6's early recall and Lv10's armour mode are still `[wip]`.
+ * Lv6's early recall and Lv10's armor mode are still `[wip]`.
  *
  * PIERCE AND RICOCHET ARE DIFFERENT BUDGETS and the ladder moves both, which is
  * what stops the weapon being a plain damage step: pierce is how many bodies
@@ -3081,7 +3081,7 @@ const alloy = {
 // ── Registry and driver ──────────────────────────────────────────────
 
 /**
- * Weapons with real behaviour. Anything absent falls through to the plain
+ * Weapons with real behavior. Anything absent falls through to the plain
  * projectile path in GameScene.fire() — the flat placeholder, which is correct
  * for a weapon whose element slice has not happened yet.
  */
@@ -3630,7 +3630,7 @@ export function drawSandShape(g, x, y, shade) {
 export function drawWeaponry(g, sx, ctx) {
   const { run, player: p, fx } = ctx;
 
-  // NULLFIRE DRONE — grey while live, DARK grey during the emergency reload,
+  // NULLFIRE DRONE — gray while live, DARK gray during the emergency reload,
   // which is the tracker's own readout for "the clip is gone". The clip bar
   // beside it is the other half of that readout.
   const dr = run.wstate.nullfire_drone;
@@ -3689,7 +3689,7 @@ export function drawWeaponry(g, sx, ctx) {
    * generic chain-arc fx it borrowed from the Volt Spark: one YELLOW hairline
    * with an eight-frame fade, pushed from `thornProbe` — which is not called
    * during the reel or during a Lv3 swing, both of which return early. So the
-   * lash blinked, went the wrong colour, and then disappeared for the whole
+   * lash blinked, went the wrong color, and then disappeared for the whole
    * interesting half of the move. It could not be playtested.
    *
    * A SHAPE, not art: a thick stem with a lighter core and a blunt head, in the
@@ -3730,7 +3730,7 @@ export function drawWeaponry(g, sx, ctx) {
      *
      * The tip carries roughly twice the shaft's damage and it is the only part
      * that catches, and none of that was visible: the head was the same green
-     * as the vine it was on the end of. A white cross with a lit centre is the
+     * as the vine it was on the end of. A white cross with a lit center is the
      * arcade shorthand for "this is the business end", and it is drawn only
      * while the whip is out and empty — once something is caught, the pale
      * bigger head is already saying the more useful thing.

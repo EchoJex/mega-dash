@@ -3,7 +3,7 @@
  *
  * Every room with art is built against its real room state (arena.js) and run
  * through the states its fight can put it in — lightning, the blackout, the
- * flood, Hot ground, burnt cover, a lifted bag, falling and floating things — and
+ * flood, Hot ground, burned cover, a lifted bag, falling and floating things — and
  * must not throw, ask for a frame or a piece that was never painted, or place
  * anything at a position that is not a number. This is the check CI runs before
  * every APK, so a room that would crash, or quietly draw a wrong picture, never
@@ -112,7 +112,7 @@ function stir(a, room, steps) {
     a.cover.forEach((c, i) => {
       const ph = (s + i * 30) % 260;
       c.grow = ph < 100 ? 1 - ph / 100 : Math.min(1, (ph - 100) / 120);
-      c.burnt = i % 3 === 0 && ph < 150 ? 150 - ph : 0;
+      c.burned = i % 3 === 0 && ph < 150 ? 150 - ph : 0;
     });
     // Things the fights put in the room, coming and going.
     if (s % 60 === 1) {

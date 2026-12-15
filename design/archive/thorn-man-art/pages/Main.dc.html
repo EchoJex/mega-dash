@@ -18,7 +18,7 @@ button:focus-visible{outline:2px solid #f5d328;outline-offset:2px}
 <div style="width: 1280px; min-height: 1540px; box-sizing: border-box; padding: 40px; background: #060614; color: #ffffff; font-family: 'Mega Dash 5x7', monospace; display: flex; flex-direction: column; gap: 20px;">
 <h1 style="margin: 0; font-size: 28px; line-height: 32px; font-weight: 400;">THORN MAN · IDLE · LOOK 04 · 24 SPRING ARMS</h1>
 <p style="margin: 0; font-size: 14px; line-height: 20px; color: #f5d328; max-width: 1180px;">EACH ARM IS A STIFF COIL RUNNING STRAIGHT FROM SHOULDER TO SHURIKEN: 4 MATERIALS × THIN OR THICK × TIGHT, EVEN OR LOOSE WINDING. THE POUCHES ARE NOW SQUARE AND STRAPPED TO HIS THIGHS.</p>
-<p style="margin: 0; font-size: 14px; line-height: 20px; color: #c8ceda; max-width: 1180px;">GROWN FROM ROUND 1'S 17 AND 19: LEAF HORNS, THE 4-POINT STAR, THE GREEN GI OR THE LEAF ARMOUR. EACH LOOK IS A STANCE, A HEADDRESS AND AN OUTFIT. THE IDLE IS NOW 4 FRAMES OF 15 STEPS (STILL ONE SECOND): HE BREATHES, HIS SCARF FLUTTERS AND THE SHURIKEN SPIN WITHOUT A JUMP. BLUE BOXES ARE THE HIT BOXES, UNCHANGED. THE GOLD PIXEL IS WHERE THE GAME HOLDS HIM.</p>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #c8ceda; max-width: 1180px;">GROWN FROM ROUND 1'S 17 AND 19: LEAF HORNS, THE 4-POINT STAR, THE GREEN GI OR THE LEAF ARMOR. EACH LOOK IS A STANCE, A HEADDRESS AND AN OUTFIT. THE IDLE IS NOW 4 FRAMES OF 15 STEPS (STILL ONE SECOND): HE BREATHES, HIS SCARF FLUTTERS AND THE SHURIKEN SPIN WITHOUT A JUMP. BLUE BOXES ARE THE HIT BOXES, UNCHANGED. THE GOLD PIXEL IS WHERE THE GAME HOLDS HIM.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap;">
 <button type="button" onClick="{{ toggleMode }}" style="min-height: 44px; padding: 0 16px; background: #5cadd5; color: #060614; border: 0; font-family: 'Mega Dash 5x7', monospace; font-size: 14px; cursor: pointer;">{{ modeLabel }}</button>
 <button type="button" onClick="{{ toggleFlip }}" style="min-height: 44px; padding: 0 16px; background: #0d1420; color: #ffffff; border: 2px solid #5cadd5; font-family: 'Mega Dash 5x7', monospace; font-size: 14px; cursor: pointer;">{{ flipLabel }}</button>
@@ -37,7 +37,7 @@ button:focus-visible{outline:2px solid #f5d328;outline-offset:2px}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1540}}'>
 // ── a tiny pixel painter. Shapes are painted as MATERIALS with a light value (l, lit from the
-// upper left), then shaded from each material's colour ramp and outlined ──
+// upper left), then shaded from each material's color ramp and outlined ──
 function grid(w, h, maxY) { return { w: w, h: h, maxY: maxY == null ? h - 1 : maxY, c: new Array(w * h).fill(null) }; }
 function get(G, x, y) { return x < 0 || y < 0 || x >= G.w || y >= G.h ? null : G.c[y * G.w + x]; }
 function put(G, x, y, m, g, ov, l) {
@@ -76,7 +76,7 @@ function star(G, cx, cy, R, rot, g) {
     var q = ((th - rot) % (Math.PI / 2) + Math.PI / 2) % (Math.PI / 2) / (Math.PI / 2);
     var f = 0.34 + 0.66 * Math.pow(1 - q, 1.5);
     if (d > R * f + 0.4 || d <= 1.5) return;
-    // each blade is bevelled: its leading half catches the light, its trailing half is dark
+    // each blade is beveled: its leading half catches the light, its trailing half is dark
     var side = q < 0.3 ? 0.7 : -0.5;
     put(G, x, y, d > 2.2 && d < 3.1 ? 'C' : 'S', g, false, side + lit(dx / R, dy / R) * 0.5);
   });
@@ -121,11 +121,11 @@ function shade(G, R, F) {
   return out;
 }
 
-// ── his colours: 15 in all ──
+// ── his colors: 15 in all ──
 var PAL = { '0': '#0A0A12', '1': '#B6F27A', '2': '#5ED04A', '3': '#2AAB1C', '4': '#1C7A16', '5': '#0F4A12',
   '6': '#8A6448', '7': '#5C4033', '8': '#3A281F', '9': '#EEF0F4', 'a': '#A8ACB4', 'b': '#6E7480', 'c': '#3E4452',
   'd': '#FFF27A', 'e': '#1A1418' };
-// D = his gi (deep green), V = the vine arms (bright), L = leaves, G = leaf armour, B = brown wraps and scarf, S = steel
+// D = his gi (deep green), V = the vine arms (bright), L = leaves, G = leaf armor, B = brown wraps and scarf, S = steel
 var RAMP = { D: '23455', V: '12234', L: '11223', G: '12345', B: '66788', S: '99abc' };
 var FIX = { K: 'e', E: 'd', C: 'c' };
 
@@ -135,7 +135,7 @@ var STANCES = [
   { n: 'LOW', hip: [30, 43], bk: [23, 51], bf: [18, 58], fk: [40, 50], ff: [44, 58], ch: [35, 33], hd: [38, 25], fs: [51, 45], bs: [13, 38], fsh: [39, 31], bsh: [31, 32] },
 ];
 var HEADS = ['HORNS, SHORT SCARF', 'HORNS, LONG SCARF', 'LEAF CREST, LONG SCARF', 'HOOD AND HORNS'];
-var OUTFITS = ['GREEN GI', 'LEAF ARMOUR'];
+var OUTFITS = ['GREEN GI', 'LEAF ARMOR'];
 
 function leg(G, hip, knee, foot, pants, wrap, g) {
   cap(G, hip[0], hip[1], knee[0], knee[1], 3, 2.4, pants, g);
@@ -228,7 +228,7 @@ function looks() {
   }
   return CACHE;
 }
-// the 24 spring arms, all on the picked look: 04, READY · HORNS, LONG SCARF · LEAF ARMOUR
+// the 24 spring arms, all on the picked look: 04, READY · HORNS, LONG SCARF · LEAF ARMOR
 var ARMS_CACHE = null;
 function armLooks() {
   if (ARMS_CACHE) return ARMS_CACHE;

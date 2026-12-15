@@ -12,7 +12,7 @@
  * squeezed into a space it was never designed for.
  *
  * A 5x7 bitmap font is drawn AT the size it is displayed. One virtual pixel of
- * glyph is one virtual pixel on screen, scaled by nearest-neighbour with the rest
+ * glyph is one virtual pixel on screen, scaled by nearest-neighbor with the rest
  * of the game. It cannot blur, cannot fragment, and it looks like it belongs next
  * to the sprites instead of like a browser rendering text over them.
  *
@@ -149,8 +149,8 @@ export function installFont(scene) {
   });
   tex.refresh();
 
-  // White ink so setTint can colour it freely — a single-colour glyph tints
-  // cleanly, unlike a sprite with its colours baked in.
+  // White ink so setTint can color it freely — a single-color glyph tints
+  // cleanly, unlike a sprite with its colors baked in.
   scene.cache.bitmapFont.add(FONT_KEY, Phaser.GameObjects.RetroFont.Parse(scene, {
     image: FONT_KEY,
     width: cellW,

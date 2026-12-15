@@ -150,18 +150,18 @@ export function rig() {
       large: cloud(24, [4, 6, 10, 20]),
     },
   };
-  const centre = { x: 6, y: 6 };
+  const center = { x: 6, y: 6 };
   const puffClip = (holds) => {
     const total = holds.reduce((a, b) => a + b, 0);
     let t = 0;
     return holds.map((hold) => {
       const u = t / total;
       t += hold;
-      return { hold, paint: (g) => drawDustShape(g, centre.x, centre.y + 2, 3, u, 0.15, true) };
+      return { hold, paint: (g) => drawDustShape(g, center.x, center.y + 2, 3, u, 0.15, true) };
     });
   };
   const puff = {
-    sheet: 'puff', pivot: centre, palette: DUST,
+    sheet: 'puff', pivot: center, palette: DUST,
     clips: { tell: puffClip([4, 6, 8]), block: puffClip([3, 4, 5]) },
   };
 

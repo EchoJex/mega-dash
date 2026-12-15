@@ -12,7 +12,7 @@ chat beside it; what was picked that way is in `README.md`.
 
 **Claude:** Round 2 is on a new board to the right of this one: six heavy divers grown from 01 DIVER, numbered 07 to 12. Round 1 is untouched.
 
-I can't draw Big Daddy himself, and his brief asks for an original character, so these take the general idea of a hulking armoured deep-sea diver and are otherwise my own designs.
+I can't draw Big Daddy himself, and his brief asks for an original character, so these take the general idea of a hulking armored deep-sea diver and are otherwise my own designs.
 
 07 PRESSURE SHELL: helmet and chest are one big brass shell on short legs.
 08 BIG SHOULDERS: a small dome sunk between two huge shoulder domes, heavy fists.
@@ -31,7 +31,7 @@ Which one, or which mix of parts? After that I draw the five clips.
 
 **Claude:** Understood, I misread you last time. Round 3 is on a third board, to the right of round 2, and it starts from prose.
 
-The prose I worked from (it is also at the top of the board): a hulking labourer sealed in a pressure suit built for the sea floor. He is all torso: a barrel of riveted, patched metal on short legs, with no neck, his head sunk between his shoulders, and arms that hang to his knees. No face shows, only a light behind glass, so the glow is all you can read of his mood. He moves slowly and heavily, a worker more than a soldier, and is frightening because of his weight.
+The prose I worked from (it is also at the top of the board): a hulking laborer sealed in a pressure suit built for the sea floor. He is all torso: a barrel of riveted, patched metal on short legs, with no neck, his head sunk between his shoulders, and arms that hang to his knees. No face shows, only a light behind glass, so the glow is all you can read of his mood. He moves slowly and heavily, a worker more than a soldier, and is frightening because of his weight.
 
 Six original looks drawn from that:
 13 BOILER: a hooped, riveted boiler drum for a torso, one round window in a low dome.
@@ -58,12 +58,12 @@ The trimmed prose: a hulk sealed in a brass pressure suit built for the sea floo
 Everything else (all of rounds 1, 2 and 3, including 16 as it was before the mine) is on a second page, "Archive", unchanged. That is an archive inside this canvas only; I cannot write to the repository's design/archive folder from here, so that step is Claude Code's.
 
 Two things to know:
-- Adding rust took 16 over 15 colours, so I merged three shades to bring it back to exactly 15: the brightest blue highlight, one jetpack grey, and the darkest rust (now the dark brass brown).
+- Adding rust took 16 over 15 colors, so I merged three shades to bring it back to exactly 15: the brightest blue highlight, one jetpack gray, and the darkest rust (now the dark brass brown).
 - The mine hangs 2 pixels below the point the game holds him by, and he is still wider and taller than his 27 x 36 hit box. Both are for the handoff note.
 
 I checked the drawings themselves but have not opened the page to confirm its layout or that the Archive page shows as a separate page.
 
-You said 16 is "getting closer". What is still off? For example: the eye, the body shape, the far hand, the pack, or the colours.
+You said 16 is "getting closer". What is still off? For example: the eye, the body shape, the far hand, the pack, or the colors.
 
 ---
 
@@ -73,7 +73,7 @@ You said 16 is "getting closer". What is still off? For example: the eye, the bo
 
 **Claude:** Done. The board now says it in both places: the prose reads "one wide eye behind glass, looking at you: the black dot is its pupil and the glowing teal around it is its sclera", and 16's caption opens with "the black dot is the pupil, the teal is the sclera".
 
-I will carry the same wording into the two documents that go to Claude Code: the colour names in the sprite sheet (the teal named as the eye's sclera, the near-black as outline and pupil) and the HANDOFF.md note. Those do not exist yet; they are written when the clips are drawn.
+I will carry the same wording into the two documents that go to Claude Code: the color names in the sprite sheet (the teal named as the eye's sclera, the near-black as outline and pupil) and the HANDOFF.md note. Those do not exist yet; they are written when the clips are drawn.
 
 One thing to confirm before I spend the effort: I am reading "yes. good." as 16 with the mine being picked. If so, say "draw the clips" and I will draw all five (idle, fly, tell, dive, climb) in this look and show them at game speed, facing both ways, beside the player. Since the pupil is a pupil, I plan to have it move: looking ahead in fly and dive, and turning to look at the player in tell, as his warning.
 
@@ -103,7 +103,7 @@ Still open from my last message: which jet (A to F), whether the rust-red X is a
 
 **Claude:** Recorded: jet G and the tank bar approved, 14 Nov 2026. The board's title now says so.
 
-The bar is blended in. It now sits in a recess in the tank's casing instead of on top of it: a dark shadowed lip above and behind it, a mid-grey lip below and in front (I tried a bright lip first and it still looked stuck on), rounded corners cut from the casing, and the water shaded darker along its top edge where the lip would shade it. The empty part and the X frame use the same recess. I checked the full, half-full and X pictures close up; I have not watched it play on the page.
+The bar is blended in. It now sits in a recess in the tank's casing instead of on top of it: a dark shadowed lip above and behind it, a mid-gray lip below and in front (I tried a bright lip first and it still looked stuck on), rounded corners cut from the casing, and the water shaded darker along its top edge where the lip would shade it. The empty part and the X frame use the same recess. I checked the full, half-full and X pictures close up; I have not watched it play on the page.
 
 Next is the six short hops, which replace the climb. One question first, because it changes what I draw: is the short hop his take-off from standing still (a crouch, then a burst from the jets that lifts him to cruising height), or a small hop he repeats while moving around?
 
@@ -163,7 +163,7 @@ What it is now: a round raised rim about two pixels thick, lit on its upper left
 
 The new eye is on all six hops, so they stay consistent. I checked hop 6's six pictures side by side; I have not watched it play on the page. The kept look of 16 on the top board and the jets board still show the old rim; I will bring them in line when I draw the final clips, unless you want that now.
 
-If the rim is still not right, tell me which way to push it: thicker, thinner, brighter, or a different colour (brass like his body is an option).
+If the rim is still not right, tell me which way to push it: thicker, thinner, brighter, or a different color (brass like his body is an option).
 
 Next is the six slams, drawn with this eye. My reading of the slam is in the other thread on the jets board; correct anything there and I will start.
 
@@ -173,7 +173,7 @@ Next is the six slams, drawn with this eye. My reading of the slam is in the oth
 
 **Owner:** i love the dive. show me 6 variants of 01 that use small gas thrusters like a space capsule to convey the horizontal component of the divebomb
 
-**Claude:** Six versions of dive 01 (mine first) with small gas thrusters are on a new board to the right of the divebomb board, labelled A to F.
+**Claude:** Six versions of dive 01 (mine first) with small gas thrusters are on a new board to the right of the divebomb board, labeled A to F.
 
 A TWIN TANK THRUSTERS: two nozzles on the back of his tank, a steady hiss of gas for the whole dive.
 B PULSED BURSTS: the same two nozzles firing in short on-off bursts, like a capsule nudging itself along.
@@ -183,7 +183,7 @@ E LAUNCH AND BRAKE: a big burst out of the tank's back shoves him out of the cor
 F FOUR CORNER QUAD: four tiny nozzles on the corners of the tank, firing up and back one after another.
 
 How they work in all six:
-- The gas is pale grey and white, so it never reads as his water, and it always fires away from where he is going.
+- The gas is pale gray and white, so it never reads as his water, and it always fires away from where he is going.
 - Every thruster gives a small puff in the last moment of the corner wait, as a hint that the dive is coming.
 - His water jets are off during the dive, so the gas is all that pushes him.
 
@@ -209,7 +209,7 @@ I checked that the board's code is valid; I have not watched it play on the page
 
 That completes the moves you asked for: jet G, the tank bar, hop 6 and this divebomb. Two things are still open before the full set of clips gets drawn:
 1. Layer 2's squat-and-charge across the floor has no art direction yet. Do you want six variants of that next?
-2. Arena furniture for his room: the grey spike balls he drops, the layer-3 wall spike balls and the tsunami wave. Do you want variants of those, and in what order?
+2. Arena furniture for his room: the gray spike balls he drops, the layer-3 wall spike balls and the tsunami wave. Do you want variants of those, and in what order?
 
 **Owner:** 1 yes
 2 after the dash attack
@@ -225,7 +225,7 @@ That completes the moves you asked for: jet G, the tank bar, hop 6 and this dive
 
 The water is jet G turned sideways, plus his foam. The wakes, plume and bubbles are stand-ins until you pick one. These are rough poses to judge the acting; I rendered four moments of each and looked at them, but I have not watched the board play on the page.
 
-Arena furniture comes after you pick, as you asked: the grey spike balls he drops, the layer-3 wall spike balls and the tsunami wave.
+Arena furniture comes after you pick, as you asked: the gray spike balls he drops, the layer-3 wall spike balls and the tsunami wave.
 
 Which charge, or which mix?
 
@@ -235,7 +235,7 @@ Which charge, or which mix?
 
 **Owner:** 6 more variants of: 2 but with the mine held straight out a bit more prominently, the bow wave big enough to fill the rest of the space from the outstretched mine to the floor, and use the current heel wake from 1. also, when the coin toss picks the dash attack, quickly retract the lower engine bells, and extend 2 shallow wide engine bells out the rear. this dash attach should have very shallow very aerated water jets consistent with the shallow wide engine bells
 
-**Claude:** Six more versions of charge 2 are on a new board to the right of the first charge board, labelled A to F, with the speed and STEP +1 buttons.
+**Claude:** Six more versions of charge 2 are on a new board to the right of the first charge board, labeled A to F, with the speed and STEP +1 buttons.
 
 What all six share, as you asked:
 - **The mine:** held straight out in front at chest height. His arm passes under the eye, so the eye stays clear.
@@ -276,7 +276,7 @@ I rendered four moments of the charge and looked at them; I have not watched the
 
 The first six charges and versions A to F are on the Archive page, unchanged.
 
-All his moves you asked for now have a pick: jet G, the tank bar, hop 6, the divebomb, and this charge. Next, as you said, is arena furniture: the grey spike balls he drops, the layer-3 wall spike balls and the tsunami wave. Shall I start with six variants of each, or one of them first?
+All his moves you asked for now have a pick: jet G, the tank bar, hop 6, the divebomb, and this charge. Next, as you said, is arena furniture: the gray spike balls he drops, the layer-3 wall spike balls and the tsunami wave. Shall I start with six variants of each, or one of them first?
 
 ---
 

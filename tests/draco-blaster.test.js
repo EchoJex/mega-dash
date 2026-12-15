@@ -116,7 +116,7 @@ test('his stance shows while the cannon is busy, never at rest', () => {
 
 test('the cannon rides his hand: each drop is where the drawings put it', () => {
   const sheet = (n) => parse(readFileSync(new URL(`../design/sprites/${n}.sprite`, import.meta.url), 'utf8'));
-  // His hand's row: the first from row 10 down with his accent colour in it.
+  // His hand's row: the first from row 10 down with his accent color in it.
   const hand = (f) => f.rows.findIndex((r, y) => y >= 10 && r.includes('9'));
   const idle = sheet('player').frames.filter((f) => f.action === 'idle'), base = hand(idle[0]);
   assert.deepEqual(idle.map((f) => hand(f) - base), Wpn.DRAKE_HAND_DROP.idle, 'his idle bob');

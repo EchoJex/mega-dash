@@ -151,7 +151,7 @@ export const WEAPON_ART = {
   /**
    * DRACO-BLASTER, the dragon head cannon (owner, 23 Oct 2026). Indigo, violet
    * and teal wherever it might otherwise look like fire; Lucario's soul-fire
-   * colours and his final-smash beam are the owner's references for the look.
+   * colors and his final-smash beam are the owner's references for the look.
    *
    * Nothing here hits by frame: the breath, the wave, the blast and the beam
    * hurt by their own shapes, which the ladder sets (the wave runs from just
@@ -186,7 +186,7 @@ export const WEAPON_ART = {
         clips: { burn: 'once' },
       },
       // The Lv3 wave: a crescent wall from just below his feet to two
-      // head-heights above him, travelling forward.
+      // head-heights above him, traveling forward.
       wave: {
         grid: { w: 16, h: 48 }, layer: 'effects', heldBy: 'its foot, just below the floor',
         clips: { travel: 'loop' },
@@ -278,7 +278,7 @@ export const WEAPON_ART = {
   },
 
   /**
-   * TEMPEST MAN, the Water boss — "Blue yellow guy with a large grey hydro jet
+   * TEMPEST MAN, the Water boss — "Blue yellow guy with a large gray hydro jet
    * pack" (his palette notes). One sheet, his whole body, held by the point
    * under the middle of his collision box (he flies, so it is under his feet,
    * not on the floor), drawn facing right and mirrored to face the way he flies.

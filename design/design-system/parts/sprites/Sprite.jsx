@@ -4,7 +4,7 @@ import { useStepValue, frameAt } from '../core/pixel.js';
 /**
  * A frame of a sprite sheet, shown at true size and stepped on the game's 60-a-second clock.
  * Frames are numbered left to right, top to bottom, `cols` to a row.
- * anchor: 'topleft' (x, y = corner), 'bottom' (x = centre, y = feet), 'center', or 'pivot' (the sheet's pivot pixel lands on x, y).
+ * anchor: 'topleft' (x, y = corner), 'bottom' (x = center, y = feet), 'center', or 'pivot' (the sheet's pivot pixel lands on x, y).
  */
 export function Sprite({
   src, frameW = 16, frameH = 16, cols = 0, frames = [0], holds, x, y, anchor = 'topleft', pivot,

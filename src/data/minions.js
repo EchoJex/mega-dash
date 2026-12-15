@@ -9,9 +9,9 @@
  * PALETTE: the same rule as bosses — primary, secondary and the shared
  * near-black outline are the minion's identity, drawn as exactly those three
  * by the placeholder, and the base of any 16-bit ramps real art builds (up to
- * 15 colours, see CLAUDE.md) — but otherwise UNRELATED to the boss palette. The 17 boss
+ * 15 colors, see CLAUDE.md) — but otherwise UNRELATED to the boss palette. The 17 boss
  * primaries are perceptually spaced against each other; minions are not part of
- * that set and carry no constraint against it. Pick whatever colour suits the
+ * that set and carry no constraint against it. Pick whatever color suits the
  * minion as it develops.
  *
  * Collision box is the whole rectangle here. Unlike the player there is no
@@ -22,7 +22,7 @@ export const MINIONS = [
   {
     id: 'spiglet', name: 'SPIGLET', kind: 'ground',
     primary: '#7B8C52', secondary: '#313121', outline: '#080810',
-    swap: 'secondary',    // its most common colour; see minionFor
+    swap: 'secondary',    // its most common color; see minionFor
     w: 14, h: 14,
     hp: 3,
     speed: 0.45,
@@ -70,7 +70,7 @@ export const MINIONS = [
     burstFan: 0.3,        // how far up and down the outer two lean, as a slope
     shotSpeed: 1.8,
     shotRadius: 2,
-    // "for fire slice, make the red eye black": the drawing's lens colour, per area.
+    // "for fire slice, make the red eye black": the drawing's lens color, per area.
     eye: { blaze: '#080810' },
   },
 ];
@@ -78,7 +78,7 @@ export const MINIONS = [
 /**
  * EVERY SLICE HAS ITS OWN COPY OF EACH MINION — the Fire Spiglet, the Water
  * Pixie — by the owner's roster field (26 Oct 2026). A copy is the same
- * creature with its most common colour (`swap`) turned into that boss's
+ * creature with its most common color (`swap`) turned into that boss's
  * primary. Typeless keeps the originals as they are.
  *
  * The id is `<minion>_<boss>`, which is also the name of its sheet:
@@ -101,7 +101,7 @@ export function minionFor(def, boss) {
 /**
  * Elites reuse their base palette but swap the outline for UI gold. The
  * silhouette is already bigger; the rim is what makes "this one is dangerous"
- * legible at a glance against a dark background, and it costs no fourth colour
+ * legible at a glance against a dark background, and it costs no fourth color
  * on the sprite itself.
  */
 export const ELITE_OUTLINE = '#F7D629';

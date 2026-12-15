@@ -1,10 +1,10 @@
 /**
  * THE MOVEMENT STICK (owner, 9 Dec 2026): one half circle on the bottom-left edge with five
  * directions, left to right L, UL, U, UR, R, each a fifth of the half circle, and a dot at its
- * centre. Holding the dot stands still and arms the drop: jump then steps off a platform.
+ * center. Holding the dot stands still and arms the drop: jump then steps off a platform.
  *
- * `dx` is the thumb's distance right of the centre and `up` its distance above it, in virtual
- * pixels. Below the centre counts as level with it, so the straight sides under the arch are L
+ * `dx` is the thumb's distance right of the center and `up` its distance above it, in virtual
+ * pixels. Below the center counts as level with it, so the straight sides under the arch are L
  * and R. Returns 'dot', or the direction's index 0-4.
  */
 export const STICK_DIRS = [

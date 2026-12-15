@@ -1,7 +1,7 @@
 # pixie
 grid      16x16
 fudge     0.70 x 1.00
-note      The PIXIE: variant D, the bat-wing eye, PICKED (owner, 10 Nov 2026): a single big eye held up by two white bat wings, always facing the screen. Key 3 is white in every area; 0 1 2 follow the area's colours. Drawn by Claude at the owner's request, 2026-11-10.
+note      The PIXIE: variant D, the bat-wing eye, PICKED (owner, 10 Nov 2026): a single big eye held up by two white bat wings, always facing the screen. Key 3 is white in every area; 0 1 2 follow the area's colors. Drawn by Claude at the owner's request, 2026-11-10.
 
 [fly 1] status=draft hold=6
 ................

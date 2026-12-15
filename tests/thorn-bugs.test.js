@@ -44,7 +44,7 @@ test('population is earned, so an idle swarm never grows', () => {
   assert.equal(earned(7, 1), 1, 'seven tiles at Lv1 has not bought the 8th yet');
   assert.equal(earned(8, 1), 2);
   assert.equal(earned(24, 1), 4);
-  // Levelling buys a faster-growing swarm for the same work, and then stops.
+  // Leveling buys a faster-growing swarm for the same work, and then stops.
   assert.equal(earned(12, 3), 4);
   assert.equal(earned(12, 10), 5);
   assert.equal(earned(12, 4), earned(12, 10), 'Lv4 and Lv10 share the floored rate');

@@ -16,7 +16,7 @@ const B = (id) => BOSSES.find((b) => b.id === id);
 
 export const alloy = B('alloy');
 export const Al = (k) => tn(alloy, k), As = (k) => tn(alloy, k, 'secondary'), HOT = [c('#fff4b0'), c('#ffb030'), c('#e85a1a')];
-// The first round's steel plates, picked for Steel (variants.mjs STYLES.A), and its doors' colours.
+// The first round's steel plates, picked for Steel (variants.mjs STYLES.A), and its doors' colors.
 export const SP = { deep: c('#262e37'), dark: c('#36414c'), base: c('#50606e'), light: c('#66788a'), hi: c('#8a9cae'), cap: c('#dce6ee') };
 export const CYAN = [c('#5cadd5'), c('#d8f6ff')], GOLD = [c('#5c4a0a'), c('#c9a21e'), c('#f5d328'), c('#fff3b0')];
 /** A door's frame: a lit top-left edge, a dark bottom-right, two pixels thick. */
@@ -184,17 +184,17 @@ export const sequenceOf = (seq) => (x) => {
 export function stamp(r, p, x, y) {
   for (let j = 0; j < p.h; j++) for (let i = 0; i < p.w; i++) { const k = (j * p.w + i) * 4; if (p.d[k + 3]) r.set(x + i, y + j, [p.d[k], p.d[k + 1], p.d[k + 2]], p.d[k + 3]); }
 }
-// What rides the belt: moulds, billets, pressed slabs and the copies at each stage, all on one stand.
+// What rides the belt: molds, billets, pressed slabs and the copies at each stage, all on one stand.
 export const ITEMS = new Map();
 export const item = (name, w, h, paint) => { if (!ITEMS.has(name)) { const p = new Raster(w, h); paint(p); ITEMS.set(name, p); } return ITEMS.get(name); };
-export const mould = (T) => item(`mould${T}`, 22, 7, (p) => {
+export const mold = (T) => item(`mold${T}`, 22, 7, (p) => {
   for (let i = 1; i < 21; i++) { p.set(i, 0, i < 3 || i > 18 ? HOTS[T][2] : HOTS[T][0]); p.set(i, 1, HOTS[T][1]); }   // the molten top, seen from a little above
   for (let j = 0; j < 7; j++) for (const i of [0, 21]) p.set(i, j, STEEL_C[2]);
   for (let j = 2; j < 7; j++) for (let i = 1; i < 21; i++) p.set(i, j, j === 6 ? STEEL_C[4] : j === 2 ? mix(STEEL_C[3], HOTS[T][2], 0.5) : i % 7 === 3 && j === 4 ? STEEL_C[1] : STEEL_C[3]);
 });
 export const rawBillet = () => item('raw', 20, 5, (p) => { for (let j = 0; j < 5; j++) for (let i = 0; i < 20; i++) p.set(i, j, j === 0 ? HOTS[1][0] : i === 0 || i === 19 || j === 4 ? HOTS[1][2] : HOTS[1][1]); });
 export const SLAB = [HOTS[1], HOTS[2], HOTS[3], [STEEL_C[1], STEEL_C[2], STEEL_C[3]]];
-export const slab = (k) => item(`slab${k}`, 22, 4, (p) => {   // pressed flat: the head and torso's outline in relief, cooling from orange to grey
+export const slab = (k) => item(`slab${k}`, 22, 4, (p) => {   // pressed flat: the head and torso's outline in relief, cooling from orange to gray
   [1, 2, 3, 3, 2, 2, 3, 4, 4, 4, 4, 4, 4, 4, 4, 3, 4, 4, 4, 3, 2, 1].forEach((h, i) => { for (let j = 4 - h; j < 4; j++) p.set(i, j, j === 4 - h ? SLAB[k][0] : j === 3 ? SLAB[k][2] : SLAB[k][1]); });
 });
 /** The copy at a stage: 'torso' (head and torso, no arms), 'arms', or 'whole'; on its stand, a dark post under the hips. */
@@ -238,7 +238,7 @@ export function lookOf(mode, unitOf, X, v, t) {
   if (kind === 'p1') {
     const w = workOn(mode, xl, 60, t), d = mod(xl - 60, 120);
     const T = w > 0 && w < 1 ? (w < 0.3 ? 2 : 0) : d < 34 ? 0 : d < 74 ? 1 : 2;   // topped up by its ladle, then cooling a little
-    return [mould(T), X - 11, BELT_Y - 7];
+    return [mold(T), X - 11, BELT_Y - 7];
   }
   if (kind === 'p2') {
     const w = workOn(mode, xl, 60, t);
@@ -304,7 +304,7 @@ export function furnace(r, sx) {   // feeds the press: what goes in one side com
   fillRect(r, sx + 14, BELT_Y - 48, 12, 12, STEEL_C[3]); fillRect(r, sx + 14, BELT_Y - 48, 12, 1, STEEL_C[1]);   // the flue
   glow(r, sx + 20, BELT_Y - 2, 26, c('#ff8a30'), 0.25);
 }
-export function feeder(r, sx) {   // a new belt starting after the last one's pit: a hopper stacked with empty moulds feeds it
+export function feeder(r, sx) {   // a new belt starting after the last one's pit: a hopper stacked with empty molds feeds it
   fillRect(r, sx - 4, BELT_Y - 34, 32, 40, STEEL_C[4]); fillRect(r, sx - 4, BELT_Y - 34, 32, 2, STEEL_C[2]); fillRect(r, sx - 4, BELT_Y - 34, 2, 40, STEEL_C[3]);
   for (let j = 0; j < 4; j++) { fillRect(r, sx, BELT_Y - 29 + j * 6, 22, 5, STEEL_C[3]); fillRect(r, sx, BELT_Y - 29 + j * 6, 22, 1, STEEL_C[1]); }
   ellipse(r, sx + 2, BELT_Y + 3, 3, 3, STEEL_C[2]); r.set(sx + 2, BELT_Y + 3, STEEL_C[0]);   // the new belt's first roller
@@ -387,7 +387,7 @@ export const walkPicture = (name, mode, unitOf, w, mute = 0) => {
   return { name, frames: 40 + Math.ceil(w.length / 4.5) + 1, fps: 10, walk: (f) => (at(f) - w.from) * 2,
     paint: (r, f) => { const L = at(f); lineWall(r, mod(Math.round(L * 0.2), 480)); paintPhases(r, mode, unitOf, Math.round(L), f * 6); if (mute) muted(r, mute); } };
 };
-/** The backdrop pushed back behind the floor: its colours greyed a third of the way and darkened towards the hall's haze. */
+/** The backdrop pushed back behind the floor: its colors grayed a third of the way and darkened towards the hall's haze. */
 export const HAZE = c('#161a22');
 export function muted(r, k) {
   for (let i = 0; i < r.d.length; i += 4) {
@@ -479,7 +479,7 @@ export const LINE_PHASES = {
       }
     }
     // Everything that rides the belt, every look it can have: the same pictures the canvas stamps.
-    for (let T = 0; T < 3; T++) mould(T);
+    for (let T = 0; T < 3; T++) mold(T);
     rawBillet();
     for (let k = 0; k < 4; k++) slab(k);
     for (const h of [4, 8, 12]) rising(h);
@@ -531,7 +531,7 @@ export const LINE_PHASES = {
     return out;
   },
 };
-/** One colour muted the way `muted` mutes a picture, for painters that only `set`. */
+/** One color muted the way `muted` mutes a picture, for painters that only `set`. */
 const muteCol = (c, k = MUTE) => { const g = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]; return [0, 1, 2].map((q) => { const v = c[q] + (g - c[q]) * 0.35; return Math.round(v + (HAZE[q] - v) * k); }); };
 const mutes = (r) => ({ set: (x, y, col, a) => r.set(x, y, col && muteCol(col), a) });
 /** Steel's picked backdrop in the game: the far wall, then the line, both muted. */

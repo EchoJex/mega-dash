@@ -6,10 +6,10 @@
 <style>
   :root{
     --bg:#101318; --panel:#181d25; --grid:#2a323f; --ink:#d7dde6; --dim:#8b95a3;
-    /* Marker colours follow the marker MEANINGS, which are the reverse of what
+    /* Marker colors follow the marker MEANINGS, which are the reverse of what
        they once were: [draft] is now the build signal (green = go) and [ready]
        means already built and settled (blue = at rest). --ui is the app's own
-       accent, kept separate so recolouring a marker never restyles the chrome. */
+       accent, kept separate so recoloring a marker never restyles the chrome. */
     --draft:#49d97e; --wip:#f2b53d; --ready:#4a8fd8; --deferred:#6b7686;
     --ui:#49d97e;
     --mono:ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
@@ -61,8 +61,8 @@
     appearance:none;cursor:pointer;padding-left:14px}
   select.txt option{background:var(--bg);color:var(--fg)}
   .txt:focus{box-shadow:inset 0 0 0 1px var(--ui)}
-  /* A palette colour is shown as the colour itself: the swatch sits in the
-     row's usual padding, and tapping it opens the phone's own colour picker. */
+  /* A palette color is shown as the color itself: the swatch sits in the
+     row's usual padding, and tapping it opens the phone's own color picker. */
   .swatch{display:flex;align-items:center;padding:6px 10px}
   .swatch input{width:96px;height:28px;padding:0;border:1px solid var(--grid);border-radius:2px;background:none;cursor:pointer}
   /* A CHECK FIELD WEARS THE SAME .txt SKIN so the marker stripe down the left
@@ -92,7 +92,7 @@
   .free:focus{box-shadow:inset 0 0 0 1px var(--ui)}
   .note{padding:8px 12px;font-size:11.5px;color:var(--dim);background:#0d1015;border-bottom:1px solid var(--grid)}
 
-  /* The marker dropdown wears its marker's colour, so a card reads at a glance. */
+  /* The marker dropdown wears its marker's color, so a card reads at a glance. */
   .f-ready .st select{color:var(--ready);border-color:var(--ready)}
   .f-wip .st select{color:var(--wip);border-color:var(--wip)}
   .f-draft .st select{color:var(--draft);border-color:var(--draft)}
@@ -250,21 +250,21 @@ const CHOICE_FIELDS = {
  * four checkboxes rather than a text box, which is what the owner asked for when
  * this field stopped being `silhouette`.
  *
- * It still serialises as ONE ORDINARY FIELD LINE, `[x] furniture · [ ] boss …`,
+ * It still serializes as ONE ORDINARY FIELD LINE, `[x] furniture · [ ] boss …`,
  * so `docs/tracker-md.js` needs no change and the round-trip test still holds.
  * The separator is what makes it unambiguous: `boss` is a prefix of `boss atk`,
  * so the reader splits on `·` and compares whole segments instead of searching
  * for a substring that would report `boss` ticked whenever `boss atk` was.
  */
 /**
- * A PALETTE COLOUR IS SHOWN, NOT SPELLED (owner, bug of build 1195). The three
- * palette fields hold one `#RRGGBB` each; the row shows that colour as a
- * swatch, and tapping it opens the device's own colour picker. The field still
+ * A PALETTE COLOR IS SHOWN, NOT SPELLED (owner, bug of build 1195). The three
+ * palette fields hold one `#RRGGBB` each; the row shows that color as a
+ * swatch, and tapping it opens the device's own color picker. The field still
  * saves as the same hex text, upper case, so the tracker file, `npm run sync`
  * and the tests read it exactly as before. A value that is not a plain hex
- * stays a text box rather than being forced into a colour it is not.
+ * stays a text box rather than being forced into a color it is not.
  */
-const COLOUR_FIELD = /^palette (primary|secondary|outline)$/;
+const COLOR_FIELD = /^palette (primary|secondary|outline)$/;
 const HEX = /^#[0-9a-f]{6}$/i;
 
 const CHECK_FIELDS = {
@@ -402,7 +402,7 @@ async function loadBuilds() {
 const touch = () => saver.touch();
 
 // ── Parse / serialize ─────────────────────────────────────────────────
-// Conservative on purpose: anything the model does not recognise is kept as a
+// Conservative on purpose: anything the model does not recognize is kept as a
 // raw line and written back untouched, so the app can never eat content it did
 // not understand.
 // ── Render ────────────────────────────────────────────────────────────
@@ -524,9 +524,9 @@ function fieldRow(f, head) {
   // Everything else stays prose, because everything else IS prose.
   const choices = CHOICE_FIELDS[f.label];
   const boxes = CHECK_FIELDS[f.label];
-  const colour = COLOUR_FIELD.test(f.label) && HEX.test(f.text.trim());
+  const color = COLOR_FIELD.test(f.label) && HEX.test(f.text.trim());
   const txt = document.createElement(choices ? 'select' : 'div');
-  txt.className = boxes ? 'txt checks' : colour ? 'txt swatch' : 'txt';
+  txt.className = boxes ? 'txt checks' : color ? 'txt swatch' : 'txt';
   /**
    * THE ASSERTION RULE lives in marks.js.
    *
@@ -547,7 +547,7 @@ function fieldRow(f, head) {
     touch();
   };
 
-  if (colour) {
+  if (color) {
     const pick = document.createElement('input');
     pick.type = 'color';
     pick.value = f.text.trim().toLowerCase();
@@ -623,7 +623,7 @@ const KINDS = { 'bad minion': 'bad minions', 'good minion': 'good minions',
   'neutral minion': 'neutral minions', 'mini-boss': 'mini-bosses', other: 'other' };
 let beastFilter = 'all';
 
-/** Each slice's id and primary colour, read from its SLICES card. */
+/** Each slice's id and primary color, read from its SLICES card. */
 function sliceInfo() {
   const out = new Map();
   const sl = doc.sections.find((x) => /^SLICES/i.test(x.title));
@@ -666,7 +666,7 @@ function bestiary(sec) {
         .filter((f) => f.label.split('·')[0].trim().replace(/\s+\d+$/, '') === kind)
         .map((f) => ({ it, f })));
       if (!all.length) continue;
-      // Unmade entries are grey "?" tiles, as a bestiary shows creatures not yet
+      // Unmade entries are gray "?" tiles, as a bestiary shows creatures not yet
       // met — but only for one element; across all 17 they become one line.
       const made = all.filter((x) => x.f.mark !== 'deferred');
       const tiles = beastFilter === 'all' ? made : all;

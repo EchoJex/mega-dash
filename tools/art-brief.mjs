@@ -123,7 +123,7 @@ export function promptSection(weapon) {
     + '(the 16-bit player: the reference for style and for scale).',
     '',
     'Redraw every frame of those sheets in the same files: same file names, same sheet sizes, same clip names, drawn facing right '
-    + '(the game mirrors it). You may change the colours (up to 15 per sheet), any hold, which frame a move hits '
+    + '(the game mirrors it). You may change the colors (up to 15 per sheet), any hold, which frame a move hits '
     + 'on, the hit areas, the spawn points and the pivot when the drawing needs it. Those changes go into the game '
     + 'as soon as they pass the checks, so say what you changed and why.',
     '',

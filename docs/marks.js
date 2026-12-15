@@ -54,7 +54,7 @@ export const SMALL_EDIT = 50;
  * AN EDIT OF ZERO IS NOT AN EDIT, and leaving that out broke the one control
  * the ladder exists for. Both apps call this from a general "something changed"
  * path that covers more than the content it measures — a hold, a sound, a
- * deleted neighbour, a keystroke typed and taken back — and every one of those
+ * deleted neighbor, a keystroke typed and taken back — and every one of those
  * arrived here with `changed` at 0 and got a marker moved anyway, because only
  * the `ready` branch ever looked at the number.
  *

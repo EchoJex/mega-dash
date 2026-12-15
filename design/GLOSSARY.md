@@ -52,10 +52,10 @@ exactly the same speed as a 60Hz one, and that is Claude's job, not yours.
 | **pivot** | The one pixel the game holds a sheet by, written on the sheet's `pivot` line: the Quake Hammer's grip goes in his hand, a spike's foot on the floor. Facing left, the picture is mirrored around it. |
 | **weapon art** | A weapon drawn as its own sheets — the hammer in his hand, the dust it throws up — rather than as a bullet. Listed in `src/data/weapon-art.js`; drawn in front of the player (in his hand) or behind him (effects). |
 | **placeholder sheet** | A weapon's sheet painted in plain shapes by `npm run art:placeholders`, with its real timing and hit areas already in it, so the game plays it exactly as it will play the finished drawing. |
-| **16-bit** | The game's look since 29 Sep 2026, after the SNES: up to 15 colours plus see-through per sprite. How it is shaded is Claude Design's call. The player's sheet and the drawn boss rooms are the examples to follow. |
-| **declared palette** | How a 16-bit sprite stores its colours: `palette` lines at the top of a `.sprite` file list up to 15 fixed colours, and each pixel names one of them. The standard for new art. Those colours do not follow a palette re-tune; they are changed by hand. |
-| **role** | The original, three-colour way: a pixel is stored as *primary / secondary / outline*, never as a colour, so re-tuning the palette recolours every sprite drawn this way. What the placeholder era drew in. |
-| **colour ramp** | Three to five shades of one material, dark to light, used to shade a 16-bit sprite. Nothing to do with the difficulty **ramp** below. |
+| **16-bit** | The game's look since 29 Sep 2026, after the SNES: up to 15 colors plus see-through per sprite. How it is shaded is Claude Design's call. The player's sheet and the drawn boss rooms are the examples to follow. |
+| **declared palette** | How a 16-bit sprite stores its colors: `palette` lines at the top of a `.sprite` file list up to 15 fixed colors, and each pixel names one of them. The standard for new art. Those colors do not follow a palette re-tune; they are changed by hand. |
+| **role** | The original, three-color way: a pixel is stored as *primary / secondary / outline*, never as a color, so re-tuning the palette recolors every sprite drawn this way. What the placeholder era drew in. |
+| **color ramp** | Three to five shades of one material, dark to light, used to shade a 16-bit sprite. Nothing to do with the difficulty **ramp** below. |
 | **outline** | The shared near-black edge, `#080810`, round every character and bullet. It is what keeps them readable against a dark room. |
 | **silhouette** | The drawn shape, ignoring transparency. |
 | **collision box** | The invisible rectangle the game uses for hits. Deliberately not the same as the drawing. |
@@ -124,7 +124,7 @@ exactly the same speed as a 60Hz one, and that is Claude's job, not yours.
 | **ladder / rung** | A weapon's list of upgrades by level. Each **rung** — levels 1, 3, 6 and 10 — adds a real feature; the levels between just add damage. |
 | **tier** | Another name for those four rungs: Lv 1, 3, 6 and 10. Beating a boss whose weapon you already carry pushes it up a tier. |
 | **jab / chain / window** | A jab is a quick attack. A chain is attacks in a row: on the Quake Hammer, a swing charged less than half, then jab two (a press during that swing, or up to 10 steps after it), then the finisher (there is no jab one). The window is the stretch of steps in which another press carries on into the next jab; press after it closes and the chain is over. |
-| **charge** | Holding the fire button to wind up a stronger attack, which goes off when you let go. The Quake Hammer's is modelled on King Dedede's Jet Hammer. A **full charge** is one held long enough to reach its strongest. |
+| **charge** | Holding the fire button to wind up a stronger attack, which goes off when you let go. The Quake Hammer's is modeled on King Dedede's Jet Hammer. A **full charge** is one held long enough to reach its strongest. |
 | **rooted** | Unable to walk or turn round while a weapon is busy. Jumping still works. `moveScale` 0 in the code. |
 | **planted** | Rooted and unable to jump as well: the Quake Hammer's swing once a charge is let go. `planted` in the code. |
 | **air dive** | Letting go of the Quake Hammer's charge in the air: the hammer drives you straight down, and the swing lands on the ground where you land. |
@@ -166,10 +166,10 @@ exactly the same speed as a 60Hz one, and that is Claude's job, not yours.
 | **BGM / SFX** | Background music / sound effects. SFX are built into the game; BGM is the music pack. |
 | **loop point** | Where a track goes back to when it reaches its end. Most tracks start again from the top; the game over track jumps back to 0:20.29, so its opening plays once as an intro, and the credits track plays once and stops. `LOOP_FROM` in the code. |
 | **Ogg (Vorbis)** | The kind of audio file every track is. Unlike an MP3, it records its exact length, so a loop joins with no hiccup. |
-| **CC0 / CC-BY-SA** | Licences that let anyone use a piece of work. CC0 asks for nothing. CC-BY-SA asks you to name the author, the work, where it came from and the licence, and to share anything you change from it under the same licence. The game does this on its CREDITS screen. |
+| **CC0 / CC-BY-SA** | Licenses that let anyone use a piece of work. CC0 asks for nothing. CC-BY-SA asks you to name the author, the work, where it came from and the license, and to share anything you change from it under the same license. The game does this on its CREDITS screen. |
 | **design brief** | `design/DESIGN-BRIEF.md`: once the game's look on one page; since 1 Dec 2026 a pointer to the design system, which holds every look rule. |
-| **design system** | **Mega Dash 12/01**, the one set of rules, colours, game parts and screen layouts for anything drawn for the game, published to Claude. Its source is `design/design-system/`; its numbers are written from the game's code. |
-| **design system** | Claude Design's reusable reference — a rules page, named colours, preview cards and images — read before every new design. MEGA DASH's is built from the design brief; its files are kept in `design/design-system/`, and `npm run design:system` writes its numbers from the game's code. |
+| **design system** | **Mega Dash 12/01**, the one set of rules, colors, game parts and screen layouts for anything drawn for the game, published to Claude. Its source is `design/design-system/`; its numbers are written from the game's code. |
+| **design system** | Claude Design's reusable reference — a rules page, named colors, preview cards and images — read before every new design. MEGA DASH's is built from the design brief; its files are kept in `design/design-system/`, and `npm run design:system` writes its numbers from the game's code. |
 | **variant** | One of the two or three ways a thing is drawn on a canvas for the owner to choose from. |
 | **world pieces** | An area's backdrop, ground, platforms, spike beds and doors. Each slice's are picked from variants on a canvas, then drawn in the game by `src/systems/area-art/`. |
 | **strip** | One backdrop layer painted once, a few screens wide, that repeats as it scrolls without a seam showing where it starts again. |
@@ -221,5 +221,5 @@ three parts are always the same: the label, the dropdown holding its marker, and
 The caption used to name one field and one marker; the generator picks the row itself, so
 the caption was wrong the moment that field moved on.
 
-![the tracker, labelled](glossary-tracker.png)
+![the tracker, labeled](glossary-tracker.png)
 

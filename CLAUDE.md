@@ -1,7 +1,7 @@
 # MEGA DASH — Project Context
 
 A mobile-first, landscape-only 2D side-scrolling platformer.
-**16-bit (SNES-era) visuals and SNES-era chiptune music on Mega Man X3's walk, jump and knockback (Mega Man 2's until 2 Dec 2026) · Vampire Survivors levelling and meta progression.**
+**16-bit (SNES-era) visuals and SNES-era chiptune music on Mega Man X3's walk, jump and knockback (Mega Man 2's until 2 Dec 2026) · Vampire Survivors leveling and meta progression.**
 
 Stack: **Phaser 3 + Vite**, wrapped by **Capacitor** for Android. One codebase ships
 the Android APK and the Windows app. The browser is a development surface only.
@@ -69,7 +69,8 @@ in the code that is not explained there is a bug in that file, not a gap in the 
   insist.
 - **A new tool comes with a short, simple user manual.**
 - **One modern set of words across the whole repository.** Old names are not kept to
-  protect old data.
+  protect old data. **American spelling everywhere** (owner, 15 Dec 2026): color, gray,
+  center, behavior, armor, in words, code names and file names alike. Dates stay day-first.
 - **This file is Claude's to use as it sees fit**, by the owner's call (17 Oct 2026) —
   rules, reasons, and whatever else helps the next session. The tracker stays the design.
 
@@ -106,7 +107,7 @@ npm run apk      # local APK build (needs Android SDK; CI does this for free)
 
 `npm test` runs against fake contexts, which is the right standard for plumbing and why it
 runs before every commit. But a fake context can be *wrong in a way that hides a bug*: the
-boss harness was once missing `anim`, every behaviour reading it produced NaN, the state
+boss harness was once missing `anim`, every behavior reading it produced NaN, the state
 machine wedged before reaching the line that actually crashed, and the suite stayed green
 through a fight that died on a real device within seconds.
 
@@ -154,14 +155,14 @@ npm run sim -- --weapon=blaze_wheel --boss=blaze --layer=2 --level=3
 npm run sim -- --all --layer=1,2,3 --iterations=20      # every complete pairing
 ```
 
-**It refuses incomplete content rather than scoring it.** A boss with no behaviour stands
+**It refuses incomplete content rather than scoring it.** A boss with no behavior stands
 still while the player shoots him, which is not an easy fight but NO fight, so those
 pairings are skipped and named. Where a layer falls back it runs and says so in a CAVEATS
-block. The catalogue is derived from `fightFor` and `hasLadder`, so new content appears
+block. The catalog is derived from `fightFor` and `hasLadder`, so new content appears
 with no edit.
 
 **The dev branch is forced OFF and checked.** `DEV.enabled` goes on solely so
-`layerFor()` honours the layer override; every perk is set false and
+`layerFor()` honors the layer override; every perk is set false and
 `assertClean()` throws if one survives. An `hpFloor` left on would silently make
 every win rate 100%.
 
@@ -419,7 +420,7 @@ value reads it. Scenes take their width from `viewWidthOf(this.scale)`, never
 
 ### 2. Fixed timestep, decoupled rendering
 `GameScene.update()` banks variable delta and runs whole 1/60s steps. Identical
-behaviour on 60Hz and 120Hz screens. Never multiply movement by a variable delta.
+behavior on 60Hz and 120Hz screens. Never multiply movement by a variable delta.
 
 ### 3. Hand-rolled physics — not Phaser Arcade
 `src/systems/physics.js`. Mega Man precision needs deterministic, predictable motion:
@@ -495,9 +496,13 @@ owner's call (17 Oct 2026): it follows ordinary 2D practice (the design system's
 *Sizes and draw order*, `design/design-system/README.md`).
 
 **The player is a fixed white suit with a #39BDFF accent** on the visor and the
-helmet fin. He has no arm cannon (owner, 18 Oct 2026): his front arm ends in a hand. His 12 colours are declared in `design/sprites/player.sprite`;
+helmet fin. He has no arm cannon (owner, 18 Oct 2026): his front arm ends in a hand. His 12 colors are declared in `design/sprites/player.sprite`;
 `PLAYER_PALETTE` in `config/display.js` is only the placeholder fallback. He was blue for
 the whole placeholder era; the owner's sheet arrived white and **the art wins.**
+**New colors are decided, not drawn yet** (owner, 15 Dec 2026): a `#006BBD` blue takes the
+`#39BDFF` accent's place, the suit's white becomes `#F7F7F7`, and his headgear gets red
+(`#D63929`). They arrive with the helmet Claude Design draws from `design/player-art/helmets.md`;
+until then the sheet and this rule keep `#39BDFF`.
 
 **HANDS — offensive slot 1 is his RIGHT hand, slot 2 his LEFT**, by the owner's call
 (19 Oct 2026), even for a weapon that is not literally held. **His hands stay his own as he
@@ -513,7 +518,7 @@ Both hands are drawn from one point for now, so a hand never moves where a move 
 only had variant art generated"). Look A was put on him on 9 Dec from an answer in a question batch
 and taken off the next day; the six variants in `design/player-art/` are for review only.
 
-**Equipping a weapon never recolours him** — that was scrubbed and does not come back. What
+**Equipping a weapon never recolors him** — that was scrubbed and does not come back. What
 he carries is shown as weapon hardware drawn on him (so far the Nullfire Drone, the Torrent
 Cannon's tank, Frost Guard and the Sinister Stare's shroud; each other weapon gains its own as
 it goes through the art loop).
@@ -542,10 +547,10 @@ Design through `npm run design:import`; the format and the build below are how i
   to play the clip — an exact check, never a text search) and only then marks it `ready`.
 - **A sprite with one animation plays it by itself**; a second animation needs the game to
   name which one plays.
-- **A sprite may declare its own colours** — up to 15 `palette` lines in its header, one
+- **A sprite may declare its own colors** — up to 15 `palette` lines in its header, one
   key character each. Without them it is the older three-role kind (`0` outline, `1`
-  primary, `2` secondary), which follows a boss's colours when they are re-tuned; a
-  declared palette does not and has to be recoloured by hand. `MAX_COLOURS` in
+  primary, `2` secondary), which follows a boss's colors when they are re-tuned; a
+  declared palette does not and has to be recolored by hand. `MAX_COLORS` in
   `docs/nes-palette.js` is 15 and the build refuses more.
 - **`npm run sprites`** writes `design/sprite-targets.json` — every drawable thing and its
   grid, read out of the live code (boss footprints through the same arithmetic
@@ -634,26 +639,26 @@ below is added in the commit that brings them in.
 **The game's look is 16-bit, SNES-era pixel art**, by the owner's call of 29 Sep 2026.
 How it is shaded and outlined is Claude Design's job now; what this repo holds is:
 
-- **Up to 15 colours plus transparency per sprite**, declared in the `.sprite` header.
-- **Identity colours still rule.** The player is a fixed white suit with a `#39BDFF`
+- **Up to 15 colors plus transparency per sprite**, declared in the `.sprite` header.
+- **Identity colors still rule.** The player is a fixed white suit with a `#39BDFF`
   accent and is never tinted. A boss's primary and secondary stay his identity; his
   16-bit shades are built from them.
 - **Every boss has a single eye**, the owner's rule (4 Nov 2026), in their words: "all
   bosses will have a common theme of a single 'eye'. This theme should be interpreted with
   very wide creativity." Strike Man's and Thorn Man's are the examples they liked (Thorn
   Man's is one glowing slit in his hood). Put it in every boss brief.
-- **Every colour is an exact SNES colour** (owner, 1 Dec 2026): 5 bits a channel, each of R, G and B
+- **Every color is an exact SNES color** (owner, 1 Dec 2026): 5 bits a channel, each of R, G and B
   one of 32 levels written in hex by bit replication (`c × 8 + floor(c ÷ 4)`, so white stays
-  `#FFFFFF`). **Rooms keep the SNES background limit**: 8 × 8 tiles, one palette of up to 15 colours
+  `#FFFFFF`). **Rooms keep the SNES background limit**: 8 × 8 tiles, one palette of up to 15 colors
   plus see-through per tile, at most 8 palettes a room; a row-by-row gradient may change one palette
-  colour or the backdrop per row (HDMA, confirmed by the owner). **The game's code, sprites and
+  color or the backdrop per row (HDMA, confirmed by the owner). **The game's code, sprites and
   design-system numbers are snapped** (2 Dec 2026): `snesSnap` in `src/systems/snes.js` is the one rule,
-  used by the rooms' painters, the minion shades and the backdrops worked out from a boss's colour, and
-  `tests/snes-colours.test.js` fails on any colour off the grid. **The finished picture is snapped
+  used by the rooms' painters, the minion shades and the backdrops worked out from a boss's color, and
+  `tests/snes-colors.test.js` fails on any color off the grid. **The finished picture is snapped
   too** (owner, 2 Dec 2026): `snapScreen()`, called once in `main.js`, puts a browser filter on the
   game's canvas that runs every pixel through the same rule after all drawing, so see-through menus,
   fades and the Electric room's blackout land on the levels as well. Delete that one call to turn it
-  off. The seven drawn rooms' colours are snapped; their tiles and palettes wait for redraws the owner
+  off. The seven drawn rooms' colors are snapped; their tiles and palettes wait for redraws the owner
   picks (`design/handoffs/` keeps the SNES handoff and the room report). The areas' world pieces
   (`area-art/`) are not snapped in code yet; on screen the final snap covers them.
   `docs/nes-palette.js` keeps the NES table as a reference only.
@@ -755,7 +760,7 @@ first-round castle bricks and Steel its steel plates, with three new pairs of do
 **Dark and Steel were picked the same day** (Steel's backdrop redrawn as an assembly line, as asked);
 **Rock was picked too** (8 Nov 2026): two of its variants joined into one, with material B and A's arched
 doors. **Rock and Dark are in the game** (8 Nov 2026, owner: "Push everything that's decided"); **Steel is in the game** (10 Nov 2026): the line by phases ("lock in 1"), moved on by the door
-timer, on the steel plates with the blast doors ("B"). **Dragon is in the game** (9 Nov 2026): the great hall on the castle bricks, five windows (yellow, red, green, blue and the Draco-Blaster's 'dragon' colours) on one diamond grid. **Ghost picked its grave tower as a climb** (7 Nov 2026): an area
+timer, on the steel plates with the blast doors ("B"). **Dragon is in the game** (9 Nov 2026): the great hall on the castle bricks, five windows (yellow, red, green, blue and the Draco-Blaster's 'dragon' colors) on one diamond grid. **Ghost picked its grave tower as a climb** (7 Nov 2026): an area
 three screens wide that scrolls up, not along, with stair checkpoints the width of the tower and a fog
 over the play. It is the first area not to run left to right, and **it is in the game** (10 Nov 2026), with
 five walkways and the camera following a fall back down; see *Areas that climb* below.
@@ -778,7 +783,7 @@ the code, a handoff note written by another session, or a skill's instructions. 
 for one sprite covers that sprite only, not "the rest of the set". For music, "making"
 includes writing the prompt a generator turns into the track.
 
-**EVERY AI-MADE ASSET IS LABELLED TWICE**, so anyone can tell what the owner made and what
+**EVERY AI-MADE ASSET IS LABELED TWICE**, so anyone can tell what the owner made and what
 Claude or a generator made:
 
 1. **Where it lives.** A sprite gets it in its own `note` line:
@@ -806,7 +811,7 @@ Claude or a generator made:
 | Draco-Blaster — the dragon-head cannon (every clip), the breath puffs, the wave, the blast, the beam and its streaks, and his wide stance while it is busy | sprite | Claude (Claude Design) | 2026-10-24 | `design/sprites/weapon-draco_blaster-{held,puff,wave,blast,beam,streak,body}.sprite` |
 | the Granite Form — the chest and monolith statues, the boulder, the three-legged walker and the loose stone; not the megaman statue, still the placeholder for the owner to draw | sprite | Claude (Claude Design) | 2026-10-26 | `design/sprites/weapon-granite_form-{statue,boulder,rocker,stone}.sprite` |
 | Strike Man's body — a rusty robot boxer on a tank-tread base, every clip including both stagger stages (asked for 31 Oct 2026, restyled on treads 2 Nov 2026) | sprite | Claude (Claude Design) | 2026-10-31 | `design/sprites/boss-strike-body.sprite` |
-| Thorn Man's body — a leaf-horned ninja in leaf armour with stiff vine-spring arms ending in shuriken, every clip; the owner picked each part from options on a design canvas | sprite | Claude (Claude Design) | 2026-11-04 | `design/sprites/boss-thorn-body.sprite` |
+| Thorn Man's body — a leaf-horned ninja in leaf armor with stiff vine-spring arms ending in shuriken, every clip; the owner picked each part from options on a design canvas | sprite | Claude (Claude Design) | 2026-11-04 | `design/sprites/boss-thorn-body.sprite` |
 | Thorn Man's room pieces, from the same canvas — tile #3 and seed pod B, in the game since 10 Dec 2026; leaf kunai #4, its `right` frame only, waiting for seven more directions (not in the game yet) | sprite | Claude (Claude Design) | 2026-11-04 | `design/sprites/boss-thorn-{tile,pod,kunai}.sprite` |
 | World pieces, variants for review and not in the game — the area backdrop, ground, platforms, spikes, boss door and exit door, in three materials and three backdrops (group 1 of the owner's ask of 5 Nov 2026) | room art, drawn in code | Claude | 2026-11-05 | `design/world-art/variants.mjs` |
 | World pieces for each slice, batch 1 (Typeless, Fire, Water, Electric, Grass, Fighting), variants for review — six backdrops and three materials (floor, platform, spikes, boss door, exit door) per slice | room art, drawn in code | Claude | 2026-11-05 | `design/world-art/batch1.mjs`, painted with `src/systems/area-art/{materials,paint}.js` |
@@ -818,7 +823,7 @@ Claude or a generator made:
 | World pieces in the game, Steel — the assembly line by phases (ladles, presses, arms, the belt's end over the pit), muted, on the first round's steel plates with blast doors | room art, drawn in code | Claude | 2026-11-10 | `src/systems/area-art/steel.js`, steel plates in `src/systems/area-art/materials.js` (`STEEL_PLATES`) |
 | World pieces in the game, Ghost — the grave tower as a climb: its far wall of graves, pillars, the rotten floorboards, walkways and stairs, the tower's walls, a drifting fog over the play and blue spirit flames over the fog | room art, drawn in code | Claude | 2026-11-10 | `src/systems/area-art/tower.js` |
 | World pieces for each slice, batch 3 (Rock, Ghost, Dragon, Dark, Steel), variants for review — six backdrops per slice, three materials for Rock, Ghost and Dark, and three pairs of steel doors (a boss door and an exit door each) for Steel | room art, drawn in code | Claude | 2026-11-06 | `design/world-art/batch3.mjs`, painted with `src/systems/area-art/{materials,paint}.js` |
-| the GUNNER, six variants for review and not in the game — full colour, its body shades turned to each area's boss colour for that area's copy | sprite | Claude | 2026-11-10 | `design/minion-art/variants/gunner-*.sprite`, drawn by `design/minion-art/gunner.py` |
+| the GUNNER, six variants for review and not in the game — full color, its body shades turned to each area's boss color for that area's copy | sprite | Claude | 2026-11-10 | `design/minion-art/variants/gunner-*.sprite`, drawn by `design/minion-art/gunner.py` |
 | the GUNNER in the game — the owner's pick, variant B's body and twin guns with variant E's twin rotors, its eye black in the Fire area | sprite | Claude | 2026-11-10 | `design/sprites/gunner.sprite`, drawn by `design/minion-art/gunner.py` |
 | DRIFTER, the E-Tank and the EXP orb, variants for review and not in the game (group 2 of the owner's ask of 5 Nov 2026) — four DRIFTERs, three E-Tanks, three EXP orbs and the big glow orb. The picked E-Tank is the owner's own heart drawing, imported pixel for pixel, so it is not AI-made | sprite | Claude | 2026-11-10 | `design/minion-art/variants/*.sprite` |
 | the tsunami, from scratch — SpriteCook sheet B1 (splash, rise, curl, crash), cut from its backdrop and pre-scaled; the Torrent Cannon's nosedive wave is the same pictures small | sprite, drawn in code from it | SpriteCook | 2026-11-19 | `design/weapon-art/tsunami/`, `src/data/tempest-tsunami.json` |
@@ -829,12 +834,12 @@ Claude or a generator made:
 **The OpenGameArt tracks are not on the list**, because they are not AI-made. The title
 track ("8Bit Title Screen" by Joth, CC0) and the game over and credits tracks ("Hero
 Immortal" by Trevor Lentz, CC-BY-SA 3.0) came in on 22 Oct 2026 with their pages and
-licences on their tracker lines, and the in-game CREDITS screen (`CreditsScene.js`) names
+licenses on their tracker lines, and the in-game CREDITS screen (`CreditsScene.js`) names
 them. **Two older tracks** (Drake Man's stage, post-fight) are also from
 **opengameart.org**, by the owner's account, and which pages they came from is lost.
-OpenGameArt pieces come under different licences, and several require the author to be
+OpenGameArt pieces come under different licenses, and several require the author to be
 named wherever the work is shared. **Before handing a build to anyone else, find those two
-tracks' pages or replace them.** A track added from outside gets its source page and licence
+tracks' pages or replace them.** A track added from outside gets its source page and license
 on its tracker `bgm` line when it is handed off, and a line on the CREDITS screen.
 
 ---
@@ -843,7 +848,7 @@ on its tracker `bgm` line when it is handed off, and a line on the CREDITS scree
 
 | Term | Scope | Earned from | Spent on |
 |---|---|---|---|
-| **EXP** / **Level** | run only | **collected** from enemy drops | levelling weapons |
+| **EXP** / **Level** | run only | **collected** from enemy drops | leveling weapons |
 | **Chips** | persistent | score + boss kills at run end | **Upgrades** |
 | **Upgrades** | persistent | bought with Chips | permanent stat boosts |
 | **Weapon Level** | run only, per weapon, 1→10 | level-up choices, and beating a boss again | that weapon's feature ladder |
@@ -887,8 +892,8 @@ boss's identity.** Placeholders and three-role sprites are drawn in exactly thos
 16-bit art builds its shades from the primary and secondary. The outline stops dark bosses
 dissolving into the dark background.
 
-The 17 primaries were **perceptually optimised** (minimum CIELAB dE ~27.7). **That
-optimisation is paused, by the owner's call**, until the game is far closer to finished: a
+The 17 primaries were **perceptually optimized** (minimum CIELAB dE ~27.7). **That
+optimization is paused, by the owner's call**, until the game is far closer to finished: a
 primary may be changed on its own and the set may drift. Re-run it as a LATE pass, when the
 sprites exist to judge it against. Do not re-tighten it early on your own initiative.
 
@@ -929,7 +934,7 @@ across a spike bed on invulnerability. **Spikes hurt only from 3 px below their 
 
 A run alternates between two spaces:
 
-**AREA** — the endless procedural stream. Its ground is coloured and shaped after the boss
+**AREA** — the endless procedural stream. Its ground is colored and shaped after the boss
 whose door is coming, so you can tell who is next.
 
 **ARENA** — one screen, walled, floored and ceilinged, camera locked. At the door everything
@@ -982,8 +987,8 @@ gives off light is drawn after its own darkness, so it still glows. **By the own
 the bodies in the room are darkened separately and stay in front**, so Volt Man walking in
 front of the lamp blocks its light. The player and the shots in the air are not darkened.
 
-**A BOSS'S SHOTS MUST SHOW AGAINST HIS OWN ROOM.** Proto Mk0's grey shots vanished into his
-grey bunker once it was drawn; they are now the bunker's warning red with a near-black
+**A BOSS'S SHOTS MUST SHOW AGAINST HIS OWN ROOM.** Proto Mk0's gray shots vanished into his
+gray bunker once it was drawn; they are now the bunker's warning red with a near-black
 `rim`. Check a new room by putting that boss's own shots across it before it ships.
 
 **Checked three ways:** `tests/arena-art.test.js` — every room is built and run through its
@@ -1041,11 +1046,11 @@ at the right end of the top one. Its width is fixed in world pixels, never the s
   limits; `tests/area-art.test.js` plays the tower's art up and along it.
 
 **The game still draws a door's gold pulse; the art draws the door in front of it.** An unarmed door
-is the same picture, greyed and see-through. Nothing here changes a size, a position or a hit.
+is the same picture, grayed and see-through. Nothing here changes a size, a position or a hit.
 
 **Checked three ways:** `tests/area-art.test.js` — every picked area and room door is built and
 scrolled for a run, must never ask for a picture never painted, must let go of what scrolled away,
-and must keep its pits readable (the contrast floors, measured on the picked colours); `npm run
+and must keep its pits readable (the contrast floors, measured on the picked colors); `npm run
 smoke`; and screenshots of each slice in the game.
 
 ---
@@ -1054,7 +1059,7 @@ smoke`; and screenshots of each slice in the game.
 
 Each attribute has a terrain form and a character form, e.g. **Hot** (terrain) /
 **Burn** (character), **Soaked** / **Wet**, **Corrosive** / **Poisoned**,
-**Electrified** / **Stunned**. Several share one behaviour with a different tint.
+**Electrified** / **Stunned**. Several share one behavior with a different tint.
 
 - **An attribute never harms whoever laid it** — a boss's Hot never burns that boss, your
   weapon's never burns you. This holds for every attribute, by the owner's call.
@@ -1063,7 +1068,7 @@ Each attribute has a terrain form and a character form, e.g. **Hot** (terrain) /
 - **A terrain patch is as long as the outline of the thing that left it** (owner, 1 and 8 Dec 2026):
   a ball's circumference, a block's perimeter, and for a drawn picture the visible edge pixels of
   its largest single piece (`surfacePatch`, `ballOutline`, `boxOutline`, `artOutline` in
-  `systems/attributes.js`), centred under the source, unless the design says otherwise.
+  `systems/attributes.js`), centered under the source, unless the design says otherwise.
 - **Flinch and knockback are NOT attributes.** They are part of every hit regardless of
   element. Do not model them as status effects.
 
@@ -1077,7 +1082,7 @@ definitions; they live there once, never repeated in each boss's slice.
 `src/data/minions.js` — three today: **SPIGLET** (ground, walks its span and turns at pit
 edges), **PIXIE** (air, drifts left while tracking your altitude; DRIFTER until the owner renamed
 it, 10 Nov 2026) and **GUNNER** (air, owner 10 Nov 2026: "average
-horizontal, slow vertical, moving for 3s then stopping briefly", `move: 'stopGo'`). **On every third stop the Gunner fires three small shots at once, fanned ahead of it** (owner, 10 Nov 2026: "a small 3 round burst every 3 pause cycles", and "ahead, fanned out"); it is drawn in full colour, and each area's copy shades its body from that boss's colour (`tools/shade.mjs`), with a black eye in the Fire area (`eye` in `data/minions.js`). **No flier settles in the no-fly band** (owner, bug of build 1292): from `noFlyMin` (4) to
+horizontal, slow vertical, moving for 3s then stopping briefly", `move: 'stopGo'`). **On every third stop the Gunner fires three small shots at once, fanned ahead of it** (owner, 10 Nov 2026: "a small 3 round burst every 3 pause cycles", and "ahead, fanned out"); it is drawn in full color, and each area's copy shades its body from that boss's color (`tools/shade.mjs`), with a black eye in the Fire area (`eye` in `data/minions.js`). **No flier settles in the no-fly band** (owner, bug of build 1292): from `noFlyMin` (4) to
 `noFlyMax` (18) px above his standing shot line, where a standing shot passes under and a jump shot
 over; it takes the shot line or just above the band instead, with no pause (`laneTarget`).
 **No enemy stops inside the player or turns on the spot after passing through him** (owner, bug of build 1242): the Gunner keeps its heading `turnWide` pixels past him, peeling away from his height, before it comes about. A spawn
@@ -1086,7 +1091,7 @@ picks evenly among the minions of its plane (`pickOf`). The roster will grow. Bo
 The minion palette is **unrelated to the boss palette** and carries no spacing constraint
 against it. **Each slice has its own copy of each minion** (the Fire Spiglet, the Water
 Pixie), by the owner's roster field (26 Oct 2026): `minionFor` in `data/minions.js` turns
-the minion's most common colour (`swap`) into that boss's primary, and Typeless keeps the
+the minion's most common color (`swap`) into that boss's primary, and Typeless keeps the
 originals. An area spawns the copies of the boss whose door is coming; a boss summons his own.
 `npm run sprites:build` bakes a `<minion>_<boss>.png` per copy from the original's drawing.
 The tracker's `# BESTIARY` section lists every creature by slice.
@@ -1099,7 +1104,7 @@ shapes draw the outline in gold, and a drawing gets a one-pixel gold rim round i
 Spawn cadence and HP scale off `difficultyStep()` in `systems/minions.js`, which reads
 **elapsed sim time**. Slow motion slows the ramp too — that is intended.
 
-**EXP orbs come in two pictures** (`pickupLook`): an orb worth `FEEL.expBigAt` (50) or more wears the big one; its pick-up box stays 7×7. A boss splits its EXP unevenly over `FEEL.expOrbsBoss` orbs and flings them out. **A three-colour drawing may use key `3`, white in every copy** (the Pixie's wings).
+**EXP orbs come in two pictures** (`pickupLook`): an orb worth `FEEL.expBigAt` (50) or more wears the big one; its pick-up box stays 7×7. A boss splits its EXP unevenly over `FEEL.expOrbsBoss` orbs and flings them out. **A three-color drawing may use key `3`, white in every copy** (the Pixie's wings).
 
 Kills drive the combo counter and drop EXP (`systems/pickups.js`), plus a separate
 `FEEL.pickupChance` roll (5%) for an E-Tank.
@@ -1125,7 +1130,7 @@ purchase and the other a formality.
 
 `systems/loadout.js` owns the slots and is the only thing that may decide what is
 equipped; `systems/weaponry.js` owns what each weapon does. Everything unlocked but not
-slotted sits on the bench: still levelling, still offered by level-up cards, one tap away
+slotted sits on the bench: still leveling, still offered by level-up cards, one tap away
 in the wheel.
 
 ### Loadout Mastery — how big the loadout is at all
@@ -1193,14 +1198,14 @@ around its disc on the ring, or around its module if it auto-equipped — and no
 `run.freshWeapon` carries it for the whole re-quip window.
 
 **The ring is an OVAL** (`RING_RX` / `RING_RY`), because the playfield is landscape. Weapons
-**fan out from the centre as they unlock**, each landing where it will eventually live, so
+**fan out from the center as they unlock**, each landing where it will eventually live, so
 the order never changes — the Blaze Wheel is always left of the Volt Spark — and players
 remember relative position. A clear gap separates the offensive top half from the defensive
 bottom half. The sidearm keeps a **fixed dot above the ring**, its bench, which appears whenever
 it is not in a slot (from offensive rank 1).
 
 **A weapon with an idle picture shows it** (its held sheet's `rest` frame, at true size) on the
-ring and in its slot; the rest keep their coloured disc until their art lands. **An equipped
+ring and in its slot; the rest keep their colored disc until their art lands. **An equipped
 weapon leaves its silhouette on the ring** — black, traced with a dotted white line — so its
 place still reads (owner, bug of build 1195).
 
@@ -1315,9 +1320,9 @@ writing it does not understand.
 **LINE ENDINGS ARE LOAD-BEARING, AND `.gitattributes` IS WHY.** Git for Windows checks
 files out with Windows line endings unless told otherwise, and the tracker's parser then
 matched **nothing** — the board, the sync and the tests all went quietly wrong. 
-`.gitattributes` pins `* text=auto eol=lf`, `parse()` normalises defensively, and
+`.gitattributes` pins `* text=auto eol=lf`, `parse()` normalizes defensively, and
 `tests/tracker.test.js` asserts both kinds parse identically. **Do not remove
-`.gitattributes`, and do not "simplify" that normalise away.**
+`.gitattributes`, and do not "simplify" that normalize away.**
 
 ### Everything describable is a FIELD
 
@@ -1331,8 +1336,8 @@ carries. Making something editable is writing the line in field shape:
 **`# SYSTEMS` is the home for everything that is not one boss's slice** — the player, the
 loadout, the wheel, minions, HUD and controls, meta progression and run structure. A
 slice's palette, scale, display names (a weapon rename is the `weapon name` field),
-weaknesses (two dropdowns, B optional) and arena furniture are fields too. **A palette colour shows as
-the colour itself** (a swatch that opens the device's colour picker), still saved as `#RRGGBB`. The `sprite
+weaknesses (two dropdowns, B optional) and arena furniture are fields too. **A palette color shows as
+the color itself** (a swatch that opens the device's color picker), still saved as `#RRGGBB`. The `sprite
 sheet` line is four tick boxes: furniture, arena background, boss, boss attack.
 
 **`boss notes`**, the first field of every slice, holds his looks, his reaction to his weakness, his custom death and anything else that is not arena furniture, arena hazards or boss attacks.
@@ -1487,7 +1492,7 @@ been beaten at every layer, the run ends at once on a victory screen.
 | walk | `A` / `D`, arrows | the stick's ◀ ▶ (and ◸ ◹) |
 | aim up | `W` (alone: straight up) | the stick's ◸ ▲ ◹ |
 | jump | `SPACE` | jump pad |
-| drop through a platform | hold `S` or `DOWN`, press `SPACE` | hold the stick's centre dot, press jump |
+| drop through a platform | hold `S` or `DOWN`, press `SPACE` | hold the stick's center dot, press jump |
 | slide | **double-tap jump** | **double-tap jump** |
 | fire | `RSHIFT` (either shift) | fire pad |
 | pause | `ESC` / `ENTER` | the `||` plate |
@@ -1512,7 +1517,7 @@ UL,U,UR,R) stick plus a central dot that when held and jump is asserted allows f
 platforms"). The owner picked a true half circle about 100 px across (`STICK_R` in `UIScene.js`)
 over a 25 px half-oval, knowing it covers the ground line in the bottom-left corner. `stickPart` in
 `systems/stick.js` says which fifth a thumb is on. ▲ stands still and sets `diagInput` to `'u'`,
-reserved for weapons that will fire straight up. **Holding the centre dot and pressing jump drops
+reserved for weapons that will fire straight up. **Holding the center dot and pressing jump drops
 through the one-way platform underfoot** (`dropThrough` in `physics.js`); a climb's walkways stay
 solid (the owner's pick: they "will prevent extreme fall heights"), and on solid ground the press is
 an ordinary jump. The old drag-down-to-slide gesture is gone, by the owner's pick.
@@ -1709,7 +1714,7 @@ room reacts — **nothing multiplies damage**. Thorn Man (Grass) is weak to **Fi
 **Poison**: Hot keeps his ground cover down three times as long, Poison makes it grow back
 slowly, wilts his seed pods and steepens his kunai, and each has its own weakness death
 (`WEAKNESS_DEATH` in `systems/bossDeath.js`), made on his drawing from one `kneel` picture
-(his hunched `aim` until Design draws it): `bakeDeath` turns it, once, into a stepped colour
+(his hunched `aim` until Design draws it): `bakeDeath` turns it, once, into a stepped color
 fade and a blow-away, and the game shows one picture a step. Nothing deals Poison yet, so the Poison half is
 tested with a faked Poison hit. Bug was dropped by the owner; that code is dormant behind `bugsPersist` in
 `arena.js`, not deleted. Strike Man (Fighting) is weak to **Psychic**: a psychic hit lifts a
@@ -1742,7 +1747,7 @@ Volt Man's purple bolts and the Volt Spark (every enemy its chain touches);
 **Freeze** on Frost Guard; **Constrict** on Simon's Whip from Lv3. **Thorn Man holds a burn twice as long** (`BOSS_BURN_SCALE`), and the player's Hot ground burns him; no other boss stands in Hot. Wet and Poisoned are
 defined and tested, but nothing applies them yet.
 
-**Stun, Constrict and Freeze are ONE mechanic in three colours** — a stacking
+**Stun, Constrict and Freeze are ONE mechanic in three colors** — a stacking
 multiplicative slow, 15% per stack off the player and 30% off an enemy, cutting attack speed
 as well as movement. **Each stack keeps its own clock, and one source can hold only one stack
 on a target**, with no refresh while it lasts. Nothing elemental holds anyone in place.
@@ -1753,7 +1758,7 @@ tint shows while it lasts.
 
 `stareHold` is in the ATTR table but is **not** an elemental attribute — it is the old cloak's
 aggro pause. That weapon has been redesigned and renamed the **Sinister Stare** (owner, 9 Nov 2026;
-its tracker field is `[wip]`), so treat `stareHold` as the old behaviour until the new ladder lands. `psiLock` is the same kind of plain hold, in purple: the Psi Orb's lock.
+its tracker field is `[wip]`), so treat `stareHold` as the old behavior until the new ladder lands. `psiLock` is the same kind of plain hold, in purple: the Psi Orb's lock.
 
 ---
 
@@ -1769,7 +1774,7 @@ its tracker field is `[wip]`), so treat `stareHold` as the old behaviour until t
 
 ## Where a file goes
 
-**`data/` is TABLES. `systems/` is BEHAVIOUR. `config/` is TUNING. `scenes/` ORCHESTRATES.**
+**`data/` is TABLES. `systems/` is BEHAVIOR. `config/` is TUNING. `scenes/` ORCHESTRATES.**
 Minions are the model: `data/minions.js` is the rows, `systems/minions.js` is the spawning
 and the ramp. Weapons the same — `data/weapons.js` is the roster and the ladders,
 `systems/weaponry.js` is what each one does per step. New pure logic goes in a system and
@@ -1781,16 +1786,16 @@ is called from the scene, never added to it.
   menu or the wheel — never by arithmetic. Letters are 5 x 7 ink, 6 pixels
   apart (`CELL_W` in `systems/font.js`); until 1 Dec 2026 the game drew them 7/6 too big, 7 apart.
 - Boss/weapon ids are lowercase snake (`sinister_stare`); display names UPPERCASE.
-- Colours are `#RRGGBB` strings in data, converted with `hexNum()` at draw time.
+- Colors are `#RRGGBB` strings in data, converted with `hexNum()` at draw time.
 - Run `npm test` before committing, and `npm run smoke` after changing a fight, a weapon or
   the drawing loop.
 - The full-reset link on the title screen wipes all persistence and hard-reloads — use it
-  when testing save-dependent behaviour (layers, Chips, Upgrades).
+  when testing save-dependent behavior (layers, Chips, Upgrades).
 
 ### What tests are for — and what they are NOT for
 
 **Tests verify plumbing, not numbers.** They check that placeholders resolve, layers order
 correctly, data shapes hold, and unknown ids carry on instead of stopping. **Do not add
 assertions that pin a placeholder value in place** — weapon damage, boss and minion HP, the
-ramp, every colour. Such a test protects nothing and fails every time the number is nudged.
+ramp, every color. Such a test protects nothing and fails every time the number is nudged.
 Check that the code path works, not that a placeholder number is "right".

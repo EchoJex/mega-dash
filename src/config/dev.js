@@ -102,7 +102,7 @@ export const DEV = {
 
   /**
    * Boss layers WRAP instead of clamping: the 4th encounter is the 1st again
-   * (4=1, 5=2, 6=3). Shipped behaviour clamps at 3 forever, which is correct
+   * (4=1, 5=2, 6=3). Shipped behavior clamps at 3 forever, which is correct
    * for players and useless for testing, because layers 1 and 2 become
    * unreachable the moment you have beaten a boss three times.
    */

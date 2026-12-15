@@ -28,10 +28,10 @@ The drawn rooms (Proto Mk0, Blaze, Tempest, Volt, Thorn, Strike and Wraith Man's
 - **Shake**: `far` layers move at 0.3 times the screen shake; everything else moves fully, in whole pixels.
 - **Arrival**: put furniture on `furn` layers. The room fades in over one second, the furniture over the next, then the boss beams down.
 
-## Colours
+## Colors
 
-- **Exact SNES colours and the SNES background limit** (owner, 1 Dec 2026; the README's 16-bit look): every colour on the SNES's 32 levels per channel; each 8 × 8 tile uses one palette of up to 15 colours plus see-through; a room has at most 8 palettes. A row-by-row gradient may change one palette colour or the backdrop per row.
-- The seven drawn rooms came before this rule. Their colours are snapped to the levels (2 Dec 2026); their tiles and palettes stay until the owner picks redrawn variants. Draw the next room to the rule, not to their colour counts.
+- **Exact SNES colors and the SNES background limit** (owner, 1 Dec 2026; the README's 16-bit look): every color on the SNES's 32 levels per channel; each 8 × 8 tile uses one palette of up to 15 colors plus see-through; a room has at most 8 palettes. A row-by-row gradient may change one palette color or the backdrop per row.
+- The seven drawn rooms came before this rule. Their colors are snapped to the levels (2 Dec 2026); their tiles and palettes stay until the owner picks redrawn variants. Draw the next room to the rule, not to their color counts.
 
 ## Budgets
 
@@ -44,4 +44,4 @@ Measured on the first six drawn rooms (Ghost's chapel is the seventh): 0.9 to 2.
 - The worst moment the room has: a blackout, a flood, a storm.
 - The player, in white, in front of the brightest and busiest part.
 - The boss's own shots across the room.
-- Colours: every pixel on the SNES's levels, no 8 × 8 tile over 15 colours plus see-through, at most 8 palettes.
+- Colors: every pixel on the SNES's levels, no 8 × 8 tile over 15 colors plus see-through, at most 8 palettes.

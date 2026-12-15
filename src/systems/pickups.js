@@ -59,7 +59,7 @@ function rollExpAmount(tier) {
  * Everything an enemy leaves behind.
  *
  * EXP is NOT a guaranteed drop from ordinary enemies. Making every kill pay out
- * turned levelling into a function of how many bodies you walked past; gating it
+ * turned leveling into a function of how many bodies you walked past; gating it
  * means a level is something the run gives you unevenly, and a dry streak is a
  * real thing you feel. Bosses are exempt — a fight that long ending in nothing
  * would read as a bug, not as variance.
@@ -156,7 +156,7 @@ export function stepPickups(list, player, playerBox, groundY, world, magnetMult 
  *
  * Runs on the landing frame only and re-checks after each hop, because spike
  * beds are laid down as a run of adjacent segments — clearing one leaves you
- * standing in its neighbour. Bounded so a bed wider than the loop allows for
+ * standing in its neighbor. Bounded so a bed wider than the loop allows for
  * cannot spin; a pickup still stranded after that expires on its own timer.
  */
 function slideOffSpikes(p, world) {
@@ -165,7 +165,7 @@ function slideOffSpikes(p, world) {
     const s = world.spikes.find((sp) => overlaps(box, sp));
     if (!s) return;
     // Nearest horizontal edge, measured from the pickup's own edges so it ends
-    // up clear of the spike rather than centred on its boundary.
+    // up clear of the spike rather than centered on its boundary.
     const left = s.x - p.w - 1, right = s.x + s.w + 1;
     p.x = (p.x - left) <= (right - p.x) ? left : right;
   }

@@ -8,8 +8,8 @@
  * model, which has read far more of the modern chart than of this one.
  *
  * So the tests below are not "does the table parse". They are the specific
- * differences between Gen 3 and its neighbours, named, so that a future edit
- * that quietly modernises one row fails with a message saying which generation
+ * differences between Gen 3 and its neighbors, named, so that a future edit
+ * that quietly modernizes one row fails with a message saying which generation
  * it just moved to.
  */
 import { test } from 'node:test';
@@ -245,8 +245,8 @@ test('every boss\'s weaknesses follow the owner\'s weakness rule', async () => {
     const typeIn = (slot) => new RegExp(`^- \\*\\*boss weakness ${slot}\\*\\* \`\\[\\w+\\]\` (.*)$`, 'm').exec(sl)?.[1].trim();
     const picks = ['A', 'B'].map(typeIn).filter((t) => t && !/^(None|Typeless)\b/.test(t));
     if (!picks.length) continue;
-    const chartHasOffence = weaknessesOf(boss.element).some((t) => clsOf(t) === 'offensive');
-    if (chartHasOffence) assert.ok(picks.some((t) => clsOf(t) === 'offensive'), `${id}: weaknesses ${picks.join(' + ')} give no offensive weapon`);
+    const chartHasOffense = weaknessesOf(boss.element).some((t) => clsOf(t) === 'offensive');
+    if (chartHasOffense) assert.ok(picks.some((t) => clsOf(t) === 'offensive'), `${id}: weaknesses ${picks.join(' + ')} give no offensive weapon`);
     const secrets = [...sl.matchAll(/^- \*\*boss weakness secret\*\* `\[\w+\]` (.*)$/gm)].map((m) => m[1].trim()).filter((t) => !/^None\b/.test(t));
     assert.ok(secrets.length <= 1, `${id} has more than one secret weakness`);
     for (const t of secrets) {

@@ -1,5 +1,5 @@
 {
-  "_note": "The menu and HUD inks the game draws with that have no token of their own in the code (owner, 1 Dec 2026: 'Listed, and checked'). Each one names the file that uses it; tests/design-system.test.js fails if that file stops containing the colour. npm run design:system adds them to tokens.json.",
+  "_note": "The menu and HUD inks the game draws with that have no token of their own in the code (owner, 1 Dec 2026: 'Listed, and checked'). Each one names the file that uses it; tests/design-system.test.js fails if that file stops containing the color. npm run design:system adds them to tokens.json.",
   "inks": [
     { "name": "ui-ink", "value": "#DEEFFF", "file": "src/systems/text.js", "usage": "Every white-looking word in the game: label()'s default lettering." },
     { "name": "ui-ink-dark", "value": "#080810", "file": "src/systems/text.js", "usage": "Dark lettering on a bright fill (inkFor picks it when the fill's brightness is over 140)." },

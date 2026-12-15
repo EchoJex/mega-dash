@@ -18,7 +18,7 @@ import { setUp, completeness, takeOverDev, isPassive } from './encounter.js';
 import { aggregate, TIMEOUT_SEC } from './metrics.js';
 
 /**
- * Neutralise the three things a run does on its way out that a THOUSAND runs
+ * Neutralize the three things a run does on its way out that a THOUSAND runs
  * must not do: bank the save, tear the scene down, and stop the world.
  *
  * Installed once and left in place — the sim page is not the game.
@@ -125,7 +125,7 @@ function runOnce(gs, spec) {
  * Run one encounter `iterations` times and fold the result.
  *
  * Refuses an incomplete pairing rather than scoring it — a boss with no
- * behaviour stands still while the player shoots him, and that is not an easy
+ * behavior stands still while the player shoots him, and that is not an easy
  * fight, it is no fight. See `completeness`.
  */
 export function runEncounter(game, spec) {

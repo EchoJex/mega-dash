@@ -5,7 +5,7 @@
  * owner 1 Dec 2026: the page Claude Design reads before it draws anything for this
  * game) is kept as files in design/design-system/. Its WORDS are
  * written by hand: README.md, rooms.md, weapons.md, handoff.md, every card's
- * README. Its NUMBERS are not: every colour, size and timing in tokens.json, the
+ * README. Its NUMBERS are not: every color, size and timing in tokens.json, the
  * boss list in the BossFootprints card and the player's clips in the PlayerSprite
  * card are read out of the game's own code by this program, so the page cannot
  * quietly drift away from the game.
@@ -14,12 +14,12 @@
  *   npm run design:system               rewrite those files from the code
  *   npm run design:system -- --check    change nothing; list what is out of date
  * `npm test` runs the check (tests/design-system.test.js), so changing a boss's
- * colour, a size or a HUD colour fails the tests until this has been run. Then the
+ * color, a size or a HUD color fails the tests until this has been run. Then the
  * folder is published to the design system in Claude, which Claude does with its
  * Artifact tool (each file at `project/<its path>`).
  *
  * A VALUE THAT MOVED IS AN ERROR, NOT A GUESS. Some values are written inline in
- * the code rather than exported (the pause panel's colour, a spike's height). For
+ * the code rather than exported (the pause panel's color, a spike's height). For
  * those this reads the code's own text, and stops with the file and the value's
  * name when it can no longer find it — the same rule as tests/contrast.test.js.
  */
@@ -54,42 +54,42 @@ function lit(file, re, what) {
 const n = (s) => Number(s);
 const H6 = '(0x[0-9a-fA-F]{6})';
 
-// ── Colours ───────────────────────────────────────────────────────────
+// ── Colors ───────────────────────────────────────────────────────────
 
-function colours() {
+function colors() {
   const C = [];
   const c = (name, value, usage) => C.push({ name, value: hex(value), usage });
 
-  const [warn] = lit('src/systems/bossFights.js', /const CORE_SHOT = \{ color: '(#[0-9A-Fa-f]{6})', rim: '(#[0-9A-Fa-f]{6})'(?:, core: '#[0-9A-Fa-f]{6}')? \}/, "Proto Mk0's shot colour (CORE_SHOT)");
+  const [warn] = lit('src/systems/bossFights.js', /const CORE_SHOT = \{ color: '(#[0-9A-Fa-f]{6})', rim: '(#[0-9A-Fa-f]{6})'(?:, core: '#[0-9A-Fa-f]{6}')? \}/, "Proto Mk0's shot color (CORE_SHOT)");
   c('outline', BOSSES[0].outline, 'The near-black outline the existing art uses round characters and bullets, and the rim round a boss\'s shots. How new art is outlined is Design\'s call.');
   c('warning-red', warn, "Proto Mk0's shots and his turrets' shots, always with a one-pixel outline rim; also the bunker's alarm light and warning marks. Red is kept for warnings in his room.");
   c('elite-outline', ELITE_OUTLINE, 'Replaces outline on an elite minion. The only thing that tells an elite from its base minion.');
 
-  // The player's sheet declares its own twelve colours; key 0 is the outline above.
+  // The player's sheet declares its own twelve colors; key 0 is the outline above.
   const NAMES = { 1: 'white', 2: 'mid', 3: 'light', 4: 'shadow', 5: 'deep', 6: 'joint', 7: 'jointdark', 8: 'accentlight', 9: 'accent', a: 'accentshade', b: 'accentdim' };
   for (const p of parse(text('design/sprites/player.sprite')).palette) {
     if (!NAMES[p.key]) continue;
-    c(`player-${NAMES[p.key]}`, p.hex, `The player's ${p.name} (key ${p.key} in player.sprite). He is never tinted or recoloured.`);
+    c(`player-${NAMES[p.key]}`, p.hex, `The player's ${p.name} (key ${p.key} in player.sprite). He is never tinted or recolored.`);
   }
 
   for (const b of BOSSES) {
-    c(`boss-${b.id}-primary`, b.primary, `${b.name} (${b.element}) primary: his identity colour. Build his 16-bit shades from it.`);
+    c(`boss-${b.id}-primary`, b.primary, `${b.name} (${b.element}) primary: his identity color. Build his 16-bit shades from it.`);
     c(`boss-${b.id}-secondary`, b.secondary, `${b.name} secondary: the second half of his identity.`);
   }
   for (const m of MINIONS) {
-    c(`${m.id}-primary`, m.primary, `${m.name} primary. Minion colours are separate from the boss palette; each boss's own copy of ${m.name} turns its most common colour into his primary.`);
+    c(`${m.id}-primary`, m.primary, `${m.name} primary. Minion colors are separate from the boss palette; each boss's own copy of ${m.name} turns its most common color into his primary.`);
     c(`${m.id}-secondary`, m.secondary, `${m.name} secondary.`);
   }
 
   // The HUD and menus (src/scenes/UIScene.js).
   const UI = 'src/scenes/UIScene.js';
-  c('ui-text', lit('src/systems/text.js', /color = '(#[0-9A-Fa-f]{6})', origin = 0/, "label()'s default ink"), 'HUD and menu lettering, on ui-panel, ui-pad and every room: what label() draws when no colour is given.');
+  c('ui-text', lit('src/systems/text.js', /color = '(#[0-9A-Fa-f]{6})', origin = 0/, "label()'s default ink"), 'HUD and menu lettering, on ui-panel, ui-pad and every room: what label() draws when no color is given.');
   c('ui-panel', n(lit('src/systems/text.js', /bg = (0x[0-9a-fA-F]{6})/, "a plate's fill")), 'The fill of every button and panel plate on the menus and the HUD.');
   // The menus' grid (owner, 29 Nov 2026), from src/systems/menu-backdrop.js.
   c('menu-ground', MENU_GRID.ground[0], `Every menu screen's ground: the grid's navy at the screen edge, lifting to menu-glow in the middle by ordered dithering. Laid over the game at about 90% on the pause menu, the level-up cards and the exit question.`);
-  c('menu-glow', MENU_GRID.ground.at(-1), "The grid's ground at the centre of the screen, where its soft glow peaks.");
-  c('menu-line', MENU_GRID.line[0], `The grid's faint lines, one every ${MENU_GRID.step} game pixels, single-pixel wide; brighter toward the centre.`);
-  c('menu-line-major', MENU_GRID.major[0], `The grid's brighter lines, one every ${MENU_GRID.step * 2} game pixels, crossing at the centre of the screen.`);
+  c('menu-glow', MENU_GRID.ground.at(-1), "The grid's ground at the center of the screen, where its soft glow peaks.");
+  c('menu-line', MENU_GRID.line[0], `The grid's faint lines, one every ${MENU_GRID.step} game pixels, single-pixel wide; brighter toward the center.`);
+  c('menu-line-major', MENU_GRID.major[0], `The grid's brighter lines, one every ${MENU_GRID.step * 2} game pixels, crossing at the center of the screen.`);
   c('ui-pad', n(lit(UI, /mkPad\(b, glyph\) \{\s*const r = this\.add\.rectangle\(b\.x, b\.y, b\.w, b\.h, (0x[0-9a-fA-F]{6})/, "the touch pads' fill")), "The touch pads' fill, now fully see-through (17 Oct 2026); also the ground of the dev menu's pop-up.");
   c('ui-cyan', n(lit(UI, /const CYAN = (0x[0-9a-fA-F]{6})/, 'CYAN')), 'Live and aimed markers, health pips and wheel highlights. A cyan border means a module is running its weapon; a solid cyan bar across its top means the fire button is aimed at it.');
   c('ui-gold', n(lit(UI, /const GOLD = (0x[0-9a-fA-F]{6})/, 'GOLD')), 'The NEW halo on a weapon a boss just dropped, and nothing else that means new; slots that would take what you hold, and the thin border round each touch pad (at 70%).');
@@ -97,7 +97,7 @@ function colours() {
   c('ui-locked', n(lit(UI, /const LOCKED_FILL = (0x[0-9a-fA-F]{6})/, 'LOCKED_FILL')), 'Fill for anything not yet available (dev mode only: a playtester never sees locked content).');
   c('ui-module', n(lit(UI, /rectangle\(s\.x, s\.y, MOD, MOD, (0x[0-9a-fA-F]{6})\)/, 'the module body')), 'Inside of a wheel module: the black square.');
   c('ui-pip-off', n(lit(UI, /i < r\.hp \? 0x[0-9a-fA-F]{6} : (0x[0-9a-fA-F]{6})/, 'the empty health pip')), 'An empty health pip. A full one is ui-cyan.');
-  c('ui-icon', n(lit(UI, /function drawPadlock[\s\S]*?lineStyle\([^,]+, (0x[0-9a-fA-F]{6})/, 'the icon line colour')), 'Small drawn icons on the controls.');
+  c('ui-icon', n(lit(UI, /function drawPadlock[\s\S]*?lineStyle\([^,]+, (0x[0-9a-fA-F]{6})/, 'the icon line color')), 'Small drawn icons on the controls.');
   const [scrim, scrimA] = lit(UI, /this\.scrim = this\.add\.rectangle\(0, 0, w, VIEW_H, (0x[0-9a-fA-F]{6}), ([0-9.]+)\)/, 'the wheel scrim');
   c('ui-scrim', n(scrim), `The veil behind the re-quip wheel, at ${Math.round(scrimA * 100)}%.`);
   // The menu and HUD inks with no token in the code (design/design-system/inks.json,
@@ -106,7 +106,7 @@ function colours() {
 
   // Pickups, as the game draws them today (systems/pickups.js, assets.js drawPickup).
   c('pickup-etank-primary', PICKUP_STYLE.etank.primary, "An E-Tank's body as the game draws it today: a 7x7 square in an outline shell.");
-  c('pickup-etank-secondary', PICKUP_STYLE.etank.secondary, "The cross on an E-Tank. The cross and the EXP bar tell the two apart without colour.");
+  c('pickup-etank-secondary', PICKUP_STYLE.etank.secondary, "The cross on an E-Tank. The cross and the EXP bar tell the two apart without color.");
   c('pickup-exp-primary', PICKUP_STYLE.exp.primary, "An EXP orb's body as the game draws it today.");
   c('pickup-exp-secondary', PICKUP_STYLE.exp.secondary, 'The bar across an EXP orb.');
 
@@ -115,8 +115,8 @@ function colours() {
   c('area-ground', n(lit(GS, /const AREA_GROUND\s*=\s*(0x[0-9a-fA-F]{6})/, 'AREA_GROUND')), 'The ground you stand on between rooms. It must stand apart from every area backdrop by brightness alone, at least 2 : 1, because a pit is only the gap in it (tests/contrast.test.js).');
   c('area-cap', n(lit(GS, /const AREA_CAP\s*=\s*(0x[0-9a-fA-F]{6})/, 'AREA_CAP')), "The ground's lit top edge, ground-cap tall: the line that shows where every pit starts. At least 4.5 : 1 against every backdrop, and always in the top ten rows of the ground band, above the thumb pads.");
   c('area-platform', n(lit(GS, /const AREA_PLAT\s*=\s*(0x[0-9a-fA-F]{6})/, 'AREA_PLAT')), 'Floating platforms between rooms, read against the backdrop.');
-  c('area-spike', n(lit(GS, /for \(const s of this\.world\.spikes\) \{\s*g\.fillStyle\((0x[0-9a-fA-F]{6})/, 'the spike colour')), 'Spikes between rooms: a row of silver teeth about 5 pixels wide, spike-height tall.');
-  const [exit, boss, off] = lit(GS, /live \? \(d\.wrap \? (0x[0-9a-fA-F]{6}) : (0x[0-9a-fA-F]{6})\) : (0x[0-9a-fA-F]{6})/, 'the door colours');
+  c('area-spike', n(lit(GS, /for \(const s of this\.world\.spikes\) \{\s*g\.fillStyle\((0x[0-9a-fA-F]{6})/, 'the spike color')), 'Spikes between rooms: a row of silver teeth about 5 pixels wide, spike-height tall.');
+  const [exit, boss, off] = lit(GS, /live \? \(d\.wrap \? (0x[0-9a-fA-F]{6}) : (0x[0-9a-fA-F]{6})\) : (0x[0-9a-fA-F]{6})/, 'the door colors');
   const halo = lit(GS, /if \(live\) \{\s*g\.fillStyle\((0x[0-9a-fA-F]{6})/, 'the door halo');
   c('door-boss', n(boss), 'A boss door that will open: door-width x door-height, standing on the floor.');
   c('door-exit', n(exit), 'The exit door that appears in a room when its boss dies: gold-cored, to read as a way out rather than a threat.');
@@ -349,7 +349,7 @@ export function build() {
       source: 'github', repo: 'EchoJex/mega-dash', ref: 'main',
       note: 'Written by tools/design-system.mjs from the game\'s code. Change the code, then run npm run design:system.',
     },
-    color: { themes: [{ id: 'game', name: 'Game' }], tokens: colours() },
+    color: { themes: [{ id: 'game', name: 'Game' }], tokens: colors() },
     type: type(),
     ...families(),
   };

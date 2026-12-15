@@ -21,7 +21,7 @@ import SHAPES from '../data/art-shapes.json' with { type: 'json' };
 import ART from '../data/sprite-art.json' with { type: 'json' };
 import { fitRects } from './fit-rects.js';
 
-/** How much a fitted shape grows or shrinks, always in the player's favour. */
+/** How much a fitted shape grows or shrinks, always in the player's favor. */
 export const FAVOR = 0.05;
 export const KIND = (1 - FAVOR);   // something that would hurt him, and his own body: smaller
 export const GENEROUS = (1 + FAVOR);   // something he hits or picks up: bigger
@@ -57,8 +57,8 @@ export function scaled(rects, k) {
 /**
  * The rectangles of frame `frame` of sheet `key`, in world pixels, placed the way the game
  * draws it:
- *   - `box` (its collision box): the picture sits centred on the box, feet on its bottom edge,
- *     or centred on its middle for a shot or a pickup, as `ActorLayer.draw` places it;
+ *   - `box` (its collision box): the picture sits centered on the box, feet on its bottom edge,
+ *     or centered on its middle for a shot or a pickup, as `ActorLayer.draw` places it;
  *   - `pivot` ({x, y}): the picture is held by its sheet's pivot, as `ActorLayer.drawCell` does.
  * `facing` below 0 mirrors it. `k` is KIND, GENEROUS or 1. Null when there is no such picture.
  */

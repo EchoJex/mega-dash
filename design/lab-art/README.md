@@ -16,12 +16,12 @@ upgrades are bought (the owner's call).
 ## The redraw
 
 - **Pixel art, 109 × 160**, the whole picture: the robot, its background and its four pointer
-  lines. Up to about 32 colours; it is a picture, not a sprite.
+  lines. Up to about 32 colors; it is a picture, not a sprite.
 - **Keep the owner's design**: the white shell on the left half, the see-through insides on the
   right half (brain and chip, glowing eye, core, wiring, bones), cut off at the thighs.
 - **No words** in the drawing. The labels are the game's, because their words follow the zones.
 - **Four pointer lines** leave the right edge at these heights (pixels from the top), each from
-  the part it names: HEAD at 16 (red, from the brain), CORE at 66 (grey, from the chest),
+  the part it names: HEAD at 16 (red, from the brain), CORE at 66 (gray, from the chest),
   ARMS at 86 (red, from the arm's wiring), LEGS at 130 (yellow, from the hip or thigh). Move them
   if the drawing wants it, and say the new heights in the handoff note.
 - The background behind him should sit well with the menu grid (dark navy, faint lines).

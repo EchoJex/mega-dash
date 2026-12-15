@@ -16,5 +16,5 @@ The loop, by the owner's call (12 Oct 2026): Claude Code builds the thing and it
 - **`[draft]` in the tracker is the owner's word**, written only by the owner. Claude Code edits the tracker.
 - **A boss room is code, not a sprite**: hand off its drawing code with the note, as the six drawn rooms were (`HANDOFF-arenas.md` is that model).
 - Name things with the game's own words and state names, so the code can find them.
-- **A canvas of variants is reviewed in comment threads.** Each thing gets a couple of questions and a few variants; the owner answers and picks in its thread, the thing is then labelled PICKED on the canvas, and only the picked variant goes on to be drawn in full and handed off.
+- **A canvas of variants is reviewed in comment threads.** Each thing gets a couple of questions and a few variants; the owner answers and picks in its thread, the thing is then labeled PICKED on the canvas, and only the picked variant goes on to be drawn in full and handed off.
 - After Claude Code pushes, refresh the design project's link to the repository, so its copies of the rules are current.

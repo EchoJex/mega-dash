@@ -7,7 +7,7 @@ the build, `npm test`), so by the owner's call it went straight in.
 
 - **boss-thorn-body**
   - 16 frames redrawn
-  - colours: 15 in all (11 added, 3 changed)
+  - colors: 15 in all (11 added, 3 changed)
   - idle: 4 frames (was 2); same length, frames re-timed
   - aim: its spawn point moved -2, 0 px
   - throw: its spawn point moved -2, 0 px
@@ -23,7 +23,7 @@ the build, `npm test`), so by the owner's call it went straight in.
 > 
 > | file | what it is | goes in by itself? |
 > |---|---|---|
-> | `boss-thorn-body.sprite` | his whole body sheet: all 9 clips, 16 frames, 64 × 64, 15 colours | **yes**, through `npm run design:import` |
+> | `boss-thorn-body.sprite` | his whole body sheet: all 9 clips, 16 frames, 64 × 64, 15 colors | **yes**, through `npm run design:import` |
 > | `room-pieces/thorn-tile.txt` | the Phillips head tile (16 × 16, 1 frame) | no: the game has no sheet for it yet |
 > | `room-pieces/thorn-kunai.txt` | the leaf kunai (16 × 16, 1 frame, drawn pointing right) | no: same |
 > | `room-pieces/thorn-seedpod.txt` | the layer-3 seed pod (32 × 32, a 4-frame idle, 15 steps each) | no: same |
@@ -33,7 +33,7 @@ the build, `npm test`), so by the owner's call it went straight in.
 > 
 > ## What the owner picked
 > 
-> - **Body: look 04.** READY stance, leaf horns, long scarf tails, leaf armour (green gi top, brown
+> - **Body: look 04.** READY stance, leaf horns, long scarf tails, leaf armor (green gi top, brown
 >   trousers, leaf shoulder plates). The owner asked for two changes: the knotted waist tail went,
 >   and he has small square pouches strapped to the outside of each thigh instead.
 > - **Arms: spring arm 05.** A thick vine spring with even winding, with a quarter fewer turns than
@@ -70,7 +70,7 @@ the build, `npm test`), so by the owner's call it went straight in.
 > 
 > 1. **Give the three room pieces sheets of their own** and draw them from these files in place of the
 >    plain shapes: the tile (both faint in the background and brought forward), the kunai, and the seed
->    pod with its 4-frame idle. Each file's colours are listed in its header; none uses more than 15.
+>    pod with its 4-frame idle. Each file's colors are listed in its header; none uses more than 15.
 > 2. **The vines the game draws should look like they come from the spring arm**: a vine green
 >    (`#5ED04A` light, `#2AAB1C` mid, `#1C7A16` shade) leaving the shuriken at the spawn point.
 > 3. **Cling is drawn upright.** On the ceiling he will look like he is crouching on a wall. If that

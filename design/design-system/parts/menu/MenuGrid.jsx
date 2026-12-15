@@ -1,7 +1,7 @@
 import React from 'react';
 import { MENU_GRID } from '../core/game.js';
 
-/** The menu grid's colours, screen edge (first) to the glow in the middle (last). src/systems/menu-backdrop.js */
+/** The menu grid's colors, screen edge (first) to the glow in the middle (last). src/systems/menu-backdrop.js */
 const GRID = MENU_GRID;   // written from src/systems/menu-backdrop.js into game.js
 const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const bayer = (x, y) => (B4[((y & 3) << 2) | (x & 3)] + 0.5) / 16;

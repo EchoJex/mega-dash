@@ -10,7 +10,7 @@
  * WHAT IS FORCED, AND WHY EACH ONE IS SAFE
  * ----------------------------------------
  * `DEV.enabled` goes ON with every perk explicitly OFF, purely so `layerFor()`
- * will honour `nextLayer`. That is the one dev hook the sim needs and the only
+ * will honor `nextLayer`. That is the one dev hook the sim needs and the only
  * one it gets: `dev('hpFloor')`, `dev('startUnlocked')` and the rest all still
  * answer false, so the player really can die and really only carries what the
  * encounter gave him. `assertClean` checks this rather than trusting it — an
@@ -41,7 +41,7 @@ export const isPassive = (id) => !!RUNTIME[id] && !RUNTIME[id].fire;
 /**
  * WHAT THE SIM REFUSES TO RUN, and exactly why.
  *
- * The tracker leaves most of the game `[wip]`, and a boss with no behaviour
+ * The tracker leaves most of the game `[wip]`, and a boss with no behavior
  * stands still while the player shoots him. That is not an easy fight, it is
  * NO fight, and averaging it into a difficulty table would put a confident
  * number next to content that does not exist yet. So an incomplete pairing is
@@ -141,7 +141,7 @@ export function setUp(gs, { weaponId, level, bossId, layer, withSidearm = false 
   for (const id of carry) r.wpLevels[id] = id === weaponId ? level : 1;
 
   // Rank 3 both sides: the sim is measuring the weapon, not the mastery ladder,
-  // and a lower rank would silently refuse to slot half the catalogue.
+  // and a lower rank would silently refuse to slot half the catalog.
   r.offRank = r.defRank = Loadout.MAX_RANK;
   r.loadout = Loadout.makeLoadout({ offensive: Loadout.MAX_RANK, defensive: Loadout.MAX_RANK });
   // makeLoadout seeds the sidearm into offensive slot 0; clear it so an

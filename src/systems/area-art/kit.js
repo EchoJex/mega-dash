@@ -23,13 +23,13 @@ export function blit(dst, src, x0, y0, a = 255) {
   }
 }
 export const rect = (r, x, y, w, h, col, a = 255) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) r.set(x + i, y + j, col, a); };
-/** A spike-bed tooth: pixel-centre inside the triangle (tx, base) - (tip) - (tx + tw, base). */
+/** A spike-bed tooth: pixel-center inside the triangle (tx, base) - (tip) - (tx + tw, base). */
 export const inTooth = (px, py, tx, tw, top, h) => {
   const t = (py + 0.5 - top) / h;            // 0 at the tip row, 1 at the base
   return t >= 0 && t <= 1 && Math.abs(px + 0.5 - (tx + tw / 2)) <= (tw / 2) * t;
 };
 
-/** Every material draws its door the same way round: the game's gold pulse when it will open, a grey ghost when not yet. */
+/** Every material draws its door the same way round: the game's gold pulse when it will open, a gray ghost when not yet. */
 export function paintDoor(r, d, x, y, kind) {
   if (kind === 'unarmed') {
     for (let j = 0; j < d.h; j++) for (let i = 0; i < d.w; i++) {

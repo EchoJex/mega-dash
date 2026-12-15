@@ -1,7 +1,7 @@
 /**
  * Boss fights, arenas and elemental attributes — PLUMBING ONLY.
  *
- * These check that every behaviour runs, that state machines advance instead of
+ * These check that every behavior runs, that state machines advance instead of
  * throwing, that layer fallback picks the right entry, and that attributes obey
  * their structural rules (no stacking, source immunity). They deliberately do
  * NOT assert damage numbers, cooldowns or spawn counts: those are placeholders
@@ -19,7 +19,7 @@ import { FEEL } from '../src/config/feel.js';
 
 const VIEW_W = 400, FLOOR = 184;
 
-/** A boss mid-fight in its own arena, with everything a behaviour may read. */
+/** A boss mid-fight in its own arena, with everything a behavior may read. */
 function harness(bossId, layer) {
   const def = BOSS_BY_ID[bossId];
   const arena = Arena.makeArena(def, layer, VIEW_W, FLOOR);
@@ -27,7 +27,7 @@ function harness(bossId, layer) {
   const bullets = [];
   const status = Attr.makeStatus();
   // Must match what GameScene.spawnBoss actually builds. `anim` in particular
-  // is not optional: behaviours bob and pulse off it, and a harness without it
+  // is not optional: behaviors bob and pulse off it, and a harness without it
   // silently produced NaN positions — which then froze the state machine
   // before it reached the code the test was there to exercise. A harness that
   // is missing a field does not fail, it just stops testing.
@@ -46,7 +46,7 @@ function harness(bossId, layer) {
     ctx: {
       boss, player, layer, arena, floorY: FLOOR,
       minions,
-      vaporise: (e) => { e.hp = 0; },
+      vaporize: (e) => { e.hp = 0; },
       // The room hitting its own boss — Strike Man's lifted training bag.
       hitBoss: (dmg) => { bossHits.push(dmg); },
       summon: (kind, x, y, cap = 99) => {
@@ -270,7 +270,7 @@ test('every furnished boss gets the geometry its hazards need', () => {
 });
 
 /**
- * THE LAMP IS THE HAZARD. A floor panel that energised without warning would be
+ * THE LAMP IS THE HAZARD. A floor panel that energized without warning would be
  * a tax rather than something to read, and every layer escalates the speed and
  * the coverage — never the warning. This is the one Volt Man invariant worth
  * pinning, because losing it would not fail any other test.
@@ -287,7 +287,7 @@ test('a Volt Man floor panel is never live without having been telegraphed', () 
         if (p.tell > 0 || p.pending > 0) warned.add(k);
         if (p.live > 0) {
           assert.ok(warned.has(k),
-            `panel ${k} energised with no lamp warning at L${layer} frame ${i}`);
+            `panel ${k} energized with no lamp warning at L${layer} frame ${i}`);
         }
       });
     }
@@ -647,7 +647,7 @@ test('a permanent pool never weakens or expires', () => {
 });
 
 /**
- * THE THREE SLOWS ARE ONE MECHANIC IN THREE COLOURS.
+ * THE THREE SLOWS ARE ONE MECHANIC IN THREE COLORS.
  *
  * This test used to assert the opposite — that constrict and freeze HOLD the
  * target — because that is what they did. The tracker now says both are
@@ -655,7 +655,7 @@ test('a permanent pool never weakens or expires', () => {
  * hue", so the contract inverted. What is guarded is the SHAPE: all three
  * stack, none of them hold, and each reads as a different element.
  */
-test('stun, constrict and freeze are one behaviour with three tints', () => {
+test('stun, constrict and freeze are one behavior with three tints', () => {
   const tints = new Set();
   for (const id of ['stun', 'constrict', 'freeze']) {
     assert.notEqual(Attr.ATTR[id].held, true, `${id} must not hold the target`);
@@ -784,7 +784,7 @@ test('other statuses still refuse to stack with themselves', () => {
   assert.equal(bag.burn.stacks, undefined);
 });
 
-test('flinch and knockback are NOT modelled as attributes', () => {
+test('flinch and knockback are NOT modeled as attributes', () => {
   for (const bad of ['flinch', 'knockback']) {
     assert.equal(Attr.ATTR[bad], undefined,
       `${bad} is basic hitbox interaction, not a status — see CLAUDE.md`);
@@ -807,7 +807,7 @@ test('a bouncing trail cools from the back forward, not all at once', () => {
 
   const first = Attr.addPatch(list, Attr.makePatch('hot', 40, 180, 16, 4, HOT, 'boss'));
   step(45);
-  assert.equal(first.t, 135, 'the first patch must be ageing immediately');
+  assert.equal(first.t, 135, 'the first patch must be aging immediately');
 
   // Subsequent bounces land on ADJACENT ground and must not refresh the first.
   for (let b = 1; b < 5; b++) {
@@ -860,14 +860,14 @@ test('Blaze Man attack Hot is 1.5 seconds on every layer, and shorter than the h
  * owner's answers of 8 Dec 2026). Every hot-laying place goes through surfacePatch so they cannot
  * drift apart.
  */
-test('a surface patch is as long as its source\'s outline, centred under it', () => {
+test('a surface patch is as long as its source\'s outline, centered under it', () => {
   const rock = Attr.surfacePatch('hot', 107, Attr.boxOutline(12, 12), 184, 300);   // a 12 x 12 rock
   assert.equal(rock.w, 48);
-  assert.equal(rock.x + rock.w / 2, 107, 'centred on the rock');
+  assert.equal(rock.x + rock.w / 2, 107, 'centered on the rock');
 
   const ball = Attr.surfacePatch('hot', 50, Attr.ballOutline(3), 184, 90);          // a 6px fireball
   assert.equal(ball.w, 19, 'a 6px fireball leaves a 19px mark: its circumference');
-  assert.ok(Math.abs(ball.x + ball.w / 2 - 50) <= 0.5, 'centred on the fireball');
+  assert.ok(Math.abs(ball.x + ball.w / 2 - 50) <= 0.5, 'centered on the fireball');
 
   // A drawn picture counts the edge pixels of its largest piece only.
   const art = ['####....', '####..#.', '####....', '####....'];
@@ -1119,7 +1119,7 @@ test('a lifted bag lands on Strike Man even while he moves', () => {
 test("Strike Man's drawn hit areas still reach the player", async () => {
   const { clipOf, areaAt } = await import('../src/systems/frame-data.js');
   const K = 'boss:strike:body';
-  const W = 38, H = 44;                         // his collision box, centred on the pivot
+  const W = 38, H = 44;                         // his collision box, centered on the pivot
   const px = 200, py = FLOOR;
   const body = { x: px - W / 2, y: py - H, w: W, h: H };
   const against = { x: body.x + W, y: FLOOR - 22, w: 12, h: 22 };   // a player touching his front
@@ -1155,7 +1155,7 @@ test('Strike Man does not get stuck inside a player who stands still', () => {
   const FIGHT = FIGHTS.strike;
   const h = harness('strike', 1);
   h.boss.x = 100; h.boss.w = 38; h.boss.h = 44; h.boss.y = FLOOR - 44; h.boss.facing = 1;
-  h.ctx.playerBox = { x: 113, y: FLOOR - 22, w: 12, h: 22 };   // dead centre of him
+  h.ctx.playerBox = { x: 113, y: FLOOR - 22, w: 12, h: 22 };   // dead center of him
   const overlap = () => h.ctx.playerBox.x < h.boss.x + h.boss.w && h.ctx.playerBox.x + 12 > h.boss.x;
   let flips = 0, last = 1, stuck = 0;
   for (let i = 0; i < 600; i++) {
@@ -1169,7 +1169,7 @@ test('Strike Man does not get stuck inside a player who stands still', () => {
 });
 
 /**
- * THE GENERIC DEATH (owner, bug of build 1210): white and his primary colour,
+ * THE GENERIC DEATH (owner, bug of build 1210): white and his primary color,
  * then a fade — and every boss gets it, whatever his element, until his notes
  * give him a weakness death.
  */
@@ -1379,8 +1379,8 @@ test('Grass boss L3: seed pods grow, reach, burst, wilt or burn', () => {
   assert.ok(segs() <= before - 6, `a Fire hit should pull the vine back hard (${before} -> ${segs()})`);
   Object.assign(p, { hp: 0, lastHitElement: 'Fire' });
   step(h, 60 * 12);
-  assert.equal(p.state, 'gone', 'a pod burnt to death must not regrow');
-  assert.equal(h.shots.length, 0, 'a burnt pod must not burst');
+  assert.equal(p.state, 'gone', 'a pod burned to death must not regrow');
+  assert.equal(h.shots.length, 0, 'a burned pod must not burst');
   assert.ok(h.arena.patches.some((pt) => pt.id === 'hot' && pt.source === 'player'), 'no Hot left behind');
 });
 
@@ -1411,7 +1411,7 @@ test('Grass boss: Fire and Poison kills play his weakness deaths, from the floor
 
 /**
  * HIS WEAKNESS DEATHS ON HIS DRAWING: one picture of him is turned once into a
- * colour fade (to ash grey, or the greens to dry brown) and a blow-away. Held
+ * color fade (to ash gray, or the greens to dry brown) and a blow-away. Held
  * here on a small made-up picture: an outline ring, green inside, one brown pixel.
  */
 test('Grass boss: his weakness death pictures fade to ash or dry brown, then blow away', async () => {
@@ -1431,9 +1431,9 @@ test('Grass boss: his weakness death pictures fade to ash or dry brown, then blo
     const faded = pics[Death.FADE_STEPS];
     for (let i = 0; i < w * h; i++) {
       const c = hex(faded, i), was = hex(px, i);
-      assert.ok(onGrid(c), `${kind}: ${c} is not a SNES colour`);
-      if (was === '#080810') assert.equal(c, '#080810', `${kind}: the outline keeps its colour`);
-      else if (kind === 'ash') assert.ok(c.slice(1, 3) === c.slice(3, 5) && c.slice(3, 5) === c.slice(5), `${kind}: ${was} became ${c}, not grey`);
+      assert.ok(onGrid(c), `${kind}: ${c} is not a SNES color`);
+      if (was === '#080810') assert.equal(c, '#080810', `${kind}: the outline keeps its color`);
+      else if (kind === 'ash') assert.ok(c.slice(1, 3) === c.slice(3, 5) && c.slice(3, 5) === c.slice(5), `${kind}: ${was} became ${c}, not gray`);
       else if (was === '#5A4231') assert.equal(c, was, 'leaves: only the greens change');
       else { const [r, g, b] = [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16)); assert.ok(r > g && g > b, `leaves: ${was} became ${c}, not brown`); }
     }
@@ -1561,7 +1561,7 @@ test('every built room winds down after its boss dies, whenever he dies', () => 
 
 /**
  * FLASH+SHAKE (owner's fairness picks, 2 Dec 2026): OFF gives no shake at all and only a faint
- * flash, and ON leaves today's behaviour untouched.
+ * flash, and ON leaves today's behavior untouched.
  */
 test('the FLASH+SHAKE switch: off means no shake and a faint flash, on changes nothing', async () => {
   const { mix } = await import('../src/systems/sfx.js');
@@ -1606,11 +1606,11 @@ test('Wet and resting sand put out Hot; only the Rock weapon makes the Fire boss
 
 /**
  * READABLE SHOTS (owner's fairness picks, 2 Dec 2026, built 9 Dec 2026): every enemy shot has a
- * near-black rim and a light centre, so either clears 3:1 against ANY backdrop (a background
- * darker than luminance 0.11 loses to the centre, a lighter one to the rim). Shots are collected
+ * near-black rim and a light center, so either clears 3:1 against ANY backdrop (a background
+ * darker than luminance 0.11 loses to the center, a lighter one to the rim). Shots are collected
  * by playing every built fight, plus the minions' shots in GameScene.
  */
-test('every enemy shot has a near-black rim and a light centre', async () => {
+test('every enemy shot has a near-black rim and a light center', async () => {
   const { readFileSync } = await import('node:fs');
   const chan = (c) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
   const lum = (hex) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * chan(n >> 16) + 0.7152 * chan((n >> 8) & 255) + 0.0722 * chan(n & 255); };
@@ -1645,7 +1645,7 @@ test('every enemy shot has a near-black rim and a light centre', async () => {
   assert.ok(specs.size >= 4, 'the fights still fire shots this check can see');
   for (const [name, s] of specs) {
     assert.ok(s.rim && lum(s.rim) <= 0.01, `${name}: needs a near-black rim`);
-    assert.ok(lum(s.core || s.color) >= 0.43, `${name}: its centre is too dark to read on a dark room`);
+    assert.ok(lum(s.core || s.color) >= 0.43, `${name}: its center is too dark to read on a dark room`);
   }
 });
 
@@ -1675,7 +1675,7 @@ test('Grass boss: a kunai shows the picture for the way it flies, and a wilted p
   // Every way has its own frame, in that order, so a drawn frame lands on its own direction.
   DIRS.forEach((d, i) => assert.deepEqual(FRAME_DATA['boss:thorn:kunai'].clips[d].cells, [i], d));
 
-  // Poison's wilt swaps every colour of the egg but its outline, and leaves the outline alone.
+  // Poison's wilt swaps every color of the egg but its outline, and leaves the outline alone.
   const { readFileSync } = await import('node:fs');
   const { parse } = await import('../docs/sprite-fmt.js');
   const pod = parse(readFileSync(new URL('../design/sprites/boss-thorn-pod.sprite', import.meta.url), 'utf8'));
@@ -1688,7 +1688,7 @@ test('Grass boss: a kunai shows the picture for the way it flies, and a wilted p
   }
 
   // A shot that touches the egg hits it: its box is the drawing's, every breath included,
-  // standing on the floor and centred under it (owner, 10 Dec 2026).
+  // standing on the floor and centered under it (owner, 10 Dec 2026).
   let x0 = 99, x1 = -1, y0 = 99;
   for (const f of pod.frames) f.rows.forEach((row, y) => [...row].forEach((ch, x) => {
     if (ch !== '.') { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); }
@@ -1697,6 +1697,6 @@ test('Grass boss: a kunai shows the picture for the way it flies, and a wilted p
   for (const pd of room.pods) {
     assert.deepEqual([pd.w, pd.h], [x1 + 1 - x0, pod.pivot.y - y0], 'the box is the egg as drawn');
     assert.equal(pd.y + pd.h, room.floorY, 'it stands on the floor');
-    assert.equal(pd.x + pd.w / 2 - pod.pivot.x + x0, pd.x, 'centred under its drawing');
+    assert.equal(pd.x + pd.w / 2 - pod.pivot.x + x0, pd.x, 'centered under its drawing');
   }
 });

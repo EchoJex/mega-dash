@@ -74,7 +74,7 @@ export function rig() {
 export function constraints() {
   return [
     '**he stands on the pivot**, the floor under the middle of him. His collision box (what the player\'s shots '
-      + 'hit, and what hurts to touch) is 32 wide and 43 tall, centred on the pivot and standing on it; draw his '
+      + 'hit, and what hurts to touch) is 32 wide and 43 tall, centered on the pivot and standing on it; draw his '
       + 'tall, skinny body to fill about that.',
     '**`aim` has exactly one spawn point**: the shuriken the pair of vines leaves from, on its last frame. The '
       + 'vines fly from there straight at the player, so it can be anywhere on his front arm.',
@@ -89,7 +89,7 @@ export function constraints() {
     '**`cling` is how long he clings** to a wall or the ceiling before he fires again.',
     '**the vines themselves are not on this sheet**: the game draws them from the spawn point to wherever they '
       + 'reach. Draw his arms so a vine leaving the shuriken looks like it belongs to them.',
-    '**colours**: Thorn Man\'s green `#29AD18` and brown `#5A4231` with shades built from them, the near-black '
-      + 'outline, and steel-grey shuriken.',
+    '**colors**: Thorn Man\'s green `#29AD18` and brown `#5A4231` with shades built from them, the near-black '
+      + 'outline, and steel-gray shuriken.',
   ];
 }

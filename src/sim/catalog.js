@@ -6,7 +6,7 @@
  * would put a confident difficulty number next to content that does not exist,
  * which is worse than no number at all.
  *
- * So the catalogue is DERIVED — `fightFor` and `hasLadder` are the same
+ * So the catalog is DERIVED — `fightFor` and `hasLadder` are the same
  * functions the game uses — and it re-derives itself every run. When the owner
  * builds Frost Man's weapon, Frost Man's weapon appears here with no edit.
  */
@@ -33,7 +33,7 @@ const testableWeapons = () => WEAPONS
   .map((w) => w.id);
 
 /** Everything the CLI needs to explain itself and to plan a sweep. */
-export const catalogue = () => ({
+export const catalog = () => ({
   weapons: testableWeapons().map((id) => ({
     id, cls: classOf(id), passive: isPassive(id), ladder: hasLadder(id),
   })),

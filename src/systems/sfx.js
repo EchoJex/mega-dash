@@ -1,11 +1,11 @@
 /**
- * SOUND — chiptune effects synthesised at runtime, plus a narrow sampled path.
+ * SOUND — chiptune effects synthesized at runtime, plus a narrow sampled path.
  *
  * "No audio files, ever" was the rule here for the whole project's life and it
  * is still the default for everything below `sfxFile`. See that function for
  * what changed and why it is additive rather than a reversal.
  *
- * WHY SYNTHESISED
+ * WHY SYNTHESIZED
  * ---------------
  * Every sound here is a handful of numbers: a waveform, a pitch envelope, a
  * volume envelope, a duration. That is exactly how the NES sound hardware
@@ -18,7 +18,7 @@
  * WHY NOT PHASER'S AUDIO
  * ----------------------
  * Phaser's audio manager plays loaded files. There are no files. This talks to
- * the WebAudio graph directly, which is less code than wiring synthesised
+ * the WebAudio graph directly, which is less code than wiring synthesized
  * buffers through the asset pipeline would be.
  *
  * MOBILE AUTOPLAY: browsers refuse to start an AudioContext until the user has
@@ -29,7 +29,7 @@
 
 let ctx = null;
 let main = null;      // MASTER slider -> speakers
-let master = null;    // the effects bus: every synthesised voice and sample
+let master = null;    // the effects bus: every synthesized voice and sample
 let music = null;     // the BGM bus, fed by systems/music.js
 let enabled = true;
 
@@ -134,7 +134,7 @@ export function setMuted(m) {
 /**
  * ONE CACHED NOISE BUFFER, REUSED FOR EVERY NOISE VOICE.
  *
- * White noise is white noise — there is no reason to synthesise a fresh one per
+ * White noise is white noise — there is no reason to synthesize a fresh one per
  * play, and doing so was expensive in exactly the wrong place. The old code
  * allocated a Float32Array of `sampleRate * dur` and filled it with Math.random()
  * SYNCHRONOUSLY ON THE MAIN THREAD, inside the call that starts the sound. For a
@@ -307,12 +307,12 @@ export const SFX_NAMES = Object.keys(SOUNDS);
  * SAMPLED ONE-SHOTS — the narrow exception to "no audio files, ever".
  *
  * That rule at the top of this file is still the default and still right for
- * everything it covers: a synthesised effect is a handful of numbers, costs no
+ * everything it covers: a synthesized effect is a handful of numbers, costs no
  * asset bytes, and is tunable the way FEEL is. What it cannot do is let someone
  * who is not a sound engineer DROP IN a sound they already like, and the owner
  * asked for exactly that.
  *
- * So this is additive and deliberately small. Nothing synthesised changes,
+ * So this is additive and deliberately small. Nothing synthesized changes,
  * `sfx()` is untouched, and a game with no files in `public/sfx/` behaves
  * exactly as it did. A sprite FRAME may name one (`sfx=` in the `.sprite`
  * header) and `assets.js` fires it when that frame comes up.
@@ -326,7 +326,7 @@ export const SFX_NAMES = Object.keys(SOUNDS);
  * IT IS NEVER ALLOWED TO BREAK A RUN. Every failure path here — no context yet,
  * a missing file, a codec the device will not decode — resolves to silence. The
  * game must never wait on or throw because of audio, which is the same contract
- * the synthesised path has had from the start.
+ * the synthesized path has had from the start.
  */
 const samples = new Map();
 

@@ -16,7 +16,7 @@
  * On the boss's death a WRAP DOOR appears, which warps back out to a fresh area
  * themed to the next boss in the bag.
  *
- * ONE SCREEN WIDE is deliberate: it matches the NES boss rooms this is modelled
+ * ONE SCREEN WIDE is deliberate: it matches the NES boss rooms this is modeled
  * on, it means the camera never has to make a decision, and it guarantees the
  * whole fight is always visible.
  */
@@ -213,7 +213,7 @@ const COVER = { recedeRate: 0.14, regrowRate: 0.006 };
 
 const FURNITURE = {
   /**
-   * PROTO MK0 — "plain light grey room with a couple of small ceiling turrets".
+   * PROTO MK0 — "plain light gray room with a couple of small ceiling turrets".
    * Two turrets, mounted on the ceiling, inset from the walls so their spread
    * covers the room rather than firing into a corner.
    */
@@ -363,8 +363,8 @@ const FURNITURE = {
     const pw = Math.floor((a.x1 - a.x0) / n);
     a.panels = Array.from({ length: n }, (_, i) => ({
       x: a.x0 + i * pw, y: floorY - 3, w: pw, h: 3,
-      live: 0,      // frames of being energised left
-      tell: 0,      // frames of lamp warning left, before it energises
+      live: 0,      // frames of being energized left
+      tell: 0,      // frames of lamp warning left, before it energizes
     }));
     /**
      * THE TWO BOLT SPOTS, at 30% and 70% of the room's width. The owner dropped
@@ -429,8 +429,8 @@ const FURNITURE = {
       // Frames since the last scare, for the layer-2 "2nd damage source within
       // 1s" test. Counts up, so a tile nobody has touched is not special-cased.
       since: 999,
-      // Burnt by Hot: down three times as long, drawn black with embers.
-      burnt: 0,
+      // Burned by Hot: down three times as long, drawn black with embers.
+      burned: 0,
     }));
     /**
      * BUG-VS-GRASS IS DEFERRED, by the owner's call (Grass is no longer weak to
@@ -601,7 +601,7 @@ export function shakeOffset(shake) {
 
 /**
  * A room's full-screen flash. Squared, so a flash bang blinds hard and then clears quickly rather
- * than fading out through a long grey haze. With FLASH AND SHAKE off it is only a faint tint, so a
+ * than fading out through a long gray haze. With FLASH AND SHAKE off it is only a faint tint, so a
  * flash that warns of danger still warns.
  */
 export const FAINT_FLASH = 0.15;
@@ -729,11 +729,11 @@ export function stepArena(arena) {
    * A tile held down counts its hold out and then GROWS, rather than snapping
    * back — the regrowth is the window the player is fighting for, so it has to
    * be something they can see closing. Held here rather than in the hazard loop
-   * because it is the room's own behaviour: the cover creeps back whatever the
+   * because it is the room's own behavior: the cover creeps back whatever the
    * boss is doing, and it should keep creeping if his loop ever stops.
    */
   for (const c of arena.cover) {
-    if (c.burnt > 0) c.burnt--;
+    if (c.burned > 0) c.burned--;
     if (c.since < 999) c.since++;
     if (c.down > 0) {
       c.down--;
@@ -744,7 +744,7 @@ export function stepArena(arena) {
     }
     // `regrowMult` is the hazard's, not the room's: cover a BUG put down comes
     // back at half rate, cover the player shot comes back at full, and both
-    // happen in the same frame on neighbouring tiles.
+    // happen in the same frame on neighboring tiles.
     if (c.grow < 1) {
       c.grow = Math.min(1, c.grow + COVER.regrowRate * (c.regrowMult || 1));
       // A slow regrowth (bugs, Poison) lasts until the tile is fully back.
@@ -804,12 +804,12 @@ export function stepArena(arena) {
  *
  * STAY STILL is what shapes the geometry. The kinks are a function of the
  * conductor's own position and nothing else, so the same bolt is drawn every
- * frame it exists — fine to re-randomise a flicker lasting a quarter second,
+ * frame it exists — fine to re-randomize a flicker lasting a quarter second,
  * wrong for a column that stands for a full one asking to be read as a solid
  * object you must not be under.
  *
  * Neon purple rather than the yellow-white the rest of the room uses, because
- * this is the only hazard that arrives in the dark and a colour nothing else in
+ * this is the only hazard that arrives in the dark and a color nothing else in
  * the arena owns is what stops it reading as one more panel discharge.
  */
 export function drawArenaBolts(g, arena, shake) {
@@ -941,7 +941,7 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
   /**
    * THORN MAN'S GROUND COVER. Four readable states, and the player has to be
    * able to tell them apart at a glance while something else is shooting at
-   * them: fully grown, cut back to stubble, bare, and BURNT.
+   * them: fully grown, cut back to stubble, bare, and BURNED.
    *
    * Height carries the state, because height is what a plant does. A tile at
    * `grow` 1 stands nearly a player's knee high and the blades wave; cut to
@@ -950,14 +950,14 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
    * long until it is back", with no bar and no number.
    *
    * THE BURN IS BLACK WITH EMBERS, per the field, and it is the only state
-   * drawn in a colour that is not green — because it is the only one that says
+   * drawn in a color that is not green — because it is the only one that says
    * something about how long it will LAST rather than about how tall it is.
    */
   for (const c of arena.cover) {
     const x = c.x + sx, base = c.y + c.h + sy;
-    if (c.burnt > 0) {
-      // "Burnt black with small red flowing embers." The embers drift upward
-      // and are seeded off the tile's own x, so each patch smoulders
+    if (c.burned > 0) {
+      // "Burned black with small red flowing embers." The embers drift upward
+      // and are seeded off the tile's own x, so each patch smolders
       // differently and none of them flickers.
       g.fillStyle(0x101008, (1) * rv);
       g.fillRect(x, base - 3, c.w, 3);
@@ -971,7 +971,7 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
     if (c.grow <= 0.02) continue;
     const h = Math.max(1, Math.round(c.grow * c.h));
     // The mat, then blades standing out of it. Two greens so the cover has a
-    // top edge — a flat block of one colour reads as a wall, not as growth.
+    // top edge — a flat block of one color reads as a wall, not as growth.
     g.fillStyle(0x104218, (1) * rv);
     g.fillRect(x, base - Math.max(2, h * 0.4), c.w, Math.max(2, h * 0.4));
     g.fillStyle(0x29AD18, (1) * rv);
@@ -1047,8 +1047,8 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
       g.fillStyle(0xFFF7BD, (0.8) * rv);
       g.fillRect(p.x + sx, p.y - 2 + sy, p.w - 1, 2);
     } else if (p.tell > 0) {
-      // "A BLINKING RED AND YELLOW LIGHT." Two colours alternating is a
-      // hazard lamp; one steady colour is decoration. The blink is what makes
+      // "A BLINKING RED AND YELLOW LIGHT." Two colors alternating is a
+      // hazard lamp; one steady color is decoration. The blink is what makes
       // it read as a warning from across the room.
       g.fillStyle(Math.floor(p.tell / 5) % 2 ? 0xDE1018 : 0xF7D629, (0.95) * rv);
       g.fillRect(p.x + p.w / 2 - 2 + sx, p.y - 3 + sy, 4, 3);
@@ -1065,7 +1065,7 @@ export function drawArena(g, arena, viewW, shake, reveal = 1, art = null) {
      * THE ELECTRIFIED TIP. Idle it sparks now and then, which is what says a
      * live wire is hanging there at all; during the wind-up it sparks hard and
      * in the bolt's own purple, which is "the two power lines sparkle for 1s
-     * then discharge". The colour change is the tell — the rate alone would be
+     * then discharge". The color change is the tell — the rate alone would be
      * a difference you only notice in hindsight.
      */
     const winding = c.tell > 0;
@@ -1163,7 +1163,7 @@ export function drawHazards(g, arena, shake, skip = null) {
     const x = h.x + sx, y = h.y + sy;
     if (h.kind === 'rock') {
       // A hot core with a darker crust, so it reads as burning debris rather
-      // than as another grey projectile.
+      // than as another gray projectile.
       g.fillStyle(0x391810, 1); g.fillRect(x, y, h.w, h.h);
       g.fillStyle(0xE75218, 1); g.fillRect(x + 2, y + 2, h.w - 4, h.h - 4);
       g.fillStyle(0xFFC64A, 1); g.fillRect(x + 4, y + 4, h.w - 8, h.h - 8);
@@ -1226,7 +1226,7 @@ export function drawHazards(g, arena, shake, skip = null) {
 
 /**
  * Placeholder backdrops, one per themed boss. These are shapes, not art — the
- * point is that each room is recognisable at a glance before any PNG exists.
+ * point is that each room is recognizable at a glance before any PNG exists.
  * Real art replaces them via MANIFEST key `background:<bossId>`.
  */
 function drawBackdrop(g, arena, viewW, sx, sy) {
@@ -1280,9 +1280,9 @@ function drawBackdrop(g, arena, viewW, sx, sy) {
      * "A very large plasma lamp in the background with OCCASIONALLY CHANGING
      * lightning lines."
      *
-     * The tendrils used to be re-randomised every frame, which reads as static
+     * The tendrils used to be re-randomized every frame, which reads as static
      * rather than as lightning. They now hold a shape for a beat and then jump
-     * to a new one — `arena.t` quantised is the seed, so the pattern is stable
+     * to a new one — `arena.t` quantized is the seed, so the pattern is stable
      * between changes and the change itself is the event you notice.
      */
     const gx = viewW * 0.5, gy = 78, r = 34;

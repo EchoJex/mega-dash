@@ -62,7 +62,7 @@ export default function proto(S, a, viewW) {
   for (let x = 0; x < viewW; x++) beam.set(x, 6, S9[0], 80);
   const beamCv = beam.flush();
 
-  // ── the floor: a lit lip, grey warning stripes, plates, spent brass
+  // ── the floor: a lit lip, gray warning stripes, plates, spent brass
   const floor = new Raster(viewW, H - FLOOR);
   const fr = [8, 7, 5, 4, 1];
   for (let y = 0; y < H - FLOOR; y++) for (let x = 0; x < viewW; x++) {
@@ -98,7 +98,7 @@ export default function proto(S, a, viewW) {
   ], { 0: OL, 1: '#313139', 2: '#424A52', 3: '#52636B', 4: '#6B7384', 5: '#7B8C94', 6: '#94A5AD', 7: '#B5BDC6', 8: '#CED6DE', 9: '#E7E7EF' });
 
   // ── the set: blast door, bomb rack, sandbag positions, ammo cans, shells,
-  // firing chart, armour test plate, pockmarks, wall lamps
+  // firing chart, armor test plate, pockmarks, wall lamps
   const BP = { 0: OL, 1: '#212129', 2: '#313139', 3: '#424A52', 4: '#52636B', 5: '#6B7384', 6: '#7B8C94', 7: '#94A5AD', 8: '#B5BDC6', 9: '#E7E7EF' };
   const bagS = sprite(['..00000000..', '.0677777760.', '065666666540', '054555555430', '.0433333320.', '..00000000..'], { 0: OL, 2: '#423121', 3: '#5A4A31', 4: '#7B6B42', 5: '#9C845A', 6: '#B5A573', 7: '#D6BD94' });
   const canS = sprite(['0000000000000000', '0666666666666660', '0444444444444440', '0000000000000000', '0555555555555550', '0559955555555550', '0555555555555550', '0444444444444440', '0333333333333330', '0000000000000000'], { 0: OL, 3: '#293118', 4: '#424221', 5: '#525A31', 6: '#6B734A', 9: '#DEBD73' });
@@ -115,7 +115,7 @@ export default function proto(S, a, viewW) {
   }
   bomb.outline(OLc);
   const bombCv = bomb.flush();
-  // A Nullfire Drone, powered down: the grey box the player's drone is, its lens dark,
+  // A Nullfire Drone, powered down: the gray box the player's drone is, its lens dark,
   // with stubby rotor arms. Three lie about the floor, one upside down.
   const droneCv = sprite([
     '00000....00000',

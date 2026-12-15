@@ -31,8 +31,8 @@ const { WEAPONS } = await import('../src/data/weapons.js');
 // ── A tiny rasteriser in ROLE space ───────────────────────────────────
 //
 // The same four primitives Phaser's Graphics offers drawProjectile, writing
-// '1' (primary) or '2' (secondary) instead of a colour. A pixel is covered when
-// its CENTRE is inside the shape, which is what makes a 3px radius read as the
+// '1' (primary) or '2' (secondary) instead of a color. A pixel is covered when
+// its CENTER is inside the shape, which is what makes a 3px radius read as the
 // 6px ball the engine draws rather than as a 7px one.
 
 const blank = (w, h) => Array.from({ length: h }, () => Array(w).fill('.'));
@@ -69,7 +69,7 @@ const tri = (px, ax, ay, bx, by, cxx, cy2, role) => {
 
 /**
  * One projectile shape, rasterised — the same switch `drawProjectile` runs,
- * with roles where it has colours. THE BASE COLOUR IS PRIMARY; a second colour
+ * with roles where it has colors. THE BASE COLOR IS PRIMARY; a second color
  * or a faded pass is SECONDARY, because that is the only distinction three
  * roles plus transparency can carry.
  */
@@ -189,7 +189,7 @@ const FURN = {
   platforms: (px, w, h) => rect(px, 0, 0, w, h, '1'),
   lift: (px, w, h) => rect(px, 0, 0, w, h, '1'),
   panels: (px, w, h) => rect(px, 0, 0, w, h, '1'),
-  // Body, then the 3px muzzle hanging below centre — the reason the canvas is
+  // Body, then the 3px muzzle hanging below center — the reason the canvas is
   // taller than the turret.
   turrets: (px, w, h) => {
     rect(px, 0, 0, w, h - 3, '1');

@@ -3,7 +3,7 @@ import { stroke } from '../core/pixel.js';
 import { padlock } from './WheelModule.jsx';
 
 /**
- * A weapon out on the re-quip ring: a 6px disc in its boss's colour. Owned ones burn at 95% in the
+ * A weapon out on the re-quip ring: a 6px disc in its boss's color. Owned ones burn at 95% in the
  * Post Boss wheel and drop to 16% mid-fight; a picked one swells 1.5× with a white ring; the weapon
  * a boss just dropped wears the gold halo (NEW, and nothing else). `ghost` is the black, dotted
  * silhouette an equipped weapon leaves on the ring.

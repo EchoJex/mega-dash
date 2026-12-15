@@ -7,7 +7,7 @@
  * Drawn by Claude at the owner's request, 2026-11-05 ("now lets do it all again for batch 2"),
  * exactly as batch 1 was: each slice gets six backdrops, two of them scrolling in layers, and
  * three materials, each a floor, platform, spike bed, boss door and exit door. Ground keeps the
- * bedrock the owner picked in the first round, so its board offers only backdrops. Colours come
+ * bedrock the owner picked in the first round, so its board offers only backdrops. Colors come
  * from the boss's own primary and secondary, so an area still tells you whose door is coming;
  * every floor keeps the game's contrast floors against every backdrop of its slice.
  *
@@ -328,7 +328,7 @@ const FLYING = {
       }
       grad(r, 176, H, [[0, F(0.12)], [1, F(0.05)]]);
     }),
-    scrolling('AIRSHIP DOCKS', 'A harbour in the sky: airships moored at mooring towers, flags snapping in the wind. Scrolls in three layers.', 240,
+    scrolling('AIRSHIP DOCKS', 'A harbor in the sky: airships moored at mooring towers, flags snapping in the wind. Scrolls in three layers.', 240,
       { rate: 0, fixed: (r) => { grad(r, 0, H, [[0, c('#1a3060')], [0.6, c('#7aa8d8')], [1, F(0.3)]]); clouds(r, 0, { y: 120, h: 50, col: c('#a8c8e8'), lit: CLOUD2, seed: 256, cut: 0.45 }); } },
       { rate: 0.12, period: 960, fixed: (r, ox) => {
         for (let wx = Math.floor(ox / 240) * 240; wx < ox + W + 240; wx += 240) { const x = wx - ox + 60, y = 50 + mod(wx / 240, 3) * 14; for (let j = -9; j <= 9; j++) { const half = Math.floor(44 * Math.sqrt(1 - (j / 10) ** 2)); for (let i = -half; i <= half; i++) r.set(x + i, y + j, j < -5 ? F(0.32) : F(0.2)); } fillRect(r, x - 10, y + 10, 20, 5, F(0.14)); }
@@ -428,7 +428,7 @@ const PSYCHIC = {
       { rate: 0, fixed: (r) => { fillRect(r, 0, 0, W, H, P(0.05)); for (let y = 0; y < 180; y++) for (let x = 0; x < W; x++) { const d = Math.hypot(x - 240, y - 80); if (Math.floor(d / 6) % 4 === 0) r.set(x, y, P(0.14)); } } },
       { rate: 0.1, period: 480, fixed: (r, ox) => { for (let y = 20; y < 160; y++) for (let x = 0; x < W; x++) { const v = Math.sin((x + ox) * TAU / 96 + y * 0.08); if (v > 0.92 && y % 2 === 0) r.set(x, y, P2(0.6)); } } },
       { rate: 0.3, period: 480, fixed: (r, ox) => { for (let x = 0; x < W; x++) { const yc = 140 + Math.round(Math.sin((x + ox) * TAU / 240) * 16); for (let j = 0; j < 4; j++) r.set(x, yc + j * 6, j % 2 ? HOT : PINK); } dark(r, 178, P(0.05)); } }),
-    still('OBSERVATION LAB', 'A sterile lab: white panelled walls, one-way glass with someone watching, a shape turning on a plinth.', (r) => {
+    still('OBSERVATION LAB', 'A sterile lab: white paneled walls, one-way glass with someone watching, a shape turning on a plinth.', (r) => {
       panels(r, 0, { pw: 40, ph: 44, base: c('#d8d4e0'), light: c('#f0eef4'), dark: c('#b0aabc') });
       fillRect(r, 120, 40, 240, 90, c('#2a2438')); for (let x = 120; x < 360; x++) { r.set(x, 40, c('#9a90a8')); r.set(x, 129, c('#9a90a8')); }
       for (let y = 40; y < 130; y++) for (let x = 120; x < 360; x++) if ((x - y) % 40 < 3 && y < 90) r.set(x, y, c('#4a4060'));

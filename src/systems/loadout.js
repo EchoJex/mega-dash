@@ -15,7 +15,7 @@
  * earned.
  *
  *   OFFENSIVE — the owner's ladder of 9 Dec 2026, in their words: "sidearm shall always be
- *   equippable. A new game starts with it equipped in slot one. This would be offence lvl 0. off
+ *   equippable. A new game starts with it equipped in slot one. This would be offense lvl 0. off
  *   lvl 1 allows for Either Sidearm OR unlocked weapon, but still no Slot 2. Off lvl 2 unlocks
  *   Slot 2 but only one offensive weapon active at a time, and then level 3 is when 1 to 2
  *   offencive slots can be active at a time"
@@ -212,7 +212,7 @@ function markOn(lo, id) {
  * With room to spare this is a plain on/off. When the cap is tighter than the
  * number of filled slots it becomes a RADIO — switching one on switches the
  * longest-untouched one off — and the last one standing cannot be switched off
- * if the class has a minimum. That single behaviour covers offensive rank 1's
+ * if the class has a minimum. That single behavior covers offensive rank 1's
  * "the slot or the sidearm, never both" and defensive rank 2's "up to one",
  * without either needing a rule of its own.
  */
@@ -351,7 +351,7 @@ export function equip(lo, id, index) {
  * Returns the slot index it landed in, or -1 when the class has no room — which
  * is the caller's cue to open the loadout picker instead of silently benching a
  * weapon the player just earned. At rank 0 there is never room, and that is not
- * an error: the weapon is unlocked, levelling, and waiting for the Hub.
+ * an error: the weapon is unlocked, leveling, and waiting for the Hub.
  */
 export function autoEquip(lo, id) {
   const cls = classOf(id);

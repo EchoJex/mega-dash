@@ -13,7 +13,7 @@ _Where: Tile, leaf kunai, seed pod — 6 looks each › element_
 
 > Done: 6 new pods, in the bottom section of this board, each breathing at game speed. All are upside-down strawberries: a pointed top, wide low down, in a cup of 7 leaves that no longer moves. Only the pod breathes.
 >
-> The pods now have their own 15-colour palette instead of the old two colours plus outline: 7 greens, a seed cream and its shade, a glow yellow, amber, and 3 browns.
+> The pods now have their own 15-color palette instead of the old two colors plus outline: 7 greens, a seed cream and its shade, a glow yellow, amber, and 3 browns.
 >
 > 1 SEEDED: cream seeds in a diamond pattern, each with a dark dimple under it.
 > 2 RIPENING: pale at the tip, deepening to green at the base.
@@ -112,7 +112,7 @@ _Where: Thorn Man idle — 24 looks › element_
 
 **Claude (via the user) — 2026-11-04T06:44**
 
-> Round 2 is up on this board, grown from 17 and 19: leaf horns, the 4-point star, and either the gi or the leaf armour. What makes him read as a ninja now:
+> Round 2 is up on this board, grown from 17 and 19: leaf horns, the 4-point star, and either the gi or the leaf armor. What makes him read as a ninja now:
 > - Crouched fighting stances instead of standing straight: READY (rows 1-2), GUARD with a shuriken raised in front of his face (rows 3-4), and LOW, a deep lunge (rows 5-6).
 > - A narrow waist up to broad shoulders, a crossed collar, and a sash with a knotted tail.
 > - A dark hood with a glowing yellow eye slit, and scarf tails streaming behind him.
@@ -120,7 +120,7 @@ _Where: Thorn Man idle — 24 looks › element_
 > - Hooked pinwheel shuriken in place of the plain crosses.
 > - Rounded shading: he's lit from the upper left, and anything on his far side is a shade darker.
 >
-> The 4 looks in each row are the headdress: horns with a short scarf, horns with a long scarf, a single leaf crest, or a hood with horns. Odd numbers wear the gi, even numbers the leaf armour.
+> The 4 looks in each row are the headdress: horns with a short scarf, horns with a long scarf, a single leaf crest, or a hood with horns. Odd numbers wear the gi, even numbers the leaf armor.
 >
 > The idle is now 4 frames of 15 steps, still one second, so his scarf flutters and the stars spin smoothly. The hit box hasn't changed. Pick a number, or say what still isn't ninja enough.
 

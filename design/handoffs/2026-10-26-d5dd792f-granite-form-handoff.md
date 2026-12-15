@@ -7,18 +7,18 @@ the build, `npm test`), so by the owner's call it went straight in.
 
 - **weapon-granite_form-boulder**
   - 12 frames redrawn
-  - colours: 15 in all (12 added)
+  - colors: 15 in all (12 added)
   - roll: 12 frames (was 4); lasts 36 steps (was 16)
 - **weapon-granite_form-rocker**
   - 7 frames redrawn
-  - colours: 15 in all (12 added)
+  - colors: 15 in all (12 added)
   - walk: 6 frames (was 2); same length, frames re-timed
 - **weapon-granite_form-statue**
   - 2 frames redrawn
-  - colours: 10 in all (7 added)
+  - colors: 10 in all (7 added)
 - **weapon-granite_form-stone**
   - 1 frame redrawn
-  - colours: 10 in all (7 added)
+  - colors: 10 in all (7 added)
 
 ## The design's own note
 
@@ -34,8 +34,8 @@ the build, `npm test`), so by the owner's call it went straight in.
 > 
 > | sheet | what is drawn |
 > |---|---|
-> | `weapon-granite_form-statue` | `chest`: a treasure chest carved from grey granite, with brown stone straps, a stone lock and a crack. It was narrowed to 22 px wide, at the owner's request, to sit closer to his 12 × 22 body box. `monolith`: a plain upright slab of dark polished brown granite with a diagonal shine. **`megaman`: NOT drawn**. It is the placeholder exactly as it was, character for character, left for the owner to draw himself. |
-> | `weapon-granite_form-boulder` | `roll`: the owner's pick from six options (option 3). A chunky cut rock with flat faces, each face a grey, taupe or brown tone of Granite Man's stone, with warm and dark flecks. It is about 29 px across and turns one full turn per loop. |
+> | `weapon-granite_form-statue` | `chest`: a treasure chest carved from gray granite, with brown stone straps, a stone lock and a crack. It was narrowed to 22 px wide, at the owner's request, to sit closer to his 12 × 22 body box. `monolith`: a plain upright slab of dark polished brown granite with a diagonal shine. **`megaman`: NOT drawn**. It is the placeholder exactly as it was, character for character, left for the owner to draw himself. |
+> | `weapon-granite_form-boulder` | `roll`: the owner's pick from six options (option 3). A chunky cut rock with flat faces, each face a gray, taupe or brown tone of Granite Man's stone, with warm and dark flecks. It is about 29 px across and turns one full turn per loop. |
 > | `weapon-granite_form-rocker` | The Lv10 walker, the owner's pick from 24 + 12 options ("stubby 7"). The same cut-stone boulder on three stubby, kneeless stone legs, in a wide stance, with no eyes. `stand` is one picture. `walk` is the three legs stepping in turn. |
 > | `weapon-granite_form-stone` | `loose`: a small shaded pebble, 8 × 7, sitting on the floor. |
 > 
@@ -52,9 +52,9 @@ the build, `npm test`), so by the owner's call it went straight in.
 > - **No hit areas, spawn points or pivots changed.** None of these sheets carries a hit area or a spawn point.
 >   Every pivot is where it was: 20, 38 on the 40 × 40 sheets and 5, 9 on the stone. Every picture's lowest row
 >   sits on the row just above its pivot.
-> - **Colours:** statue 10, boulder 15, walker 15, stone 10. Keys `0`, `1` and `2` still mean the outline,
+> - **Colors:** statue 10, boulder 15, walker 15, stone 10. Keys `0`, `1` and `2` still mean the outline,
 >   Granite Man's primary and his secondary, so the untouched `megaman` frame keeps its look. The statue sheet
->   has five free colour slots for the owner's megaman picture.
+>   has five free color slots for the owner's megaman picture.
 > - **Frame status:** every drawn frame is `draft`. The `megaman` frame still says `ready`, because it is the
 >   placeholder line untouched. The import turns it to `draft` like the rest.
 > 

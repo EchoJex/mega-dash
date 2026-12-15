@@ -1,7 +1,7 @@
 /**
  * Data integrity for minions, pickups and the meta upgrades.
  *
- * These guard the rules that are easy to break by hand-editing a colour or a
+ * These guard the rules that are easy to break by hand-editing a color or a
  * ladder and hard to notice while playing.
  */
 import { test } from 'node:test';
@@ -50,19 +50,19 @@ test('bosses.js matches design/TRACKER.md', () => {
   }
 });
 
-// NOTE: minion colours are deliberately UNCONSTRAINED against the boss
+// NOTE: minion colors are deliberately UNCONSTRAINED against the boss
 // palette. The 17 boss primaries are perceptually spaced against each other;
 // minions are not part of that set, so there is no separation test here.
 
-test('minions carry the three identity colours: primary, secondary, shared outline', () => {
+test('minions carry the three identity colors: primary, secondary, shared outline', () => {
   for (const m of MINIONS) {
     assert.equal(m.outline, '#080810', `${m.id} must use the shared outline`);
     assert.equal(new Set([m.primary, m.secondary, m.outline]).size, 3,
-      `${m.id} must have three distinct colours`);
+      `${m.id} must have three distinct colors`);
   }
 });
 
-test('every slice but Typeless has its own copy of each minion, in its boss\'s colour', () => {
+test('every slice but Typeless has its own copy of each minion, in its boss\'s color', () => {
   for (const b of BOSSES) for (const m of MINIONS) {
     const v = minionFor(m, b);
     if (b.element === 'Typeless') { assert.equal(v, m); continue; }
@@ -77,7 +77,7 @@ test('every minion walks or flies, and there is at least one of each', () => {
   assert.ok(MINIONS.some((m) => m.kind === 'ground') && MINIONS.some((m) => m.kind === 'air'));
 });
 
-test('the elite rim is not one of the minion palette colours', () => {
+test('the elite rim is not one of the minion palette colors', () => {
   // otherwise an elite would be indistinguishable from its base form
   for (const m of MINIONS) {
     assert.ok(![m.primary, m.secondary, m.outline].includes(ELITE_OUTLINE));
@@ -174,7 +174,7 @@ test('the null weapon is an outline-only silhouette that fires nothing', () => {
 });
 
 test('the sidearm occupies a wheel slot like any other weapon', () => {
-  // Structural only. The sidearm's COLOURS are a placeholder and are
+  // Structural only. The sidearm's COLORS are a placeholder and are
   // deliberately not asserted — see the testing note in CLAUDE.md.
   //
   // THROUGH THE CONSTANT, NOT THE LITERAL. These asserted `'buster'` by hand,
@@ -210,7 +210,7 @@ test('every weapon ladder entry names a real weapon', () => {
   }
 });
 
-test('a weapon without a ladder still levels, it just does not change behaviour', () => {
+test('a weapon without a ladder still levels, it just does not change behavior', () => {
   // Guards the placeholder path staying intact while ladders are filled one at
   // a time — a half-migrated weapon must never become unplayable.
   for (const w of WEAPONS) {
@@ -222,7 +222,7 @@ test('a weapon without a ladder still levels, it just does not change behaviour'
 /**
  * DEV LAYER CYCLING — the boss selector's whole point.
  *
- * Shipped behaviour clamps at layer 3 forever: a boss you have beaten five
+ * Shipped behavior clamps at layer 3 forever: a boss you have beaten five
  * times must not become easy again, or the meta progression means nothing.
  * But that makes layers 1 and 2 unreachable for testing once you have won
  * three times, so dev mode wraps instead: encounter 4 is encounter 1 again.
@@ -285,7 +285,7 @@ test('every weapon class matches the tracker dropdown', () => {
   }
 });
 
-test('boss primary colours are all distinct', () => {
+test('boss primary colors are all distinct', () => {
   // The 17 primaries are perceptually spaced; two identical ones would make a
   // boss unidentifiable at a glance. Distinctness is structural, so it is
   // asserted — the SPACING is a tuned property and deliberately is not.

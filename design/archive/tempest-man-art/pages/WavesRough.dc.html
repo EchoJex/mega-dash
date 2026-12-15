@@ -81,7 +81,7 @@ var STYLES = [
   { id: 'E', name: 'E · CHUNKY CLUMPS', desc: 'THE FOAM IN IRREGULAR BLOCKY CLUMPS: TWO ROWS OF WHITE ON TOP, PALE CYAN SHADOW UNDER, A DARK EDGE ON THE UNDERSIDE ONLY. CLUMPS BREAK OFF THE LIP AS SPRAY.' },
   { id: 'F', name: 'F · LACE', desc: 'A NET OF THIN FOAM LINES WITH HOLES OF WATER IN IT OVER THE CREST AND FACE, THE CELL PATTERN OF HOKUSAI’S FOAM, SHIFTING EVERY FEW STEPS.' },
 ];
-// The curl's centre line: where the lip leaves the crest, rolls forward and down.
+// The curl's center line: where the lip leaves the crest, rolls forward and down.
 function curlOf(cx, dir, sc) {
   var R = 14 * Math.max(0.3, sc), H0 = FLOOR - GW - waveH(0, sc), px = cx + 0.87 * R * dir, py = H0 + 0.5 * R, pts = [];
   for (var i = 0; i <= 40; i++) {
@@ -173,7 +173,7 @@ function paintRough(style, cx, dir, sc, step) {
     for (var s2 = 0; s2 < 6; s2++) clump(end.x + (5 + hash(s2, fl, 3) * 16) * dir, end.y - 4 + hash(fl, s2, 4) * 14, 2 + Math.floor(hash(s2, 9, fl) * 3), 2 + Math.floor(hash(s2, 8, fl) * 2), s2 + fl * 13);
     for (var k3 = 0; k3 < 4; k3++) { var bd3 = -(6 + k3 * 7); clump(cx + bd3 * dir, top(bd3) - 1, 5 - k3, 3, k3 * 31 + fl); }
   } else if (style === 'F') {
-    // cells: points on a coarse grid, jittered; foam on the borders between neighbouring cells
+    // cells: points on a coarse grid, jittered; foam on the borders between neighboring cells
     var cell = function (X, Y) {
       var gx = Math.floor(X / 6), gy = Math.floor(Y / 6), best = 1e9, second = 1e9;
       for (var oy = -1; oy <= 1; oy++) for (var ox = -1; ox <= 1; ox++) {

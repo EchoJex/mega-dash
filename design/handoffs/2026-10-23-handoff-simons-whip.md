@@ -15,7 +15,7 @@ the build, `npm test`), so by the owner's call it went straight in.
   - lowCrackLonger: removed
 - **weapon-simons_whip-held**
   - 25 frames redrawn
-  - colours: 12 in all (8 added, 1 changed)
+  - colors: 12 in all (8 added, 1 changed)
   - crack: its hit area reaches 8 px further forward, 1 px further back, 9 px higher at the top, 6 px higher at the bottom
   - crackLong: its hit area reaches 12 px further forward, 6 px further back, 8 px higher at the top, 2 px higher at the bottom
   - crackLonger: its hit area reaches 17 px further forward, 5 px higher at the top, 3 px higher at the bottom
@@ -40,10 +40,10 @@ the build, `npm test`), so by the owner's call it went straight in.
 > 
 > - `weapon-simons_whip-held.sprite`: the vine. Thorn Man green, segmented, with brown
 >   thorns growing out of the stem and a white-and-gold glint on the tip when cracked out.
->   12 colours.
-> - `weapon-simons_whip-body.sprite`: his three Simon poses in his own twelve colours:
+>   12 colors.
+> - `weapon-simons_whip-body.sprite`: his three Simon poses in his own twelve colors:
 >   pulled back, arm raised barely over his helmet (a swing round from the side), arm
->   thrust forward. His feet are planted a little wider than his idle, centred under him,
+>   thrust forward. His feet are planted a little wider than his idle, centered under him,
 >   and his body sits exactly where his standing picture puts it, so he does not hop
 >   when a crack starts. The sliding clips put the same upper body on his own slide's
 >   legs, both feet leading.

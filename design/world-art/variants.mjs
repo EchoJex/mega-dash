@@ -20,7 +20,7 @@ import { Raster, hex, pick, hash, noise1, noise2, OL } from '../../src/systems/a
 import { BOSSES } from '../../src/data/bosses.js';
 import { themeFor } from '../../src/systems/arena.js';
 import { W, H, FLOOR, rect, blit, inTooth, paintDoor } from '../../src/systems/area-art/kit.js';
-import { BEDROCK as B, BEDROCK_COLOURS as B_, CASTLE, CASTLE_COLOURS, STEEL_PLATES, STEEL_PLATES_COLOURS } from '../../src/systems/area-art/materials.js';
+import { BEDROCK as B, BEDROCK_COLORS as B_, CASTLE, CASTLE_COLORS, STEEL_PLATES, STEEL_PLATES_COLORS } from '../../src/systems/area-art/materials.js';
 
 export { W, H, FLOOR };
 export const PADS = 199;
@@ -70,7 +70,7 @@ export const STYLES = { TODAY, A, B, C: Cc };
 // ── Backdrops ─────────────────────────────────────────────────────────
 //
 // Each is built from the coming boss's primary, never brighter than today's
-// flat colour (k = 0.16) anywhere near the ground, so the ground and its edge
+// flat color (k = 0.16) anywhere near the ground, so the ground and its edge
 // keep at least the contrast they have now against all seventeen.
 
 export const BACKDROPS = {
@@ -115,7 +115,7 @@ export const BACKDROPS = {
         const k = 0.05 + 0.11 * Math.min(1, y / 170);
         for (let x = 0; x < W; x++) r.set(x, y, pick([tone(b, k - 0.015), tone(b, k)], 0.5, x, y));
       }
-      // A far moon in the boss's own colour, high and to the right.
+      // A far moon in the boss's own color, high and to the right.
       const mx = 392, my = 58, mr = 15, moon = [tone(b, 0.2), tone(b, 0.26), tone(b, 0.32)];
       for (let y = my - mr; y <= my + mr; y++) for (let x = mx - mr; x <= mx + mr; x++) {
         const dx = x + 0.5 - mx, dy = y + 0.5 - my;
@@ -214,4 +214,4 @@ export function contrast(style) {
 }
 
 // Shared with the per-slice kits (materials.mjs, backdrops.mjs).
-export { c, rect, blit, inTooth, paintDoor, tone, STEEL_PLATES_COLOURS as A_, B_, CASTLE_COLOURS as C_ };
+export { c, rect, blit, inTooth, paintDoor, tone, STEEL_PLATES_COLORS as A_, B_, CASTLE_COLORS as C_ };

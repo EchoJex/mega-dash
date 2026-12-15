@@ -7,24 +7,24 @@ the build, `npm test`), so by the owner's call it went straight in.
 
 - **weapon-draco_blaster-beam**
   - 14 frames redrawn
-  - colours: 9 in all (5 added, 1 removed, 4 changed)
+  - colors: 9 in all (5 added, 1 removed, 4 changed)
   - start: 4 frames (was 2); same length, frames re-timed
   - body: 4 frames (was 2); same length, frames re-timed
 - **weapon-draco_blaster-blast**
   - 2 frames redrawn
-  - colours: 8 in all (5 added, 2 removed, 3 changed)
+  - colors: 8 in all (5 added, 2 removed, 3 changed)
 - **weapon-draco_blaster-held**
   - 10 frames redrawn
-  - colours: 13 in all (8 added, 4 changed)
+  - colors: 13 in all (8 added, 4 changed)
 - **weapon-draco_blaster-puff**
   - 3 frames redrawn
-  - colours: 10 in all (6 added, 1 removed, 4 changed)
+  - colors: 10 in all (6 added, 1 removed, 4 changed)
 - **weapon-draco_blaster-streak**
   - 3 frames redrawn
-  - colours: 4 in all (1 removed, 3 changed)
+  - colors: 4 in all (1 removed, 3 changed)
 - **weapon-draco_blaster-wave**
   - 2 frames redrawn
-  - colours: 7 in all (4 added, 2 removed, 3 changed)
+  - colors: 7 in all (4 added, 2 removed, 3 changed)
 
 ## The design's own note
 

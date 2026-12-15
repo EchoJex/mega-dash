@@ -43,9 +43,9 @@ import { weaponSheets } from '../src/data/weapon-art.js';
 /**
  * An RGBA canvas that knows nothing about the game — set a pixel, write a file.
  *
- * Colours are `[r, g, b, a]`. `set` is a hard REPLACE rather than a blend: a
+ * Colors are `[r, g, b, a]`. `set` is a hard REPLACE rather than a blend: a
  * template is made of flat guide marks, and alpha compositing would turn a
- * gridline crossing a box edge into a third colour nobody chose.
+ * gridline crossing a box edge into a third color nobody chose.
  */
 class Canvas {
   constructor(w, h) {
@@ -64,7 +64,7 @@ class Canvas {
   }
 
   /**
-   * Lay a translucent colour OVER what is already there, rather than replacing
+   * Lay a translucent color OVER what is already there, rather than replacing
    * it. The collision-box wash needs this: replacing left the box interior more
    * transparent than the "transparent" checker around it, so the one part of
    * the canvas that is not empty looked like the only part that was.
@@ -148,7 +148,7 @@ const PICKUP_GRID = num(display, /^\s*pickup:\s*\{ w: (\d+)/m, 'pickup grid');
  * playtester content gate follows.
  *
  * `boss` is carried through because it is the shot's PALETTE: a Blaze Wheel
- * bullet is drawn in Blaze Man's three colours and re-tunes with him. The
+ * bullet is drawn in Blaze Man's three colors and re-tunes with him. The
  * sidearm's is null and falls back to the sidearm palette below.
  */
 const weaponRows = [...src('src/data/weapons.js')
@@ -164,7 +164,7 @@ const pickupRows = [...src('src/systems/pickups.js')
 if (pickupRows.length !== 3) throw new Error(`read ${pickupRows.length} pickups, expected 3`);
 
 /**
- * The sidearm's and the pickups' three colours DO travel in here, and that is
+ * The sidearm's and the pickups' three colors DO travel in here, and that is
  * not a contradiction of the note above. That note is about BOSS palettes,
  * which live in `boss-data.json` because the tracker owns them; these two have
  * no other machine-readable home at all, so this is the only copy rather than
@@ -214,7 +214,7 @@ for (const [label, grid, box] of [
 
 const C = {
   // The canvas itself: a checker so transparency reads as transparency rather
-  // than as a colour the artist might think is theirs.
+  // than as a color the artist might think is theirs.
   checkA: [26, 30, 38, 255],
   checkB: [34, 39, 48, 255],
   grid: [58, 66, 80, 255],
@@ -223,7 +223,7 @@ const C = {
   boxFill: [92, 205, 213, 38],
   slide: [245, 211, 40, 255],     // the player's slide box
   base: [234, 106, 52, 255],      // the baseline: where the feet sit
-  centre: [154, 118, 255, 255],   // the centre line the sprite is aligned on
+  center: [154, 118, 255, 255],   // the center line the sprite is aligned on
 };
 
 // ── The native-size guides ────────────────────────────────────────────
@@ -238,13 +238,13 @@ const C = {
  */
 function guide(gridW, gridH, box, extra = null) {
   const cv = new Canvas(gridW, gridH);
-  // Transparent ground, checkered so it cannot be mistaken for a colour.
+  // Transparent ground, checkered so it cannot be mistaken for a color.
   for (let y = 0; y < gridH; y++) {
     for (let x = 0; x < gridW; x++) {
       cv.set(x, y, ((x >> 1) + (y >> 1)) % 2 ? C.checkA : C.checkB);
     }
   }
-  // The collision box, horizontally centred and bottom-anchored — which is
+  // The collision box, horizontally centered and bottom-anchored — which is
   // exactly what AssetLayer.draw does with `cx` and `bottom`.
   const bx = Math.round((gridW - box.w) / 2);
   const by = gridH - box.h;
@@ -255,15 +255,15 @@ function guide(gridW, gridH, box, extra = null) {
     cv.stroke(ex, gridH - extra.box.h, extra.box.w, extra.box.h, extra.color);
   }
   /**
-   * TWO COLUMNS, not one. Every sprite grid here is even-width, so the centre
+   * TWO COLUMNS, not one. Every sprite grid here is even-width, so the center
    * is the BOUNDARY between two columns rather than a column — drawing one of
    * them marks a line that is half a pixel off the axis the game actually
    * aligns to, and on a symmetrical sprite that is the difference between a
    * face that looks straight and one that does not.
    */
   for (let y = 0; y < gridH; y++) {
-    cv.set(gridW / 2 - 1, y, C.centre);
-    cv.set(gridW / 2, y, C.centre);
+    cv.set(gridW / 2 - 1, y, C.center);
+    cv.set(gridW / 2, y, C.center);
   }
   // LAST, so nothing paints over it. The baseline is the single most important
   // line on the sheet — it is where the ground is — and the slide box's bottom
@@ -312,14 +312,14 @@ function panel(cv, ox, oy, gridW, gridH, box, extra) {
     for (let x = 0; x < gridW * ZOOM; x++) cv.set(ox + x, oy + y * ZOOM, c);
   }
   // The collision box outline, on the boundary lines so it reads as an edge
-  // between cells rather than as a row of coloured cells.
+  // between cells rather than as a row of colored cells.
   const px = ox + bx * ZOOM, py = oy + by * ZOOM;
   cv.stroke(px, py, box.w * ZOOM + 1, box.h * ZOOM + 1, C.box);
   cv.stroke(px - 1, py - 1, box.w * ZOOM + 3, box.h * ZOOM + 3, C.box);
   // The baseline, along the bottom of the grid.
   cv.fill(ox, oy + gridH * ZOOM - 1, gridW * ZOOM + 1, 2, C.base);
-  // The centre column the sprite is aligned on.
-  for (let y = 0; y < gridH * ZOOM; y++) cv.set(ox + (gridW / 2) * ZOOM, oy + y, C.centre);
+  // The center column the sprite is aligned on.
+  for (let y = 0; y < gridH * ZOOM; y++) cv.set(ox + (gridW / 2) * ZOOM, oy + y, C.center);
   if (extra) {
     const ex = ox + Math.round((gridW - extra.box.w) / 2) * ZOOM;
     const ey = oy + (gridH - extra.box.h) * ZOOM;
@@ -421,30 +421,30 @@ above; no single boss sits exactly on it.
 
 ## How the game places your art
 
-\`AssetLayer.draw\` centres the sprite horizontally on the collision box and
+\`AssetLayer.draw\` centers the sprite horizontally on the collision box and
 aligns its BOTTOM edge to the box's bottom edge:
 
-    centre x = actor.x + actor.w / 2       bottom = actor.y + actor.h
+    center x = actor.x + actor.w / 2       bottom = actor.y + actor.h
 
 So the grid is a **ceiling, not a frame**. Draw anywhere in it and use
 transparency to carve the real silhouette; art is never stretched to fit a
 collision box. The orange row is the baseline — whatever you want standing on
-the ground goes there. The violet column is the centre the game aligns to.
+the ground goes there. The violet column is the center the game aligns to.
 
-## Colour key
+## Color key
 
-| colour | meaning |
+| color | meaning |
 |---|---|
 | cyan | the collision box — where the game registers a hit |
 | gold | the second box, where there is one: the player's SLIDE box, or the PIXIE's box on the minion sheet |
 | orange | the baseline. The sprite's bottom edge lands here |
-| violet | the centre column the sprite is aligned on |
-| grey checker | transparent |
+| violet | the center column the sprite is aligned on |
+| gray checker | transparent |
 
 ## One thing to watch
 
 The sprite grid is even-width in every class. A collision box whose width has
-the OPPOSITE parity cannot centre exactly, and \`draw\` resolves it with
+the OPPOSITE parity cannot center exactly, and \`draw\` resolves it with
 \`Math.round\` — half a pixel to one side. It is invisible in play and it is not
 a bug, but if you are matching a silhouette to a box down to the pixel, that is
 where the odd column goes. Any row flagged above has it.
@@ -461,7 +461,7 @@ where the odd column goes. Any row flagged above has it.
  *
  * The palette is deliberately NOT in here. It lives in `boss-data.json`, which
  * is generated from the tracker, and duplicating it would make two files that
- * could disagree about what colour a boss is.
+ * could disagree about what color a boss is.
  */
 /**
  * EVERY PIECE OF ARENA FURNITURE, MEASURED BY BUILDING THE ROOM.

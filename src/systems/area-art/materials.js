@@ -34,13 +34,13 @@ const crystalTips = (x, w) => {
 };
 /**
  * THINGS ON A SPIKE BED THAT MOVE BY THEMSELVES: `at(x, w, t)` lists them as [x, y, k] pixels at
- * step `t`, k picking one of `colours`. The batteries crackle (the owner's answer, 5 Nov 2026, so
+ * step `t`, k picking one of `colors`. The batteries crackle (the owner's answer, 5 Nov 2026, so
  * they read as something that hurts rather than something to collect): now and then a spark
- * zigzags between two neighbouring nubs for a few steps.
+ * zigzags between two neighboring nubs for a few steps.
  */
 const SPARKS = {
   batteries: {
-    colours: ['#fffbe0', '#f5d328'],
+    colors: ['#fffbe0', '#f5d328'],
     at(x, w, t) {
       const nubs = batteryNubs(x, w), out = [], y = FLOOR - 7, flick = Math.floor(t / 2) & 1;
       for (let i = 0; i + 1 < nubs.length; i++) {
@@ -56,7 +56,7 @@ const SPARKS = {
   // The crystals glisten (the owner's ask for Rock, 6 Nov 2026: "glisteny violet crystals"): each one
   // catches the light for 8 steps of every 60, a glint at its tip that flares to a little star.
   crystals: {
-    colours: ['#ffffff', '#e8d8ff'],
+    colors: ['#ffffff', '#e8d8ff'],
     at(x, w, t) {
       const out = [];
       for (const [cx, h, i, lean] of crystalTips(x, w)) {
@@ -158,7 +158,7 @@ const SPIKES = {
   },
   glass(r, x, w, P) {
     // Obsidian (the owner's ask for Fire, 5 Nov 2026): jagged jet-black glass, each shard lit
-    // white down its left edge and caught dark grey on its right, so it reads on a dark sky.
+    // white down its left edge and caught dark gray on its right, so it reads on a dark sky.
     const n = Math.max(1, Math.round(w / 5)), tw = w / n;
     blit(r, bed(w, (t) => {
       for (let i = 0; i < n; i++) {
@@ -651,7 +651,7 @@ function comb(P, o = {}) {
 /** The bedrock's door, 16 by 28: a round-topped stone arch, dark with a cyan rune for a boss, gold for the way out. */
 function bedrockDoor(kind) {
   const d = new Raster(16, 28), gold = kind === 'exit';
-  const stones = [BEDROCK_COLOURS.dark, BEDROCK_COLOURS.base, BEDROCK_COLOURS.mid, BEDROCK_COLOURS.light];
+  const stones = [BEDROCK_COLORS.dark, BEDROCK_COLORS.base, BEDROCK_COLORS.mid, BEDROCK_COLORS.light];
   for (let j = 0; j < 28; j++) for (let i = 0; i < 16; i++) {
     // A round-topped arch: outside the curve stays clear.
     const dx = i + 0.5 - 8, dy = j + 0.5 - 8;
@@ -663,7 +663,7 @@ function bedrockDoor(kind) {
         : pick([hex('#0a0a12'), hex('#0e2236'), hex('#1c4a66')], 0.15 + 0.8 * t, i, j));
     } else {
       const mortar = (j % 5 === 0) || ((i + (Math.floor(j / 5) % 2) * 2) % 4 === 0 && j > 8);
-      d.set(i, j, mortar ? BEDROCK_COLOURS.crack : stones[1 + Math.floor(hash(i >> 1, Math.floor(j / 5), 41) * 3)]);
+      d.set(i, j, mortar ? BEDROCK_COLORS.crack : stones[1 + Math.floor(hash(i >> 1, Math.floor(j / 5), 41) * 3)]);
     }
   }
   if (!gold) { // a cyan rune in the dark: two chevrons over a bar
@@ -673,7 +673,7 @@ function bedrockDoor(kind) {
   return d;
 }
 
-export const BEDROCK_COLOURS = {
+export const BEDROCK_COLORS = {
   crack: hex('#3a3026'), dark: hex('#5a4a38'), base: hex('#6e5c45'), mid: hex('#7a6750'), light: hex('#86735a'),
   lip: hex('#4a3c2c'), cap0: hex('#efe3bc'), cap1: hex('#c2a874'),
   shard: [hex('#f1e9da'), hex('#cdbfa6'), hex('#968871'), hex('#6b5f4e')],
@@ -682,36 +682,36 @@ export const BEDROCK = {
   name: 'B',
   check: { ground: '#6e5c45', cap: '#c2a874' },
   ground(r, x1, x2) {
-    const rp = [BEDROCK_COLOURS.dark, BEDROCK_COLOURS.base, BEDROCK_COLOURS.mid, BEDROCK_COLOURS.light];
+    const rp = [BEDROCK_COLORS.dark, BEDROCK_COLORS.base, BEDROCK_COLORS.mid, BEDROCK_COLORS.light];
     for (let y = FLOOR; y < H; y++) for (let x = x1; x < x2; x++) {
       let col;
-      if (y === FLOOR) col = hash(x, 1, 5) < 0.18 ? BEDROCK_COLOURS.cap1 : BEDROCK_COLOURS.cap0;
-      else if (y === FLOOR + 1) col = BEDROCK_COLOURS.cap1;
-      else if (y === FLOOR + 2 || (y === FLOOR + 3 && hash(x >> 1, 2, 9) < 0.3)) col = BEDROCK_COLOURS.lip;
+      if (y === FLOOR) col = hash(x, 1, 5) < 0.18 ? BEDROCK_COLORS.cap1 : BEDROCK_COLORS.cap0;
+      else if (y === FLOOR + 1) col = BEDROCK_COLORS.cap1;
+      else if (y === FLOOR + 2 || (y === FLOOR + 3 && hash(x >> 1, 2, 9) < 0.3)) col = BEDROCK_COLORS.lip;
       else {
         const band = Math.sin((y + 5 * noise1(x * 0.045, 3)) * 0.75);
         const v = 0.48 + 0.22 * band + 0.25 * (noise2(x * 0.18, y * 0.35, 7) - 0.5);
         col = pick(rp, Math.max(0.12, v), x, y);
-        if (hash(x >> 2, y >> 2, 11) > 0.94 && ((x & 3) < 2) && ((y & 3) === 1)) col = BEDROCK_COLOURS.light;   // pebbles
-        if (hash(x >> 2, y >> 2, 11) > 0.94 && ((x & 3) < 2) && ((y & 3) === 2)) col = BEDROCK_COLOURS.crack;
+        if (hash(x >> 2, y >> 2, 11) > 0.94 && ((x & 3) < 2) && ((y & 3) === 1)) col = BEDROCK_COLORS.light;   // pebbles
+        if (hash(x >> 2, y >> 2, 11) > 0.94 && ((x & 3) < 2) && ((y & 3) === 2)) col = BEDROCK_COLORS.crack;
       }
-      if (x === x1 && y > FLOOR + 1) col = BEDROCK_COLOURS.light;
-      if (x === x2 - 1 && y > FLOOR + 1) col = BEDROCK_COLOURS.crack;
+      if (x === x1 && y > FLOOR + 1) col = BEDROCK_COLORS.light;
+      if (x === x2 - 1 && y > FLOOR + 1) col = BEDROCK_COLORS.crack;
       r.set(x, y, col);
     }
   },
   platform(r, x, y, w) {
     for (let j = 0; j < 5; j++) for (let i = 0; i < w; i++) {
       if ((i === 0 || i === w - 1) && (j === 0 || j === 4)) continue;   // rounded corners
-      let col = [BEDROCK_COLOURS.cap0, BEDROCK_COLOURS.cap1, BEDROCK_COLOURS.mid, BEDROCK_COLOURS.base, BEDROCK_COLOURS.dark][j];
-      if (j >= 2 && j <= 3) col = pick([BEDROCK_COLOURS.dark, BEDROCK_COLOURS.base, BEDROCK_COLOURS.mid], 0.45 + 0.3 * (noise2((x + i) * 0.3, j, 4) - 0.5), x + i, y + j);
+      let col = [BEDROCK_COLORS.cap0, BEDROCK_COLORS.cap1, BEDROCK_COLORS.mid, BEDROCK_COLORS.base, BEDROCK_COLORS.dark][j];
+      if (j >= 2 && j <= 3) col = pick([BEDROCK_COLORS.dark, BEDROCK_COLORS.base, BEDROCK_COLORS.mid], 0.45 + 0.3 * (noise2((x + i) * 0.3, j, 4) - 0.5), x + i, y + j);
       r.set(x + i, y + j, col);
     }
     // Crumbs of rock hanging under the slab: drawing only, below its 5-pixel box.
     for (let i = 3; i < w - 3; i++) {
       const k = hash(x + i, y, 21);
-      if (k > 0.72) r.set(x + i, y + 5, BEDROCK_COLOURS.crack);
-      if (k > 0.9) r.set(x + i, y + 6, BEDROCK_COLOURS.crack);
+      if (k > 0.72) r.set(x + i, y + 5, BEDROCK_COLORS.crack);
+      if (k > 0.9) r.set(x + i, y + 6, BEDROCK_COLORS.crack);
     }
   },
   spikes(r, x, w) {
@@ -721,7 +721,7 @@ export const BEDROCK = {
       for (let py = 7 - hgt; py < 7; py++) for (let px = Math.floor(i * tw); px < Math.ceil((i + 1) * tw); px++) {
         if (!inTooth(px, py, i * tw, tw, 7 - hgt, hgt)) continue;
         const left = px + 0.5 < i * tw + tw / 2;
-        t.set(px + 1, py + 1, py === 6 ? BEDROCK_COLOURS.shard[3] : left ? BEDROCK_COLOURS.shard[py < 7 - hgt + 2 ? 0 : 1] : BEDROCK_COLOURS.shard[2]);
+        t.set(px + 1, py + 1, py === 6 ? BEDROCK_COLORS.shard[3] : left ? BEDROCK_COLORS.shard[py < 7 - hgt + 2 ? 0 : 1] : BEDROCK_COLORS.shard[2]);
       }
     }
     t.outline(ol);
@@ -732,7 +732,7 @@ export const BEDROCK = {
 };
 
 // ── The castle bricks, picked for Dragon in the first round (5 Nov 2026): "i really like the castle one for dragon"
-export const CASTLE_COLOURS = {
+export const CASTLE_COLORS = {
   mortar: hex('#34303a'), edge: hex('#4e4a56'), base: hex('#6e6a76'), alt: hex('#66626e'), light: hex('#8a8692'),
   cap0: hex('#e8e2d8'), cap1: hex('#b0a898'), iron: [hex('#ffffff'), hex('#e3ded6'), hex('#8a8692'), hex('#4e4a56')],
 };
@@ -742,27 +742,27 @@ export const CASTLE = {
   ground(r, x1, x2) {
     for (let y = FLOOR; y < H; y++) for (let x = x1; x < x2; x++) {
       let col;
-      if (y === FLOOR) col = CASTLE_COLOURS.cap0;
-      else if (y === FLOOR + 1) col = ((x % 16) + 16) % 16 === 0 ? CASTLE_COLOURS.mortar : CASTLE_COLOURS.cap1;
-      else if (y === FLOOR + 2) col = CASTLE_COLOURS.mortar;
+      if (y === FLOOR) col = CASTLE_COLORS.cap0;
+      else if (y === FLOOR + 1) col = ((x % 16) + 16) % 16 === 0 ? CASTLE_COLORS.mortar : CASTLE_COLORS.cap1;
+      else if (y === FLOOR + 2) col = CASTLE_COLORS.mortar;
       else {
         const row = Math.floor((y - FLOOR - 3) / 8), by = (y - FLOOR - 3) % 8;
         const bx = (((x + (row % 2) * 8) % 16) + 16) % 16, brick = Math.floor((x + (row % 2) * 8) / 16);
-        if (bx === 0 || by === 7) col = CASTLE_COLOURS.mortar;
-        else if (by === 0) col = CASTLE_COLOURS.light;
-        else if (by === 6) col = CASTLE_COLOURS.edge;
-        else col = hash(brick, row, 51) < 0.4 ? CASTLE_COLOURS.alt : CASTLE_COLOURS.base;
+        if (bx === 0 || by === 7) col = CASTLE_COLORS.mortar;
+        else if (by === 0) col = CASTLE_COLORS.light;
+        else if (by === 6) col = CASTLE_COLORS.edge;
+        else col = hash(brick, row, 51) < 0.4 ? CASTLE_COLORS.alt : CASTLE_COLORS.base;
       }
-      if (x === x1 && y > FLOOR + 2) col = CASTLE_COLOURS.light;
-      if (x === x2 - 1 && y > FLOOR + 2) col = CASTLE_COLOURS.mortar;
+      if (x === x1 && y > FLOOR + 2) col = CASTLE_COLORS.light;
+      if (x === x2 - 1 && y > FLOOR + 2) col = CASTLE_COLORS.mortar;
       r.set(x, y, col);
     }
   },
   platform(r, x, y, w) {
     for (let j = 0; j < 5; j++) for (let i = 0; i < w; i++) {
-      let col = [CASTLE_COLOURS.cap0, CASTLE_COLOURS.light, CASTLE_COLOURS.base, CASTLE_COLOURS.base, CASTLE_COLOURS.edge][j];
-      if (j >= 1 && j <= 3 && (i % 8 === 0)) col = CASTLE_COLOURS.mortar;
-      if (i === 0 || i === w - 1) col = j === 0 ? CASTLE_COLOURS.cap1 : CASTLE_COLOURS.mortar;
+      let col = [CASTLE_COLORS.cap0, CASTLE_COLORS.light, CASTLE_COLORS.base, CASTLE_COLORS.base, CASTLE_COLORS.edge][j];
+      if (j >= 1 && j <= 3 && (i % 8 === 0)) col = CASTLE_COLORS.mortar;
+      if (i === 0 || i === w - 1) col = j === 0 ? CASTLE_COLORS.cap1 : CASTLE_COLORS.mortar;
       r.set(x + i, y + j, col);
     }
   },
@@ -774,10 +774,10 @@ export const CASTLE = {
       const cx = Math.floor(i * tw + tw / 2);
       for (let py = 0; py < 6; py++) {
         const half = py < 2 ? 0 : 1;
-        for (let px = cx - half; px <= cx + half; px++) t.set(px + 1, py + 1, py === 0 ? CASTLE_COLOURS.iron[0] : px < cx ? CASTLE_COLOURS.iron[1] : px === cx ? CASTLE_COLOURS.iron[1] : CASTLE_COLOURS.iron[2]);
+        for (let px = cx - half; px <= cx + half; px++) t.set(px + 1, py + 1, py === 0 ? CASTLE_COLORS.iron[0] : px < cx ? CASTLE_COLORS.iron[1] : px === cx ? CASTLE_COLORS.iron[1] : CASTLE_COLORS.iron[2]);
       }
     }
-    for (let px = 0; px < Math.ceil(w); px++) t.set(px + 1, 7, CASTLE_COLOURS.iron[3]);
+    for (let px = 0; px < Math.ceil(w); px++) t.set(px + 1, 7, CASTLE_COLORS.iron[3]);
     t.outline(ol);
     blit(r, t, Math.floor(x) - 1, FLOOR - 8);
   },
@@ -786,12 +786,12 @@ export const CASTLE = {
 };
 function castleDoor(kind) {
   const d = new Raster(16, 28), gold = kind === 'exit';
-    const bar = gold ? [hex('#fff3b0'), hex('#f5d328'), hex('#8a6d10')] : [CASTLE_COLOURS.light, CASTLE_COLOURS.base, CASTLE_COLOURS.mortar];
+    const bar = gold ? [hex('#fff3b0'), hex('#f5d328'), hex('#8a6d10')] : [CASTLE_COLORS.light, CASTLE_COLORS.base, CASTLE_COLORS.mortar];
     for (let j = 0; j < 28; j++) for (let i = 0; i < 16; i++) {
       let col;
       if (i < 2 || i > 13 || j < 3) {                          // the stone frame and lintel
-        col = j === 0 || i === 0 ? CASTLE_COLOURS.light : (j === 2 || i === 1) ? CASTLE_COLOURS.edge : CASTLE_COLOURS.base;
-        if (j < 3 && i % 5 === 4) col = CASTLE_COLOURS.mortar;
+        col = j === 0 || i === 0 ? CASTLE_COLORS.light : (j === 2 || i === 1) ? CASTLE_COLORS.edge : CASTLE_COLORS.base;
+        if (j < 3 && i % 5 === 4) col = CASTLE_COLORS.mortar;
       } else {
         const gx = (i - 2) % 3, gy = (j - 3) % 6;
         col = gx === 0 ? bar[1] : gy === 0 ? bar[2] : hex('#0a0a12');
@@ -799,13 +799,13 @@ function castleDoor(kind) {
       }
       d.set(i, j, col);
     }
-    if (!gold) { rect(d, 6, 5, 4, 5, CASTLE_COLOURS.mortar); rect(d, 7, 6, 2, 3, hex('#5cadd5')); d.set(7, 6, hex('#d8f6ff')); }
+    if (!gold) { rect(d, 6, 5, 4, 5, CASTLE_COLORS.mortar); rect(d, 7, 6, 2, 3, hex('#5cadd5')); d.set(7, 6, hex('#d8f6ff')); }
     else { rect(d, 6, 5, 4, 5, hex('#8a6d10')); rect(d, 7, 6, 2, 3, hex('#ffffff')); }
   return d;
 }
 
 // ── The steel plates, picked for Steel in the first round (5 Nov 2026): "the Steel plates for Steel"
-export const STEEL_PLATES_COLOURS = {
+export const STEEL_PLATES_COLORS = {
   deep: hex('#262e37'), dark: hex('#36414c'), base: hex('#50606e'), light: hex('#66788a'), hi: hex('#8a9cae'),
   cap0: hex('#dce6ee'), cap1: hex('#a3b5c4'), tooth: [hex('#f4f8fa'), hex('#c9d3db'), hex('#8d9aa6'), hex('#5d6a76')],
 };
@@ -815,31 +815,31 @@ export const STEEL_PLATES = {
   ground(r, x1, x2) {
     for (let y = FLOOR; y < H; y++) for (let x = x1; x < x2; x++) {
       let col;
-      if (y === FLOOR) col = STEEL_PLATES_COLOURS.cap0;
-      else if (y === FLOOR + 1) col = STEEL_PLATES_COLOURS.cap1;
-      else if (y === FLOOR + 2) col = STEEL_PLATES_COLOURS.deep;
+      if (y === FLOOR) col = STEEL_PLATES_COLORS.cap0;
+      else if (y === FLOOR + 1) col = STEEL_PLATES_COLORS.cap1;
+      else if (y === FLOOR + 2) col = STEEL_PLATES_COLORS.deep;
       else {
         const tx = ((x % 16) + 16) % 16, ty = (y - FLOOR - 3) % 16;
         const rivet = (tx === 3 || tx === 12) && (ty === 3 || ty === 12);
         const shadow = (tx === 4 || tx === 13) && (ty === 4 || ty === 13);
-        if (tx === 0 || ty === 0) col = STEEL_PLATES_COLOURS.deep;
-        else if (rivet) col = STEEL_PLATES_COLOURS.hi;
-        else if (shadow) col = STEEL_PLATES_COLOURS.deep;
-        else if (tx === 1 || ty === 1) col = STEEL_PLATES_COLOURS.light;
-        else if (tx === 15 || ty === 15) col = STEEL_PLATES_COLOURS.dark;
-        else col = (tx + ty === 10 || tx + ty === 11) && ((x + y) & 1) ? STEEL_PLATES_COLOURS.light : STEEL_PLATES_COLOURS.base;
+        if (tx === 0 || ty === 0) col = STEEL_PLATES_COLORS.deep;
+        else if (rivet) col = STEEL_PLATES_COLORS.hi;
+        else if (shadow) col = STEEL_PLATES_COLORS.deep;
+        else if (tx === 1 || ty === 1) col = STEEL_PLATES_COLORS.light;
+        else if (tx === 15 || ty === 15) col = STEEL_PLATES_COLORS.dark;
+        else col = (tx + ty === 10 || tx + ty === 11) && ((x + y) & 1) ? STEEL_PLATES_COLORS.light : STEEL_PLATES_COLORS.base;
       }
-      if (x === x1 && y > FLOOR + 1) col = STEEL_PLATES_COLOURS.light;          // the lit face of a pit edge
-      if (x === x2 - 1 && y > FLOOR + 1) col = STEEL_PLATES_COLOURS.dark;
+      if (x === x1 && y > FLOOR + 1) col = STEEL_PLATES_COLORS.light;          // the lit face of a pit edge
+      if (x === x2 - 1 && y > FLOOR + 1) col = STEEL_PLATES_COLORS.dark;
       r.set(x, y, col);
     }
   },
   platform(r, x, y, w) {
     for (let j = 0; j < 5; j++) for (let i = 0; i < w; i++) {
-      let col = [STEEL_PLATES_COLOURS.cap0, STEEL_PLATES_COLOURS.light, STEEL_PLATES_COLOURS.base, STEEL_PLATES_COLOURS.base, STEEL_PLATES_COLOURS.dark][j];
-      if (j === 2 && i % 6 === 3) col = STEEL_PLATES_COLOURS.deep;               // truss holes
-      if (i === 0 || i === w - 1) col = j === 0 ? STEEL_PLATES_COLOURS.cap1 : STEEL_PLATES_COLOURS.deep;
-      if ((i === 2 || i === w - 3) && j === 2) col = STEEL_PLATES_COLOURS.hi;   // end bolts
+      let col = [STEEL_PLATES_COLORS.cap0, STEEL_PLATES_COLORS.light, STEEL_PLATES_COLORS.base, STEEL_PLATES_COLORS.base, STEEL_PLATES_COLORS.dark][j];
+      if (j === 2 && i % 6 === 3) col = STEEL_PLATES_COLORS.deep;               // truss holes
+      if (i === 0 || i === w - 1) col = j === 0 ? STEEL_PLATES_COLORS.cap1 : STEEL_PLATES_COLORS.deep;
+      if ((i === 2 || i === w - 3) && j === 2) col = STEEL_PLATES_COLORS.hi;   // end bolts
       r.set(x + i, y + j, col);
     }
   },
@@ -850,7 +850,7 @@ export const STEEL_PLATES = {
         const tx = i * tw;
         if (!inTooth(px, py, tx, tw, 0, 7)) continue;
         const left = px + 0.5 < tx + tw / 2;
-        t.set(px + 1, py + 1, py === 6 ? STEEL_PLATES_COLOURS.tooth[3] : left ? STEEL_PLATES_COLOURS.tooth[py < 3 ? 0 : 1] : STEEL_PLATES_COLOURS.tooth[2]);
+        t.set(px + 1, py + 1, py === 6 ? STEEL_PLATES_COLORS.tooth[3] : left ? STEEL_PLATES_COLORS.tooth[py < 3 ? 0 : 1] : STEEL_PLATES_COLORS.tooth[2]);
         break;
       }
     }
@@ -860,23 +860,23 @@ export const STEEL_PLATES = {
   door(r, x, kind) {
     const y = FLOOR - 28, d = new Raster(16, 28);
     const gold = kind === 'exit';
-    const sl = gold ? [hex('#5c4a0a'), hex('#c9a21e'), hex('#f5d328')] : [STEEL_PLATES_COLOURS.deep, STEEL_PLATES_COLOURS.base, STEEL_PLATES_COLOURS.light];
+    const sl = gold ? [hex('#5c4a0a'), hex('#c9a21e'), hex('#f5d328')] : [STEEL_PLATES_COLORS.deep, STEEL_PLATES_COLORS.base, STEEL_PLATES_COLORS.light];
     for (let j = 0; j < 28; j++) for (let i = 0; i < 16; i++) {
       let col;
-      if (i < 2 || i > 13 || j < 2) col = i === 1 || j === 1 ? STEEL_PLATES_COLOURS.light : STEEL_PLATES_COLOURS.dark;
+      if (i < 2 || i > 13 || j < 2) col = i === 1 || j === 1 ? STEEL_PLATES_COLORS.light : STEEL_PLATES_COLORS.dark;
       else { const k = (j - 2) % 4; col = k === 3 ? sl[0] : k === 0 ? sl[2] : sl[1]; }
       d.set(i, j, col);
     }
     // The lamp: cyan for a boss, white for the way out.
     const lamp = gold ? [hex('#fffbe6'), hex('#ffffff')] : [hex('#5cadd5'), hex('#d8f6ff')];
-    rect(d, 6, 4, 4, 4, STEEL_PLATES_COLOURS.deep); rect(d, 7, 5, 2, 2, lamp[0]); d.set(7, 5, lamp[1]);
+    rect(d, 6, 4, 4, 4, STEEL_PLATES_COLORS.deep); rect(d, 7, 5, 2, 2, lamp[0]); d.set(7, 5, lamp[1]);
     paintDoor(r, d, x, y, kind);
   },
 };
 
 export const KINDS = { plates, strata, bricks, planks, turf, concrete, grating, tiles, comb };
 
-/** A material: its kind, its palette, its options; `check` names the two colours the contrast rule reads. */
+/** A material: its kind, its palette, its options; `check` names the two colors the contrast rule reads. */
 export function material(kind, palette, opts = {}) {
   const P = pal(palette);
   return { ...KINDS[kind](P, opts), sparks: SPARKS[opts.spikes] || null, check: { ground: palette.base, cap: palette.cap1 } };

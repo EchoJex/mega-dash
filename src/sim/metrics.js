@@ -2,7 +2,7 @@
  * METRICS — four things about a fight, and one number made from them.
  *
  * THE FORMULA WAS NOT SUPPLIED, so this is the obvious reading of the weights
- * that were: a weighted sum of four metrics each normalised to 0-1, scaled to
+ * that were: a weighted sum of four metrics each normalized to 0-1, scaled to
  * 100. Every one of them is oriented so that BIGGER MEANS HARDER before it is
  * weighted — which is why win rate is inverted here and nowhere else.
  *
@@ -15,11 +15,11 @@
  * The other two need a reference, and picking one badly is the easiest way to
  * make this whole tool lie, so both are stated rather than tuned:
  *
- *   ttk      normalised against the TIMEOUT, so "took the whole budget" is 1.0
+ *   ttk      normalized against the TIMEOUT, so "took the whole budget" is 1.0
  *            and a loss contributes the full budget rather than the moment the
  *            player happened to die. Without that a fight lost in ten seconds
  *            would score as FASTER than one won in forty.
- *   error    normalised against ERR_REF — the fraction of the fight a player
+ *   error    normalized against ERR_REF — the fraction of the fight a player
  *            can spend inside a hitbox before it stops being a mistake and
  *            starts being the whole strategy. 15% is a guess and is meant to
  *            be argued with; it carries the smallest weight for that reason.

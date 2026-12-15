@@ -16,7 +16,7 @@
  * forty lines ever will.
  *
  * WHAT IT WRITES. 8-bit RGBA, no interlacing, filter 0 (None) on every
- * scanline. The images are flat pixel art with large runs of identical colour,
+ * scanline. The images are flat pixel art with large runs of identical color,
  * so they compress fine without per-line filter heuristics and the writer stays
  * short enough to read in one sitting.
  */
@@ -62,7 +62,7 @@ export function encodePng(w, h, px) {
   ihdr.writeUInt32BE(w, 0);
   ihdr.writeUInt32BE(h, 4);
   ihdr[8] = 8;    // bit depth
-  ihdr[9] = 6;    // colour type: RGBA
+  ihdr[9] = 6;    // color type: RGBA
   // 10, 11, 12 stay 0: deflate, adaptive filtering, no interlace.
 
   // One filter byte per scanline, filter 0 (None) throughout.

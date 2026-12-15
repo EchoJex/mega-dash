@@ -608,7 +608,7 @@ test('Granite Form: slow on the ground, instant in the air, boulder by direction
   assert.equal(st().mode, null, 'a second of standing still is not yet a statue');
   for (let i = 0; i < 40; i++) step();
   assert.equal(st().mode, 'stone');
-  assert.ok(h.run.stoneArmor > 0 && h.run.planted, 'the armour is on at once');
+  assert.ok(h.run.stoneArmor > 0 && h.run.planted, 'the armor is on at once');
   assert.equal(st().pic, 'statue', 'and the picture has caught up');
 
   // In the air: the first step with nothing pressed slams.

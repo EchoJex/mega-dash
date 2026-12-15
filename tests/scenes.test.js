@@ -111,7 +111,7 @@ test('every scene field with a teardown path is reset in create()', () => {
     if (!create) continue;
 
     /**
-     * FOLLOW ONE LEVEL IN. GameScene initialises almost everything in
+     * FOLLOW ONE LEVEL IN. GameScene initializes almost everything in
      * `startRun()` rather than in `create()` itself, and counting that as
      * uninitialised is a false alarm that gets the test deleted rather than
      * the bug fixed. One level is enough for every scene here.

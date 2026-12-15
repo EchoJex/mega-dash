@@ -116,16 +116,16 @@ export const PLAYER_SPRITE_W = 24;
 export const PLAYER_SPRITE_H = 24;
 
 /**
- * THE PLAYER'S COLOURS, FIXED FOREVER — the placeholder's three.
+ * THE PLAYER'S COLORS, FIXED FOREVER — the placeholder's three.
  *
- * The real sheet is 16-bit now: twelve colours declared in the palette lines of
+ * The real sheet is 16-bit now: twelve colors declared in the palette lines of
  * `design/sprites/player.sprite` and baked into `public/sprites/player.png` —
- * a white suit, cool grey shading and a #39BDFF accent on the visor, muzzle and
- * fin. These three are the suit's white, its mid-grey and the shared outline, so
- * the fallback still looks like him. The suit used to be recoloured live from
- * whichever weapon was equipped; that is scrubbed, and a live recolour must
+ * a white suit, cool gray shading and a #39BDFF accent on the visor, muzzle and
+ * fin. These three are the suit's white, its mid-gray and the shared outline, so
+ * the fallback still looks like him. The suit used to be recolored live from
+ * whichever weapon was equipped; that is scrubbed, and a live recolor must
  * never come back — a Phaser tint multiplies a baked sprite and wrecks it, and
- * a protagonist whose colour changes is one you have to re-find after every
+ * a protagonist whose color changes is one you have to re-find after every
  * re-quip.
  *
  * IT WAS BLUE. The player was #1863BD through the whole placeholder era and
@@ -141,7 +141,7 @@ export const PLAYER_SPRITE_H = 24;
  * lives, and as what the player would fall back to if the sheet ever failed to
  * load.
  *
- * Placeholders keep the three-colour look: primary, secondary, shared outline.
+ * Placeholders keep the three-color look: primary, secondary, shared outline.
  */
 export const PLAYER_PALETTE = {
   primary: '#FFFFFF',

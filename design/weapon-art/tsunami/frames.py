@@ -1,7 +1,7 @@
 # The tsunami's pictures, started from scratch by the owner on 19 Nov 2026. The source is SpriteCook sheet B1
 # (b1-spritecook.png, asset 3dbc32e4-01b4-438a-a024-dd4051bc833b), AI-made (SpriteCook) at the owner's request,
 # 2026-11-19: four stages of one wave (splash, rise, curl, crash), cut from their backdrop into b1-cut.png.
-# This cuts the stages apart, gives them one 14-colour palette, drops the stray dark shard under the lip, and
+# This cuts the stages apart, gives them one 14-color palette, drops the stray dark shard under the lip, and
 # pre-scales them to the heights the game plays. Run: python3 design/weapon-art/tsunami/frames.py
 # The tsunami from scratch (owner, 19 Nov 2026): SpriteCook sheet B1 (asset 3dbc32e4), four stages of one
 # wave, cut from its backdrop. Each stage is pre-scaled to the heights the move needs, so playing it only
@@ -17,7 +17,7 @@ cols=alpha.sum(0)
 def gap(lo,hi): return lo+int(np.argmin(cols[lo:hi]))
 b=[0,gap(42,50),gap(112,122),gap(180,195),272]
 print('stage columns',b)
-# one palette for every stage: 14 colours from the cut pixels
+# one palette for every stage: 14 colors from the cut pixels
 px=A[alpha][:,:3]
 pim=Image.fromarray(px.reshape(-1,1,3)).quantize(14,method=Image.Quantize.MEDIANCUT)
 pal=np.array(pim.getpalette()[:42]).reshape(14,3)
@@ -52,7 +52,7 @@ def stage(i):
     ys,xs=np.where(m); s=s[ys.min():ys.max()+1,xs.min():xs.max()+1]
     return s
 def rows_at(s,h):
-    # nearest-neighbour scale to height h, then each pixel to its nearest palette colour
+    # nearest-neighbor scale to height h, then each pixel to its nearest palette color
     sc=h/s.shape[0]; w=max(1,round(s.shape[1]*sc))
     im=Image.fromarray(s).resize((w,h),Image.NEAREST); a=np.array(im).astype(int)
     d=((a[...,None,:3]-pal[None,None])**2).sum(-1).argmin(-1)

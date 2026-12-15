@@ -3,7 +3,7 @@
  *
  * A backdrop is shown behind today's plain pieces, so only the backdrop changes; under it, a strip
  * of its pit edge with each of the slice's three floors in front. A material is shown with all
- * five of its pieces in front of the slice's flat colour of today; under it, a strip of its pit
+ * five of its pieces in front of the slice's flat color of today; under it, a strip of its pit
  * edge in front of each of the slice's six backdrops. A backdrop that scrolls in layers is also
  * painted as a moving picture: the camera runs right while the player runs on the spot.
  */
@@ -25,7 +25,7 @@ function pieces(r, M, t = null) {
   const [px, py, pw] = LAYOUT.platform;
   M.platform(r, px, py, pw);
   M.spikes(r, LAYOUT.spikes[0], LAYOUT.spikes[1]);
-  if (t !== null && M.sparks) for (const [x, y, k] of M.sparks.at(LAYOUT.spikes[0], LAYOUT.spikes[1], t)) r.set(x, y, hex(M.sparks.colours[k]));
+  if (t !== null && M.sparks) for (const [x, y, k] of M.sparks.at(LAYOUT.spikes[0], LAYOUT.spikes[1], t)) r.set(x, y, hex(M.sparks.colors[k]));
 }
 /** A moment when something on the spike bed is moving, so a still picture shows it (0 if nothing ever does). */
 const busyMoment = (M) => { for (let t = 0; M.sparks && t < 600; t++) if (M.sparks.at(LAYOUT.spikes[0], LAYOUT.spikes[1], t).length) return t; return 0; };
@@ -89,7 +89,7 @@ export function sceneFrame(paint, M, player, { cam = null, run = 0 } = {}) {
   return finish(r, player, run);
 }
 
-/** A material's five pieces in front of the slice's flat colour of today, plus its pit edge against each backdrop. */
+/** A material's five pieces in front of the slice's flat color of today, plus its pit edge against each backdrop. */
 export function materialPicture(slice, M, b, player) {
   const r = new Raster(W, H);
   const flat = backdropOf(b);
@@ -103,7 +103,7 @@ export function materialPicture(slice, M, b, player) {
   return stack(finish(r, player), strips, 76, [162, 150]);
 }
 
-/** The colours under the pit: what a floor's edge has to stand out against. */
+/** The colors under the pit: what a floor's edge has to stand out against. */
 export function pitSample(bd, b) {
   const r = new Raster(W, H);
   paintBackdrop(r, bd, b);

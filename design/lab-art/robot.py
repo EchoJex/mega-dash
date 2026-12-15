@@ -124,7 +124,7 @@ def draw():
             put(M, S, x, y, 'visor', 0.85 if y == 29 else 0.45 if y < 32 else 0.2)
     ellipse(M, S, 42, 36, 4, 4, 'eye', lift=0.2)
     rect(M, S, 40, 50, MID, 52, 'shell', lift=-0.35)          # mouth line
-    rect(M, S, 52, 6, MID, 62, 'shell', lift=-0.25)           # the centre seam
+    rect(M, S, 52, 6, MID, 62, 'shell', lift=-0.25)           # the center seam
     # ── the insides, right ─────────────────────────────────────────────
     ellipse(M, S, MID, 34, 27, 29, 'bone', side='R')          # the skull's rim
     ellipse(M, S, MID, 34, 23, 25, 'cavity', side='R')
@@ -168,7 +168,7 @@ def draw():
     return M, S
 
 
-POINTERS = [  # (label, y, where it starts on the robot, colour) -- the Lab's ZONES
+POINTERS = [  # (label, y, where it starts on the robot, color) -- the Lab's ZONES
     ('HEAD', 16, (64, 16), '#E04848'),
     ('CORE', 66, (70, 88), '#A8B0BC'),
     ('ARMS', 86, (88, 100), '#E04848'),

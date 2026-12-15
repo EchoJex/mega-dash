@@ -207,7 +207,7 @@ export const FEEL = {
   // Why: the sprite changes silhouette constantly (arms swing, legs
   // tuck, walk cycle swings limbs). If the hitbox followed the art, your
   // vulnerability would change frame to frame — unlearnable, and it feels like
-  // cheating. A stable box centred on the body means damage is predictable
+  // cheating. A stable box centered on the body means damage is predictable
   // (precise) and near-misses that clip the helmet visibly miss (fair).
   playerHitbox:      { w: 12, h: 22, offX: 6, offY: 2 },
   playerHitboxSlide: { w: 16, h: 11, offX: 4, offY: 13 },
@@ -301,7 +301,7 @@ export const FEEL = {
   // comes from the difficulty ramp, not from levels getting further apart.
   //
   // EXP is NEVER granted directly. An enemy may DROP it on death and the player
-  // has to go and collect it, so levelling is something you do rather than
+  // has to go and collect it, so leveling is something you do rather than
   // something that happens to you while you walk right. Distance grants nothing,
   // and the drop itself is a roll (expDropChance) rather than a certainty.
   expPerLevel: 100,

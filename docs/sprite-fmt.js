@@ -12,14 +12,14 @@
  *   IT DIFFS. A binary autosave every few seconds is a wall of opaque blobs;
  *   this shows you which pixels moved, in a pull request, months later.
  *
- *   IT STORES ROLES, NOT COLOURS — BY DEFAULT. A pixel is `1` for primary,
- *   not `#E76B31`. The seventeen boss primaries are perceptually optimised as a
+ *   IT STORES ROLES, NOT COLORS — BY DEFAULT. A pixel is `1` for primary,
+ *   not `#E76B31`. The seventeen boss primaries are perceptually optimized as a
  *   SET, so they get re-tuned as a set — and when one changes, every sprite
- *   drawn against it recolours with no art reopened. A PNG would have to be
+ *   drawn against it recolors with no art reopened. A PNG would have to be
  *   repainted.
  *
  *   A 16-BIT SPRITE DECLARES ITS OWN PALETTE. `palette` lines in the header give
- *   it up to MAX_COLOURS fixed colours, one key character each, and its pixels
+ *   it up to MAX_COLORS fixed colors, one key character each, and its pixels
  *   store those keys. A file with no `palette` line is exactly the 3-role file
  *   it always was and round-trips byte for byte. The trade: a declared palette
  *   does not follow a primary re-tuned in the tracker.
@@ -34,7 +34,7 @@
  *     grid      24x24
  *     fudge     0.70 x 1.00
  *     note      anything after this is ignored, so notes are free
- *     palette   0 #080810 outline   <- optional, one line per colour (16-bit)
+ *     palette   0 #080810 outline   <- optional, one line per color (16-bit)
  *     pivot     28 28               <- optional: the pixel the game holds it by
  *
  *     [idle 1] status=ready hold=40
@@ -159,7 +159,7 @@ export function parse(text) {
        * `sfx=` IS A NAME, NOT A FILE. The sound lives in `public/sfx/<name>.<ext>`
        * exactly as a sprite sheet lives in `public/sprites/`, and this text
        * format stores the reference the way it stores a role rather than a
-       * colour. A frame with no `sfx=` is silent, which is almost all of them.
+       * color. A frame with no `sfx=` is silent, which is almost all of them.
        *
        * IT IS PER FRAME BECAUSE THAT IS WHERE A SOUND HAPPENS. A footstep lands
        * on the frame the foot lands on; hanging it off the ANIMATION would
@@ -463,7 +463,7 @@ export function serialize(doc) {
  * Width is the dial that buys fairness; height is honest because platforming
  * needs to know exactly where the feet are.
  *
- * The box is centred horizontally on the silhouette and sits on its BOTTOM
+ * The box is centered horizontally on the silhouette and sits on its BOTTOM
  * edge, because that is what `AssetLayer.draw` does with the finished art.
  */
 export function bounds(frame, w, h) {

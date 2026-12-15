@@ -12,7 +12,7 @@ palette   8 #FFE2C8 lens glint
 palette   9 #A9D8FF glass
 palette   a #2A2E3A barrel
 palette   b #FFC640 muzzle
-note      Variant A, ROTOR GUNNER: the rotor drone redrawn in full colour, its gun slung underneath. Drawn by Claude at the owner's request, 2026-11-10.
+note      Variant A, ROTOR GUNNER: the rotor drone redrawn in full color, its gun slung underneath. Drawn by Claude at the owner's request, 2026-11-10.
 
 [fly 1] status=draft hold=4
 ..000000000000..

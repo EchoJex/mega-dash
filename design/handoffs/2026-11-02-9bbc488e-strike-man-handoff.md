@@ -7,7 +7,7 @@ the build, `npm test`), so by the owner's call it went straight in.
 
 - **boss-strike-body**
   - 74 frames redrawn
-  - colours: 15 in all (11 added, 3 changed)
+  - colors: 15 in all (11 added, 3 changed)
   - idle: 8 frames (was 2); lasts 48 steps (was 60)
   - walk: 8 frames (was 4); same length, frames re-timed
   - guard: 8 frames (was 1); lasts 32 steps (was 10)
@@ -64,14 +64,14 @@ the build, `npm test`), so by the owner's call it went straight in.
 > and tips on a turret ring above the treads. Outline round the silhouette only; dithered shading.
 > 
 > - **Sheet:** 96×64, unchanged. **Pivot:** 48, 60 (the floor under his middle), unchanged. Drawn facing right.
-> - **Collision box:** keep **38 wide × 44 tall**, centred on the pivot and standing on it, unchanged. The tread base
+> - **Collision box:** keep **38 wide × 44 tall**, centered on the pivot and standing on it, unchanged. The tread base
 >   is 42 wide, so a shot that just grazes a tread end visibly misses, as the game's rule wants.
-> - **Colours (15, the limit):** `0` #0A0A12 outline · `1` #2C2C3A tread rubber, deep metal · `2` #625654 gunmetal ·
+> - **Colors (15, the limit):** `0` #0A0A12 outline · `1` #2C2C3A tread rubber, deep metal · `2` #625654 gunmetal ·
 >   `3` #7C2D12 his secondary brown, used as rust and paint shadow · `4` #A8542E worn orange paint ·
 >   `5` #EA6A34 his primary orange, on paint highlights and rivets · `6` #6E7890 steel wheels · `7` #C81E1E glove red ·
 >   `8` #9A9AAC smoke, steel light · `9` #D8DCE8 glove cuff · `a` #FFD23A yellow: stars, birdies, sparks, heat ·
 >   `b` #FF9A3A hot orange: glove heat, jets, beaks · `c` #FF3A2A eye red · `d` #FFFFF0 white-hot · `e` #FFD0C8 glove shine.
->   His identity colours #EA6A34 and #7C2D12 are both in it; the paint is a worn version of his orange.
+>   His identity colors #EA6A34 and #7C2D12 are both in it; the paint is a worn version of his orange.
 > - **Stars and birdies are drawn in the art now** (stars in `dizzy`, birdies in `dizzyHard`), so they follow his head as he leans.
 > 
 > ## Every clip, frame by frame (this is what the game will play)
@@ -156,7 +156,7 @@ the build, `npm test`), so by the owner's call it went straight in.
 >    This replaces "first bag stars, every later bag birdies". **Check one point with the owner:** they described
 >    "stage 1 stagger + 30 s"; this note reads a bag landing during or within 30 s after a *stage 2* as stage 2 again.
 > 3. **Lean away from the bag.** The art leans him back. When the bag hits, turn him to face the side the bag came from
->    (the side of his centre the bag is on; face the player if it lands dead centre), and hold that facing through
+>    (the side of his center the bag is on; face the player if it lands dead center), and hold that facing through
 >    `down` and the daze, so he always falls away from the bag.
 > 4. **Stop drawing the game's own stars and birdies over Strike Man.** His art carries them now (stars in `dizzy`,
 >    birdies in `dizzyHard`) and they follow his head as he leans. Keep `b.daze` if anything else reads it.

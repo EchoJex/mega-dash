@@ -1,6 +1,6 @@
 # public/sfx — sampled one-shots
 
-Empty by design. Sound in this game is **synthesised** (`src/systems/sfx.js`), and
+Empty by design. Sound in this game is **synthesized** (`src/systems/sfx.js`), and
 that is still the default: an effect is a handful of numbers, costs no asset
 bytes, and is tunable the way `FEEL` is.
 

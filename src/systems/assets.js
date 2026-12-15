@@ -32,13 +32,13 @@
  *
  * Optional on any entry:
  *   anchor  'bottom' (default) puts the sprite's feet on the collision box's
- *           bottom edge; 'center' centres it. Projectiles and pickups want
+ *           bottom edge; 'center' centers it. Projectiles and pickups want
  *           'center', anything that stands on ground wants 'bottom'.
- *   offX/offY   pixel nudge, for art whose visual centre is not its bounding
- *           box centre.
+ *   offX/offY   pixel nudge, for art whose visual center is not its bounding
+ *           box center.
  *   parallax    background only: 0 = fixed, 1 = locked to the world.
- *   tintable    apply the actor's primary colour as a Phaser tint. Only useful
- *           for art authored as a white/greyscale mask — see the palette note
+ *   tintable    apply the actor's primary color as a Phaser tint. Only useful
+ *           for art authored as a white/grayscale mask — see the palette note
  *           at the bottom of this file.
  *
  * SPRITE BOX vs COLLISION BOX
@@ -259,8 +259,8 @@ export class ActorLayer {
     this.g = scene.add.graphics();
     this.root.add(this.g);
     /**
-     * RIMS: an outline round a drawn picture, in one colour — an elite minion's
-     * gold. Four copies of the actor's own picture, filled with the colour and
+     * RIMS: an outline round a drawn picture, in one color — an elite minion's
+     * gold. Four copies of the actor's own picture, filled with the color and
      * each one pixel off to a side, behind every sprite of this layer, so the
      * rim follows the drawing frame by frame and the drawing itself is never
      * touched: one piece of art still covers both forms.
@@ -330,7 +330,7 @@ export class ActorLayer {
     return s;
   }
 
-  /** A one-pixel rim of colour `col` round sprite `s` (see the note on `rims`). */
+  /** A one-pixel rim of color `col` round sprite `s` (see the note on `rims`). */
   rim(s, id, col) {
     for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
       let c = this.rimPool[this.rimUsed];
@@ -376,7 +376,7 @@ export class ActorLayer {
     // `crop` shows only the picture's top rows — a seed pod rising out of the soil.
     if (actor.crop != null) s.setCrop(0, 0, def.frameW, actor.crop);
     else if (s.isCropped) s.setCrop();
-    // `fill` paints the whole picture one colour — a boss's death flash.
+    // `fill` paints the whole picture one color — a boss's death flash.
     if (actor.fill != null) s.setTintFill(actor.fill);
     else s.setTint(actor.tint ?? 0xFFFFFF);
     return s;
@@ -474,17 +474,17 @@ export class ActorLayer {
 // ── Placeholders ──────────────────────────────────────────────────────
 
 /**
- * Placeholder: a filled rect in the actor's primary colour, a secondary band
+ * Placeholder: a filled rect in the actor's primary color, a secondary band
  * to hint at an accent, and the shared near-black outline.
  *
  * The outline is not decoration — it is the third of the placeholder's three
- * colours, it stays the outer edge of real 16-bit art too, and it is what stops a
+ * colors, it stays the outer edge of real 16-bit art too, and it is what stops a
  * dark actor dissolving into the dark background.
  */
 export function drawPlaceholder(g, actor) {
   const { x, y, w, h, palette } = actor;
 
-  // A null colour means "transparent cell", not black — a NULL_WEAPON actor
+  // A null color means "transparent cell", not black — a NULL_WEAPON actor
   // renders as a bare silhouette: no body fill, no accent, just the outline.
   // Art will express the same thing with alpha.
   if (palette.primary) {
@@ -493,7 +493,7 @@ export function drawPlaceholder(g, actor) {
   }
   if (palette.secondary) {
     // accent band across the upper third — reads as a "head" and shows which
-    // colour is the secondary without needing real art
+    // color is the secondary without needing real art
     g.fillStyle(hexNum(palette.secondary), 1);
     g.fillRect(x, y, w, Math.max(2, Math.round(h * 0.28)));
   }
@@ -519,7 +519,7 @@ export function drawPlaceholder(g, actor) {
 export function drawBossRig(g, boss, screenX, screenY = boss.y, waterOnly = false, floorY = Infinity) {
   /**
    * THE LIGHT-SPEED STREAK (the Electric boss, owner 23 Nov 2026: a blur
-   * streak). A glow in his colour and a white core, from where he set off to
+   * streak). A glow in his color and a white core, from where he set off to
    * where he is now, fading out over `streak.n` steps.
    */
   if (boss.streak) {
@@ -590,7 +590,7 @@ export function drawBossRig(g, boss, screenX, screenY = boss.y, waterOnly = fals
   const py = cy - jet.dy * (boss.h * 0.3);
 
   /**
-   * "A LARGE grey hydro jet pack." Sized against his body rather than fixed, so
+   * "A LARGE gray hydro jet pack." Sized against his body rather than fixed, so
    * it stays large if his `scale` moves again — it just went 1.75x to 1.5x, and
    * a pack in absolute pixels would have quietly become a bigger share of a
    * smaller boss.
@@ -600,7 +600,7 @@ export function drawBossRig(g, boss, screenX, screenY = boss.y, waterOnly = fals
   g.fillStyle(0x6B7384, 1);
   g.fillRect(Math.round(px - pw / 2), Math.round(py - ph / 2), pw, ph);
   // A darker band and a lighter tank highlight, so it reads as a machine
-  // rather than as a grey rectangle stuck to him.
+  // rather than as a gray rectangle stuck to him.
   g.fillStyle(0x39424A, 1);
   g.fillRect(Math.round(px - pw / 2) + 1, Math.round(py - ph / 2) + 2, pw - 2, 2);
   g.fillStyle(0x8C94A5, 1);
@@ -652,7 +652,7 @@ export const projectileHalfHeight = (shape, radius) =>
 
 /**
  * Placeholder projectile shapes. 17 distinguishable forms so weapons read
- * differently on screen before any art exists. b.x/b.y are the CENTRE.
+ * differently on screen before any art exists. b.x/b.y are the CENTER.
  */
 /**
  * The Torrent Cannon's Lv10 nosedive wave: the Water boss's tsunami in miniature
@@ -681,7 +681,7 @@ function drawTidal(g, b) {
 /**
  * READABLE SHOTS (owner's fairness picks, 2 Dec 2026, built 9 Dec 2026): an enemy shot carries a
  * near-black `rim`, drawn as four copies of its shape a pixel out each way behind it (the same rim
- * an elite minion wears), and a light `core` in its centre. With both, either the rim or the core
+ * an elite minion wears), and a light `core` in its center. With both, either the rim or the core
  * clears 3:1 against any backdrop at all; tests/contrast.test.js holds every enemy shot to it.
  */
 export function drawProjectile(g, b, frame) {
@@ -693,7 +693,7 @@ export function drawProjectile(g, b, frame) {
   shapeOf(g, b, frame, null);
 }
 
-/** One shot's shape. `ink`, when given, paints the whole shape in that one colour (its rim). */
+/** One shot's shape. `ink`, when given, paints the whole shape in that one color (its rim). */
 function shapeOf(g, b, frame, ink) {
   const fill = (c, a = 1) => g.fillStyle(ink ?? c, ink == null ? a : 1);
   const c = hexNum(b.color);
@@ -770,7 +770,7 @@ function shapeOf(g, b, frame, ink) {
       break;
     default: // 'bolt'
       // A near-black rim, for a shot that must read against a busy or
-      // same-coloured room — the art direction's outline on anything that can
+      // same-colored room — the art direction's outline on anything that can
       // touch you. Only shots that ask for one get it.
       if (b.rim && !ink) {
         g.fillStyle(hexNum(b.rim), 1);
@@ -794,7 +794,7 @@ export function drawPickup(g, p, style, frame) {
   g.fillStyle(hexNum(style.primary), 1);
   g.fillRect(p.x, y, p.w, p.h);
   g.fillStyle(hexNum(style.secondary), 1);
-  // E-Tanks get a cross, EXP gets a bar — distinguishable without colour alone
+  // E-Tanks get a cross, EXP gets a bar — distinguishable without color alone
   if (p.type === 'etank') {
     g.fillRect(p.x + 3, y + 1, 1, 5);
     g.fillRect(p.x + 1, y + 3, 5, 1);
@@ -806,13 +806,13 @@ export function drawPickup(g, p, style, frame) {
 /**
  * PALETTE SWAPPING — the one gap this abstraction does not yet close.
  *
- * Equipping a weapon recolours the player live, which the placeholder does for
+ * Equipping a weapon recolors the player live, which the placeholder does for
  * free by drawing with a different palette. Real art cannot: a Phaser tint
  * multiplies the whole texture, which would wreck a sprite that already has its
- * own colours baked in — three roles or a 16-bit palette alike.
+ * own colors baked in — three roles or a 16-bit palette alike.
  *
  * The two honest options are per-weapon frames, or a palette-swap shader keyed
- * on index colours. Both need the art to exist before they can be designed
+ * on index colors. Both need the art to exist before they can be designed
  * against it, so neither is built. `tintable` is provided for art authored as a
- * greyscale mask, which is the cheap third option if it suits the final style.
+ * grayscale mask, which is the cheap third option if it suits the final style.
  */

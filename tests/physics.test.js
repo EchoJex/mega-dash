@@ -6,7 +6,7 @@
  * tight and a fast fall punches through the floor, too loose and every ledge is
  * secretly a body taller than it looks. Both are guarded here.
  *
- * These assert BEHAVIOUR, not tuning: which case applies, never how many pixels
+ * These assert BEHAVIOR, not tuning: which case applies, never how many pixels
  * a rank is worth. The depths in feel.js stay free to move.
  */
 import { test } from 'node:test';
@@ -199,7 +199,7 @@ test('the player clip follows what the player is actually doing', () => {
  * feel.js stays free to move.
  */
 test('the slide window only ever eats a jump that is still rising', () => {
-  // Modelled on GameScene.tryCancelIntoSlide's guards, which are pure state
+  // Modeled on GameScene.tryCancelIntoSlide's guards, which are pure state
   // questions: still airborne, still rising, still inside the window.
   const canCancel = (p, since) => !p.onGround && p.vy < 0
     && since <= FEEL.slideTapFrames && p.jumpFromY != null;
@@ -347,7 +347,7 @@ test('a hit gives control back before its protection runs out', () => {
   assert.ok(FEEL.flinchFrames < FEEL.invulnFrames);
 });
 
-test('the centre dot + jump drops through a platform, never a walkway or the ground', () => {
+test('the center dot + jump drops through a platform, never a walkway or the ground', () => {
   const plat = { x: 0, y: 140, w: 200, h: 5 };
   const w = { groundSpans: [{ x1: 0, x2: 200 }], platforms: [plat] };
   const p = player(100);

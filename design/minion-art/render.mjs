@@ -7,7 +7,7 @@
  * is a square you can see:
  *   <variant>.png    every frame side by side, numbered left to right
  *   <variant>.apng   the animation at game speed (an animated PNG, which every browser plays)
- *   <pixie>-slices.png  a PIXIE in four areas' colours, the way each area's copy is made,
+ *   <pixie>-slices.png  a PIXIE in four areas' colors, the way each area's copy is made,
  *                    and the same with an elite's gold rim
  * None of it is in the game.
  *
@@ -39,11 +39,11 @@ function canvas(w, h) {
   return { w, h, px, set(x, y, c) { if (x >= 0 && y >= 0 && x < w && y < h) px.set(c, (y * w + x) * 4); } };
 }
 
-/** One frame, scaled by S, at (ox, oy). `colours` maps a key character to RGBA. A rim colour draws a one-pixel ring round it. */
-function blit(cv, rows, ox, oy, colours, rim = null) {
+/** One frame, scaled by S, at (ox, oy). `colors` maps a key character to RGBA. A rim color draws a one-pixel ring round it. */
+function blit(cv, rows, ox, oy, colors, rim = null) {
   const on = (x, y) => rows[y]?.[x] !== undefined && rows[y][x] !== '.';
   for (let y = 0; y < rows.length; y++) for (let x = 0; x < rows[y].length; x++) {
-    let c = on(x, y) ? colours[rows[y][x]] : null;
+    let c = on(x, y) ? colors[rows[y][x]] : null;
     if (!c && rim && (on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1))) c = rim;
     if (!c) continue;
     for (let dy = 0; dy < S; dy++) for (let dx = 0; dx < S; dx++) cv.set(ox + x * S + dx, oy + y * S + dy, c);
@@ -72,9 +72,9 @@ function apng(w, h, frames) {
   return Buffer.concat(parts);
 }
 
-/** A colour's hue, saturation and lightness, each 0 to 1, and back. */
+/** A color's hue, saturation and lightness, each 0 to 1, and back. */
 const pixie = MINIONS.find((m) => m.id === 'pixie');
-/** The three roles, the way the game paints a three-colour sprite and its per-area copies. */
+/** The three roles, the way the game paints a three-color sprite and its per-area copies. */
 // Key 3 is white whatever the area: the Pixie's wings (owner, 10 Nov 2026).
 const roles = (def) => ({ 0: rgb(def.outline), 1: rgb(def.primary), 2: rgb(def.secondary), 3: [255, 255, 255, 255] });
 
@@ -82,33 +82,33 @@ const one = process.argv[3];
 for (const f of one ? [one] : readdirSync(DIR).filter((n) => n.endsWith('.sprite')).sort()) {
   const name = basename(f, '.sprite');
   const doc = parse(readFileSync(one || join(DIR, f), 'utf8'));
-  const colours = doc.palette?.length
+  const colors = doc.palette?.length
     ? Object.fromEntries(doc.palette.map((p) => [p.key, rgb(p.hex)]))
     : roles(pixie);
   const pad = 8, cell = doc.w * S + pad;
 
   const sheet = canvas(doc.frames.length * cell + pad, doc.h * S + pad * 2);
-  doc.frames.forEach((fr, i) => blit(sheet, fr.rows, pad + i * cell, pad, colours));
+  doc.frames.forEach((fr, i) => blit(sheet, fr.rows, pad + i * cell, pad, colors));
   writeFileSync(join(out, `${name}.png`), encodePng(sheet.w, sheet.h, sheet.px));
 
   const W = doc.w * S + pad * 2, H = doc.h * S + pad * 2;
   writeFileSync(join(out, `${name}.apng`), apng(W, H, doc.frames.map((fr) => {
     const cv = canvas(W, H);
-    blit(cv, fr.rows, pad, pad, colours);
+    blit(cv, fr.rows, pad, pad, colors);
     return { cv, hold: fr.hold || 5 };
   })));
 
-  // A full-colour drawing whose palette names some keys "body ...": each area's copy turns
+  // A full-color drawing whose palette names some keys "body ...": each area's copy turns
   // those into shades of that boss's primary, keeping how much lighter or darker each one is
   // than the plain "body" key (the Gunner, 10 Nov 2026). The rest stays as drawn.
   const bodyKeys = (doc.palette || []).filter((p) => p.name.startsWith('body'));
   if (bodyKeys.length) {
     const looks = [null, 'blaze', 'tempest', 'thorn'].map((id) => {
-      if (!id) return colours;
-      // `eye` in data/minions.js recolours the lens for one area: black in Fire for the Gunner.
+      if (!id) return colors;
+      // `eye` in data/minions.js recolors the lens for one area: black in Fire for the Gunner.
       const eye = MINIONS.find((m) => m.id === name)?.eye?.[id];
       const lens = eye && doc.palette.find((p) => p.name === 'lens');
-      return { ...colours, ...bodyShades(doc.palette, BOSSES.find((x) => x.id === id).primary),
+      return { ...colors, ...bodyShades(doc.palette, BOSSES.find((x) => x.id === id).primary),
         ...(lens ? { [lens.key]: rgb(eye) } : {}) };
     });
     const cv = canvas(looks.length * cell + pad, 2 * (doc.h * S + pad) + pad);
@@ -120,7 +120,7 @@ for (const f of one ? [one] : readdirSync(DIR).filter((n) => n.endsWith('.sprite
   }
 
   if (!doc.palette?.length) {
-    // The original, then three areas' copies (its most common colour turned into that boss's
+    // The original, then three areas' copies (its most common color turned into that boss's
     // primary, as minionFor does), each plain and with an elite's gold rim.
     const looks = [pixie, ...['blaze', 'tempest', 'thorn'].map((id) => {
       const b = BOSSES.find((x) => x.id === id);

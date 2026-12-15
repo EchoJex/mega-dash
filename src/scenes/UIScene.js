@@ -4,7 +4,7 @@
  * LAYOUT
  *   1 top-left      energy pips, score, level + EXP bar
  *   2 top-right     pause
- *   3 bottom-left   movement: a half-circle stick  ◀ ◸ ▲ ◹ ▶  and a centre dot (hold + jump = drop)
+ *   3 bottom-left   movement: a half-circle stick  ◀ ◸ ▲ ◹ ▶  and a center dot (hold + jump = drop)
  *   4 bottom-right  [] jump   () shoot, hold to charge
  *   between them    RE-QUIP — the radial weapon wheel
  *
@@ -12,7 +12,7 @@
  * arithmetic. What is pressable is exactly what is drawn, which is the only way
  * a touch layout is honest on a phone.
  *
- * The stick's two diagonals walk like their outer neighbour and set `diagInput`
+ * The stick's two diagonals walk like their outer neighbor and set `diagInput`
  * on the player ('ul', 'ur'); straight up stands still and sets 'u'. The
  * Simon's Whip and Torrent Cannon read the diagonals; 'u' is reserved, as the
  * diagonals once were, for weapons that will fire straight up.
@@ -47,10 +47,10 @@
  *              \       DEFENSIVE       /        <- lower arc of the ring
  *                       ‾‾‾‾‾‾‾‾‾
  *
- * The ring is the frame and its two halves are LABELLED, so which row is which
+ * The ring is the frame and its two halves are LABELED, so which row is which
  * needs no explaining. The four modules are square, black, and carry a sword or
  * shield watermark — the watermark says what the slot IS even when it is empty,
- * which a coloured disc never did.
+ * which a colored disc never did.
  *
  * THE SIDEARM OCCUPIES A MODULE like everything else. Its dot above the ring is
  * its BENCH, not a free extra weapon: below offensive mastery rank 3 the sidearm
@@ -166,11 +166,11 @@ const vpt = (scene, p) => scene.cameras.main.getWorldPoint(p.x, p.y);
  * How far a finger may slide off a button before the hold drops.
  *
  * ASYMMETRIC on purpose, and that asymmetry is the fix for holds dropping as if
- * the finger had lifted. Sideways drift means you are reaching for a neighbour,
+ * the finger had lifted. Sideways drift means you are reaching for a neighbor,
  * so it stays tight. UPWARD drift is just thumb roll — the pads are only 25px
  * tall and sit on the bottom edge, so a pressing thumb wanders above the pad
  * constantly. A symmetric margin small enough to be "mild" sideways is far too
- * small vertically, which is what kept cancelling holds mid-jump.
+ * small vertically, which is what kept canceling holds mid-jump.
  *
  * Downward is unbounded: there is nothing below the pads but the screen edge.
  */
@@ -179,8 +179,8 @@ const GRACE_UP = 34;
 
 /**
  * THE MOVEMENT STICK'S SIZE (owner, 9 Dec 2026): a true half circle about 100 px across, picked
- * over a 25 px half-oval knowing it covers the ground line in the bottom-left corner. Its centre
- * sits a dot's height above the screen edge, so the whole centre dot shows, with short straight
+ * over a 25 px half-oval knowing it covers the ground line in the bottom-left corner. Its center
+ * sits a dot's height above the screen edge, so the whole center dot shows, with short straight
  * sides below the arch. The dot is what a thumb holds to stand still and arm the drop.
  */
 const STICK_R = 50, STICK_DOT = 10;
@@ -217,7 +217,7 @@ const RING_CY = 112, RING_RX = 96, RING_RY = 52;
 const EXIT_MARGIN = 24;
 const MOD = 26, MOD_GAP = 6;       // module size and the gap between columns
 // Pulled IN toward the grid rather than out toward the rim: the ring is
-// widest at its middle, so a label nearer the centre line has more clear
+// widest at its middle, so a label nearer the center line has more clear
 // space either side of it, not less.
 const LABEL_OFF_Y = 76, LABEL_DEF_Y = 148;
 const ARC_SLOT_R = 6;
@@ -228,7 +228,7 @@ const ARC_SLOT_R = 6;
  * A 6px disc is a 12px target on a 224px-tall playfield — small enough that
  * picking the weapon you meant was a coin flip on a phone. At full spread the
  * tightest adjacent pair on the arc sits 19.78px apart, so 9.89 is the radius
- * at which neighbours would just touch; 9 takes almost all of it and keeps
+ * at which neighbors would just touch; 9 takes almost all of it and keeps
  * ~1.8px of clearance, so a fat press can never be ambiguous between two discs.
  *
  * The DRAWN disc stays at ARC_SLOT_R. Growing the art instead would crowd the
@@ -316,15 +316,15 @@ const IDLE_ALPHA = 0.62; // the RE-QUIP button and the resting wheel
  * defensive one.
  *
  * They are drawn on the module itself rather than beside it, so an EMPTY slot
- * still says what belongs in it. That is the job a coloured disc could not do:
+ * still says what belongs in it. That is the job a colored disc could not do:
  * an empty disc is just a hole, an empty square with a shield in it is an
  * obvious invitation.
  *
  * Deliberately blocky. These sit at 16px inside a 26px square and get
  * integer-scaled up with everything else, so anything finer would alias.
  */
-function drawSword(g, cx, cy, s, colour, alpha) {
-  g.fillStyle(colour, alpha);
+function drawSword(g, cx, cy, s, color, alpha) {
+  g.fillStyle(color, alpha);
   const b = Math.round(s * 0.5);
   g.fillRect(cx - 1, cy - b, 3, Math.round(s * 0.62));        // blade
   g.fillRect(cx - Math.round(s * 0.34), cy + 1, Math.round(s * 0.68) + 1, 2); // guard
@@ -332,8 +332,8 @@ function drawSword(g, cx, cy, s, colour, alpha) {
   g.fillRect(cx - 3, cy + Math.round(s * 0.42), 7, 2);        // pommel
 }
 
-function drawShield(g, cx, cy, s, colour, alpha) {
-  g.fillStyle(colour, alpha);
+function drawShield(g, cx, cy, s, color, alpha) {
+  g.fillStyle(color, alpha);
   const w = Math.round(s * 0.66), h = Math.round(s * 0.8);
   const x = cx - Math.round(w / 2), y = cy - Math.round(h / 2);
   const flat = Math.round(h * 0.52);
@@ -531,7 +531,7 @@ export default class UIScene extends Phaser.Scene {
    * The finger may slide anywhere on it without lifting: re-aiming without lifting is how you turn
    * around mid-fight. It lets go only when the finger lifts, or wanders well off the half circle
    * (GRACE_UP past its rim), never by a per-sector `pointerout`, which dropped movement whenever a
-   * thumb drifted. Holding the centre dot stands still and arms the drop: a jump then steps off the
+   * thumb drifted. Holding the center dot stands still and arms the drop: a jump then steps off the
    * platform underfoot instead (GameScene.doJump). The newest finger owns the stick, so planting a
    * second thumb and lifting the first keeps walking.
    *
@@ -724,15 +724,15 @@ export default class UIScene extends Phaser.Scene {
     // still the primary route — the cursor is the keyboard's way of reaching
     // the same buttons, not a second set of them.
     this.pauseRows = [];
-    const btn = (text, colour, fn) => {
-      const { rect, txt } = plate(this, cx, y + 8, text, { color: colour, padX: 10, padY: 4 });
+    const btn = (text, color, fn) => {
+      const { rect, txt } = plate(this, cx, y + 8, text, { color: color, padX: 10, padY: 4 });
       rect.on('pointerdown', fn);
       this.pausePanel.add([rect, txt]);
       this.pauseRows.push({ rect, fn });
       y += rect.height + 4;
     };
-    const note = (text, colour) => {
-      const t = label(this, cx, y, text, { color: colour, origin: 0.5 });
+    const note = (text, color) => {
+      const t = label(this, cx, y, text, { color: color, origin: 0.5 });
       this.pausePanel.add(t);
       y += t.height + 3;
     };
@@ -967,7 +967,7 @@ export default class UIScene extends Phaser.Scene {
 
   /**
    * A square loadout module. Black, per the spec — the watermark and the
-   * border carry the meaning, and the weapon's own colour arrives in its
+   * border carry the meaning, and the weapon's own color arrives in its
    * abbreviation rather than as a fill.
    */
   mkModule(s) {
@@ -989,7 +989,7 @@ export default class UIScene extends Phaser.Scene {
     const disc = this.add.circle(s.x, s.y, s.r, LOCKED_FILL)
       .setStrokeStyle(1, 0x080810);
     // An explicit hit area, larger than the drawing. An Arc's default hit circle
-    // is centred at (r, r) in local space, so only the radius grows.
+    // is centered at (r, r) in local space, so only the radius grows.
     const touch = Math.max(s.r, ARC_TOUCH_R);
     disc.setInteractive(new Phaser.Geom.Circle(s.r, s.r, touch),
       Phaser.Geom.Circle.Contains, { useHandCursor: true });
@@ -1026,16 +1026,16 @@ export default class UIScene extends Phaser.Scene {
   }
 
   /**
-   * Place a class's UNLOCKED specials, centred on the arc and growing outward.
+   * Place a class's UNLOCKED specials, centered on the arc and growing outward.
    *
    * They used to sit at absolute positions covering the full half-circle from
    * the first run, so a new player saw two weapons marooned at opposite ends of
-   * a ring of padlocks. Now the arc holds only what you have, centred, and it
+   * a ring of padlocks. Now the arc holds only what you have, centered, and it
    * spreads as you earn more — arriving at the full spread exactly when the
    * class is complete.
    *
    * WHAT THIS TRADES, DELIBERATELY. Absolute position is no longer stable: a
-   * weapon shifts along the arc as its neighbours unlock. What IS stable is
+   * weapon shifts along the arc as its neighbors unlock. What IS stable is
    * ORDER and therefore RELATIVE position — the Blaze Wheel is always left of
    * the Volt Spark — which is what the owner asked for and what actually gets
    * remembered. It only works because re-quipping is no longer a rushed thing
@@ -1395,7 +1395,7 @@ export default class UIScene extends Phaser.Scene {
   /**
    * Which slot a swipe direction owns. The four diagonals map onto the 2x2 grid
    * exactly as it is drawn — up-left is the top-left module — so the gesture is
-   * readable off the screen rather than memorised.
+   * readable off the screen rather than memorized.
    */
   aimSwipe(dx, dy) {
     // BOTH axes have to be real. A flat horizontal or vertical flick is not one
@@ -1425,8 +1425,8 @@ export default class UIScene extends Phaser.Scene {
    * Sync every disc to the current loadout, unlock state and levels.
    *
    * Four visual states, and they have to be distinguishable at a glance under
-   * fire: CARRIED (full colour), SWITCHED OFF (dim with a cross), BENCHED (half
-   * strength), LOCKED (grey under a padlock). A benched weapon and a locked one
+   * fire: CARRIED (full color), SWITCHED OFF (dim with a cross), BENCHED (half
+   * strength), LOCKED (gray under a padlock). A benched weapon and a locked one
    * looking alike was the specific failure of the old wheel.
    */
   refreshWheel() {
@@ -1551,9 +1551,9 @@ export default class UIScene extends Phaser.Scene {
           fresh: s.id === r.freshWeapon,
         });
       }
-      // A WEAPON WITH AN IDLE PICTURE SHOWS IT instead of its colour, on the
+      // A WEAPON WITH AN IDLE PICTURE SHOWS IT instead of its color, on the
       // ring and in its module (owner, bug of build 1195). The rest keep
-      // their coloured disc until their art arrives.
+      // their colored disc until their art arrives.
       const pic = unlocked && this.idlePic(s);
       if (pic) {
         const inModule = s.kind === 'slot';
@@ -1566,7 +1566,7 @@ export default class UIScene extends Phaser.Scene {
       // ONLY MODULES CARRY TEXT. Eleven benched offensive weapons on a
       // half-circle land about 15px apart, and a three-glyph label is 17px
       // wide — they collided with each other and with the arc labels no matter
-      // how the ring was sized. Out here a weapon is identified by its COLOUR,
+      // how the ring was sized. Out here a weapon is identified by its COLOR,
       // which is what the perceptually-spaced 17 primaries are for, and the
       // readout names whatever you touch. Locked ones show a padlock only.
       const show = s.kind === 'slot' && !!s.id && unlocked;
@@ -1619,7 +1619,7 @@ export default class UIScene extends Phaser.Scene {
     // row's full size is visible as something to work toward, but it does not
     // invite a tap that would do nothing.
     // 0.45 was far too loud once something moved in: the crossguard sits at the
-    // module's centre, which is exactly where the level line goes, and the two
+    // module's center, which is exactly where the level line goes, and the two
     // read as one smudge. A filled module has already answered the question the
     // watermark asks, so it drops to a texture.
     const markA = rankLocked ? 0.16 : !filled ? 0.75 : 0.16;
@@ -1655,7 +1655,7 @@ export default class UIScene extends Phaser.Scene {
     }
 
     // White corners mark the SELECTED module — the one a weapon tapped on the
-    // ring will drop into. A second border colour would compete with the cyan;
+    // ring will drop into. A second border color would compete with the cyan;
     // corner ticks read as an annotation on top of it.
     if (selected) {
       g.fillStyle(0xFFFFFF, 0.95);
@@ -1685,7 +1685,7 @@ export default class UIScene extends Phaser.Scene {
   /**
    * A weapon's IDLE PICTURE — the `rest` frame of its held sheet — for slot
    * `s`, made once per weapon per slot and reused. Null when the weapon has no
-   * such picture yet. It is shown at its true size, centred on the opaque part
+   * such picture yet. It is shown at its true size, centered on the opaque part
    * of the drawing rather than on the sheet's pivot, so a picture drawn off to
    * one side of its paper still sits on its disc.
    */
@@ -1745,8 +1745,8 @@ export default class UIScene extends Phaser.Scene {
     s.disc.setFillStyle(fill)
       .setAlpha(active ? ACTIVE_BENCH_ALPHA : unlocked ? BENCH_ALPHA : LOCKED_ALPHA)
       // A picked weapon is held slightly off the ring — a size change survives
-      // being small, dark and next to seventeen other coloured dots in a way a
-      // colour change does not.
+      // being small, dark and next to seventeen other colored dots in a way a
+      // color change does not.
       .setScale(picked ? 1.5 : 1)
       .setStrokeStyle(picked ? 2 : 1,
         picked ? 0xFFFFFF : hexNum(wd.palette.outline || '#080810'));
@@ -1880,7 +1880,7 @@ export default class UIScene extends Phaser.Scene {
     this.activeTimer = null;
     this.aimG.clear();
     // Time comes back whichever way the Active wheel was left — swiped,
-    // tapped, timed out or cancelled. Leaving slow motion running because a
+    // tapped, timed out or canceled. Leaving slow motion running because a
     // gesture ended down an unexpected branch would be unrecoverable.
     if (wasActive) this.game_.setTimeScale(1, FEEL.requipSlowOutFrames);
     this.hud.setVisible(true);

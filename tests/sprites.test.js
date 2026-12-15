@@ -87,7 +87,7 @@ test('a wip frame holds its cell but leaves the animation', () => {
   assert.deepEqual(live.map((f) => f.at), [0, 2],
     'the wip frame is skipped, and frame 3 keeps sheet index 2 rather than sliding to 1');
 });
-import { NES, USABLE, UNSAFE, nearestSlot, MAX_COLOURS } from '../docs/nes-palette.js';
+import { NES, USABLE, UNSAFE, nearestSlot, MAX_COLORS } from '../docs/nes-palette.js';
 
 const targets = JSON.parse(readFileSync(new URL('../design/sprite-targets.json', import.meta.url)));
 
@@ -193,7 +193,7 @@ test('$20 and $30 are both white, which is the hardware and not a typo', () => {
   assert.equal(NES[0x20], NES[0x30]);
 });
 
-test('nearestSlot reports whether a design colour is actually on the chip', () => {
+test('nearestSlot reports whether a design color is actually on the chip', () => {
   assert.equal(nearestSlot(NES[0x16]).exact, true);
   // The player is #FFFFFF; the NES white is #FEFEFF. Close, and NOT the same —
   // the editor says "off-palette" rather than snapping, because which one wins
@@ -273,17 +273,17 @@ test('a declared palette round-trips and a 3-role file is untouched', () => {
     'note      n', '', '[idle 1] status=ready hold=5', '19', ''].join('\n');
   const doc = parse(src);
   assert.deepEqual(doc.palette.map((p) => p.key), ['0', '1', '9']);
-  assert.equal(doc.palette[2].name, '', 'a colour may go unnamed');
+  assert.equal(doc.palette[2].name, '', 'a color may go unnamed');
   assert.equal(serialize(doc), src, 'byte for byte, palette lines and all');
   const plain = parse('# x\ngrid 2x1\n\n[idle 1] status=ready hold=5\n12\n');
   assert.deepEqual(plain.palette, []);
   assert.ok(!serialize(plain).includes('palette'), 'a 3-role file never grows a palette line');
 });
 
-test('no sprite exceeds the SNES colour limit, and every pixel is declared', () => {
+test('no sprite exceeds the SNES color limit, and every pixel is declared', () => {
   for (const { id, doc } of sheets()) {
     if (!doc.palette.length) continue;
-    assert.ok(doc.palette.length <= MAX_COLOURS, `${id}: ${doc.palette.length} colours, limit ${MAX_COLOURS}`);
+    assert.ok(doc.palette.length <= MAX_COLORS, `${id}: ${doc.palette.length} colors, limit ${MAX_COLORS}`);
     const keys = new Set(doc.palette.map((p) => p.key));
     for (const f of doc.frames) for (const row of f.rows) for (const ch of row) {
       assert.ok(ch === '.' || keys.has(ch), `${id} ${f.action} ${f.index}: '${ch}' is not in its palette`);

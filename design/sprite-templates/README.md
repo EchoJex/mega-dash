@@ -25,30 +25,30 @@ above; no single boss sits exactly on it.
 
 ## How the game places your art
 
-`AssetLayer.draw` centres the sprite horizontally on the collision box and
+`AssetLayer.draw` centers the sprite horizontally on the collision box and
 aligns its BOTTOM edge to the box's bottom edge:
 
-    centre x = actor.x + actor.w / 2       bottom = actor.y + actor.h
+    center x = actor.x + actor.w / 2       bottom = actor.y + actor.h
 
 So the grid is a **ceiling, not a frame**. Draw anywhere in it and use
 transparency to carve the real silhouette; art is never stretched to fit a
 collision box. The orange row is the baseline — whatever you want standing on
-the ground goes there. The violet column is the centre the game aligns to.
+the ground goes there. The violet column is the center the game aligns to.
 
-## Colour key
+## Color key
 
-| colour | meaning |
+| color | meaning |
 |---|---|
 | cyan | the collision box — where the game registers a hit |
 | gold | the second box, where there is one: the player's SLIDE box, or the PIXIE's box on the minion sheet |
 | orange | the baseline. The sprite's bottom edge lands here |
-| violet | the centre column the sprite is aligned on |
-| grey checker | transparent |
+| violet | the center column the sprite is aligned on |
+| gray checker | transparent |
 
 ## One thing to watch
 
 The sprite grid is even-width in every class. A collision box whose width has
-the OPPOSITE parity cannot centre exactly, and `draw` resolves it with
+the OPPOSITE parity cannot center exactly, and `draw` resolves it with
 `Math.round` — half a pixel to one side. It is invisible in play and it is not
 a bug, but if you are matching a silhouette to a box down to the pixel, that is
 where the odd column goes. Any row flagged above has it.

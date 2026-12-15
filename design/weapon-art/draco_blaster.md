@@ -42,7 +42,7 @@ Nothing about it is fire: it lays no burning ground and sets nothing alight.
 
 ## The look
 
-- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours a sheet, colour ramps, the
+- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colors a sheet, color ramps, the
   near-black outline `#080810` where an outline helps it read.
 - **Indigo, violet and teal with a near-white core** — Lucario's soul-fire aura and his
   final-smash beam are the references. Energy, not flame.
@@ -139,7 +139,7 @@ Worked out from the weapon's ladder; `npm test` checks every one, and a handoff 
 - **the beam is drawn as tiles 32 wide**, laid edge to edge from the cannon's mouth outward, so a `body` tile must join seamlessly to itself and to `start` (the first tile, at the mouth). `tele` is the one-pixel telegraph line before it fires; `fade` is the beam thinning away at the end of its two seconds.
 - **the cannon is held at its back end** (the pivot), facing right; the mouth is its far end, about 16 pixels ahead of his hand. `rear` is the wind-up (it rears back and up), `breathe` has the jaw open, `charge` glows violet (the Lv6 blast is ready) and `chargeFull` glows white (the Lv10 beam is ready).
 - **some timing is the game's, not the drawing's**: the wind-up, how long a puff lives (shorter the longer the breath is held), and the beam's fade. Those clips' frames are spread evenly over that time, so their holds set the order and proportion of the frames, not how long they last.
-- **colours**: indigo, violet and teal with a near-white core, never fire colours — Dragon is not Fire. The owner's references are Lucario's soul-fire colours and his final-smash beam (Super Smash Bros.).
+- **colors**: indigo, violet and teal with a near-white core, never fire colors — Dragon is not Fire. The owner's references are Lucario's soul-fire colors and his final-smash beam (Super Smash Bros.).
 <!-- /generated:contract -->
 
 ## Handing this weapon to Claude Design

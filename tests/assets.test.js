@@ -82,7 +82,7 @@ test('with no manifest entry the actor falls back to the placeholder', () => {
   assert.equal(scene.made.filter((o) => o.kind === 'sprite' || o.kind === 'image').length, 0);
 });
 
-test('a static entry becomes an Image anchored to the box bottom-centre', () => {
+test('a static entry becomes an Image anchored to the box bottom-center', () => {
   MANIFEST.rock = { file: 'rock.png' };
   const scene = stubScene();
   const layer = new ActorLayer(scene);
@@ -115,7 +115,7 @@ test('a spritesheet entry becomes a Sprite and plays the actor clip', () => {
   assert.equal(s.flipX, true, 'facing left should flip the sprite');
 });
 
-test('anchor center and offsets are honoured', () => {
+test('anchor center and offsets are honored', () => {
   MANIFEST.shot = { file: 's.png', anchor: 'center', offX: 3, offY: -4 };
   const scene = stubScene();
   const layer = new ActorLayer(scene);
@@ -185,7 +185,7 @@ test('every shipped manifest entry is well formed', () => {
       }
     }
     // Baked art must never be tinted — a Phaser tint multiplies the
-    // whole texture. Only a greyscale mask may set this.
+    // whole texture. Only a grayscale mask may set this.
     assert.notEqual(def.tintable, true, `${id} is tintable; is it really a mask?`);
   }
 });
@@ -218,7 +218,7 @@ test('the overlay graphics stays above sprites added after it', () => {
     'a sprite acquired after construction must not get above the overlay');
 });
 
-test('an elite\'s drawing wears its rim: four copies in the rim colour, a pixel out each way, behind every sprite', () => {
+test('an elite\'s drawing wears its rim: four copies in the rim color, a pixel out each way, behind every sprite', () => {
   MANIFEST.beetle = { file: 'beetle.png', frameW: 16, frameH: 16, anims: { walk: [0, 1] } };
   const scene = stubScene();
   const layer = new ActorLayer(scene);

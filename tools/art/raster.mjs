@@ -8,16 +8,16 @@
  * so a placeholder sheet is a transcription of what the game already draws
  * rather than a second drawing somebody has to keep in step with it.
  *
- * A pixel is painted when its CENTRE is inside the shape — the rule
+ * A pixel is painted when its CENTER is inside the shape — the rule
  * `tools/geo-sprites.mjs` uses, so a 3px radius reads as the 6px ball the
- * engine draws. A colour not in the palette, or one fainter than `minAlpha`,
+ * engine draws. A color not in the palette, or one fainter than `minAlpha`,
  * paints nothing: placeholders are flat, and a fade is the next frame's job.
  */
 
 export class PaintGraphics {
   /**
    * @param w, h     the frame's size
-   * @param palette  [{ key, hex }] — the sheet's declared colours
+   * @param palette  [{ key, hex }] — the sheet's declared colors
    */
   constructor(w, h, palette, { minAlpha = 0.15 } = {}) {
     this.w = w; this.h = h;

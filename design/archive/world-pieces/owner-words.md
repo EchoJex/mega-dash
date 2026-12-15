@@ -34,7 +34,7 @@ _Where: How to pick, and the three materials › text "THE THREE MATERIALS, ALL 
 > - Steel: A, steel plates, with a couple of door variants still to draw
 >
 > Three questions before I draw the other fourteen:
-> 1. Your list was floor, platform, exit door and spikes. Should each slice also get its own boss door and backdrop, or do those two stay shared? (The backdrop already takes each boss's colour.)
+> 1. Your list was floor, platform, exit door and spikes. Should each slice also get its own boss door and backdrop, or do those two stay shared? (The backdrop already takes each boss's color.)
 > 2. The Steel door variants: for the exit door, the boss door, or both?
 > 3. Should each slice's pieces go into the game as soon as that slice is picked, or all 17 together?
 >
@@ -54,7 +54,7 @@ _Where: How to pick, and the three materials › text "THE THREE MATERIALS, ALL 
 > - Batch 2: Ice, Poison, Ground, Flying, Psychic, Bug
 > - Batch 3: Rock, Ghost, Dragon, Dark, Steel, with Steel's door variants for both doors
 >
-> Each slice gets six very different backdrops, all built from that boss's colours so you can still tell who is next. Two per slice will scroll in layers, and on the canvas those will move, so you can judge the effect. Each slice also gets three variants of the floor, platform, spikes and both doors, themed to its element.
+> Each slice gets six very different backdrops, all built from that boss's colors so you can still tell who is next. Two per slice will scroll in layers, and on the canvas those will move, so you can judge the effect. Each slice also gets three variants of the floor, platform, spikes and both doors, themed to its element.
 >
 > I'm drawing batch 1 now, one board per slice on a new page of this canvas. I'll post here when it's up. Once you've picked for all six, they go into the game together.
 
@@ -63,7 +63,7 @@ _Where: How to pick, and the three materials › text "THE THREE MATERIALS, ALL 
 > Batch 1 is up: switch this canvas to its new "Batch 1" page. There's one board per slice for Typeless, Fire, Water, Electric, Grass and Fighting.
 >
 > Each board has:
-> - Six backdrops, all built from that boss's colours. The two marked MOVING scroll in layers, and their pictures move so you can judge the effect.
+> - Six backdrops, all built from that boss's colors. The two marked MOVING scroll in layers, and their pictures move so you can judge the effect.
 > - Three materials, each a floor, platform, spikes, boss door and exit door, themed to the element.
 > - A strip under each picture that checks it against the rest of its slice.
 >
@@ -87,7 +87,7 @@ _Where: Ground › shape "A STEEL PLATES 16-pixel riveted panels…"_
 > Done: the Ground board now reads PICKED · A STEEL PLATES, and the same is recorded in the repo (design/world-art/README.md, pushed to main). Nothing in the game changes yet.
 >
 > Two questions on this board are still open, whenever you like:
-> 1. Should the steel ground take on the coming boss's colours, or stay one look everywhere so a pit edge always looks the same?
+> 1. Should the steel ground take on the coming boss's colors, or stay one look everywhere so a pit edge always looks the same?
 > 2. How busy may it be? As drawn, plain plates with rivets and a faint sheen, or calmer (fewer rivets), or richer?
 >
 > And one for you: should I bring the steel ground into the game now on its own, or wait until the rest of the world pieces are picked so they all go in together and match? I'd suggest waiting.
@@ -117,7 +117,7 @@ _Where: Ground › shape "TWO QUESTIONS Should the ground take on…"_
 
 > Both answers are now on the Ground board under its questions, in your words, and saved in the repo (design/world-art/README.md, pushed to main).
 >
-> 1. One default look everywhere for now: the steel plates, the same for every boss. If you later want elemental terrain, the same plates can be given each boss's colours without being redrawn.
+> 1. One default look everywhere for now: the steel plates, the same for every boss. If you later want elemental terrain, the same plates can be given each boss's colors without being redrawn.
 > 2. It stays as drawn, no busier. On the ground height: the plates repeat in 16-pixel rows downward from the lit top edge, so if the ground band is ever made shallower to make room for the thumb pads, it simply shows fewer rows. Nothing needs redrawing.
 >
 > Unless you'd rather have it sooner, I'll bring the steel ground into the game together with the other world pieces once they're picked, so they arrive matching.
@@ -183,7 +183,7 @@ _Where: Electric › shape "SIX BACKDROPS Each is shown behind toda…"_
 
 **Claude (via the user) — 2026-11-05T06:28**
 
-> Done. Electric is PICKED as backdrop 1 with material B. Material B's spikes are now a row of AA batteries standing up. Each one has a silver cap with its terminal nub on top, a violet band and a yellow cell, in Volt Man's colours. They take the same spot and height as the spikes did, so where they hurt hasn't changed.
+> Done. Electric is PICKED as backdrop 1 with material B. Material B's spikes are now a row of AA batteries standing up. Each one has a silver cap with its terminal nub on top, a violet band and a yellow cell, in Volt Man's colors. They take the same spot and height as the spikes did, so where they hurt hasn't changed.
 >
 > A "YOUR PICK" picture at the top of the board shows them with the pylon lines behind.
 >
@@ -435,9 +435,9 @@ _Where: Dragon › shape "DRAGON The way to Drake Man's door. Six…"_
 **Claude (via the user) — 2026-11-06T18:06**
 
 > Done. Here are six new Dragon backdrops built on 6, the throne hall, all halls inside the castle with stained glass, on your castle bricks:
-> 1. Great hall (moving): tall stained-glass windows down the far wall throwing coloured light, pillars and dragon banners close by, torches flickering
-> 2. Rose window chapel: one great round window with a crimson dragon at its heart, its colours falling across the pews
-> 3. Armoury gallery: suits of armour between tall teal and violet windows, shields and crossed spears
+> 1. Great hall (moving): tall stained-glass windows down the far wall throwing colored light, pillars and dragon banners close by, torches flickering
+> 2. Rose window chapel: one great round window with a crimson dragon at its heart, its colors falling across the pews
+> 3. Armory gallery: suits of armor between tall teal and violet windows, shields and crossed spears
 > 4. Dragon window stair: a grand stair climbing past one huge window of a crimson dragon
 > 5. Throne room (moving): the gilded throne on its dais under two tall windows and the dragon banner, chandeliers swinging overhead
 > 6. Moonlit cloister: pointed arches glazed in blue and violet, lit by the moon
@@ -489,8 +489,8 @@ _Where: Steel › image "Steel pick: the assembly line behind st…"_
 > Got it, and it fits how the game already draws backdrops. Each station (a ladle, a press, a pair of arms) would be one picture painted once, and the game would decide which phase a station belongs to at the moment it first appears off the right edge. So nothing on screen ever switches: phase 1 stations keep drifting left until the last one is gone, while phase 2 stations arrive behind them.
 >
 > Here's what I'd draw, one moving picture per phase:
-> - Phase 1: a row of ladles full of molten steel, each tipping and pouring into a mould on the belt. The billets ride away white-hot and cool a little, to orange.
-> - Phase 2: a bigger, more detailed press. A billet rolls under it and the line stops. The press comes down and shapes the head and torso, and the steel cools quickly from orange to grey in that shape. The press lifts, a hinged table tips the piece upright, the line moves on and the next billet rolls under.
+> - Phase 1: a row of ladles full of molten steel, each tipping and pouring into a mold on the belt. The billets ride away white-hot and cool a little, to orange.
+> - Phase 2: a bigger, more detailed press. A billet rolls under it and the line stops. The press comes down and shapes the head and torso, and the steel cools quickly from orange to gray in that shape. The press lifts, a hinged table tips the piece upright, the line moves on and the next billet rolls under.
 > - Phase 3: four pairs of moving arms along the line. One pair fits the arms, one welds them, one fits the legs and one welds them, so each copy leaves whole. The copies stay mildly different because the parts fitted vary a little.
 >
 > Four questions before I start, since this is a big drawing job:
@@ -525,8 +525,8 @@ _Where: Steel › image "Steel pick: the assembly line behind st…"_
 > - B, always moving: the belt never stops. Each ladle, press and pair of arms rides along with its item while it works, then hurries back for the next one.
 >
 > Each has five moving pictures:
-> 1. Phase 1: ladles on the overhead rail tip and pour into moulds. The billets glow white, then cool a little, to orange, until the next ladle tops them up.
-> 2. Phase 2: a furnace feeds each press a hot billet. The press comes down and shapes the head and torso, the steel cools from orange to grey, the press lifts, and a hinged table tips the piece upright onto a stand.
+> 1. Phase 1: ladles on the overhead rail tip and pour into molds. The billets glow white, then cool a little, to orange, until the next ladle tops them up.
+> 2. Phase 2: a furnace feeds each press a hot billet. The press comes down and shapes the head and torso, the steel cools from orange to gray, the press lifts, and a hinged table tips the piece upright onto a stand.
 > 3. Phase 3: past a gate, four pairs of arms. One pair takes arms from its parts bin and fits them, one welds them, one fits legs from its bin, and one welds those.
 > 4. The end: the last two pairs of arms, then the belt's end, where each finished copy tips over the roller into the black pit. This part appears once, just before the boss door (your 1b).
 > 5. The walk: a short walk with the camera moving through all of it, so you can watch the handovers. Each phase lasts only two stations here; in the game each would last a third of the way.
@@ -550,11 +550,11 @@ _Where: Steel › text "B · ALWAYS MOVING"_
 
 > Done. B is picked, and both new walks are on the Steel board in a new section, B, MUTED · TWO WAYS TO LOOP IT, under the phase pictures.
 >
-> Muted: the whole backdrop's colours are greyed a third of the way and darkened towards the hall's dim haze. The hot steel still glows brightest, but the floor, the player and anything you fight now stand clearly in front. The floor itself is untouched.
+> Muted: the whole backdrop's colors are grayed a third of the way and darkened towards the hall's dim haze. The hot steel still glows brightest, but the floor, the player and anything you fight now stand clearly in front. The floor itself is untouched.
 >
 > The two ways to loop it:
 > 1. Phases by progress: like the walk you saw. Each phase repeats until the progress measure moves the line on, the old machines drift off to the left as the new ones arrive from the right, and the pit comes once, at the very end.
-> 2. The whole line repeats: every phase in order, once each. A ladle, the furnace and press, the gate and the four pairs of arms, then the belt's end over the pit. Then a new belt starts, fed by a hopper stacked with empty moulds, and the whole line runs again. No progress measure is needed. This one never needs the furnace or gate to "reset" anything, because each belt carries its own batch from start to finish.
+> 2. The whole line repeats: every phase in order, once each. A ladle, the furnace and press, the gate and the four pairs of arms, then the belt's end over the pit. Then a new belt starts, fed by a hopper stacked with empty molds, and the whole line runs again. No progress measure is needed. This one never needs the furnace or gate to "reset" anything, because each belt carries its own batch from start to finish.
 >
 > One thing to hold you to: your 1b put the pit once only, at the very end. In 2 the pit comes at the end of every line, so it appears every time the line repeats. That's what 2 means, so it's your call.
 >

@@ -135,7 +135,7 @@ for (const id of PICKS) {
 }
 
 /**
- * PIT LEGIBILITY, ON THE PICKED PIECES — tests/contrast.test.js's rule, moved onto the colours a
+ * PIT LEGIBILITY, ON THE PICKED PIECES — tests/contrast.test.js's rule, moved onto the colors a
  * picked slice actually draws: its ground against the brightest pixel its own backdrop shows
  * through a pit (wherever the layers have scrolled to), its lit edge likewise, and the white
  * player against its ground. The same floors as the plain look: 2, 4.5 and 4.5.

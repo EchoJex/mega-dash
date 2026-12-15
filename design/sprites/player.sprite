@@ -13,7 +13,7 @@ palette   8 #B5EFFF accent light
 palette   9 #39BDFF accent
 palette   a #1873C6 accent shade
 palette   b #103973 accent dim
-note      16-bit pass (clean), 12 colours plus transparency. Drawn by Claude at the owner's request, 2026-09-29.
+note      16-bit pass (clean), 12 colors plus transparency. Drawn by Claude at the owner's request, 2026-09-29.
 
 [idle 1] status=ready hold=40
 ........................

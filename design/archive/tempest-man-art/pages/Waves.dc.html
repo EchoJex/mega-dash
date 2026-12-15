@@ -40,8 +40,8 @@ var T_HIT = TELL + DIVE_T, LOOP = T_HIT + 230;
 function hash(a, b, c) { var h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) % 1000 / 1000; }
 function total(fr) { return fr.reduce(function (n, f) { return n + f.hold; }, 0); }
 function pick(fr, t, loop) { if (loop) t %= total(fr); for (var i = 0; i < fr.length - 1; i++) { if (t < fr[i].hold) return fr[i]; t -= fr[i].hold; } return fr[fr.length - 1]; }
-// THE GAS: a small cone out of one nozzle, white at the mouth and grey further out, a little
-// different every 2 steps. Drawn in pale greys so it never reads as his water.
+// THE GAS: a small cone out of one nozzle, white at the mouth and gray further out, a little
+// different every 2 steps. Drawn in pale grays so it never reads as his water.
 function puff(dot, n, ty, step, scale) {
   var len = Math.max(3, Math.round(n.len * 1.6 * scale)), px = -n.dy, py = n.dx, flick = Math.floor(step / 2);
   for (var d = 1; d <= len; d++) {

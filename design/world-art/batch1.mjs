@@ -4,7 +4,7 @@
  *
  * Drawn by Claude at the owner's request, 2026-11-05. Each slice: six backdrops (two of them
  * scrolling in layers) and three materials, each a floor, platform, spike bed, boss door and
- * exit door. Colours come from the boss's own primary and secondary, so an area still tells you
+ * exit door. Colors come from the boss's own primary and secondary, so an area still tells you
  * whose door is coming; floors keep the game's contrast floors against every backdrop.
  */
 
@@ -112,7 +112,7 @@ const FIRE = {
   materials: [
     ['A', 'BASALT AND LAVA', 'Dark volcanic rock with lava glowing through its cracks, obsidian shards with hot tips, a stone arch.',
       material('strata', { deep: '#1e1416', dark: '#4a3a3a', base: '#685654', mid: '#74605d', light: '#806c68', hi: '#e8d0b8', cap0: '#d8bca8', cap1: '#b09484', glow: '#e85a1a', glow2: '#ffd040', void: '#140606', thi: '#ffb070', tlight: '#8a5a50', tdark: '#4a3030' }, { cracks: true })],
-    ['B', 'FIRE BRICK', 'Kiln bricks in burnt orange under a pale lip, iron spears and a portcullis.',
+    ['B', 'FIRE BRICK', 'Kiln bricks in burned orange under a pale lip, iron spears and a portcullis.',
       material('bricks', { deep: '#2a1410', dark: '#6a2c1c', base: '#a0482c', alt: '#8c3e26', light: '#c06040', hi: '#f0c0a0', cap0: '#e8b090', cap1: '#c88468', thi: '#ffe0a0', tlight: '#c0a080', tdark: '#6a5040' })],
     PICKED.blaze.materials.C,
   ],
@@ -191,7 +191,7 @@ const WATER = {
       [0.35, (r, b, ox) => ridge(r, ox, { y: 160, amp: 12, f: 0.06, seed: 73, col: tn(tempest, 0.09), top: c('#a8c8e0') })],
       [0.6, (r, b, ox) => { ridge(r, ox, { y: 180, amp: 14, f: 0.05, seed: 74, col: tn(tempest, 0.06), top: FOAM }); rain(r, 75, 150, c('#5a7a9a'), 6, ox * 2); }]),
     PICKED.tempest.backdrop,
-    still('HARBOUR', 'A harbour at dusk: cranes, a moored ship with lit portholes, gold light on the water.', (r) => {
+    still('HARBOR', 'A harbor at dusk: cranes, a moored ship with lit portholes, gold light on the water.', (r) => {
       grad(r, 0, 150, [[0, tn(tempest, 0.06)], [1, mix(tn(tempest, 0.16), GOLDL, 0.1)]]);
       grad(r, 150, H, [[0, tn(tempest, 0.1)], [1, tn(tempest, 0.05)]]);
       for (let i = 0; i < 40; i++) { const x = Math.floor(hash(i, 0, 78) * W), y = 154 + Math.floor(hash(i, 1, 78) * 22); r.set(x, y, mix(GOLDL, tn(tempest, 0.1), 0.5)); r.set(x + 1, y, mix(GOLDL, tn(tempest, 0.1), 0.5)); }
@@ -370,7 +370,7 @@ const FIGHTING = {
   id: 'strike', type: 'Fighting',
   pick: PICKED.strike.pick,
   materials: [
-    ['A', 'DOJO FLOOR', 'Honey-coloured floorboards, wooden stakes and a paper sliding door.',
+    ['A', 'DOJO FLOOR', 'Honey-colored floorboards, wooden stakes and a paper sliding door.',
       material('planks', { deep: '#2a1608', dark: '#6a4020', base: '#8a5a30', light: '#a87442', hi: '#e8c890', cap0: '#f0d0a0', cap1: '#c89c68', rope: '#d8c090', paper: '#ece4d0', paperLight: '#fffaf0', thi: '#f0d8a8', tlight: '#b08050', tdark: '#6a4424' }, { door: 'shoji' })],
     PICKED.strike.materials.B,
     ['C', 'STREET CONCRETE', 'Cracked street concrete with a painted yellow line, rebar spikes and a fire-exit hatch.',

@@ -97,7 +97,7 @@ Then:
 3. **Refused:** tell the owner what failed, in the tool's words, and what Design should
    change. Do not repair Design's art yourself unless the owner asks.
 4. **In:** `npm run build && npm run smoke`, look at every clip in the game, add the row to
-   *AI-made sprites and music* in `CLAUDE.md` (the import already labelled each sheet's
+   *AI-made sprites and music* in `CLAUDE.md` (the import already labeled each sheet's
    `note`), tick `back from design` and `in game` on the slice's `weapon art` line (and
    mark it `[ready]` once all three are ticked), delete the uploaded bundle from `design/inbox/` if there is one, and commit to
    `main` with the change list from `design/handoffs/<date>-<name>.md` in the message.

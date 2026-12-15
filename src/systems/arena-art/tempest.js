@@ -227,7 +227,7 @@ export default function tempest(S, a, viewW) {
 
   // ── the water's surface. Its line and glints repeat every 314 steps, the
   // two dashed currents below it every 80 and (near enough) 49. The darker
-  // line under the surface is the same picture a pixel lower, recoloured, and
+  // line under the surface is the same picture a pixel lower, recolored, and
   // lightning turns the whole surface pale the same way — so neither needs
   // pictures of its own.
   const cxm = viewW / 2;

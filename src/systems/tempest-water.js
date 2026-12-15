@@ -10,7 +10,7 @@
  *   pointing any other way the old plain water is kept);
  * - the CHARGE's shallow, airy water out of the two wide rear bells (bells B) and
  *   the BOW WAVE curling in front of the held-out mine (charge 2);
- * - THRUSTERS A's grey gas out of the back of the tank in the divebomb.
+ * - THRUSTERS A's gray gas out of the back of the tank in the divebomb.
  *
  * Every frame of his sheet has a `spawn` point: the bar's top-left corner. All of
  * the above is placed from it, so it follows his bob and his squat with no table

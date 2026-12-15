@@ -17,7 +17,7 @@ button:focus-visible{outline:2px solid #f5d328;outline-offset:2px}
 </helmet>
 <div style="width: 1280px; min-height: 1420px; box-sizing: border-box; padding: 40px; background: #060614; color: #ffffff; font-family: 'Mega Dash 5x7', monospace; display: flex; flex-direction: column; gap: 20px;">
 <h1 style="margin: 0; font-size: 28px; line-height: 32px; font-weight: 400;">ARCHIVE · TEMPEST MAN · DIVE 01 WITH GAS THRUSTERS A TO F (A WAS PICKED, 15 NOV 2026)</h1>
-<p style="margin: 0; font-size: 14px; line-height: 20px; color: #f5d328; max-width: 1180px;">PICK ONE, A TO F. ALL SIX ARE DIVE 01, MINE FIRST, WITH SMALL GAS THRUSTERS LIKE A SPACE CAPSULE&#39;S TO SHOW THE ALONG-THE-ROOM PART OF THE DIVE. THE GAS IS PALE GREY AND WHITE SO IT NEVER READS AS HIS WATER; IT FIRES BACKWARD, AWAY FROM WHERE HE IS GOING. EACH THRUSTER GIVES A SMALL PUFF IN THE LAST MOMENT OF THE WAIT, AS A HINT.</p>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #f5d328; max-width: 1180px;">PICK ONE, A TO F. ALL SIX ARE DIVE 01, MINE FIRST, WITH SMALL GAS THRUSTERS LIKE A SPACE CAPSULE&#39;S TO SHOW THE ALONG-THE-ROOM PART OF THE DIVE. THE GAS IS PALE GRAY AND WHITE SO IT NEVER READS AS HIS WATER; IT FIRES BACKWARD, AWAY FROM WHERE HE IS GOING. EACH THRUSTER GIVES A SMALL PUFF IN THE LAST MOMENT OF THE WAIT, AS A HINT.</p>
 <p style="margin: 0; font-size: 14px; line-height: 20px; color: #c8ceda; max-width: 1180px;">THE SPEED BUTTON PLAYS IT AT FULL, HALF OR QUARTER SPEED; STEP +1 PAUSES AND MOVES ON BY ONE STEP (1/60 S) EACH TAP; PLAY GOES ON FROM THERE. PLAYED AT GAME SPEED, 60 STEPS A SECOND: THE WAIT (TWO PICTURES, 45 STEPS EACH), THE DIVE (TWO PICTURES LOOPING WHILE HE FALLS AT THE GAME&#39;S SPEED), THE LANDING (TWO PICTURES), THEN THE WAVES. THESE ARE ROUGH: ENOUGH TO JUDGE THE ACTING, NOT FINAL PIXELS. THE WAVES ARE THE GAME&#39;S PLAIN STAND-IN, 108 PIXELS TALL, AND GET THEIR OWN VARIANTS LATER AS ARENA FURNITURE. HIS WATER JETS ARE OFF IN THE DIVE; THE GAS IS ALL THAT PUSHES HIM. THE BLUE BOXES ARE THE HIT BOXES, THE GOLD PIXEL WHERE THE GAME HOLDS HIM. NOTHING HERE IS IN THE GAME YET.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap;">
 <button type="button" onClick="{{ toggleFlip }}" style="min-height: 44px; padding: 0 16px; background: #0d1420; color: #ffffff; border: 2px solid #5cadd5; font-family: 'Mega Dash 5x7', monospace; font-size: 14px; cursor: pointer;">{{ flipLabel }}</button>
@@ -55,8 +55,8 @@ function phaseAt(c, step) {
   var after = t;
   return { k: 'hit', f: pick(c.hit, Math.min(t, hit - 1)), x: TARGET, y: FLOOR, t: after, waves: Math.min(after, hit + waves) };
 }
-// THE GAS: a small cone out of one nozzle, white at the mouth and grey further out, a little
-// different every 2 steps. Drawn in pale greys so it never reads as his water.
+// THE GAS: a small cone out of one nozzle, white at the mouth and gray further out, a little
+// different every 2 steps. Drawn in pale grays so it never reads as his water.
 function puff(dot, n, ty, step, scale) {
   var len = Math.max(3, Math.round(n.len * 1.6 * scale)), px = -n.dy, py = n.dx, flick = Math.floor(step / 2);
   for (var d = 1; d <= len; d++) {

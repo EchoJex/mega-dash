@@ -496,7 +496,7 @@ public final class Updater {
                     toast(app, "Update installed");
                 } else {
                     String msg = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
-                    toast(app, "Install failed: " + (msg != null ? msg : "cancelled"));
+                    toast(app, "Install failed: " + (msg != null ? msg : "canceled"));
                 }
             }
         };

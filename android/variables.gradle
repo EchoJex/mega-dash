@@ -7,7 +7,7 @@ ext {
     //
     // compileSdk is just which APIs the code may reference — raising it is free.
     // targetSdk is a DECLARATION that the app has been tested against that
-    // release's behaviour changes, and the platform switches those changes on
+    // release's behavior changes, and the platform switches those changes on
     // because of it. API 35 (Android 15) forces edge-to-edge: the window is laid
     // out behind the status and navigation bars, which changes the size the
     // WebView reports. This game picks RENDER_SCALE from the viewport height

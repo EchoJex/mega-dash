@@ -164,7 +164,7 @@ jobs:
           BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$BUILD_TOOLS/apksigner" verify --print-certs --verbose "$APK"
           # apksigner prints the digest lowercase and unseparated; keytool uses
-          # uppercase with colons. Normalise so the comparison cannot drift.
+          # uppercase with colons. Normalize so the comparison cannot drift.
           GOT=$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK" \
             | sed -n 's/.*SHA-256 digest: *//p' | head -1 | tr -d ': ' | tr 'A-Z' 'a-z')
           WANT=c925de5b50a10f5d8ceaa871372ff9935a64064aeeef1bf40e10c788bb1ee725

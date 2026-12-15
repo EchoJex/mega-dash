@@ -7,7 +7,7 @@
   figcaption { font-size: 14px; line-height: 16px; }
 </style>
 <div class="wrap">
-  <figure><canvas id="before" width="200" height="80"></canvas><figcaption>BEFORE · GREY ON GREY</figcaption></figure>
+  <figure><canvas id="before" width="200" height="80"></canvas><figcaption>BEFORE · GRAY ON GRAY</figcaption></figure>
   <figure><canvas id="now" width="200" height="80"></canvas><figcaption>NOW · WARNING RED, DARK RIM</figcaption></figure>
 </div>
 <script>
@@ -29,7 +29,7 @@
     }
   }
   room.onload = () => {
-    // Before: the turrets' light grey and his own primary.
+    // Before: the turrets' light gray and his own primary.
     paint('before', (w) => (w === 4 ? '#9aa4b4' : tok('boss-proto-primary')), null);
     paint('now', () => tok('warning-red'), tok('outline'));
   };

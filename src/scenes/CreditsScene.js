@@ -12,7 +12,7 @@ import { menuBackdrop } from '../systems/menu-backdrop.js';
  * opened it its own track again (`back`).
  *
  * A track under CC-BY-SA owes its title, its author as he asks to be named,
- * where it came from and its licence wherever the game is shared. This screen
+ * where it came from and its license wherever the game is shared. This screen
  * is where the game itself says so; the tracker's `bgm` lines say it in full.
  * The font has no long dash, so the lines use `-` and `·`.
  */

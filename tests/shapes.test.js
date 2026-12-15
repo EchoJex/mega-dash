@@ -42,7 +42,7 @@ test('the frame tested is the frame its hold says, and it loops', () => {
   assert.equal(frameAt('player', 'run', total), anims.run[0]);
 });
 
-test('the favour runs the right way: a hurtful shape is inside the plain one, a helpful one outside', () => {
+test('the favor runs the right way: a hurtful shape is inside the plain one, a helpful one outside', () => {
   const at = { box: { x: 100, y: 100, w: 24, h: 24 } };
   const span = (rs) => Math.max(...rs.map((r) => r.x + r.w)) - Math.min(...rs.map((r) => r.x));
   const plain = span(artRects('player', 0, at)), kind = span(artRects('player', 0, at, KIND)), big = span(artRects('player', 0, at, GENEROUS));

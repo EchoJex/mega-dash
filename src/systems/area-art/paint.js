@@ -7,7 +7,7 @@
  * parallax effect."
  *
  * Painters for skies, ridges, skylines, forests, beams, rain and the like, all on whole pixels and
- * all built from the coming boss's own colours (`tone`: his primary, darkened). Every painter that
+ * all built from the coming boss's own colors (`tone`: his primary, darkened). Every painter that
  * takes `ox` draws the world shifted by that many pixels, so a backdrop made of layers can scroll
  * each layer at its own speed: the layered, parallax look. A backdrop stays dark near the floor so
  * the ground, its lit edge and every pit read as well as they do now.
@@ -21,7 +21,7 @@ export const mix = (a, b, t) => [0, 1, 2].map((i) => Math.round(a[i] + (b[i] - a
 export const tn = (b, k, which = 'primary') => hex(b[which]).map((v) => Math.round(6 + v * k));
 export const c = hex;
 
-/** A row-by-row gradient between colour stops, each row one colour, as SNES backdrops did. */
+/** A row-by-row gradient between color stops, each row one color, as SNES backdrops did. */
 export function grad(r, y0, y1, stops, x0 = 0, x1 = W) {
   for (let y = y0; y < y1; y++) {
     const t = (y - y0) / Math.max(1, y1 - y0 - 1);
@@ -56,7 +56,7 @@ export function disc(r, cx, cy, rad, cols, craters = 0) {
     r.set(x, y, pick(cols, Math.max(0, Math.min(1, v)), x, y));
   }
 }
-/** A soft halo: rings of dithered colour fading out. */
+/** A soft halo: rings of dithered color fading out. */
 export function halo(r, cx, cy, rad, col, strength = 0.5) {
   for (let y = cy - rad; y <= cy + rad; y++) for (let x = cx - rad; x <= cx + rad; x++) {
     const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy) / rad;

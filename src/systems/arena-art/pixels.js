@@ -26,7 +26,7 @@ export const hex = (h) => {
 export const OLc = hex(OL);
 export const css = (c) => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
 export const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-// SNES colour is 15-bit: 32 levels per channel (the one rule is src/systems/snes.js).
+// SNES color is 15-bit: 32 levels per channel (the one rule is src/systems/snes.js).
 export const snap5 = (c) => c.map(snesLevel);
 export const ramp = (list) => list.map(hex);
 
@@ -61,7 +61,7 @@ export function canvas(w, h) {
   return c;
 }
 
-/** Ordered-dither a 0..1 value onto a colour ramp. */
+/** Ordered-dither a 0..1 value onto a color ramp. */
 export function pick(rp, v, x, y) {
   const n = rp.length - 1;
   const f = Math.max(0, Math.min(n, v * n));
@@ -202,7 +202,7 @@ export function vcyl(r, x0, y0, w, h, rp, tone = 0) {
   });
 }
 
-/** A canvas of one flat colour. */
+/** A canvas of one flat color. */
 export function solid(w, h, c) {
   const cv = canvas(w, h), x = cv.getContext('2d');
   x.fillStyle = c; x.fillRect(0, 0, w, h);
@@ -213,8 +213,8 @@ export function solid(w, h, c) {
  * NAMED SMALL PICTURES ON ONE CANVAS, for a pool of sparks, drops and the like.
  *
  * `list` is `[name, canvas]` pairs, or a bare `'#RRGGBB'` meaning a 1x1 dot of
- * that colour (named by the colour, so a `dot(ctx, x, y, c)` in the design
- * becomes `put(x, y, c)`). Packed in rows; a 1px gap keeps neighbours apart.
+ * that color (named by the color, so a `dot(ctx, x, y, c)` in the design
+ * becomes `put(x, y, c)`). Packed in rows; a 1px gap keeps neighbors apart.
  */
 export function pieces(list) {
   // Tallest first, so each row is filled with pictures of about its own height.
@@ -255,7 +255,7 @@ export function named(cv, list) {
  *
  * `draw(ctx, k)` paints frame `k` in the ROOM's own coordinates, exactly as the
  * design's per-frame code did; this moves the pen so the result lands in frame
- * k's cell, and clips so a frame can never bleed into its neighbour. `x0`/`y0`
+ * k's cell, and clips so a frame can never bleed into its neighbor. `x0`/`y0`
  * is the room position of each frame's top-left corner, which is where the
  * game later puts the picture back.
  *

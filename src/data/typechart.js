@@ -1,7 +1,7 @@
 /**
  * THE GEN 3 TYPE CHART — the one the tracker's `boss weakness` fields answer to.
  *
- * GEN 3 SPECIFICALLY, and the generation is load-bearing rather than flavour.
+ * GEN 3 SPECIFICALLY, and the generation is load-bearing rather than flavor.
  * The chart changed either side of it, and the differences are exactly the
  * places a chart written from memory goes wrong:
  *

@@ -11,9 +11,9 @@
  * *causes* flinch and knockback because it is a hit, not because flinch is a
  * status.
  *
- * Constrict and freeze are deliberately the SAME behaviour with a different
+ * Constrict and freeze are deliberately the SAME behavior with a different
  * tint: both mean "the target cannot act for N frames" and differ only in the
- * colour that flashes, which is why they share HELD below.
+ * color that flashes, which is why they share HELD below.
  *
  * STUN IS NO LONGER ONE OF THEM. The tracker now defines it as a stacking
  * SLOW — 15% off the player's movement and attack speed per stack, 30% off an
@@ -36,7 +36,7 @@ export const ATTR = {
   wet:       { form: 'both',      tint: 0x105ABD, label: 'WET' },
   poisoned:  { form: 'character', tint: 0xAD29D6, label: 'POISON' },
   /**
-   * THE THREE SLOWS ARE ONE MECHANIC IN THREE COLOURS.
+   * THE THREE SLOWS ARE ONE MECHANIC IN THREE COLORS.
    *
    * The tracker now says Constrict and Freeze are "functionally the same as
    * stun", differing only by "elementally correct color hue". They used to be
@@ -57,9 +57,9 @@ export const ATTR = {
   // NOT AN ELEMENTAL ATTRIBUTE, and deliberately not in the tracker's list.
   // The Sinister Stare's aggro pause is "loses track of you for a beat", which is
   // mechanically a hold and nothing else — it reuses the hold machinery so every
-  // consumer already honours it.
+  // consumer already honors it.
   //
-  // It flashes a FAINT DARK shimmer rather than a colour: an enemy that simply
+  // It flashes a FAINT DARK shimmer rather than a color: an enemy that simply
   // stopped was indistinguishable from an enemy that happened not to be moving,
   // which made the cloak's best effect invisible. `flash` keeps it well under
   // every elemental tint, so a paused enemy reads as shadowed rather than as
@@ -100,7 +100,7 @@ export const makeStatus = () => ({});
  *
  * Statuses do NOT stack with themselves — a second application resets the
  * duration instead of adding a second instance. That is the tracker's rule for
- * Hot and Burn and it generalises: stacking would make a rapid-fire weapon
+ * Hot and Burn and it generalizes: stacking would make a rapid-fire weapon
  * silently many times stronger than its damage numbers say.
  *
  * STUN IS THE ONE EXCEPTION, because the tracker asks for it explicitly:
@@ -284,7 +284,7 @@ export function dotDamage(run, dot) {
  * The tint to flash on an afflicted actor and how hard to flash it.
  *
  * ONE FUNCTION RETURNING BOTH, because the two answers have to come from the
- * same winner. Returning the colour from one call and the strength from another
+ * same winner. Returning the color from one call and the strength from another
  * lets them disagree the moment two statuses are live at once, and the bug that
  * produces — a faint attribute washed at a fierce attribute's strength — is
  * almost impossible to spot by looking.
@@ -374,9 +374,9 @@ export function makePatch(id, x, y, w, h, frames = TERRAIN_FRAMES, source = 'bos
  * "as wide as the source", the fix for marks that once felt too big; the field now says otherwise,
  * and the field wins.
  *
- * One place, so every mark-maker measures the same way: `cx` is the source's centre and `outline`
+ * One place, so every mark-maker measures the same way: `cx` is the source's center and `outline`
  * its outline length, from ballOutline (a round shot), boxOutline (a block) or artOutline (a drawn
- * picture). The mark is centred under the source and sits 3px into the surface, so it reads as
+ * picture). The mark is centered under the source and sits 3px into the surface, so it reads as
  * scorched ground rather than a floating bar.
  */
 const PATCH_H = 4;
@@ -386,7 +386,7 @@ export const boxOutline = (w, h) => 2 * (w + h);
 /**
  * The outline of a drawn picture: the visible pixels round the edge of its largest single piece.
  * `rows` is the picture as strings, any character but '.' or ' ' visible. A piece is pixels that
- * touch, corners included; an edge pixel has a see-through (or off-picture) side neighbour.
+ * touch, corners included; an edge pixel has a see-through (or off-picture) side neighbor.
  */
 export function artOutline(rows) {
   const on = (x, y) => y >= 0 && y < rows.length && x >= 0 && x < rows[y].length && !'. '.includes(rows[y][x]);

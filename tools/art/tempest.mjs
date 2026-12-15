@@ -8,7 +8,7 @@
  * the block a little so the clips can be told apart.
  *
  * THE JETPACK IS PART OF HIS BODY (owner, 11 Nov 2026: "Part of his body"): a
- * grey box on his back with two dark nozzles, pointing where the water goes in
+ * gray box on his back with two dark nozzles, pointing where the water goes in
  * that move — down while he hangs or climbs, behind him while he flies or
  * dives or charges, and shut off while he stands refilling. The game draws
  * only the water. `tell` is 90 steps: the owner's 1.5 seconds in the corner
@@ -83,7 +83,7 @@ export function rig() {
 export function constraints() {
   return [
     '**he hangs on the pivot**, the point under the middle of him. His collision box (what the player\'s shots '
-      + 'hit, and what hurts to touch) is 27 wide and 36 tall, centred on the pivot and standing on it; draw his '
+      + 'hit, and what hurts to touch) is 27 wide and 36 tall, centered on the pivot and standing on it; draw his '
       + 'body to fill about that. Touching him is the only way his own moves hurt, so what looks solid should be '
       + 'inside that box and what sticks out of it (spray, a scarf) should look like it would not hurt.',
     '**three clips are waits, and their lengths are how long he waits**: `hop` is the wind-up before he lifts off '
@@ -93,8 +93,8 @@ export function constraints() {
       + 'on the floor while the tank fills; `hop` then `climb` lifting off and rising; `squat` then `dash` the '
       + 'charge along the floor; `tell` then `dive` the divebomb, which ends on the floor and throws up a wave each way.',
     '**nothing on this sheet hits or spawns**: no `hit=` and no `spawn=` on any frame.',
-    '**the jetpack is part of his body** (owner, 11 Nov 2026), drawn in every frame: "a large grey hydro jet '
-      + 'pack", grey that is not one of his colours, with two nozzles. In each clip the nozzles point where the '
+    '**the jetpack is part of his body** (owner, 11 Nov 2026), drawn in every frame: "a large gray hydro jet '
+      + 'pack", gray that is not one of his colors, with two nozzles. In each clip the nozzles point where the '
       + 'water goes in that move: down in `idle`, `tell`, `land`, `hop` and `climb`, out behind him in `fly`, `dive` '
       + 'and `dash`, and shut off in `refill` and `squat`.',
     `**the game draws the water, not the pack.** It starts at ${WATER.x}, ${WATER.y} in the sheet's pixels `
@@ -102,7 +102,7 @@ export function constraints() {
       + 'It pushes the player and stops his shots, so it has to look like it comes out of the drawn nozzles: '
       + 'keep them within a few pixels of that point.',
     '**he has a single eye** (the owner\'s rule for every boss, to be interpreted with very wide creativity).',
-    '**colours**: Tempest Man\'s blue `#105ABD` and yellow `#F7C618` with shades built from them and the '
-      + 'near-black outline. Grey belongs to the jetpack only.',
+    '**colors**: Tempest Man\'s blue `#105ABD` and yellow `#F7C618` with shades built from them and the '
+      + 'near-black outline. Gray belongs to the jetpack only.',
   ];
 }

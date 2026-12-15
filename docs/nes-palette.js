@@ -1,8 +1,8 @@
 /**
- * THE NES PALETTE — 64 slots, 55 of which carry a colour.
+ * THE NES PALETTE — 64 slots, 55 of which carry a color.
  *
  * THERE IS NO CANONICAL RGB FOR THE NES, and pretending otherwise is the first
- * mistake. The 2C02 does not store colours; it generates an NTSC composite
+ * mistake. The 2C02 does not store colors; it generates an NTSC composite
  * signal directly, so "the" palette depends on the decoder, the television, and
  * the tint bits. Every emulator ships a different approximation and none is
  * wrong. This is the NESTOPIA/FCEUX default, which is the one most modern NES
@@ -18,7 +18,7 @@
  * $0E, $0F, $1E, $1F, $2E, $2F, $3E, $3F are hardware blacks — duplicates of
  * $0F with no distinct output. They are marked `dup` and the editor hides them,
  * because a palette with eight identical black swatches in it wastes the one
- * thing a colour picker has, which is room.
+ * thing a color picker has, which is room.
  *
  * WHAT THIS IS FOR. Not for the game — the game reads three hex strings per
  * actor and does not care where they came from. This is the CONSTRAINT the
@@ -74,11 +74,11 @@ export function nearestSlot(hex) {
  * A sprite with no `palette` header is drawn in exactly these three plus
  * transparency, and the outline is shared across the whole roster (`OUTLINE` in
  * bosses.js) so that a dark boss never dissolves into a dark room. Storing a
- * pixel as its ROLE rather than as a colour is what lets a boss's palette change
- * in the tracker and recolour his sprite without anybody reopening the art.
+ * pixel as its ROLE rather than as a color is what lets a boss's palette change
+ * in the tracker and recolor his sprite without anybody reopening the art.
  *
  * 16-BIT SPRITES DECLARE THEIR OWN PALETTE instead (see `palette` in
- * sprite-fmt.js): up to MAX_COLOURS fixed colours, one key character each. Keys
+ * sprite-fmt.js): up to MAX_COLORS fixed colors, one key character each. Keys
  * `0`, `1` and `2` keep their role meaning there too — outline, primary,
  * secondary — so anything that reads roles still gets the right idea.
  */
@@ -93,9 +93,9 @@ export const OUTLINE_KEY = '0';
 
 /**
  * THE SNES LIMIT: one 16-entry sub-palette per sprite, entry 0 transparent, so
- * 15 colours. The build refuses a sprite that declares more.
+ * 15 colors. The build refuses a sprite that declares more.
  */
-export const MAX_COLOURS = 15;
+export const MAX_COLORS = 15;
 
 /** The key characters a declared palette uses, in order. `.` is never one. */
 export const PALETTE_KEYS = '0123456789abcde';

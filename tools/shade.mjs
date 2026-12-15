@@ -1,8 +1,8 @@
 /**
- * A FULL-COLOUR MINION'S COPY FOR EACH AREA (the Gunner, 10 Nov 2026).
+ * A FULL-COLOR MINION'S COPY FOR EACH AREA (the Gunner, 10 Nov 2026).
  *
  * A drawing whose palette names some keys "body ..." has those turned into shades of an area's
- * boss colour, each keeping how much lighter or darker it is than the plain "body" key. The rest
+ * boss color, each keeping how much lighter or darker it is than the plain "body" key. The rest
  * stays as drawn. One copy, used by the sprite build and by the review canvas's pictures.
  */
 import { snesLevel } from '../src/systems/snes.js';
@@ -27,7 +27,7 @@ export function rgbOf(h, s, l) {
 /** The palette keys named "body ...", or an empty list for a drawing that has none. */
 export const bodyKeysOf = (palette) => (palette || []).filter((p) => p.name?.startsWith('body'));
 
-/** `{ key: [r, g, b, 255] }` for each body key, shaded toward `primary` (a boss's colour). */
+/** `{ key: [r, g, b, 255] }` for each body key, shaded toward `primary` (a boss's color). */
 export function bodyShades(palette, primary) {
   const base = hsl(palette.find((p) => p.name === 'body').hex), b = hsl(primary);
   return Object.fromEntries(bodyKeysOf(palette).map((p) => [p.key,

@@ -3,7 +3,7 @@
 A Claude Design canvas, 4 Nov 2026. Link while it lived: https://claude.ai/artifact/KwKoHyEzw7Kusfz69KD4LC
 
 **In the game:** his body, `design/sprites/boss-thorn-body.sprite` — a leaf-horned ninja in leaf
-armour, idle look 04 with small brown tool pouches strapped to his thigh, and stiff coiled
+armor, idle look 04 with small brown tool pouches strapped to his thigh, and stiff coiled
 vine-spring arms (look 05, fewer turns) ending in shuriken. His single eye is one glowing slit in
 his hood. This canvas is also where the owner set the rule that every boss has a single eye.
 

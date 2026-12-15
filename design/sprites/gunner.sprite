@@ -13,7 +13,7 @@ palette   8 #FFDEC6 lens glint
 palette   9 #ADD6FF glass
 palette   a #293139 barrel
 palette   b #FFC642 muzzle
-note      The GUNNER, PICKED (owner, 10 Nov 2026): "everything about B, but the twin rotors of E". Keys named body follow each area's boss colour; the lens is black in the Fire area. Drawn by Claude at the owner's request, 2026-11-10.
+note      The GUNNER, PICKED (owner, 10 Nov 2026): "everything about B, but the twin rotors of E". Keys named body follow each area's boss color; the lens is black in the Fire area. Drawn by Claude at the owner's request, 2026-11-10.
 
 [fly 1] status=draft hold=4
 .00000....00000.

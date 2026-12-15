@@ -39,7 +39,7 @@ comments in code may still describe it the other way round; this table wins.
 
 A run carries up to **two offensive** and **two defensive** weapons. Every weapon
 field below says which class its weapon belongs to. The code READS that word to
-decide how the weapon plays, so it is not flavour — change it and the weapon
+decide how the weapon plays, so it is not flavor — change it and the weapon
 changes.
 
 - **Offensive** weapons share the fire button. The re-quip wheel picks which one
@@ -83,7 +83,7 @@ where each one stands.
 
 `id` proto
 
-- **boss notes** `[ready]` Looks: placeholder only, a plain grey rectangle in his palette. Weakness reaction: none, he has no weakness. Death: the generic one (owner, bug of build 1210): he flashes white and his primary colour, then fades out.
+- **boss notes** `[ready]` Looks: placeholder only, a plain gray rectangle in his palette. Weakness reaction: none, he has no weakness. Death: the generic one (owner, bug of build 1210): he flashes white and his primary color, then fades out.
 
 - **palette primary** `[ready]` #6B7384
 - **palette secondary** `[ready]` #313139
@@ -91,10 +91,10 @@ where each one stands.
 - **scale** `[ready]` 0.8x player height (prototype chassis)
 - **attack name** `[ready]` Ballistic barrage
 - **weapon name** `[ready]` Nullfire Drone
-- **palette notes** `[ready]` Light grey / dark grey
+- **palette notes** `[ready]` Light gray / dark gray
 - **boss weakness A** `[ready]` Typeless — no elemental weakness.
 - **boss weakness B** `[ready]` None — this boss has no second weakness on the chart.
-- **arena** `[ready]` Military weapons bunker, grey all over, with red kept for warnings. Two small ceiling turrets; sand-colored sandbag positions at both ends with olive ammo cans; a rack of bombs; a rack of artillery shells; a firing chart on the back wall; 3 Nullfire Drones lying about; an armor test plate dented by bullet strikes; a blast door marked 01; bullet pockmarks in the walls; and spent brass cases on the floor. 3 seconds before turrets fire, two searchlights sweep the arena, tracking the player (with no angle limitations), and a red alarm light on the ceiling beam spins up just before the turrets fire.
+- **arena** `[ready]` Military weapons bunker, gray all over, with red kept for warnings. Two small ceiling turrets; sand-colored sandbag positions at both ends with olive ammo cans; a rack of bombs; a rack of artillery shells; a firing chart on the back wall; 3 Nullfire Drones lying about; an armor test plate dented by bullet strikes; a blast door marked 01; bullet pockmarks in the walls; and spent brass cases on the floor. 3 seconds before turrets fire, two searchlights sweep the arena, tracking the player (with no angle limitations), and a red alarm light on the ceiling beam spins up just before the turrets fire.
 - **arena furniture** `[ready]` Two ceiling turrets at 28% and 72% of the room width. Same at every layer — what the layers change is how finely they aim, not what is in the room.
 - **hazard L1** `[ready]` Turrets visibly track and aim at player to nearest 45°, all firing simultaneous short 3-bullet bursts of slightly slow bullets; 15s cooldown.
 - **hazard L2** `[ready]` Same number of turrets; visibly track and aim within nearest 22.5°; slightly reduced cooldown.
@@ -103,7 +103,7 @@ where each one stands.
 - **attack L2** `[ready]` Moves back and forth across the stage, occasionally stopping, waiting a moment, then firing a 3-bullet spread directly forward toward the player with mild auto-aim or aiming directly at the player and shooting a string of 5 bullets that do not auto-aim. Boss stops tracking the player during the 5-bullet string, aiming where the player was at the time the first of 5 bullets comes out.
 - **attack L3** `[ready]` Moves back and forth across the stage, occasionally stopping, waiting a moment, then fire either a set of 2 3-bullet spread directly forward toward the player with mild auto-aim or aim directly at the player, tracking the players movements while continuously shooting a string of 5 bullets that do not auto aim, either way, dealing small damage.
 - **weapon class** `[ready]` Defensive
-- **weapon** `[ready]` Defensive; a small gray drone hovers well above and in front of the player's shoulder. Very slowly refills the current clip when no enemies are present. When the clip is fully depleted, indicate this emergency reload by making the drone dark grey and cease firing until the colored clip completes. It continuously auto-aims at the nearest enemy and auto-fires; only if an enemy is on screen is a neutral bullet with a clip cooldown time equal to one and a half times the current level's clip size divided by the current level's shot per second (clip_cooldown=1.5(clip_size/fire_rate)).
+- **weapon** `[ready]` Defensive; a small gray drone hovers well above and in front of the player's shoulder. Very slowly refills the current clip when no enemies are present. When the clip is fully depleted, indicate this emergency reload by making the drone dark gray and cease firing until the colored clip completes. It continuously auto-aims at the nearest enemy and auto-fires; only if an enemy is on screen is a neutral bullet with a clip cooldown time equal to one and a half times the current level's clip size divided by the current level's shot per second (clip_cooldown=1.5(clip_size/fire_rate)).
 - **weapon Lv1** `[ready]` Single shot, mild damage, weapon auto aims but bullet does not auto aim, 1 shot per 3 seconds, 10 ammo clip.
 - **weapon Lv3** `[ready]` Weapon auto aims; Bullet does not auto-aim. 3-bullet burst of bullets. One set of bullets per 3 seconds, like a rifle. 9 bullet clip
 - **weapon Lv6** `[ready]` 3 bullet burst; bullet does not auto-aim; bullet splits into 3 fragments after a brief time; fragments have moderate auto-aim and rapid acceleration. Fragments can not change target mid flight
@@ -120,7 +120,7 @@ where each one stands.
 
 `id` blaze
 
-- **boss notes** `[ready]` Looks: placeholder only, a plain red rectangle in his palette. Weakness reaction: not built yet. Death: the generic one (owner, bug of build 1210): he flashes white and his primary colour, then fades out. A weakness death is added when his notes describe one.
+- **boss notes** `[ready]` Looks: placeholder only, a plain red rectangle in his palette. Weakness reaction: not built yet. Death: the generic one (owner, bug of build 1210): he flashes white and his primary color, then fades out. A weakness death is added when his notes describe one.
 
 - **palette primary** `[ready]` #DE1018
 - **palette secondary** `[ready]` #101010
@@ -158,7 +158,7 @@ where each one stands.
 
 `id` tempest
 
-- **boss notes** `[ready]` Looks: placeholder only, a plain rectangle in his palette. Weakness reaction: not built yet. Death: the generic one (owner, bug of build 1210): he flashes white and his primary colour, then fades out. A weakness death is added when his notes describe one.
+- **boss notes** `[ready]` Looks: placeholder only, a plain rectangle in his palette. Weakness reaction: not built yet. Death: the generic one (owner, bug of build 1210): he flashes white and his primary color, then fades out. A weakness death is added when his notes describe one.
 
 - **palette primary** `[ready]` #105ABD
 - **palette secondary** `[ready]` #F7C618
@@ -166,11 +166,11 @@ where each one stands.
 - **scale** `[ready]` 1.5x player height (below average build)
 - **attack name** `[ready]` Aqua Torrent
 - **weapon name** `[ready]` Torrent Cannon
-- **palette notes** `[ready]` Blue yellow guy with a large grey hydro jet pack. The grey is NOT one of his three palette colours — blue, yellow and the shared outline spend all three. The jetpack is a separate object attached to his back, carrying its own greys, drawn whether or not he is thrusting. 11 Nov 2026: the jetpack is drawn into his body pictures (asked "drawn into his body pictures, or stay a separate piece that swivels?", the owner's answer: "Part of his body"); the game draws only the water.
+- **palette notes** `[ready]` Blue yellow guy with a large gray hydro jet pack. The gray is NOT one of his three palette colors — blue, yellow and the shared outline spend all three. The jetpack is a separate object attached to his back, carrying its own grays, drawn whether or not he is thrusting. 11 Nov 2026: the jetpack is drawn into his body pictures (asked "drawn into his body pictures, or stay a separate piece that swivels?", the owner's answer: "Part of his body"); the game draws only the water.
 - **boss weakness A** `[wip]` Electric
 - **boss weakness B** `[wip]` Grass
 - **arena** `[ready]` Background theme dark cloudy skies. Bolts of lightning and screen flashes telegraph the heavy rain direction changes
-- **arena furniture** `[ready]` Two steel pipes protruding from the upper corners, a grate-covered central drain carrying a spike ball, and ankle-deep floor water. Barrels come out of the pipes and are popped by the central ball, which is what caps their number. The boss's placeholder also carries a small grey jetpack with two downward nozzles that pivot appropriately in the direction opposite the boss.
+- **arena furniture** `[ready]` Two steel pipes protruding from the upper corners, a grate-covered central drain carrying a spike ball, and ankle-deep floor water. Barrels come out of the pipes and are popped by the central ball, which is what caps their number. The boss's placeholder also carries a small gray jetpack with two downward nozzles that pivot appropriately in the direction opposite the boss.
 - **hazard L1** `[ready]` Heavy rain pouring straight down top-to-bottom, applies a continuous directional force vector / velocity bias that pushes player in the direction of the rain.
   Steady, powerful water flows out of large steel pipes that are protruding from the walls in the upper corners of the stage. The water cascades down and across the floor toward a grate-covered central drain/pit that all water drains into. Floor water should be ankle-deep with very strong inward-flowing currents that visibly pull toward the center. Jumps while in contact with this ankle deep water have 80% the jump strength; midair jumps are only affected by the rain forces. Occasional very large brown barrels float from the steel pipes which break open and despawn on contact with the spike ball. Player can stand on them or shoot them to destroy them. Player moves with the barrel while standing on it, and takes heavy knockback but no damage if they are standing on the barrel when it breaks
 - **hazard L2** `[ready]` Heavy rain cycling through one of 3 directions (top-to-bottom, diagonal down+left, diagonal down+right) applies a continuous directional force vector / velocity bias that pushes player in the direction of the rain. Lightning bolts in the background telegraph the rain direction is about to change.
@@ -180,7 +180,7 @@ where each one stands.
 - **attack L2** `[ready]` Layer 2 does layer 1 stuff, plus sometimes instead of a hop and takeoff, the boss slightly squats and does a watery dashing charge across the level then regular again. Any random combination
 - **attack L3** `[ready]` Same as l1 only instead of a controlled vertical landing on empty, go to the nearest corner, wait 1.5s then divebomb toward the players horizontal location at end of 1.5s ready. Divebomb produces a tsunami 3x the bosses height in both directions on contact with the ground. As the wave approaches, Player must jump to the waters surface when it gets above their head, then basically button mash jump to skip on the waters surface. Failure to stay close to the surface as the wave crashes into the far wall causes player to be pinned against wall spike balls until the wave dissipates
 - **weapon class** `[ready]` Defensive
-- **weapon** `[ready]` Defensive; small, grey two-nozzle jetpack that has a blue layer on top that indicates a tank fill level. Rapidly self refilling water supply when not producing weapon affects. Tank capacity and refill rate level scalable
+- **weapon** `[ready]` Defensive; small, gray two-nozzle jetpack that has a blue layer on top that indicates a tank fill level. Rapidly self refilling water supply when not producing weapon affects. Tank capacity and refill rate level scalable
 - **weapon Lv1** `[ready]` Large Burst of mild damage large knockback water when landing on the ground
 - **weapon Lv3** `[ready]` Large Burst of mild damage large knockback water when jumping or double jumping and upon landing on the ground.
 - **weapon Lv6** `[ready]` Add the ability to hover at the apex of any jump by holding the jump button which shoots two water jets directly downward with very low damage and large knockback
@@ -197,7 +197,7 @@ where each one stands.
 
 `id` volt
 
-- **boss notes** `[ready]` Looks: placeholder only, a plain rectangle in his palette. Weakness reaction: not built yet. Death: the generic one (owner, bug of build 1210): he flashes white and his primary colour, then fades out. A weakness death is added when his notes describe one.
+- **boss notes** `[ready]` Looks: placeholder only, a plain rectangle in his palette. Weakness reaction: not built yet. Death: the generic one (owner, bug of build 1210): he flashes white and his primary color, then fades out. A weakness death is added when his notes describe one.
 
 - **palette primary** `[ready]` #F7D629
 - **palette secondary** `[ready]` #5A21B5
@@ -215,7 +215,7 @@ where each one stands.
 - **hazard L3** `[ready]` ~~The sweep runs in both directions at once, meeting in the middle. Vertical Bolts at the end of a sweep now chain through nearby minions and into the player if the player is close to them, destroying the minions and damaging the player and applying stun~~ 23 Nov 2026: the same as hazard L1 at every layer (owner's answer).
 - **attack L1** `[ready]` Infrequently fires up to 1 zigzag lightning bolt toward the player that has a long yellow tail. These lightning bolts ricochet on surfaces. contact with the player deals mild damage and apply mild stun. Damage and size and stun duration decrease with total travel distance 23 Nov 2026: "Boss should never walk, but rather "speed of light move" from one random spot in the arena to another every 4 beats, never affected by gravity". He moves as a blur streak and touching him on the way still hurts; he fires his bolts on the beat after each move (owner's answers).
 - **attack L2** `[ready]` 2 sets of bolts with a longer bounce life, fired as a primary bolt and a secondary bolt which is shot on a slightly shallower angle causing the two paths to eventually intersect.
-- **attack L3** `[ready]` Bolts no longer lose size on bounce, only reduce in damage delt. ~~Occasionally the boss jumps and slams into the floor, briefly energising every panel destroying any ground minions that are on those panels.~~ 23 Nov 2026: no slam, he is never affected by gravity (owner).
+- **attack L3** `[ready]` Bolts no longer lose size on bounce, only reduce in damage delt. ~~Occasionally the boss jumps and slams into the floor, briefly energizing every panel destroying any ground minions that are on those panels.~~ 23 Nov 2026: no slam, he is never affected by gravity (owner).
 - **weapon class** `[ready]` Offensive
 - **weapon** `[ready]` Fixed-range electric burst with typical fire rate and base damage that chains to nearby enemies with diminishing damage. Chain distance tolerance scaled with level. 17 Oct 2026: I think all enemies touched by the chain get stunned. The same chain shouldn't retouch an enemy, and when breaking ties for distance away to receive the chain hit, prefer the chain. Aim for an enemy that was not hit by a previous chain attack. If a tie continues to persist after this, choose one at random 23 Nov 2026: Likewise, the player lightning weapon needs to have the same semi random advancing zigzag bolt. If you review the pattern from lightning level 1 to lvl 10 you will see this is all about a bolt that grows. Asked when an enemy gets hurt: "When the bolt reaches it".
 - **weapon Lv1** `[ready]` 0 chains; 1s stun on first enemy contact.
@@ -234,7 +234,7 @@ where each one stands.
 
 `id` thorn
 
-- **boss notes** `[ready]` Looks: a tall, skinny ninja with coiled grassy vines for arms, which end in 2 very large shuriken, which stretch out to attack the player from afar. Weakness reaction: Fire: Hot keeps his ground cover receded for 3x the normal duration, and he holds a burn twice as long. Poison: while poisoned kunai fall with a much steeper angle. Death: Generic: he flashes white and his primary color. Fire (including burn dps): if off the ground, return to ground level, then fall to his knees and otherwise limp. Frame by frame slowly fade all colors on the boss to ash grey, then blow away like grey cherry blossom petals. Poison (including poisoned dps: if off the ground, return to ground level, then fall to his knees and otherwise limp. Frame by frame slowly fade all greens on the boss to dry brown, then anything that was originally green gets blown off like rustling leaves in the fall, leaving a very thin, tree trunk-like silhouette that blends in well with the background
+- **boss notes** `[ready]` Looks: a tall, skinny ninja with coiled grassy vines for arms, which end in 2 very large shuriken, which stretch out to attack the player from afar. Weakness reaction: Fire: Hot keeps his ground cover receded for 3x the normal duration, and he holds a burn twice as long. Poison: while poisoned kunai fall with a much steeper angle. Death: Generic: he flashes white and his primary color. Fire (including burn dps): if off the ground, return to ground level, then fall to his knees and otherwise limp. Frame by frame slowly fade all colors on the boss to ash gray, then blow away like gray cherry blossom petals. Poison (including poisoned dps: if off the ground, return to ground level, then fall to his knees and otherwise limp. Frame by frame slowly fade all greens on the boss to dry brown, then anything that was originally green gets blown off like rustling leaves in the fall, leaving a very thin, tree trunk-like silhouette that blends in well with the background
 
 - **palette primary** `[ready]` #29AD18
 - **palette secondary** `[ready]` #5A4231
@@ -262,7 +262,7 @@ where each one stands.
 - **boss art** `[ready]` [x] ready for design · [x] back from design · [x] in game
 - **world pieces** `[ready]` [x] in game
 - **sprite sheet** `[wip]` [ ] furniture · [ ] arena background · [ ] boss · [ ] boss atk
-- **bgm stage** `[ready]` Mix of pastoral folk and ninja/Japanese flavour: a flute-like lead, with koto-like plucks and taiko-like drums mixed in. Steady pace, around 130–150 beats a minute. The signature sound in the first bar is wooden percussion: wood blocks, bamboo knocks, hollow log drums. Mysterious color, neither happy nor sad, like an eerie abandoned greenhouse.
+- **bgm stage** `[ready]` Mix of pastoral folk and ninja/Japanese flavor: a flute-like lead, with koto-like plucks and taiko-like drums mixed in. Steady pace, around 130–150 beats a minute. The signature sound in the first bar is wooden percussion: wood blocks, bamboo knocks, hollow log drums. Mysterious color, neither happy nor sad, like an eerie abandoned greenhouse.
 - **bgm stage file** `[ready]` `bgm-thorn-stage.ogg` — plays on the overworld approach to Thorn Man's door. AI-made (openmusic.ai, from the openmusic-bgm skill's prompt for his bgm stage field) at the owner's request, 2026-11-22. 56 bars at about 138 beats a minute: 97.04 s, looped as handed off.
 - **bgm arena file** `[ready]` `bgm-thorn-arena.ogg` — plays inside Thorn Man's boss room. AI-made (openmusic.ai, from the openmusic-bgm skill's prompt for his bgm stage field) at the owner's request, 2026-11-22: his stage track's song slowed 10% with the pitch dropping with it, as the owner asked, for today. 54 bars at about 124 beats a minute: 104.44 s, looped as handed off.
 
@@ -286,14 +286,14 @@ where each one stands.
 - **hazard L2** `[wip]` More icicles, forming faster, and the floor slick left behind lasts noticeably longer so patches begin to join up.
 - **hazard L3** `[wip]` A section of floor freezes over entirely and stays slick until the layer cycle ends, while icicles continue to fall onto it.
 - **attack L1** `[wip]` Blizzard animation freezes all surfaces making them slippery, then drops icicles from above while the boss is protected by projectile-reflecting armor. Armor, blizzard and icicles subside during cooldown.
-- **attack L2** `[wip]` The blizzard now also pushes the player toward one wall for its duration, and the reflective armour holds through the whole icicle drop instead of subsiding partway.
-- **attack L3** `[wip]` Two blizzard cycles run back to back with no gap between them. During the second the boss slides along the frozen floor, so the armoured body is also a moving obstacle.
+- **attack L2** `[wip]` The blizzard now also pushes the player toward one wall for its duration, and the reflective armor holds through the whole icicle drop instead of subsiding partway.
+- **attack L3** `[wip]` Two blizzard cycles run back to back with no gap between them. During the second the boss slides along the frozen floor, so the armored body is also a moving obstacle.
 - **weapon class** `[ready]` Defensive
 - **weapon** `[ready]` Defensive; slowly forms a large shield of ice in front of the player that slowly bulks up. Short cooldown if damaged; long cooldown if destroyed by damage.
 - **weapon Lv1** `[ready]` Very slow ice buildup. Full Shield blocks the equivalent of 3 minion projectile; breaks and freezes the opponent if contacting a minion instead.
 - **weapon Lv3** `[ready]` Full Shield blocks the equivalent of 4 minion attacks; breaks from damage or from contact cause shield to break into 3 small ice shards that shot out from the top edge of the shield with the middle one at a 45 deg angle and side ones at 67.5 degrees and 22.5 def from the horizon; freezes the opponent if contacting a minion or the water boss.
 - **weapon Lv6** `[ready]` Shield now breaks into 4 small ice shards, equally spaced but now the bottom one is 22.5deg below the horizon, and all shards pierce
-- **weapon Lv10** `[wip]` Standing still briefly forms ice armour around the player: incoming damage and knockback are nulled and projectiles reflect back at whoever fired them. The armour FADES as it nulls damage, the same way the shield does at the lower rungs, rather than running on a timer. When it finally breaks it throws a 7-way spread of ice outward in all directions.
+- **weapon Lv10** `[wip]` Standing still briefly forms ice armor around the player: incoming damage and knockback are nulled and projectiles reflect back at whoever fired them. The armor FADES as it nulls damage, the same way the shield does at the lower rungs, rather than running on a timer. When it finally breaks it throws a 7-way spread of ice outward in all directions.
 - **weapon art** `[deferred]` [ ] ready for design · [ ] back from design · [ ] in game
 - **boss art** `[deferred]` [ ] ready for design · [ ] back from design · [ ] in game
 - **world pieces** `[ready]` [x] in game
@@ -306,7 +306,7 @@ where each one stands.
 
 `id` strike
 
-- **boss notes** `[ready]` Looks: a rusty robot boxer on a tank-tread base, one large red eye, round red gloves. Weakness reaction: Psychic: a psychic hit gives a training bag a purple outline, lifts it and throws it at him. He jolts and falls limp, leaned back about 45 degrees with treads planted. Stage 1: eye flickering, yellow stars circling his head, for 5 seconds. Stage 2, if the bag lands while he is staggered or under 30 seconds after a stagger ended: smoke, sparks and yellow birdies. Flying: not built yet. Death: the generic one (owner, bug of build 1210): his idle sprite flashes white and his primary colour, then fades out. A weakness death is added when his notes describe one.
+- **boss notes** `[ready]` Looks: a rusty robot boxer on a tank-tread base, one large red eye, round red gloves. Weakness reaction: Psychic: a psychic hit gives a training bag a purple outline, lifts it and throws it at him. He jolts and falls limp, leaned back about 45 degrees with treads planted. Stage 1: eye flickering, yellow stars circling his head, for 5 seconds. Stage 2, if the bag lands while he is staggered or under 30 seconds after a stagger ended: smoke, sparks and yellow birdies. Flying: not built yet. Death: the generic one (owner, bug of build 1210): his idle sprite flashes white and his primary color, then fades out. A weakness death is added when his notes describe one.
 
 - **palette primary** `[ready]` #E76B31
 - **palette secondary** `[ready]` #7B2910
@@ -323,7 +323,7 @@ where each one stands.
 - **hazard L3** `[ready]` Same as hazard l2 only now the boss will throw the bag at player for gravy damage after using as a shield.
 - **attack L1** `[ready]` Attacks are inspired by street fighter 2 balrog, typical American heavyweight boxer type. Short straight jabs, a quick back dash for dodge, and a lunging strike where the boss leans back, readies their punch, then thrusts forward with the gloved fist, traveling a great distance in the process.
 - **attack L2** `[ready]` Adds a guard stance between combos that reflects the first shot it takes, and a Rising Break uppercut he throws as an anti-air the moment the player is above him, chasing upward once before he lands — jumping over him stops being free.
-- **attack L3** `[ready]` Adds a thrown Force Blast when the player keeps their distance, and a spinning kick that crosses the room and cannot be cleanly jumped. The combo can also be cancelled into a dash mid-string, so he finishes it from the side he did not start on. Near gets jabbed, above gets the uppercut, far gets the blast, and the spin closes whatever gap is left.
+- **attack L3** `[ready]` Adds a thrown Force Blast when the player keeps their distance, and a spinning kick that crosses the room and cannot be cleanly jumped. The combo can also be canceled into a dash mid-string, so he finishes it from the side he did not start on. Near gets jabbed, above gets the uppercut, far gets the blast, and the spin closes whatever gap is left.
 - **weapon class** `[ready]` Offensive
 - **weapon** `[ready]` Offensive; Close-range powerful punching gloves with knockback and damage reduction during attack animations. Tap attack for a quick low-damage lunging combo-starter jab; long-press attack 0.4s for a combo finisher.
 - **weapon Lv1** `[ready]` 2 jabs, or 1 jab and one combo finisher.
@@ -398,7 +398,7 @@ where each one stands.
 - **attack L2** `[wip]` The stomp now sends two shockwaves in both directions, and the tremor briefly disables the player's footing so a jump has to be timed before the shake, not during it.
 - **attack L3** `[wip]` The stomp collapses part of the ceiling, adding falling debris to the shockwave, and pillars raised by the arena hazard are shattered into projectiles by the wave.
 - **weapon class** `[ready]` Offensive
-- **weapon** `[ready]` Offensive; a big rock hammer in the style of King Dedede's. TAP is a jab: three taps make jab, jab, finisher, following Dedede's neutral A-A-A in Smash Ultimate without the rapid-fire spin in the middle (jab 1 hits on frame 10 and takes the next press from frame 13 to 30; jab 2 hits on its frame 11 and takes the next press from 18 to 27; the finisher hits 4 frames in, launches, and lets go on frame 50). HOLD is a charge modelled on Dedede's Jet Hammer, with the hammer held overhead as in his forward smash; it can be held as long as the player likes. RELEASE swings it: it lands about 10 frames later (9 at full charge) and does heavy damage at full charge. Once the charge is let go the player cannot move at all — no walking, turning or jumping — until the swing is over. Let go in the air and the hammer drives the player straight down (the air dive); the swing lands on the ground where they land. Damage is in broad words until it is dialled in: jabs low-medium, finisher medium, the swing medium-heavy rising toward heavy, heavy at full charge. Nothing the hammer does stuns. No charge bar: the tell is the hammer held overhead. (From the owner's messages of 10 Oct 2026.)
+- **weapon** `[ready]` Offensive; a big rock hammer in the style of King Dedede's. TAP is a jab: three taps make jab, jab, finisher, following Dedede's neutral A-A-A in Smash Ultimate without the rapid-fire spin in the middle (jab 1 hits on frame 10 and takes the next press from frame 13 to 30; jab 2 hits on its frame 11 and takes the next press from 18 to 27; the finisher hits 4 frames in, launches, and lets go on frame 50). HOLD is a charge modeled on Dedede's Jet Hammer, with the hammer held overhead as in his forward smash; it can be held as long as the player likes. RELEASE swings it: it lands about 10 frames later (9 at full charge) and does heavy damage at full charge. Once the charge is let go the player cannot move at all — no walking, turning or jumping — until the swing is over. Let go in the air and the hammer drives the player straight down (the air dive); the swing lands on the ground where they land. Damage is in broad words until it is dialed in: jabs low-medium, finisher medium, the swing medium-heavy rising toward heavy, heavy at full charge. Nothing the hammer does stuns. No charge bar: the tell is the hammer held overhead. (From the owner's messages of 10 Oct 2026.)
 - **weapon Lv1** `[ready]` Slow charge (Jet Hammer's 2 seconds) and nothing special at full charge. The player cannot walk while charging or swinging, jabs included.
 - **weapon Lv3** `[ready]` Faster charge (1.5 seconds). The swing makes a small, medium or large DAMAGING dust cloud where it lands, on an enemy or on the ground: small under half a charge, medium up to full, large at full. The cloud hurts what is caught in it, apart from the enemy the hammer itself hit. A full charge shows itself with small dust clouds puffing round the hammer head, which also trembles. Jabs and the charge can be done while moving, at walking speed (half the normal speed).
 - **weapon Lv6** `[ready]` Jabs at full running speed. Much faster charge (0.75 seconds). Still slowed to walking speed while charging.
@@ -432,10 +432,10 @@ where each one stands.
 - **hazard L3** `[wip]` Gusts alternate with vacuum pockets that pull toward the rotor, so the player is fighting force in both directions within one cycle.
 - **attack L1** `[wip]` Creates tornadoes that suck the player in and launch them upward.
 - **attack L2** `[wip]` Two smaller tornadoes at once on crossing paths, and the boss dives through one of them to close distance.
-- **attack L3** `[wip]` A single large vortex parks in the centre of the room and pulls continuously while the boss fires wind blades from the edge, so the fight becomes about holding position.
+- **attack L3** `[wip]` A single large vortex parks in the center of the room and pulls continuously while the boss fires wind blades from the edge, so the fight becomes about holding position.
 - **weapon class** `[ready]` Defensive
 - **weapon** `[ready]` Defensive; Mario cape/leaf raccoon tail. white puffs of smoke emerge when falling, significantly reducing fall speed and significantly increasing midair horizontal movement
-- **weapon Lv1** `[ready]` Up to 1 puffs while falling, each one cancelling vertical velocity, and separated by a very brief time
+- **weapon Lv1** `[ready]` Up to 1 puffs while falling, each one canceling vertical velocity, and separated by a very brief time
 - **weapon Lv3** `[wip]` Up to 3 puffs. Puffs pull in nearby enemies underneath player with a small radius during initial frames, then push them straight downward for moderate damage when player midair jumps after a puff has occurred.
 - **weapon Lv6** `[wip]` Lv7+: can ride your own tornado for limited flight.
 - **weapon Lv10** `[wip]` The tornado becomes steerable in flight and returns carried projectiles at whoever fired them.
@@ -461,7 +461,7 @@ where each one stands.
 - **weapon name** `[ready]` Psi Orb
 - **boss weakness A** `[ready]` Bug
 - **boss weakness B** `[ready]` Ghost
-- **arena** `[wip]` Sterile observation chamber: white panelled walls, one-way glass, and slowly rotating geometric shapes suspended in the background.
+- **arena** `[wip]` Sterile observation chamber: white paneled walls, one-way glass, and slowly rotating geometric shapes suspended in the background.
 - **arena furniture** `[deferred]` Nothing built. The room's props, platforms and moving parts — anything a hazard or an attack needs to exist in order to work.
 - **hazard L1** `[wip]` Sections of floor lose gravity on a slow cycle, telegraphed by the panel dimming; standing in one lifts the player and drops them when it ends.
 - **hazard L2** `[wip]` More panels, cycling faster, and some invert to heavy gravity instead — jumps out of them are much shorter.
@@ -508,7 +508,7 @@ where each one stands.
 - **weapon class** `[ready]` Defensive
 - **weapon** `[ready]` Defensive; Summons temporary bug allies that attack nearby enemies. Per-level scaling: tougher bugs + longer duration.
 - **weapon Lv1** `[ready]` One bug ally, short duration; it attacks the nearest minion and must return to the player briefly between targets
-- **weapon Lv3** `[ready]` 2 allies with a longer duration; they now prioritise whatever the player last damaged.
+- **weapon Lv3** `[ready]` 2 allies with a longer duration; they now prioritize whatever the player last damaged.
 - **weapon Lv6** `[ready]` Lv6: 3 bugs; every other bug spawned will prioritize intercepting projectiles as a meat shield
 - **weapon Lv10** `[ready]` Lv10: 5 bugs continuously swarm all over the player forming a shield and slowly respawn after tanking enough damage. Additionally, 3 bugs simultaneously converge on an enemy and kamikaze with an explosive blast.
 - **weapon art** `[deferred]` [ ] ready for design · [ ] back from design · [ ] in game
@@ -576,7 +576,7 @@ where each one stands.
 - **hazard L3** `[wip]` Cold spots actively track the player at a slow, unhurried pace so they can be outrun but never lost.
 - **attack L1** `[wip]` Phases through attacks and counters with intangibility + surprise teleports.
 - **attack L2** `[wip]` The boss now leaves an afterimage on each teleport that attacks once before fading, so the real body has to be identified.
-- **attack L3** `[wip]` Two afterimages per teleport, and the boss is intangible for longer than it is solid — the fight becomes about recognising the tell for solidity.
+- **attack L3** `[wip]` Two afterimages per teleport, and the boss is intangible for longer than it is solid — the fight becomes about recognizing the tell for solidity.
 - **weapon class** `[wip]` Defensive
 - **weapon** `[wip]` Defensive; Vampiric Touch, themed around life steal. (Before: A set of 3 very small bats circle overhead. Temporary invisibility with a damaging burst upon reappearing. Per-level scaling: duration + burst damage.)
 - **weapon Lv1** `[wip]` Brief invisibility (depicted as a white dashed line silhouette) on activation; reappearing deals a small burst around the player.
@@ -609,7 +609,7 @@ where each one stands.
 - **arena furniture** `[deferred]` Nothing built. The room's props, platforms and moving parts — anything a hazard or an attack needs to exist in order to work.
 - **hazard L1** `[wip]` The floor fissure vents in bursts at telegraphed points, each vent a brief vertical jet dealing moderate damage.
 - **hazard L2** `[wip]` More vents in quicker succession, and the fissure widens so the safe standing area either side narrows.
-- **hazard L3** `[wip]` Vents fire in a travelling sequence along the fissure, sweeping the room end to end.
+- **hazard L3** `[wip]` Vents fire in a traveling sequence along the fissure, sweeping the room end to end.
 - **attack L1** `[wip]` Sweeping fire/ice beam + fireball projectiles.
 - **attack L2** `[wip]` The beam now sweeps in both directions across a single pass, and fireballs are released along its path rather than before it.
 - **attack L3** `[wip]` The boss takes flight for the beam, sweeping from above so there is no crouching under it, and lands with a fireball burst.
@@ -704,7 +704,7 @@ where each one stands.
 # BESTIARY
 
 Every creature, by slice: minions (bad, good, neutral), mini-bosses, and Other.
-Each slice's Spiglet, Pixie and Gunner is the original with its most common colour
+Each slice's Spiglet, Pixie and Gunner is the original with its most common color
 turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Proto Mk0 — Typeless
@@ -720,9 +720,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Blaze Man — Fire
 
-- **bad minion · Fire Spiglet** `[ready]` The Spiglet with its most common colour turned to Blaze Man's primary, #DE1018. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Fire Pixie** `[ready]` The Pixie with its most common colour turned to Blaze Man's primary, #DE1018. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Fire Gunner** `[ready]` The Gunner with its most common colour turned to Blaze Man's primary, #DE1018. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Its eye is black. Weight 1.0.
+- **bad minion · Fire Spiglet** `[ready]` The Spiglet with its most common color turned to Blaze Man's primary, #DE1018. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Fire Pixie** `[ready]` The Pixie with its most common color turned to Blaze Man's primary, #DE1018. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Fire Gunner** `[ready]` The Gunner with its most common color turned to Blaze Man's primary, #DE1018. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Its eye is black. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -731,9 +731,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Tempest Man — Water
 
-- **bad minion · Water Spiglet** `[ready]` The Spiglet with its most common colour turned to Tempest Man's primary, #105ABD. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Water Pixie** `[ready]` The Pixie with its most common colour turned to Tempest Man's primary, #105ABD. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Water Gunner** `[ready]` The Gunner with its most common colour turned to Tempest Man's primary, #105ABD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Water Spiglet** `[ready]` The Spiglet with its most common color turned to Tempest Man's primary, #105ABD. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Water Pixie** `[ready]` The Pixie with its most common color turned to Tempest Man's primary, #105ABD. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Water Gunner** `[ready]` The Gunner with its most common color turned to Tempest Man's primary, #105ABD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -742,9 +742,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Volt Man — Electric
 
-- **bad minion · Electric Spiglet** `[ready]` The Spiglet with its most common colour turned to Volt Man's primary, #F7D629. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Electric Pixie** `[ready]` The Pixie with its most common colour turned to Volt Man's primary, #F7D629. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Electric Gunner** `[ready]` The Gunner with its most common colour turned to Volt Man's primary, #F7D629. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Electric Spiglet** `[ready]` The Spiglet with its most common color turned to Volt Man's primary, #F7D629. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Electric Pixie** `[ready]` The Pixie with its most common color turned to Volt Man's primary, #F7D629. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Electric Gunner** `[ready]` The Gunner with its most common color turned to Volt Man's primary, #F7D629. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -753,9 +753,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Thorn Man — Grass
 
-- **bad minion · Grass Spiglet** `[ready]` The Spiglet with its most common colour turned to Thorn Man's primary, #29AD18. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Grass Pixie** `[ready]` The Pixie with its most common colour turned to Thorn Man's primary, #29AD18. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Grass Gunner** `[ready]` The Gunner with its most common colour turned to Thorn Man's primary, #29AD18. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Grass Spiglet** `[ready]` The Spiglet with its most common color turned to Thorn Man's primary, #29AD18. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Grass Pixie** `[ready]` The Pixie with its most common color turned to Thorn Man's primary, #29AD18. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Grass Gunner** `[ready]` The Gunner with its most common color turned to Thorn Man's primary, #29AD18. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -764,9 +764,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Frost Man — Ice
 
-- **bad minion · Ice Spiglet** `[ready]` The Spiglet with its most common colour turned to Frost Man's primary, #9CEFE7. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Ice Pixie** `[ready]` The Pixie with its most common colour turned to Frost Man's primary, #9CEFE7. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Ice Gunner** `[ready]` The Gunner with its most common colour turned to Frost Man's primary, #9CEFE7. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Ice Spiglet** `[ready]` The Spiglet with its most common color turned to Frost Man's primary, #9CEFE7. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Ice Pixie** `[ready]` The Pixie with its most common color turned to Frost Man's primary, #9CEFE7. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Ice Gunner** `[ready]` The Gunner with its most common color turned to Frost Man's primary, #9CEFE7. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -775,9 +775,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Strike Man — Fighting
 
-- **bad minion · Fighting Spiglet** `[ready]` The Spiglet with its most common colour turned to Strike Man's primary, #E76B31. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Fighting Pixie** `[ready]` The Pixie with its most common colour turned to Strike Man's primary, #E76B31. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Fighting Gunner** `[ready]` The Gunner with its most common colour turned to Strike Man's primary, #E76B31. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Fighting Spiglet** `[ready]` The Spiglet with its most common color turned to Strike Man's primary, #E76B31. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Fighting Pixie** `[ready]` The Pixie with its most common color turned to Strike Man's primary, #E76B31. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Fighting Gunner** `[ready]` The Gunner with its most common color turned to Strike Man's primary, #E76B31. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -786,9 +786,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Venom Man — Poison
 
-- **bad minion · Poison Spiglet** `[ready]` The Spiglet with its most common colour turned to Venom Man's primary, #AD29D6. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Poison Pixie** `[ready]` The Pixie with its most common colour turned to Venom Man's primary, #AD29D6. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Poison Gunner** `[ready]` The Gunner with its most common colour turned to Venom Man's primary, #AD29D6. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Poison Spiglet** `[ready]` The Spiglet with its most common color turned to Venom Man's primary, #AD29D6. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Poison Pixie** `[ready]` The Pixie with its most common color turned to Venom Man's primary, #AD29D6. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Poison Gunner** `[ready]` The Gunner with its most common color turned to Venom Man's primary, #AD29D6. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -797,9 +797,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Quake Man — Ground
 
-- **bad minion · Ground Spiglet** `[ready]` The Spiglet with its most common colour turned to Quake Man's primary, #A56321. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Ground Pixie** `[ready]` The Pixie with its most common colour turned to Quake Man's primary, #A56321. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Ground Gunner** `[ready]` The Gunner with its most common colour turned to Quake Man's primary, #A56321. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Ground Spiglet** `[ready]` The Spiglet with its most common color turned to Quake Man's primary, #A56321. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Ground Pixie** `[ready]` The Pixie with its most common color turned to Quake Man's primary, #A56321. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Ground Gunner** `[ready]` The Gunner with its most common color turned to Quake Man's primary, #A56321. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -808,9 +808,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Gale Man — Flying
 
-- **bad minion · Flying Spiglet** `[ready]` The Spiglet with its most common colour turned to Gale Man's primary, #5AADD6. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Flying Pixie** `[ready]` The Pixie with its most common colour turned to Gale Man's primary, #5AADD6. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Flying Gunner** `[ready]` The Gunner with its most common colour turned to Gale Man's primary, #5AADD6. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Flying Spiglet** `[ready]` The Spiglet with its most common color turned to Gale Man's primary, #5AADD6. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Flying Pixie** `[ready]` The Pixie with its most common color turned to Gale Man's primary, #5AADD6. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Flying Gunner** `[ready]` The Gunner with its most common color turned to Gale Man's primary, #5AADD6. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -819,9 +819,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Psi Man — Psychic
 
-- **bad minion · Psychic Spiglet** `[ready]` The Spiglet with its most common colour turned to Psi Man's primary, #E742BD. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Psychic Pixie** `[ready]` The Pixie with its most common colour turned to Psi Man's primary, #E742BD. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Psychic Gunner** `[ready]` The Gunner with its most common colour turned to Psi Man's primary, #E742BD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Psychic Spiglet** `[ready]` The Spiglet with its most common color turned to Psi Man's primary, #E742BD. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Psychic Pixie** `[ready]` The Pixie with its most common color turned to Psi Man's primary, #E742BD. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Psychic Gunner** `[ready]` The Gunner with its most common color turned to Psi Man's primary, #E742BD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -830,9 +830,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Swarm Man — Bug
 
-- **bad minion · Bug Spiglet** `[ready]` The Spiglet with its most common colour turned to Swarm Man's primary, #B5DE29. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Bug Pixie** `[ready]` The Pixie with its most common colour turned to Swarm Man's primary, #B5DE29. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Bug Gunner** `[ready]` The Gunner with its most common colour turned to Swarm Man's primary, #B5DE29. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Bug Spiglet** `[ready]` The Spiglet with its most common color turned to Swarm Man's primary, #B5DE29. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Bug Pixie** `[ready]` The Pixie with its most common color turned to Swarm Man's primary, #B5DE29. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Bug Gunner** `[ready]` The Gunner with its most common color turned to Swarm Man's primary, #B5DE29. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -841,9 +841,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Granite Man — Rock
 
-- **bad minion · Rock Spiglet** `[ready]` The Spiglet with its most common colour turned to Granite Man's primary, #634239. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Rock Pixie** `[ready]` The Pixie with its most common colour turned to Granite Man's primary, #634239. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Rock Gunner** `[ready]` The Gunner with its most common colour turned to Granite Man's primary, #634239. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Rock Spiglet** `[ready]` The Spiglet with its most common color turned to Granite Man's primary, #634239. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Rock Pixie** `[ready]` The Pixie with its most common color turned to Granite Man's primary, #634239. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Rock Gunner** `[ready]` The Gunner with its most common color turned to Granite Man's primary, #634239. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -852,9 +852,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Wraith Man — Ghost
 
-- **bad minion · Ghost Spiglet** `[ready]` The Spiglet with its most common colour turned to Wraith Man's primary, #A58CD6. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Ghost Pixie** `[ready]` The Pixie with its most common colour turned to Wraith Man's primary, #A58CD6. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Ghost Gunner** `[ready]` The Gunner with its most common colour turned to Wraith Man's primary, #A58CD6. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Ghost Spiglet** `[ready]` The Spiglet with its most common color turned to Wraith Man's primary, #A58CD6. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Ghost Pixie** `[ready]` The Pixie with its most common color turned to Wraith Man's primary, #A58CD6. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Ghost Gunner** `[ready]` The Gunner with its most common color turned to Wraith Man's primary, #A58CD6. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -863,9 +863,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Drake Man — Dragon
 
-- **bad minion · Dragon Spiglet** `[ready]` The Spiglet with its most common colour turned to Drake Man's primary, #C6215A. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Dragon Pixie** `[ready]` The Pixie with its most common colour turned to Drake Man's primary, #C6215A. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Dragon Gunner** `[ready]` The Gunner with its most common colour turned to Drake Man's primary, #C6215A. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Dragon Spiglet** `[ready]` The Spiglet with its most common color turned to Drake Man's primary, #C6215A. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Dragon Pixie** `[ready]` The Pixie with its most common color turned to Drake Man's primary, #C6215A. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Dragon Gunner** `[ready]` The Gunner with its most common color turned to Drake Man's primary, #C6215A. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -874,9 +874,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Eclipse Man — Dark
 
-- **bad minion · Dark Spiglet** `[ready]` The Spiglet with its most common colour turned to Eclipse Man's primary, #292942. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Dark Pixie** `[ready]` The Pixie with its most common colour turned to Eclipse Man's primary, #292942. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Dark Gunner** `[ready]` The Gunner with its most common colour turned to Eclipse Man's primary, #292942. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Dark Spiglet** `[ready]` The Spiglet with its most common color turned to Eclipse Man's primary, #292942. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Dark Pixie** `[ready]` The Pixie with its most common color turned to Eclipse Man's primary, #292942. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Dark Gunner** `[ready]` The Gunner with its most common color turned to Eclipse Man's primary, #292942. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -885,9 +885,9 @@ turned to that boss's primary. Typeless keeps the originals unchanged.
 
 ## Alloy Man — Steel
 
-- **bad minion · Steel Spiglet** `[ready]` The Spiglet with its most common colour turned to Alloy Man's primary, #B5BDBD. SPIGLET walks its span and turns at pit edges. Weight 1.0.
-- **bad minion · Steel Pixie** `[ready]` The Pixie with its most common colour turned to Alloy Man's primary, #B5BDBD. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
-- **bad minion · Steel Gunner** `[ready]` The Gunner with its most common colour turned to Alloy Man's primary, #B5BDBD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
+- **bad minion · Steel Spiglet** `[ready]` The Spiglet with its most common color turned to Alloy Man's primary, #B5BDBD. SPIGLET walks its span and turns at pit edges. Weight 1.0.
+- **bad minion · Steel Pixie** `[ready]` The Pixie with its most common color turned to Alloy Man's primary, #B5BDBD. PIXIE drifts left while tracking the player's altitude. Weight 1.0.
+- **bad minion · Steel Gunner** `[ready]` The Gunner with its most common color turned to Alloy Man's primary, #B5BDBD. GUNNER heads for the player, along at an average speed and up or down slowly, moving for 3 seconds then stopping briefly. On every third stop it fires three small shots at once, fanned ahead of it. Weight 1.0.
 - **good minion** `[deferred]`
 - **neutral minion** `[deferred]`
 - **mini-boss 1** `[deferred]`
@@ -931,7 +931,7 @@ interaction present on every hit.
 - **shared** `[ready]` Very mild flinch with a faint yellow hue that becomes more intense with each additional stack
 - **boss-applied** `[ready]` Player movement and attack speed reduced by 15 percent. Return to normal after 5 seconds. Stun stacks Using a multiplicative reduction of remaining movement and attack speed
 - **weapon-applied** `[ready]` Enemy movement and attack speed reduced by 30 percent. Return to normal after 5 seconds. Stun stacks Using a multiplicative reduction of remaining speed
-- **stacking** `[ready]` Applies to Stun, Constrict and Freeze — they are one mechanic in three colours and share this rule. EACH STACK CARRIES ITS OWN TIMER and expires on it alone, so a short stack ages out from under a long one instead of the whole affliction sharing a single clock. A SOURCE MAY APPLY ONLY ONE STACK ON A TARGET AT A TIME: while its stack is alive that source applies nothing further — no second stack, and no refresh of the one it owns — so how many frames the two objects stay in contact cannot deepen or extend the effect. A different source stacks normally, which is what stacking is for; two live panels are two stacks. A discrete hit is a new application every time, so repeated shots still stack.
+- **stacking** `[ready]` Applies to Stun, Constrict and Freeze — they are one mechanic in three colors and share this rule. EACH STACK CARRIES ITS OWN TIMER and expires on it alone, so a short stack ages out from under a long one instead of the whole affliction sharing a single clock. A SOURCE MAY APPLY ONLY ONE STACK ON A TARGET AT A TIME: while its stack is alive that source applies nothing further — no second stack, and no refresh of the one it owns — so how many frames the two objects stay in contact cannot deepen or extend the effect. A different source stacks normally, which is what stacking is for; two live panels are two stacks. A discrete hit is a new application every time, so repeated shots still stack.
 
 ## Constrict
 - **shared** `[ready]` Functionally the same as stun/freeze; elementally correct color hue while the target has this attribute.
@@ -959,9 +959,9 @@ other field, and it becomes a thing to build rather than a thing to read.
 
 ## Player
 
-- **palette** `[ready]` Fixed white suit with a #39BDFF accent on the visor and helmet fin — twelve colours plus transparency (16-bit), declared in the palette lines of `design/sprites/player.sprite` and baked into `public/sprites/player.png`. `PLAYER_PALETTE` keeps the placeholder's three. He was blue (#1863BD) for the whole placeholder era and the owner's sheet arrived white; the art wins. White is also the strongest answer to "never lose sight of the player" against arenas running from Blaze Man's dark red to Eclipse Man's near-black.
+- **palette** `[ready]` Fixed white suit with a #39BDFF accent on the visor and helmet fin — twelve colors plus transparency (16-bit), declared in the palette lines of `design/sprites/player.sprite` and baked into `public/sprites/player.png`. `PLAYER_PALETTE` keeps the placeholder's three. He was blue (#1863BD) for the whole placeholder era and the owner's sheet arrived white; the art wins. White is also the strongest answer to "never lose sight of the player" against arenas running from Blaze Man's dark red to Eclipse Man's near-black.
 - **sprite grid** `[ready]` 24x24, the NES reference size, drawn 16-bit. Twenty-two frames in one 528x24 sheet: a six-frame idle that breathes and blinks, an eight-frame run on the same 30-step stride, three jump poses and a five-frame slide on the same 26 steps. The jump is registered as three one-frame clips rather than a loop, so the pose is picked from `vy` and the arc reads.
-- **equipment visuals** `[ready]` What the player is carrying is told by weapon hardware DRAWN ON him, never by his colour. Live recolouring of the suit from the source boss's palette is scrubbed and must not return: a tint multiplies the whole texture, so it was quietly blocking the real baked-colour art, and a protagonist whose colour changes is one you have to re-find after every re-quip.
+- **equipment visuals** `[ready]` What the player is carrying is told by weapon hardware DRAWN ON him, never by his color. Live recoloring of the suit from the source boss's palette is scrubbed and must not return: a tint multiplies the whole texture, so it was quietly blocking the real baked-color art, and a protagonist whose color changes is one you have to re-find after every re-quip.
 - **collision box** `[ready]` The sprite box and the collision box are deliberately different. The silhouette changes constantly — arms swing, legs tuck, slide flattens — and a hitbox that followed the art would make vulnerability change frame to frame. A stable narrower box is both precise and fair. 2 Dec 2026, fairness picks: Yes to "Shorter hurt area: trim the helmet" (12 × 19–20 for hurt checks). Settled: the hurtbox is 12 × 20, 2px off the top of the collision box, with the same feet and width; a slide uses the slide box for both.
 - **movement** `[ready]` ~~Walk, jump, gravity, terminal velocity, slide speed and duration are the classic NES Mega Man values converted from that game's 8.8 fixed point.~~ A known-good reference feel to tune away from, not a finished tune. 17 Oct 2026: The numbers feel okay for now, but I need the flexibility to reference other games physics to model. 2 Dec 2026, fairness picks: "Implement mmx3 feels" (top falling speed; walk and jump), "Use mmx3 feel" (knockback), and Yes to coyote time 2 → 4–6 steps. Settled: walk 1.5, jump 5.0, top falling speed 5.75 and Mega Man X3's knockback (about 17px, control back after 32 frames); gravity is the same in both games; the slide keeps NES Mega Man's speed and length; coyote time 6 frames.
 - **hazard response** `[ready]` Pits and spikes deal the same massive damage, never an instant kill, then beam the player up past the top of the screen and back down at the leftmost clear spot. The ~~90-frame~~ invulnerability countdown starts on player hit, and for spikes and pits is frozen while the beam travels and starts actually counting down after the beam finishes transporting the player back to the safe spot. Beam out and beam in need Claude Design handoff. 2 Dec 2026, fairness picks: "Not taking pit damage because the player was invulnerable from a recent hit with knock back is a big. Fix it"; "let a flashing hero touch spikes"; spikes hurt only below their tips, "3px"; base invulnerability 60 frames, and "meta progression allows it to grow from there". Settled: a pit costs its damage once even while the player flashes; spikes do nothing while he flashes, standing or jumping; Armor Plate still adds 15 frames a rank.
@@ -972,7 +972,7 @@ other field, and it becomes a thing to build rather than a thing to read.
 ## Loadout
 
 - **slot budget** `[ready]` Up to two offensive positions and two defensive ones. The sidearm OCCUPIES an offensive position rather than riding above the loadout, so it is not a free extra.
-- **offensive mastery** `[ready]` 9 Dec 2026: sidearm shall always be equippable. A new game starts with it equipped in slot one. This would be offence lvl 0. off lvl 1 allows for Either Sidearm OR unlocked weapon, but still no Slot 2. Off lvl 2 unlocks Slot 2 but only one offensive weapon active at a time, and then level 3 is when 1 to 2 offencive slots can be active at a time. The first weapon won of this class opens rank 1 for free, for good (owner, 11 Nov 2026).
+- **offensive mastery** `[ready]` 9 Dec 2026: sidearm shall always be equippable. A new game starts with it equipped in slot one. This would be offense lvl 0. off lvl 1 allows for Either Sidearm OR unlocked weapon, but still no Slot 2. Off lvl 2 unlocks Slot 2 but only one offensive weapon active at a time, and then level 3 is when 1 to 2 offencive slots can be active at a time. The first weapon won of this class opens rank 1 for free, for good (owner, 11 Nov 2026).
 - **defensive mastery** `[ready]` Rank 0 is no defensive row at all. Rank 1 is one slot, rank 2 is two slots with only one live, rank 3 is two slots both live. The first weapon won of this class opens rank 1 for free, for good (owner, 11 Nov 2026).
 - **class split** `[wip]` Aiming for 9 offensive and 9 defensive
 - **weakness rule** `[ready]` Elemental weakness can be up to 2 offensive weapons, or at least 1 offensive, plus 1 defensive, and up to 1 secret (defensive only). This rule will balance player access to damage dealing moves. Where the chart offers a boss no offensive weapon at all (Fighting, Psychic, Ghost), two defensive weaknesses are allowed
@@ -982,7 +982,7 @@ other field, and it becomes a thing to build rather than a thing to read.
 
 - **Active wheel** `[ready]` Opened by the RE-QUIP button while in a stage or during conflict with the boss. Slow motion, HUD stays up, the ring of weapons is dimmed to scenery and cannot be touched — you may aim a slot via swipe direction, tap, click, or click+drag to switch one slot on or off, and nothing else. It closes itself after seven seconds, or by tapping or clicking well outside the 2x2 slot grid, or the successful completion of a diagonal input. The code calls this mode `active` and the seven seconds `ACTIVE_TIMEOUT_MS`.
 - **Post Boss wheel** `[ready]` Opens by itself after the boss death animation has fully resolved plus a small delay. This mode is the only way the loadout can be rearranged. Two taps in either order — a weapon then a slot, or a slot then a weapon. Continue allowing adjustments until the player taps outside the wheel. 17 Oct 2026: Tapping significantly outside the weapon wheel area or in any of the zones interface zones
-- **ring layout** `[ready]` An oval, because the playfield is 224 tall and 320-480 wide. Arc positions fan out from the centre as weapons unlock, spreading at the full arc's step so a weapon lands where it will eventually live. Trades absolute position for relative position deliberately. Maintain a distinct gap between the top half and the bottom half separating offensive slots and offensive weapons vs defensive slots and defensive weapons
+- **ring layout** `[ready]` An oval, because the playfield is 224 tall and 320-480 wide. Arc positions fan out from the center as weapons unlock, spreading at the full arc's step so a weapon lands where it will eventually live. Trades absolute position for relative position deliberately. Maintain a distinct gap between the top half and the bottom half separating offensive slots and offensive weapons vs defensive slots and defensive weapons
 - **keyboard and gamepad** `[wip]` Mouse for menu interface but keyboard only for gameplay. The Active wheel has Q/E/Z/C to toggle; the Post Boss wheel shall have a simple cursor to cycle through the weapon you want attached and the slot you want it attached to. Repeat until escape key or jump key
 
 ## Minions
@@ -1055,11 +1055,11 @@ other field, and it becomes a thing to build rather than a thing to read.
 
 ## Look
 
-- **art direction** `[ready]` 16-bit, SNES-era pixel art, by the owner's call on 29 Sep 2026. A visual upgrade, not a resolution or feel change: the 224-pixel playfield, the sprite grids and the movement stay exactly as they were. Each sprite may use up to 15 colours plus see-through. ~~Shaded in ramps of 3 to 5 tones per material, with the shared near-black outline (#080810) round the outside.~~ Identity colours rule: the player stays white with the #39BDFF accent and is never tinted, and a boss's shades are built from his own primary and secondary. ~~Placeholders keep their plain look until art replaces them.~~ The player's sheet and the drawn boss rooms are the examples to follow. 17 Oct 2026: Shading and outlines are Claude Design's problem now.
-- **snes colours** `[ready]` 1 Dec 2026: every colour is an exact SNES colour, and rooms keep the SNES background limit (8 × 8 tiles, 15 colours plus see-through each, at most 8 palettes a room). Snapped 2 Dec 2026: the game's colours, every sprite palette and its per-boss copies, the seven boss rooms' colours and the design system's numbers, and as a last step the whole finished picture on screen (owner's answers of 2 Dec 2026: snap the menu grid's and the wheel's colour pairs too; snap the final picture; snap the room colours now). The rooms' tiles and palettes are measured in design/handoffs/2026-12-02-snes-room-report.md and change only through redrawn variants the owner picks.
+- **art direction** `[ready]` 16-bit, SNES-era pixel art, by the owner's call on 29 Sep 2026. A visual upgrade, not a resolution or feel change: the 224-pixel playfield, the sprite grids and the movement stay exactly as they were. Each sprite may use up to 15 colors plus see-through. ~~Shaded in ramps of 3 to 5 tones per material, with the shared near-black outline (#080810) round the outside.~~ Identity colors rule: the player stays white with the #39BDFF accent and is never tinted, and a boss's shades are built from his own primary and secondary. ~~Placeholders keep their plain look until art replaces them.~~ The player's sheet and the drawn boss rooms are the examples to follow. 17 Oct 2026: Shading and outlines are Claude Design's problem now.
+- **snes colors** `[ready]` 1 Dec 2026: every color is an exact SNES color, and rooms keep the SNES background limit (8 × 8 tiles, 15 colors plus see-through each, at most 8 palettes a room). Snapped 2 Dec 2026: the game's colors, every sprite palette and its per-boss copies, the seven boss rooms' colors and the design system's numbers, and as a last step the whole finished picture on screen (owner's answers of 2 Dec 2026: snap the menu grid's and the wheel's color pairs too; snap the final picture; snap the room colors now). The rooms' tiles and palettes are measured in design/handoffs/2026-12-02-snes-room-report.md and change only through redrawn variants the owner picks.
 - **menu background** `[ready]` 29 Nov 2026: The blank grid image attached should be the background for all of the main menu interface. All menu screens, replacing the bland dark blue background that is currently in place. Done 29 Nov 2026: redrawn in code in crisp game pixels, on the title, the Lab, launch, audio, credits, the dev menu, pause, the leave-the-room screen and the level-up cards.
 - **boss rooms** `[ready]` A drawn boss room paints itself while it builds behind the warp's black: backdrop, furniture and the hazards it knows. Everything that moves in it is drawn ahead of time, so during a fight the phone only picks and places finished pictures. ~~The pictures never change how a fight plays.~~ Six rooms were drawn in Claude Design and approved on 4 Oct 2026; which rooms are drawn is each slice's `sprite sheet` line, and a room without art keeps the placeholder look.
-- **readable shots** `[ready]` A boss's shots must show against his own room. Proto Mk0's shots and his turrets' are the bunker's warning red (#FF4A31) with a one-pixel near-black rim, because grey shots vanished into the grey bunker. A new room is checked with its boss's own shots across it before it is approved.
+- **readable shots** `[ready]` A boss's shots must show against his own room. Proto Mk0's shots and his turrets' are the bunker's warning red (#FF4A31) with a one-pixel near-black rim, because gray shots vanished into the gray bunker. A new room is checked with its boss's own shots across it before it is approved.
 - **blackout** `[ready]` When a room loses power, as Volt Man's does, the room darkens and everything in it that gives off light keeps glowing. The bodies in the room — the boss and any minions — darken too but stay in front, so Volt Man walking in front of the lamp blocks its light. The player and the shots in the air are never darkened.
 
 ## Music
@@ -1072,9 +1072,9 @@ the opposite — small, and built into the game. Each boss slice carries a
 `[ready]` means the file named in the line is in `design/music/` and the game
 plays it.
 
-- **direction** `[ready]` SNES-era chiptune, chosen with the 16-bit art on 29 Sep 2026. A track that sounds NES-era or modern is off-style, the same way a three-colour sprite now is.
-- **bgm main menu** `[ready]` `bgm-menu-main.ogg` — plays on the title screen and main menu. "8Bit Title Screen" by Joth, from https://opengameart.org/content/8bit-title-screen, licence CC0 (public domain: no credit required; Joth is credited on the CREDITS screen anyway). Converted to Ogg on 22 Oct 2026, with the MP3's added silence at each end trimmed: exactly 64 beats at 175 beats a minute (21.94 s), looped whole.
-- **bgm game over** `[ready]` `bgm-game-over.ogg` — plays on the GAME OVER screen. "Hero Immortal" by Trevor Lentz, from https://opengameart.org/content/hero-immortal, licence CC-BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); his page asks to be credited as "Trevor Lentz", and the CREDITS screen does. Cut on 22 Oct 2026 to the song's first 36.29 s: the first 20.29 s play once, then 20.29 s to the end loops (16 s, 7 bars at 105 beats a minute, both ends on a bar line). This cut is shared under the same licence.
+- **direction** `[ready]` SNES-era chiptune, chosen with the 16-bit art on 29 Sep 2026. A track that sounds NES-era or modern is off-style, the same way a three-color sprite now is.
+- **bgm main menu** `[ready]` `bgm-menu-main.ogg` — plays on the title screen and main menu. "8Bit Title Screen" by Joth, from https://opengameart.org/content/8bit-title-screen, license CC0 (public domain: no credit required; Joth is credited on the CREDITS screen anyway). Converted to Ogg on 22 Oct 2026, with the MP3's added silence at each end trimmed: exactly 64 beats at 175 beats a minute (21.94 s), looped whole.
+- **bgm game over** `[ready]` `bgm-game-over.ogg` — plays on the GAME OVER screen. "Hero Immortal" by Trevor Lentz, from https://opengameart.org/content/hero-immortal, license CC-BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); his page asks to be credited as "Trevor Lentz", and the CREDITS screen does. Cut on 22 Oct 2026 to the song's first 36.29 s: the first 20.29 s play once, then 20.29 s to the end loops (16 s, 7 bars at 105 beats a minute, both ends on a bar line). This cut is shared under the same license.
 - **bgm credits** `[ready]` `bgm-credits.ogg` — plays once, with no loop, on the CREDITS screen. "Hero Immortal" by Trevor Lentz, as above (CC-BY-SA 3.0): the whole song, 3:30, converted to Ogg on 22 Oct 2026 and otherwise unchanged.
 - **bgm post fight** `[ready]` `bgm-post-fight.ogg` — plays after any boss goes down, while the player stays in the cleared room. Shared by all seventeen bosses.
 - **transitions** `[ready]` Music fades out and in with the picture. A door's fade to black fades the old track out over the same time; the new track fades in as the black lifts — at a boss door, across the whole 3-second arrival (room, furniture, boss). The boss room's clock starts when that arrival ends, so its first beat always falls 3.0 seconds into the arena track: line a beat-locked track's first downbeat up at 3.0s. During the fight the track is checked against the room's clock every half second and put back if it has drifted. The music slows with the re-quip wheel's slow motion (the pitch drops with it, like a slowed tape) and speeds back up with the game. The pause menu plays the main menu track; leaving it brings the fight's track back where it stopped, and the game and the music both ramp from slow motion back to full speed, the same way leaving the re-quip wheel does. The level-up cards do the same, except the music is silent while they are up rather than playing the menu track; several level-ups in a row keep it silent until the last card is picked. A boss's death fades his track out, and the post-fight track fades in when his death animation has finished. A place with no track yet is silent.

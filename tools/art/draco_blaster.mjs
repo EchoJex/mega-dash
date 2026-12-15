@@ -76,7 +76,7 @@ export function constraints() {
     '**some timing is the game\'s, not the drawing\'s**: the wind-up, how long a puff lives (shorter the longer '
       + 'the breath is held), and the beam\'s fade. Those clips\' frames are spread evenly over that time, so '
       + 'their holds set the order and proportion of the frames, not how long they last.',
-    '**colours**: indigo, violet and teal with a near-white core, never fire colours — Dragon is not Fire. The '
-      + 'owner\'s references are Lucario\'s soul-fire colours and his final-smash beam (Super Smash Bros.).',
+    '**colors**: indigo, violet and teal with a near-white core, never fire colors — Dragon is not Fire. The '
+      + 'owner\'s references are Lucario\'s soul-fire colors and his final-smash beam (Super Smash Bros.).',
   ];
 }

@@ -12,7 +12,7 @@ palette   8 #FFE2C8 lens glint
 palette   9 #A9D8FF glass
 palette   a #2A2E3A barrel
 palette   b #FFC640 muzzle
-note      Variant D, ARMOURED: a squared-off hull and a long cannon. Drawn by Claude at the owner's request, 2026-11-10.
+note      Variant D, ARMORED: a squared-off hull and a long cannon. Drawn by Claude at the owner's request, 2026-11-10.
 
 [fly 1] status=draft hold=4
 ...000000000000.

@@ -67,7 +67,7 @@ export default class DevMenuScene extends Phaser.Scene {
      * of the session: the row highlighted, the sound played, no picker opened.
      *
      * Reset here rather than on the pick, because `create()` is where every
-     * other per-visit field is initialised and it covers every route back in.
+     * other per-visit field is initialized and it covers every route back in.
      */
     this.picker = null;
     this.popup = null;      // the description box; per-visit, like the picker
@@ -87,7 +87,7 @@ export default class DevMenuScene extends Phaser.Scene {
      * with room to spare, so the spare room goes into the touch targets: a 13px
      * row at 4-5x render scale is a 52-65 real-pixel band, which is a phone
      * button. Packed to the line height it would be half that and every miss
-     * would land on the neighbouring setting. The rest of the slack buys the
+     * would land on the neighboring setting. The rest of the slack buys the
      * description strip clear air above and below it.
      */
     const pitch = Math.max(lineH + 4, 13);
@@ -120,8 +120,8 @@ export default class DevMenuScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ESC', () => this.scene.start('Title'));
   }
 
-  btn(x, y, text, colour, fn) {
-    const { rect } = plate(this, x, y, text, { color: colour, padX: 8, padY: 3 });
+  btn(x, y, text, color, fn) {
+    const { rect } = plate(this, x, y, text, { color: color, padX: 8, padY: 3 });
     rect.on('pointerdown', fn);
     return rect;
   }
@@ -141,7 +141,7 @@ export default class DevMenuScene extends Phaser.Scene {
       desc: opts.desc || '',
       // Destructive and irreversible — the first tap only arms it.
       confirm: !!opts.confirm, armed: false,
-      colour: opts.colour || (opts.head ? '#6B6B5A' : '#B5C6CE'),
+      color: opts.color || (opts.head ? '#6B6B5A' : '#B5C6CE'),
       t: label(this, 0, 0, '', { color: opts.head ? '#6B6B5A' : '#B5C6CE' }),
       hit: null,
     };
@@ -202,7 +202,7 @@ export default class DevMenuScene extends Phaser.Scene {
     for (const r of this.rows) {
       const value = r.head ? '' : r.armed ? 'SURE?' : r.read();
       r.t.setText(r.head ? r.name : `${r.name.slice(0, r.pad).padEnd(r.pad)} ${value}`);
-      r.t.setTint(hexNum(r.armed ? '#F7D629' : r.colour));
+      r.t.setTint(hexNum(r.armed ? '#F7D629' : r.color));
     }
   }
 

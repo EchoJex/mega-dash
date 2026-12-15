@@ -63,7 +63,7 @@ let win = null;
 function createWindow() {
   win = new BrowserWindow({
     width: 1280, height: 720, minWidth: 640, minHeight: 360,
-    backgroundColor: '#060614',       // the title screen's own colour, so there is no white flash
+    backgroundColor: '#060614',       // the title screen's own color, so there is no white flash
     autoHideMenuBar: true, show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),

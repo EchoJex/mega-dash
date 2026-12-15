@@ -3,7 +3,7 @@
 Read `design/weapon-art/README.md` first: it says how weapon art works in this game, what
 you may change and what to hand back. This page is the Quake Hammer itself.
 
-**Today every picture is a placeholder** — a brown handle with a rock-coloured block on
+**Today every picture is a placeholder** — a brown handle with a rock-colored block on
 the end, and plain circles, triangles and dots for the dust, spikes and sand. The frames,
 their timing and their hit areas are real: the game plays them now exactly as it will play
 the finished art. To see them move, play a dev build with the hammer equipped (dev menu →
@@ -11,7 +11,7 @@ WEAPONS: ALL, START LV to try each rung).
 
 ## What it is, in the owner's words
 
-**King Dedede's hammer.** Every press is a charge from its first moment, modelled on
+**King Dedede's hammer.** Every press is a charge from its first moment, modeled on
 Dedede's **Jet Hammer**, with the hammer **held overhead the way he holds it for his forward
 smash** — that pose IS the tell that a charge is building, so there is no charge bar.
 Where Dedede's hammer bursts into flame at full charge, this one puffs **small dust clouds
@@ -23,14 +23,14 @@ no jab one — the owner removed it on 22 Oct 2026 because it did not look or fe
 
 ## The look
 
-- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colours a sheet, colour ramps, the
+- SNES-era 16-bit (`design/design-system/README.md`, Mega Dash 12/01): up to 15 colors a sheet, color ramps, the
   near-black outline `#080810` round the outside.
-- Quake Man's colours: primary `#A56321` (brown), secondary `#D6B56B` (sand). A big,
+- Quake Man's colors: primary `#A56321` (brown), secondary `#D6B56B` (sand). A big,
   heavy, rock-headed hammer.
 - **A quarter shorter than it first was**, by the owner's playtest (12 Oct 2026: "the
   hammer is a bit too long"). The placeholder shows the size: the head's middle 16 pixels
   from his hand, its far edge about 21 out, against the player's 24 of height. Draw to it.
-- Dust and sand are warm tans; the placeholders' colours are in each sheet's palette, and
+- Dust and sand are warm tans; the placeholders' colors are in each sheet's palette, and
   the art may choose its own.
 - **The player is 24×24, white with a `#39BDFF` accent, and is never tinted.** The hammer
   is drawn in front of him.

@@ -99,7 +99,7 @@ export default function blaze(S, a, viewW) {
     const flow = f % 12, boost = f >= 12 ? 2 : 0;
     for (const pts of rivs) for (const [x, y] of pts) dot(ctx, x, y, Gc[Math.min(7, [0, 1, 2, 3, 2, 1][((((y - flow) >> 1) % 6) + 6) % 6] + boost)]);
   });
-  // ── the crater's lip, its colour stepping round every 8 frames
+  // ── the crater's lip, its color stepping round every 8 frames
   const rim = frames(4, bx - 10, topY, 21, 5, (ctx, k) => {
     for (let dx = -10; dx <= 10; dx++) dot(ctx, bx + dx, Math.round(topY + 3.5 * (1 - (dx / 14) ** 2)), (dx + k) & 3 ? Gc[5] : Gc[6]);
   });

@@ -263,7 +263,7 @@ export default class GameScene extends Phaser.Scene {
      * THE ACTIVE WHEEL ON A KEYBOARD. Q or E opens it; then Q/E/Z/C pick a
      * slot, toggle it and close. The four keys sit in the same 2x2 shape on the
      * board that the modules do on screen — Q above Z on the left, E above C on
-     * the right — so the mapping is spatial rather than memorised, exactly like
+     * the right — so the mapping is spatial rather than memorized, exactly like
      * the four diagonals on a touchscreen.
      */
     const ACTIVE_KEYS = { Q: ['offensive', 0], E: ['offensive', 1],
@@ -378,7 +378,7 @@ export default class GameScene extends Phaser.Scene {
       // THE LOADOUT: up to two offensive positions and two defensive ones, how
       // many of them you may use set by Loadout Mastery, and the SIDEARM
       // occupying one of the offensive ones rather than riding above them.
-      // Everything else unlocked sits on the bench, still levelling and still
+      // Everything else unlocked sits on the bench, still leveling and still
       // offered by cards. See systems/loadout.js.
       loadout: Loadout.makeLoadout(),
       activeWeapon: SIDEARM_ID,
@@ -418,7 +418,7 @@ export default class GameScene extends Phaser.Scene {
       // open; UIScene turns it into the confirmation pop-up.
       confirmExit: null,
       // DEV — ask UIScene to open the Post Boss wheel once the first frame has
-      // drawn. See DEV.requipAtStart; it is cleared the moment it is honoured.
+      // drawn. See DEV.requipAtStart; it is cleared the moment it is honored.
       devRequipPending: false,
     };
     applyUpgrades(save, run);
@@ -1027,7 +1027,7 @@ export default class GameScene extends Phaser.Scene {
      * I-FRAMES DO NOT TICK WHILE THE PLAYER IS NOT PLAYING.
      *
      * Two holds. The beam is the obvious one — mercy granted for a hazard must
-     * not be spent travelling to where the hazard put you. `graceHeld` is the
+     * not be spent traveling to where the hazard put you. `graceHeld` is the
      * subtler one: after touchdown the clock stays parked until the first thing
      * the player DOES, or until something damages them anyway. Standing there
      * getting your bearings is not a use of your invulnerability.
@@ -1134,7 +1134,7 @@ export default class GameScene extends Phaser.Scene {
   }
 
   /**
-   * The one object every weapon behaviour reads the world through.
+   * The one object every weapon behavior reads the world through.
    *
    * Built fresh each frame rather than cached, because half of it (the enemy
    * list, the arena) changes underneath it. Keeping the surface small and
@@ -1184,7 +1184,7 @@ export default class GameScene extends Phaser.Scene {
           && feet >= s.y - 2 && feet <= s.y + s.h + 2),
       shake: (mag, dur) => { this.shake = { mag, dur, t: dur }; },
       puff: (spec) => Wpn.puff(this.fx, spec),
-      // `cx` is the source's centre and `outline` its outline length (see surfacePatch).
+      // `cx` is the source's center and `outline` its outline length (see surfacePatch).
       patch: (id, cx, outline, surfaceY, frames) => {
         if (!this.arena) return;
         // `source: 'player'` is what makes you immune to your own Hot — see
@@ -1206,7 +1206,7 @@ export default class GameScene extends Phaser.Scene {
    *
    * One entry point because minions and bosses die differently but everything
    * that hits them cares about neither — and because `lastDamaged` (which the
-   * Swarm Caller's allies prioritise) has to be stamped on every path, not just
+   * Swarm Caller's allies prioritize) has to be stamped on every path, not just
    * the projectile one.
    */
   /**
@@ -1241,7 +1241,7 @@ export default class GameScene extends Phaser.Scene {
     return (both[key] = rects ?? Shapes.boxSet(e));
   }
 
-  /** A shot: its drawing if it has one, else the disc it is drawn as. `k` is the favour. */
+  /** A shot: its drawing if it has one, else the disc it is drawn as. `k` is the favor. */
   shotShape(b, k) {
     const key = `shot:${b.weapon}`;
     b.born ??= this.run.frame;
@@ -1474,8 +1474,8 @@ export default class GameScene extends Phaser.Scene {
   stepAttributes(box) {
     const r = this.run;
     /**
-     * ONE AGEING PASS FOR THE WHOLE ROOM, here rather than per actor, because
-     * the pool is shared: ageing it inside each emitter would age it once per
+     * ONE AGING PASS FOR THE WHOLE ROOM, here rather than per actor, because
+     * the pool is shared: aging it inside each emitter would age it once per
      * burning actor and the trail would thin out faster the more things were
      * on fire.
      */
@@ -1688,7 +1688,7 @@ export default class GameScene extends Phaser.Scene {
 
     for (const b of this.bullets) {
       // Mild auto-aim: steer the velocity toward the player rather than
-      // snapping to them, so a homing shot can still be out-manoeuvred.
+      // snapping to them, so a homing shot can still be out-maneuvered.
       if (b.homing) {
         const dx = pcx - b.x, dy = pcy - b.y;
         const d = Math.hypot(dx, dy) || 1;
@@ -1713,7 +1713,7 @@ export default class GameScene extends Phaser.Scene {
           b.seek = b.seekLock ? null : Wpn.nearestEnemy(enemyCtx(), b.x, b.y);
         }
         if (b.seek) {
-          const c = Wpn.centreOf(b.seek);
+          const c = Wpn.centerOf(b.seek);
           const dx = c.x - b.x, dy = c.y - b.y;
           const d = Math.hypot(dx, dy) || 1;
           const sp = Math.hypot(b.vx, b.vy) || 1;
@@ -1800,7 +1800,7 @@ export default class GameScene extends Phaser.Scene {
               Attr.surfacePatch('hot', b.x, Attr.ballOutline(b.radius), floor, b.hot));
           }
           if (b.crawls) {
-            // Tempest Man's water keeps travelling along the floor until it
+            // Tempest Man's water keeps traveling along the floor until it
             // reaches a drain, rather than stopping where it lands.
             b.vy = 0; b.gravity = 0;
             const d = this.arena?.drain;
@@ -1830,8 +1830,8 @@ export default class GameScene extends Phaser.Scene {
        * frame rate banks steps.
        */
       if (b.fadeDist) {
-        b.travelled = (b.travelled || 0) + Math.hypot(b.vx, b.vy);
-        const k = Math.pow(b.fadeK, b.travelled / b.fadeDist);
+        b.traveled = (b.traveled || 0) + Math.hypot(b.vx, b.vy);
+        const k = Math.pow(b.fadeK, b.traveled / b.fadeDist);
         b.damage = Math.max(0.5, b.dmg0 * k);
         // Layer 3 keeps its size: "bolts no longer lose size on bounce, only
         // reduce in damage delt". Same switch, since size and damage are the
@@ -2008,7 +2008,7 @@ export default class GameScene extends Phaser.Scene {
       if (b.enemy || b.life <= 0) continue;
       const box = this.bulletBox(b);
       const shot = this.shotShape(b, Shapes.GENEROUS);
-      // Normalised to a NUMBER before the loop below decrements it. Not all
+      // Normalized to a NUMBER before the loop below decrements it. Not all
       // spawners set `pierce` (weaponry.js:1497 passes `L.pierce` straight
       // through, which is undefined for most rungs), and `undefined--` is NaN —
       // which fails `<= 0` and would leave an ordinary shot immortal.
@@ -2089,7 +2089,7 @@ export default class GameScene extends Phaser.Scene {
          * budget silently reset sixty times a second: a `pierce: 2` blade
          * passed through an UNLIMITED number of enemies as long as no more than
          * three of them overlapped it on the same frame — which is the normal
-         * case for a shot travelling through a spread-out row. The Lv1 -> Lv3
+         * case for a shot traveling through a spread-out row. The Lv1 -> Lv3
          * pierce step was invisible in play because level 1 was already
          * effectively infinite.
          */
@@ -2151,7 +2151,7 @@ export default class GameScene extends Phaser.Scene {
     // pause very briefly at random times" — rolled per minion per frame, so a
     // crowd stutters raggedly rather than all freezing on the same beat, which
     // is what makes it read as losing track of you rather than as lag.
-    // The hold is a `held` status so every existing consumer already honours it.
+    // The hold is a `held` status so every existing consumer already honors it.
     const ag = r.aggroPause;
     if (ag) {
       for (const e of this.minions) {
@@ -2315,7 +2315,7 @@ export default class GameScene extends Phaser.Scene {
   /**
    * Advance one of the boss's two loops. Called every frame so a boss can
    * patrol, telegraph and fire in sequence rather than teleporting between
-   * cooldowns. A loop with no behaviour for this layer simply does nothing —
+   * cooldowns. A loop with no behavior for this layer simply does nothing —
    * see the null entries in systems/bossFights.js.
    */
   stepFight(b, kind) {
@@ -2403,7 +2403,7 @@ export default class GameScene extends Phaser.Scene {
       // Destroyed BY THE ROOM, so no score, no combo and no EXP. The arc did
       // the work; crediting the player for standing near it would make the
       // hazard a reward.
-      vaporise: (e) => {
+      vaporize: (e) => {
         if (e.hp <= 0) return;
         e.hp = 0;
         sfx('enemyDie', { pitch: 1.2 });
@@ -2427,7 +2427,7 @@ export default class GameScene extends Phaser.Scene {
       // costing health or granting the i-frames a hit would.
       shove: (dx, dy) => { this.player.x += dx; this.player.y += dy; },
       // Eat player fire in a radius. The same jetpack "blocks player bullets",
-      // which needs the projectile list a fight behaviour cannot see.
+      // which needs the projectile list a fight behavior cannot see.
       blockAt: (x, y, r) => {
         for (const b of this.bullets) {
           if (b.enemy || b.life <= 0) continue;
@@ -2460,7 +2460,7 @@ export default class GameScene extends Phaser.Scene {
       },
       // The walkable span: the sealed arena's inner walls during a fight, the
       // camera view otherwise (a boss met outside an arena still has somewhere
-      // to patrol). Every behaviour is written against bounds, never the camera.
+      // to patrol). Every behavior is written against bounds, never the camera.
       bounds: this.arena
         ? { x0: this.arena.x0 + 16, x1: this.arena.x1 - 16 }
         : { x0: this.cam.x + 16, x1: this.cam.x + this.viewW - 16 },
@@ -2573,7 +2573,7 @@ export default class GameScene extends Phaser.Scene {
      * it. Anything the fight was mid-way through owning has to be handed back
      * here, because there is no other frame on which to hand it back.
      */
-    // What he summoned goes with him: no score, no EXP, like the room's vaporise.
+    // What he summoned goes with him: no score, no EXP, like the room's vaporize.
     for (const m of this.minions) if (m.summoned && m.hp > 0) m.hp = 0;
     if (this.arena) this.ending = { b, t: 0 };
     if (this.arena) {
@@ -2603,7 +2603,7 @@ export default class GameScene extends Phaser.Scene {
    *
    * And it can still land under someone who happened to be standing there, so
    * it spawns `armed: false` and only becomes usable once they are off it —
-   * drawn plainly grey and unlit until then, because a door that ignores you
+   * drawn plainly gray and unlit until then, because a door that ignores you
    * without saying why is indistinguishable from a broken one.
    */
   spawnWrapDoor() {
@@ -2631,7 +2631,7 @@ export default class GameScene extends Phaser.Scene {
     const r = this.run, p = this.player;
     if (r.invuln > 0 && !force) return;
     // Strike Gauntlet's "damage reduction during attack animations". Rounded up
-    // so a reduction can never turn a real hit into a free one — armour should
+    // so a reduction can never turn a real hit into a free one — armor should
     // make a trade survivable, not make you immune while mashing.
     if (r.meleeArmor > 0) amount = Math.max(1, Math.ceil(amount * (1 - r.meleeArmor)));
     // HARDEN. Applied after the melee window so the two stack multiplicatively
@@ -2807,7 +2807,7 @@ export default class GameScene extends Phaser.Scene {
     save.dist += Math.floor(this.run.dist);
     if (this.run.score > save.hi) save.hi = this.run.score;
     save.best = Math.max(save.best || 0, Math.floor(this.run.frame / 60));
-    // Itemised so the results screen can show the conversion rather than just
+    // Itemized so the results screen can show the conversion rather than just
     // a number that appeared from nowhere.
     const earned = chipsBreakdown(
       this.run.score, this.run.bossesDefeated.length, this.run.chipGainMult,
@@ -2874,7 +2874,7 @@ export default class GameScene extends Phaser.Scene {
     // Granite Form from Lv6): the weapon is told on its next step.
     if (r?.planted && !r.jumpBreaks) return;
     if (r?.jumpBreaks) r.jumpBreak = true;
-    // The stick's centre dot, or S / Down, held: step off the platform underfoot instead of jumping.
+    // The stick's center dot, or S / Down, held: step off the platform underfoot instead of jumping.
     // Physics refuses on solid ground and on a climb's walkways, and then this is an ordinary jump.
     if (this.dropHeld() && Phys.dropThrough(p)) return;
     if (this.tryCancelIntoSlide()) return;
@@ -2956,7 +2956,7 @@ export default class GameScene extends Phaser.Scene {
     return started;
   }
   setMove(dir) { this.intent.moveDir = dir; }
-  /** The stick's centre dot, held. */
+  /** The stick's center dot, held. */
   setDrop(on) { this.intent.dropHeld = on; }
   dropHeld() { return !!this.intent?.dropHeld || !!this.keys?.S?.isDown || !!this.keys?.DOWN?.isDown; }
 
@@ -3090,7 +3090,7 @@ export default class GameScene extends Phaser.Scene {
      * pins to the wrong corner.) Whole pixels, like the shake. Everywhere but a climb `cam.y` is 0.
      */
     const camY = Math.round(this.cam.y || 0);
-    this.cameras.main.centerOn(this.viewW / 2, VIEW_H / 2 + camY);   // as fitCamera centres it, raised
+    this.cameras.main.centerOn(this.viewW / 2, VIEW_H / 2 + camY);   // as fitCamera centers it, raised
     L.bg.root.y = camY;
     for (const l of Object.values(L)) l.begin();
 
@@ -3181,7 +3181,7 @@ export default class GameScene extends Phaser.Scene {
     // Doors exist in both spaces: the boss door in an area, the wrap door out
     // of an arena. The wrap door is gold-cored to read as an exit, not a threat.
     for (const d of this.world.doors) {
-      // AN UNARMED DOOR LOOKS UNARMED: no halo, no pulse, grey. It spawned
+      // AN UNARMED DOOR LOOKS UNARMED: no halo, no pulse, gray. It spawned
       // under the player and will not answer until they step off it, and a door
       // that silently ignores you is indistinguishable from a broken one.
       const live = d.armed !== false;
@@ -3303,7 +3303,7 @@ export default class GameScene extends Phaser.Scene {
         L.boss.g.fillStyle(0xFFFFFF, 0.55);
         L.boss.g.fillRect(Math.round(bcx - 1), top, 2, Math.round(reach));
       }
-      // He materialises out of the last quarter of the beam rather than
+      // He materializes out of the last quarter of the beam rather than
       // appearing when it is already gone.
       if (beam >= 0.75) {
         // A boss with a drawn sheet (Strike Man) plays the clip his fight
@@ -3376,7 +3376,7 @@ export default class GameScene extends Phaser.Scene {
         w: 24, h: p.sliding ? 12 : 24,
         facing: p.facing,
         clip: p.clipName ?? playerClip(p), t: p.clipT || 0,
-        // THE PLAYER IS ALWAYS THIS BLUE. Equipping a weapon used to recolour
+        // THE PLAYER IS ALWAYS THIS BLUE. Equipping a weapon used to recolor
         // the suit from the source boss's palette; that is scrubbed. The suit
         // is the player's identity and does not change, and what you are
         // carrying reads from the hardware drawn on him below.
@@ -3385,7 +3385,7 @@ export default class GameScene extends Phaser.Scene {
       // Which idle picture he shows, for the Draco-Blaster cannon riding his
       // idle bob. Kept through the invulnerability flicker, when he is not drawn.
       this.idlePic = ps ? (MANIFEST.player?.anims?.idle ?? []).indexOf(Number(ps.frame.name)) : -1;
-      // An active attribute flashes its colour over the suit. Flashing rather
+      // An active attribute flashes its color over the suit. Flashing rather
       // than tinting leaves the suit readable underneath, so a status never
       // makes the player harder to find on a busy screen.
       //
@@ -3476,10 +3476,10 @@ export default class GameScene extends Phaser.Scene {
     }
     if (!(DEV.enabled && DEV.debugHud)) return;
     const thin = 1 / RENDER_SCALE;
-    const show = (b, colour) => { g.lineStyle(thin, colour, 1); g.strokeRect(sx(b.x), sy(b.y), b.w, b.h); };
+    const show = (b, color) => { g.lineStyle(thin, color, 1); g.strokeRect(sx(b.x), sy(b.y), b.w, b.h); };
     const RED = 0xFF2121, GREEN = 0x21FF42, GOLD = 0xFFCE42;
     // The outlines are the fitted shapes the game really tests (systems/shapes.js).
-    const all = (rects, colour) => { for (const q of rects) show(q, colour); };
+    const all = (rects, color) => { for (const q of rects) show(q, color); };
     all(this.playerHurt(), RED);
     for (const e of this.foes()) if (e.hp > 0) all(e.isBoss || e.def ? this.foeShape(e, Shapes.KIND) : [e], RED);
     for (const b of this.bullets) if (b.life > 0) all(this.shotShape(b, b.enemy ? Shapes.KIND : Shapes.GENEROUS), GREEN);

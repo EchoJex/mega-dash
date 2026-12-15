@@ -55,8 +55,8 @@ const game = new Phaser.Game({
   pixelArt: true,
   roundPixels: true,
   antialias: false,
-  // NO autoCenter: index.html's #app already centres the canvas. Phaser's own
-  // centring adds a margin on top of that, and the two together push a
+  // NO autoCenter: index.html's #app already centers the canvas. Phaser's own
+  // centering adds a margin on top of that, and the two together push a
   // shrunken game into the bottom-right corner (bug of build 1195).
   scale: {
     mode: Phaser.Scale.FIT,

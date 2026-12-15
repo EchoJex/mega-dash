@@ -1,10 +1,10 @@
 /**
- * EVERY COLOUR IS AN EXACT SNES COLOUR (owner, 1 Dec 2026; the SNES colours
- * handoff in design/handoffs/). This fails when a colour written anywhere the
+ * EVERY COLOR IS AN EXACT SNES COLOR (owner, 1 Dec 2026; the SNES colors
+ * handoff in design/handoffs/). This fails when a color written anywhere the
  * game, the sprite build or the design system reads it is off the 32-level grid,
- * or a sprite declares more than 15 colours.
+ * or a sprite declares more than 15 colors.
  *
- * The boss rooms' colours are checked; their tile limits (15 colours plus
+ * The boss rooms' colors are checked; their tile limits (15 colors plus
  * see-through per 8 x 8 tile, at most 8 palettes a room) join this file once a
  * room is redrawn. The areas' world pieces (src/systems/area-art/) are not
  * snapped yet; the final picture is (snapScreen in src/systems/snes.js).
@@ -37,25 +37,25 @@ test('the snap: 32 levels a channel, by bit replication, never more than 4 off',
   }
 });
 
-test("every colour in the game's code is on the grid, the boss rooms' included", () => {
+test("every color in the game's code is on the grid, the boss rooms' included", () => {
   for (const f of walk(join(R, 'src')).filter((p) => /\.(js|json)$/.test(p) && !/area-art/.test(p))) {
     assert.deepEqual(offGrid(readFileSync(f, 'utf8')), [], f.slice(R.length));
   }
 });
 
-test('every sprite colour is on the grid, and no sprite has more than 15', () => {
+test('every sprite color is on the grid, and no sprite has more than 15', () => {
   for (const f of walk(join(R, 'design/sprites')).filter((p) => p.endsWith('.sprite'))) {
     const pal = parse(readFileSync(f, 'utf8')).palette || [];
-    assert.ok(pal.length <= 15, `${f.slice(R.length)} declares ${pal.length} colours`);
+    assert.ok(pal.length <= 15, `${f.slice(R.length)} declares ${pal.length} colors`);
     assert.deepEqual(offGrid(pal.map((p) => p.hex).join(' ')), [], f.slice(R.length));
   }
-  // The colours a three-colour sprite is drawn in: the bosses' and the sprite build's own.
+  // The colors a three-color sprite is drawn in: the bosses' and the sprite build's own.
   for (const f of ['design/boss-data.json', 'tools/sprites-build.mjs']) {
     assert.deepEqual(offGrid(readFileSync(join(R, f), 'utf8')), [], f);
   }
 });
 
-test("every colour in the design system's numbers is on the grid", () => {
+test("every color in the design system's numbers is on the grid", () => {
   const { color } = JSON.parse(readFileSync(join(R, 'design/design-system/tokens.json'), 'utf8'));
   assert.deepEqual(offGrid(color.tokens.map((t) => t.value).join(' ')), []);
 });

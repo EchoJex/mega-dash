@@ -48,8 +48,8 @@ export default class LaunchScene extends Phaser.Scene {
   }
 
   /** One answer: a plate, and a line under it saying what you are choosing. */
-  pick(x, y, text, colour, sub, on) {
-    const { rect } = plate(this, x, y, text, { color: colour, padX: 12, padY: 5 });
+  pick(x, y, text, color, sub, on) {
+    const { rect } = plate(this, x, y, text, { color: color, padX: 12, padY: 5 });
     rect.on('pointerdown', () => this.choose(on));
     label(this, x, y + 14, sub, { color: '#396B8C', origin: 0.5 });
     return rect;

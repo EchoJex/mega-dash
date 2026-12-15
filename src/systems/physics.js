@@ -23,7 +23,7 @@ import { FEEL } from '../config/feel.js';
 export const overlaps = (a, b) =>
   a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
-/** Current collision box for an actor, honouring the slide crouch. */
+/** Current collision box for an actor, honoring the slide crouch. */
 export function hitboxOf(p) {
   const hb = p.sliding ? FEEL.playerHitboxSlide : FEEL.playerHitbox;
   return { x: p.x + hb.offX, y: p.y + hb.offY, w: hb.w, h: hb.h };
@@ -260,7 +260,7 @@ export function stepPlayer(p, world, input, groundY) {
         // The hold PINS the height it caught at. Merely zeroing vy is not
         // enough: gravity re-applies at the top of the next step, so the player
         // would sink a few pixels over the hold and — at a depth near the
-        // rank's limit — sink straight back out of range, cancelling the rescue
+        // rank's limit — sink straight back out of range, canceling the rescue
         // it had already committed to. Sticking to a wall means not moving.
         if (p.cliffStick == null) {
           p.cliffStick = input.cliffStick ?? FEEL.cliffStickFrames;
@@ -336,7 +336,7 @@ function settleOnGround(p, groundY) {
 }
 
 /**
- * DROP THROUGH (owner, 9 Dec 2026): the movement stick's centre dot, or S / Down on a keyboard,
+ * DROP THROUGH (owner, 9 Dec 2026): the movement stick's center dot, or S / Down on a keyboard,
  * held while jump is pressed steps him off the one-way platform underfoot. A climb's walkways stay
  * solid, in the owner's words they "will prevent extreme fall heights", and solid ground has nothing
  * to drop through, so both refuse and the press stays an ordinary jump: never a dead input.

@@ -8,11 +8,11 @@
  * PNG in public/sprites and one line in MANIFEST", it is just that the PNG now
  * has a source file instead of being the source.
  *
- * ROLES BECOME COLOURS HERE, and that is the whole reason the format stores
+ * ROLES BECOME COLORS HERE, and that is the whole reason the format stores
  * roles. A `.sprite` says a pixel is `1` for primary; this resolves primary
  * from the LIVE palette — `boss-data.json` for the seventeen, PLAYER_PALETTE
- * for the player. Re-tune the perceptually-optimised primaries in the tracker,
- * run this, and every sprite drawn against them recolours without anyone
+ * for the player. Re-tune the perceptually-optimized primaries in the tracker,
+ * run this, and every sprite drawn against them recolors without anyone
  * reopening the art.
  *
  * IT REFUSES RATHER THAN GUESSES. A sprite whose grid does not match its
@@ -30,7 +30,7 @@ import {
   sheetLayout,
 } from '../docs/sprite-fmt.js';
 import { weaponSheets } from '../src/data/weapon-art.js';
-import { MAX_COLOURS } from '../docs/nes-palette.js';
+import { MAX_COLORS } from '../docs/nes-palette.js';
 import { encodePng } from './png.mjs';
 import { bodyKeysOf, bodyShades } from './shade.mjs';
 import { MINIONS, minionFor } from '../src/data/minions.js';
@@ -75,8 +75,8 @@ function paletteOf(id) {
     return p;
   }
   /**
-   * A SHOT IS DRAWN IN ITS SOURCE BOSS'S COLOURS, so re-tuning a primary in
-   * the tracker recolours his bullet too. The sidearm has no boss and falls
+   * A SHOT IS DRAWN IN ITS SOURCE BOSS'S COLORS, so re-tuning a primary in
+   * the tracker recolors his bullet too. The sidearm has no boss and falls
    * back to the buster's own palette, read from the same source that defines
    * it rather than copied here.
    */
@@ -90,15 +90,15 @@ function paletteOf(id) {
   }
 
   /**
-   * A PIECE OF FURNITURE WEARS ITS ROOM'S COLOURS — the boss's own three, the
+   * A PIECE OF FURNITURE WEARS ITS ROOM'S COLORS — the boss's own three, the
    * same deal a shot gets from the weapon's source boss. The arena draws it in
-   * greys today, but grey is a colour and the format stores ROLES; re-tune the
+   * grays today, but gray is a color and the format stores ROLES; re-tune the
    * boss's primary and his furniture follows, which is the whole point.
    */
   const furn = targets.furniture?.[id];
   if (furn?.boss) return paletteOf(furn.boss);
 
-  // Weapon art drawn in the old three roles takes its weapon's boss's colours,
+  // Weapon art drawn in the old three roles takes its weapon's boss's colors,
   // as his shot does. A 16-bit sheet declares its own and never gets here.
   const wa = targets.weapons?.[id];
   if (wa?.boss) return paletteOf(wa.boss);
@@ -123,7 +123,7 @@ function paletteOf(id) {
 }
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-// A three-colour drawing may also use key 3, white in every copy: the Pixie's wings, white in
+// A three-color drawing may also use key 3, white in every copy: the Pixie's wings, white in
 // every area by the owner's pick (10 Nov 2026).
 const WHITE = [255, 255, 255];
 
@@ -180,7 +180,7 @@ const shapes = {};
 const hitShapes = {};   // the same, for each drawn hit area: sheet -> 'cell:x,y,w,h' -> rectangles from the pivot   // key -> per frame, up to five rectangles inside the picture
 
 /**
- * A SHOT AND A PICKUP ARE CENTRED; EVERYTHING ELSE STANDS ON THE GROUND.
+ * A SHOT AND A PICKUP ARE CENTERED; EVERYTHING ELSE STANDS ON THE GROUND.
  *
  * The same split the editor draws with (`isProp`): a projectile's position IS
  * its middle, while an actor's is the bottom of its collision box.
@@ -231,34 +231,34 @@ for (const file of files) {
   }
 
   /**
-   * A 16-BIT SPRITE CARRIES ITS OWN COLOURS; everything else resolves roles.
+   * A 16-BIT SPRITE CARRIES ITS OWN COLORS; everything else resolves roles.
    *
    * A declared palette is baked exactly as written — it does not follow the
    * live palette, which is the trade the art direction accepts for ramps. The
-   * SNES limit binds: more than MAX_COLOURS, or a key declared twice, stops the
+   * SNES limit binds: more than MAX_COLORS, or a key declared twice, stops the
    * build rather than shipping a sheet nobody drew.
    */
   const declared = declaredPalette(doc);
-  let colour;
+  let color;
   if (declared) {
     const keys = declared.map((p) => p.key);
-    if (declared.length > MAX_COLOURS) {
-      problems.push(`${file}: declares ${declared.length} colours; the limit is ${MAX_COLOURS} plus transparency`);
+    if (declared.length > MAX_COLORS) {
+      problems.push(`${file}: declares ${declared.length} colors; the limit is ${MAX_COLORS} plus transparency`);
       continue;
     }
     if (new Set(keys).size !== keys.length) {
       problems.push(`${file}: a palette key is declared twice (${keys.join(' ')})`);
       continue;
     }
-    colour = Object.fromEntries(declared.map((p) => [p.key, rgb(p.hex)]));
+    color = Object.fromEntries(declared.map((p) => [p.key, rgb(p.hex)]));
   } else {
     const pal = paletteOf(id);
-    colour = { 0: rgb(pal.outline), 1: rgb(pal.primary), 2: rgb(pal.secondary), 3: WHITE };
+    color = { 0: rgb(pal.outline), 1: rgb(pal.primary), 2: rgb(pal.secondary), 3: WHITE };
   }
   const allowed = declared ? declared.map((p) => p.key).join(' ') : '0 1 2 or 3';
 
   const { cols, w, h } = sheetLayout(doc);
-  const paint = (colour) => {
+  const paint = (color) => {
   const px = new Uint8Array(w * h * 4);
   doc.frames.forEach((f, fi) => {
     if (!shippable(f)) return;                 // cell stays, drawn transparent
@@ -266,7 +266,7 @@ for (const file of files) {
       for (let x = 0; x < doc.w; x++) {
         const ch = f.rows[y][x];
         if (ch === '.') continue;                    // transparent, already zero
-        const c = colour[ch];
+        const c = color[ch];
         if (!c) {
           problems.push(`${file}: frame '${f.action} ${f.index}' row ${y} has '${ch}', `
             + `which is not in its palette — expected . or ${allowed}`);
@@ -279,7 +279,7 @@ for (const file of files) {
   });
   return px;
   };
-  const px = paint(colour);
+  const px = paint(color);
 
   /**
    * The anim list, and the per-frame HOLD in sim steps beside it.
@@ -294,8 +294,8 @@ for (const file of files) {
     frameH: doc.h,
     anchor: wa ? 'pivot' : anchorFor(t.cls),
     ...(wa ? { pivot: [doc.pivot.x, doc.pivot.y] } : {}),
-    // The colours are baked into the PNG; a Phaser tint multiplies the whole
-    // texture and would wreck any baked sheet, 3-colour or 16-bit.
+    // The colors are baked into the PNG; a Phaser tint multiplies the whole
+    // texture and would wreck any baked sheet, 3-color or 16-bit.
     tintable: false,
     anims: {},
     holds: {},
@@ -337,11 +337,11 @@ for (const file of files) {
   writeFileSync(join(OUT, `${id}.png`), encodePng(w, h, px));
   built++;
 
-  // EACH SLICE'S COPY OF A MINION is this drawing with one colour swapped for
+  // EACH SLICE'S COPY OF A MINION is this drawing with one color swapped for
   // its boss's primary (minionFor), baked here so the copy follows the original.
   //
-  // A FULL-COLOUR minion (the Gunner) gets its copies too: its palette keys named "body ..." turn
-  // into shades of the boss's colour (tools/shade.mjs), and `eye` in data/minions.js may recolour
+  // A FULL-COLOR minion (the Gunner) gets its copies too: its palette keys named "body ..." turn
+  // into shades of the boss's color (tools/shade.mjs), and `eye` in data/minions.js may recolor
   // its "lens" key for one area (owner, 10 Nov 2026: "for fire slice, make the red eye black").
   const base = MINIONS.find((m) => m.id === id);
   const full = declared && bodyKeysOf(declared).length > 0;
@@ -350,7 +350,7 @@ for (const file of files) {
     if (v === base) continue;
     const lens = full && base.eye?.[boss.id] && declared.find((p) => p.name === 'lens');
     writeFileSync(join(OUT, `${v.id}.png`), encodePng(w, h, paint(full
-      ? { ...colour, ...bodyShades(declared, boss.primary), ...(lens ? { [lens.key]: rgb(base.eye[boss.id]) } : {}) }
+      ? { ...color, ...bodyShades(declared, boss.primary), ...(lens ? { [lens.key]: rgb(base.eye[boss.id]) } : {}) }
       : { 0: rgb(v.outline), 1: rgb(v.primary), 2: rgb(v.secondary), 3: WHITE })));
     art[v.id] = { ...a, file: `${v.id}.png` };
     shapes[v.id] = shapes[t.key || id];

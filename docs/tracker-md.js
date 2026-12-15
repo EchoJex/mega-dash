@@ -5,14 +5,14 @@
  * would drift, and the failure mode is the app silently rewriting the file in a
  * shape the tooling no longer understands. Both import this.
  *
- * The model keeps every line IN ORDER, tagged as either a recognised field or a
+ * The model keeps every line IN ORDER, tagged as either a recognized field or a
  * raw line copied verbatim, which is what makes serialize(parse(x)) === x. The
  * app therefore cannot reorder or drop anything it did not understand.
  */
 export const FIELD_RE = /^- \*\*(.+?)\*\* `\[(\w+)\]`(\s?)(.*)$/;
 
 /**
- * The model keeps every line IN ORDER, tagged as either a recognised field or a
+ * The model keeps every line IN ORDER, tagged as either a recognized field or a
  * raw line copied verbatim. An earlier version bucketed content into "before the
  * fields" and "after the fields", which silently reordered anything that did not
  * fit that shape — it moved the status table in the header above its own prose.
@@ -20,7 +20,7 @@ export const FIELD_RE = /^- \*\*(.+?)\*\* `\[(\w+)\]`(\s?)(.*)$/;
  */
 export function parse(text) {
   /**
-   * NORMALISE LINE ENDINGS FIRST — the same first move `docs/sprite-fmt.js`
+   * NORMALIZE LINE ENDINGS FIRST — the same first move `docs/sprite-fmt.js`
    * makes, and for a reason this file learned the hard way.
    *
    * In JavaScript `\r` is a line TERMINATOR: `.` does not match it and `$` does
@@ -98,7 +98,7 @@ export function serialize(d) {
   return out.join('\n');
 }
 
-/** The recognised fields of an item, in order. */
+/** The recognized fields of an item, in order. */
 export const fieldsOf = (it) => it.content.filter((c) => c.type === 'field');
 /** Raw prose lines of an item, for the meta strip. */
 export const rawOf = (it) => it.content.filter((c) => c.type === 'raw').map((c) => c.line);

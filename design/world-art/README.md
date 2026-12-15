@@ -43,7 +43,7 @@ slice's backdrops.
 |---|---|---|---|
 | Typeless | 1 test range · 2 hangar (moving) · 3 blueprint · 4 searchlights · 5 radar ridges (moving) · 6 control room | A bunker concrete · B diamond plate · C steel grating | **PICKED: backdrop 2, material A** (owner, 5 Nov 2026: "2+A") |
 | Fire | 1 volcano range (moving) · 2 lava sea · 3 forge · 4 smokestacks · 5 ember storm (moving) · 6 basalt columns | A basalt and lava · B fire brick · C grate over coals | **PICKED: backdrop 5, material C, changed** (owner, 5 Nov 2026), in their words below |
-| Water | 1 stormy sea (moving) · 2 underwater lab (moving; first offered as plain underwater) · 3 harbour · 4 waterfall cliffs · 5 rainy city (moving) · 6 lighthouse | A wet slate · B ship deck · C aqueduct tiles | **PICKED: backdrop 2, changed, and material A** (owner, 5 Nov 2026), in their words below |
+| Water | 1 stormy sea (moving) · 2 underwater lab (moving; first offered as plain underwater) · 3 harbor · 4 waterfall cliffs · 5 rainy city (moving) · 6 lighthouse | A wet slate · B ship deck · C aqueduct tiles | **PICKED: backdrop 2, changed, and material A** (owner, 5 Nov 2026), in their words below |
 | Electric | 1 pylon lines (moving) · 2 thunderhead · 3 circuit sky · 4 tesla lab · 5 neon city (moving) · 6 static sky | A insulator tiles · B hazard grating · C circuit board | **PICKED: backdrop 1, and material B, changed** (owner, 5 Nov 2026), in their words below |
 | Grass | 1 deep forest (moving) · 2 bamboo grove · 3 terraced hills · 4 firefly meadow · 5 overgrown ruins (moving) · 6 canopy | A meadow turf · B bamboo · C mossy stone | **PICKED: backdrop 2, and material B on A's ground** (owner, 5 Nov 2026: "2b including platform as it currently is, but the ground uses the ground from A meadow turf.") |
 | Fighting | 1 arena crowd (moving; first offered still) · 2 dojo · 3 mountain temple (moving) · 4 boxing gym · 5 dusk rooftops (moving) · 6 torii and dummies | A dojo floor · B ring canvas · C street concrete | **PICKED: backdrop 1, changed, and material B** (owner, 5 Nov 2026: "1b but ensure the arena crowd is animated") |
@@ -130,7 +130,7 @@ brick, at 2.06 against a floor of 2.
 |---|---|---|---|
 | Rock | 1 blue grotto · 2 star vault · 3 tall grass · 4 glowing blooms · 5 mushroom hollow · 6 lantern walk, all moving (six variants of the glowworm grotto the owner picked; before that crystal cavern, geode cavern, underground lake, cave mouth, glowworm grotto and giant crystals, and first offered as crag peaks, stone circle, hoodoo valley, geode cavern, rockslide and stone guardian) | A granite blocks · B quarry strata · C cut slabs | **PICKED: 7 star meadow (2 and 4 joined), with B, changed, and A's arched doors** (owner, 6 and 8 Nov 2026) |
 | Ghost | 1 haunted hall (moving) · 2 lantern shrine · 3 grave tower · 4 haunted carnival · 5 soul river (moving) · 6 ghost town (all six redrawn; first offered as graveyard fog, haunted mansion, candlelit crypt, ghost ship, spirit forest and chapel ruins) | A rotten floorboards · B crypt stone · C chapel tiles | **PICKED: 3 grave tower, with A rotten floorboards, as a climb up a tower three screens wide** (owner, 7 Nov 2026), in their words below; how the climb plays still to settle |
-| Dragon | 1 great hall (moving) · 2 rose window chapel · 3 armoury gallery · 4 dragon window stair · 5 throne room (moving) · 6 moonlit cloister (six castle halls built on the throne hall the owner picked; first offered as dragon's keep, castle ramparts, hoard cave, dragon bones, volcanic ridge and throne hall) | C castle bricks (picked in the first round) | 1 great hall picked and in the game (9 Nov 2026), in their words below |
+| Dragon | 1 great hall (moving) · 2 rose window chapel · 3 armory gallery · 4 dragon window stair · 5 throne room (moving) · 6 moonlit cloister (six castle halls built on the throne hall the owner picked; first offered as dragon's keep, castle ramparts, hoard cave, dragon bones, volcanic ridge and throne hall) | C castle bricks (picked in the first round) | 1 great hall picked and in the game (9 Nov 2026), in their words below |
 | Dark | 1 total eclipse (moving) · 2 moonlit ruin · 3 blackout city · 4 single eyes · 5 void rift (moving) · 6 obsidian cathedral | A obsidian tiles · B shadow brick · C cracked stone | **PICKED: 1 total eclipse, with A on C's ground** (owner, 6 Nov 2026), in their words below |
 | Steel | 1 rolling mill (moving) · 2 foundry · 3 skyscraper frame · 4 shipyard · 5 assembly line (moving; redrawn as the owner's story from 1, 2 and the first 5, robot arms along a conveyor) · 6 steel bridge | the steel plates (picked in the first round) with A vault doors · B blast doors · C bulkheads | **PICKED: 5 assembly line, with B blast doors** (owner, 6 Nov 2026), in their words below |
 
@@ -207,7 +207,7 @@ half as often, and each bell flower is dim, waking or fully lit by how near the 
 
 **Dragon's great hall, in the owner's words (9 Nov 2026):** "Dragon great Hall is good. I love the
 colors of the left window. Use these colors and their compliments and generate 5 unique windows that
-randomly loop"; then, with a sheet of six colour sets: "I changed my mind about the colors. Make each
+randomly loop"; then, with a sheet of six color sets: "I changed my mind about the colors. Make each
 stained glass window based on each of these color sets"; then "Remove the picture in the middle,
 ensure the stained glass tile patterns are randomized, then put it into the game and the Dragon world
 pieces art". Then: "commit to main the great-hall-windows.png version without anything special in
@@ -222,7 +222,7 @@ order of 20 that never repeats a window back to back.
 like the interior halls of a castle, and i like some stained glass windows". So the throne hall with
 the castle bricks is the starting point, and the six backdrops are now halls inside the castle, each
 with stained glass: a great hall of tall windows, pillars and banners (moving: torches flicker), a
-chapel with a great rose window and a dragon at its heart, an armoury gallery of suits of armour
+chapel with a great rose window and a dragon at its heart, an armory gallery of suits of armor
 between windows, a grand stair past one huge window of a crimson dragon, the throne room with its
 chandeliers swinging (moving), and a cloister whose arches are glazed and lit by the moon. The
 banners and shields carry the dragon's crest, a gold lozenge round one slit eye. The board shows the
@@ -286,11 +286,11 @@ sense. Draw out 2 variants, one like what you just drew, where the player walks,
 looping until some progress trigger makes phase 2 start being drawn and then eventually phase 3, and
 one where all phases play in order with the entire assembly line loops with a new conveyor belt (this
 would remove the progress based phase transitions)". So B, always moving, is picked, and the whole
-backdrop is muted (`muted` in `batch3.mjs`: its colours greyed a third of the way and darkened towards
+backdrop is muted (`muted` in `batch3.mjs`: its colors grayed a third of the way and darkened towards
 the hall's haze), so the floor, the player and what they fight stand out in front. Two walks are on the
 board, both muted: 1, the phases by progress, as before, with the pit once at the very end; and 2, the
 whole line repeating, each phase once in order and ending at its pit, then a new belt fed by a hopper of
-empty moulds (`cycleOf`). In 2 the pit comes at the end of every line, which is the point of it. Which
+empty molds (`cycleOf`). In 2 the pit comes at the end of every line, which is the point of it. Which
 loop is still to pick (`LOOP_PICTURES`).
 
 A pick can mix materials: Grass's `pick` names B for the platform, spikes and doors and A for the
@@ -327,7 +327,7 @@ picks in each board's comment thread; Claude then labels the board PICKED, here 
 
 **The owner's answers, in their words (5 Nov 2026):**
 
-- **Ground**, boss colours or one look: "eventually i might have elementally themed terrain, but
+- **Ground**, boss colors or one look: "eventually i might have elementally themed terrain, but
   for now i just want a default that is less ugly than the geometry placeholders." How busy: "agree
   that it shouldnt been too busy. eventually i might better balance touch UI needs vs low ground
   level height that doesnt compromise on player satisfaction."

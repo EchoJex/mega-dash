@@ -54,7 +54,7 @@ header line followed by one row of characters per pixel row.
 grid      56x56                        the size of every frame — never change it
 fudge     0.70 x 1.00                  not used by weapon art; leave it
 pivot     28 28                        the pixel the game holds the sheet by
-palette   0 #080810 outline            up to 15 colours: a key, a colour, a name
+palette   0 #080810 outline            up to 15 colors: a key, a color, a name
 palette   1 #A56321 head
 note      Drawn by Claude Design ...   one line of credit (see section 7)
 
@@ -96,11 +96,11 @@ note      Drawn by Claude Design ...   one line of credit (see section 7)
 - exactly one hit area on each move that hits (a boss's `travel` move: at least one); on a
   spike, its `hit` frames first;
 - every hit area, spawn point and the pivot inside the sheet;
-- at most 15 colours per sheet, each key declared once.
+- at most 15 colors per sheet, each key declared once.
 
 **Change freely — each goes straight into the game when the checks pass:**
 
-- the pictures and the colours;
+- the pictures and the colors;
 - any frame's hold, and how many frames a clip has;
 - **which frame a move connects on — that moves when it hits in the game;**
 - **the hit area — that changes what it hits in the game;**
@@ -113,7 +113,7 @@ that breaks one is refused with the reason.
 
 ## 5. Drawing it
 
-- **16-bit, SNES era** (`design/design-system/README.md`, The 16-bit look): up to 15 colours a sheet.
+- **16-bit, SNES era** (`design/design-system/README.md`, The 16-bit look): up to 15 colors a sheet.
   How it is shaded and outlined is yours to decide.
 - **Draw facing right.** The game mirrors the sheet around its pivot for the other way.
 - **Nothing is ever rotated or scaled by the game.** Every angle a thing is seen at is a
@@ -121,7 +121,7 @@ that breaks one is refused with the reason.
 - **A held weapon is in one of his hands**: offensive slot 1 is his right hand, slot 2
   his left, and his hands stay his own as he turns. The NEAR hand's weapon (facing right,
   his right) is drawn in front of him; the FAR hand's is drawn behind him, a quarter
-  darker — the game shades it, so draw every weapon at full colour. **Effects** (dust,
+  darker — the game shades it, so draw every weapon at full color. **Effects** (dust,
   spikes, sand) are **behind him.** Layering follows ordinary 2D practice (`design/design-system/README.md`,
   Sizes and draw order) — keep the player readable.
 - **A hit area covers what you drew where the blow lands, plus a pixel.** The player's
@@ -138,16 +138,16 @@ that breaks one is refused with the reason.
   and only weapons that have one (Simon's Whip so far). It is on the same paper and pivot
   as the weapon's held sheet, with the same clips, frames and holds, and while a move
   plays the game draws it **in place of his normal picture**, so his hand and the
-  handle line up exactly. It uses only the twelve colours of `player.sprite`. A weapon
+  handle line up exactly. It uses only the twelve colors of `player.sprite`. A weapon
   without a body sheet keeps him in his own pose; if a move needs him to move, say so in
   your note.
 - **The Granite Form replaces him outright** while it holds: its `statue` and `boulder`
   sheets are drawn in place of his picture, standing on his feet. They are rock, in Granite
-  Man's colours, not the player's twelve.
+  Man's colors, not the player's twelve.
 - **A boss sheet replaces his plain block outright**, standing on its pivot, the floor
   under the middle of his collision box. That box is what the player's shots hit and what
   hurts to touch; draw his body to fill about that size (the brief gives it). He is drawn
-  in his own colours, and the game mirrors him to face the player. Anything the game draws
+  in his own colors, and the game mirrors him to face the player. Anything the game draws
   over him itself — the stars and birdies when he is dizzy — stays the game's.
 - **The placeholder's sizes are the owner's.** The Quake Hammer was made a quarter shorter
   after a playtest; draw to the size the placeholder shows, not bigger.

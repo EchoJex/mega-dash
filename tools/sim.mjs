@@ -91,7 +91,7 @@ if (args.help) {
 }
 
 /** What `--list` prints. Kept beside the flag so both paths read as one thing. */
-function printCatalogue(cat) {
+function printCatalog(cat) {
   console.log('\nWEAPONS THAT CAN BE SIMULATED');
   for (const w of cat.weapons) {
     console.log(`  ${w.id.padEnd(17)} ${w.cls.padEnd(10)}`
@@ -119,18 +119,18 @@ function printCatalogue(cat) {
 /**
  * `--list` ANSWERS FROM THE SOURCE, not from a running game.
  *
- * The catalogue is a pure derivation over `bosses.js`, `bossFights.js` and
+ * The catalog is a pure derivation over `bosses.js`, `bossFights.js` and
  * `weapons.js` — it imports nothing that touches a DOM — so listing what can be
  * simulated needs no browser, no bundle and no server. It used to read
- * `globalThis.__sim.catalogue()` out of the page, which meant the one command
+ * `globalThis.__sim.catalog()` out of the page, which meant the one command
  * that exists to tell you what this tool can do was the one command you could
  * not run without first installing 150MB of Chromium and waiting out a build.
  *
  * Handled here, above the build and the playwright import, so it stays instant.
  */
 if (args.list) {
-  const { catalogue } = await import('../src/sim/catalogue.js');
-  printCatalogue(catalogue());
+  const { catalog } = await import('../src/sim/catalog.js');
+  printCatalog(catalog());
   process.exit(0);
 }
 
@@ -189,7 +189,7 @@ await page.goto(`${SITE}/sim.html?dev=0`, { waitUntil: 'networkidle' });
 await page.waitForFunction(() => globalThis.__sim?.ready === true, null, { timeout: 15000 })
   .catch(() => { throw new Error(`harness never booted:\n${fatal.join('\n') || '(no error)'}`); });
 
-const cat = await page.evaluate(() => globalThis.__sim.catalogue());
+const cat = await page.evaluate(() => globalThis.__sim.catalog());
 
 // ── --list ────────────────────────────────────────────────────────────
 

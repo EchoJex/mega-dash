@@ -42,7 +42,7 @@ export default function volt(S, a, viewW) {
     if (lx === 0) c = seam; else if (lx === 1) c = snap5(lerp(c, lip, 0.35)); else if (lx === 23) c = snap5(lerp(c, seam, 0.5));
     wall.set(x, y, c);
   }
-  // rail kept clear of both platform rows (118–122, 146–150) and out of their metal colours
+  // rail kept clear of both platform rows (118–122, 146–150) and out of their metal colors
   const RAIL = ramp(['#392163', '#21184A', '#180829', '#080010']);
   for (let x = 0; x < viewW; x++) for (let k = 0; k < 4; k++) wall.set(x, 162 + k, RAIL[k]);
   for (let x = 12; x < viewW; x += 48) for (let y = 166; y < 172; y++) wall.set(x, y, RAIL[1]);

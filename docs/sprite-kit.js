@@ -48,14 +48,14 @@ export function frameAt(doc, clip, step, loop = false) {
  */
 export function drawFrame(ctx, doc, frame, x, y, { scale = 1, facing = 1, marks = false } = {}) {
   const pv = doc.pivot || { x: 0, y: 0 };
-  const colour = Object.fromEntries((doc.palette || []).map((p) => [p.key, p.hex]));
+  const color = Object.fromEntries((doc.palette || []).map((p) => [p.key, p.hex]));
   const sx = (cx) => (facing < 0 ? x + (pv.x - cx - 1) * scale : x + (cx - pv.x) * scale);
   for (let r = 0; r < doc.h; r++) {
     const row = frame.rows[r] || '';
     for (let c = 0; c < doc.w; c++) {
       const ch = row[c];
       if (!ch || ch === EMPTY) continue;
-      ctx.fillStyle = colour[ch] || '#FF00FF';      // magenta: a key with no colour
+      ctx.fillStyle = color[ch] || '#FF00FF';      // magenta: a key with no color
       ctx.fillRect(sx(c), y + (r - pv.y) * scale, scale, scale);
     }
   }
@@ -82,8 +82,8 @@ export function drawFrame(ctx, doc, frame, x, y, { scale = 1, facing = 1, marks 
 /**
  * A finished drawing back into `.sprite` rows: every opaque pixel of the
  * canvas, at 1 canvas pixel per sprite pixel from (0, 0), becomes the key of
- * its colour in `palette` ([{ key, hex }]); see-through becomes `.`. THROWS,
- * naming the pixel, on a colour the palette does not declare — the build
+ * its color in `palette` ([{ key, hex }]); see-through becomes `.`. THROWS,
+ * naming the pixel, on a color the palette does not declare — the build
  * would refuse the sheet anyway, and this says where.
  */
 export function rowsFromCanvas(ctx, w, h, palette) {

@@ -19,7 +19,7 @@
  * time it is scaled. Resolution is the lever, not the typeface.
  *
  * The long-term "correct" answer for a pixel-art game is a hand-authored bitmap
- * font drawn at 1:1 and scaled with nearest-neighbour, which would be perfectly
+ * font drawn at 1:1 and scaled with nearest-neighbor, which would be perfectly
  * crisp and stylistically of a piece with the sprites. That needs the font to be
  * drawn first, so this is the right fix until then.
  */
@@ -33,7 +33,7 @@ import { hexNum } from './assets.js';
  *
  * `scale` is an INTEGER multiplier of the 7px glyph, never an arbitrary point
  * size. That is the whole point of a bitmap font: at 1x one glyph pixel is one
- * virtual pixel and nearest-neighbour scaling keeps it exact. A fractional size
+ * virtual pixel and nearest-neighbor scaling keeps it exact. A fractional size
  * would resample the glyph and reintroduce the mush this replaced.
  *
  *   1  body text, HUD, card copy   (7px tall)
@@ -65,7 +65,7 @@ export function label(scene, x, y, str, opts = {}) {
  * decision rather than a menu one.
  *
  * The seventeen boss primaries deliberately span near-white (Frost) to
- * near-black (Eclipse), so one fixed label colour is illegible on roughly half
+ * near-black (Eclipse), so one fixed label color is illegible on roughly half
  * of them. This was copy-pasted VERBATIM into both UIScene and DevMenuScene —
  * same formula, same threshold, same comment — which is two places to fix when
  * the palette rule changes and one of them to forget.
@@ -123,7 +123,7 @@ export function fitCamera(scene, viewW) {
  * few seconds or when the scene shows the next one, and never blocks a tap.
  * The dev menu and the Lab both use it; the scene keeps it as `scene.popup`.
  */
-export function popup(scene, w, text, colour, rowY) {
+export function popup(scene, w, text, color, rowY) {
   scene.popup?.destroy(true);
   scene.popup = null;
   if (!text) return;
@@ -132,12 +132,12 @@ export function popup(scene, w, text, colour, rowY) {
     if ((lines[lines.length - 1] + ' ' + wd).trim().length > 40) lines.push('');
     lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + wd).trim();
   }
-  const t = label(scene, 0, 0, lines.join('\n'), { color: colour });
+  const t = label(scene, 0, 0, lines.join('\n'), { color: color });
   const bw = Math.min(w - 16, t.width + 14), bh = t.height + 12;
   const x = Math.round((w - bw) / 2);
   const y = rowY < VIEW_H / 2 ? VIEW_H - 26 - bh : 26;
   const box = scene.add.rectangle(x, y, bw, bh, 0x101021, 0.97).setOrigin(0)
-    .setStrokeStyle(1, hexNum(colour));
+    .setStrokeStyle(1, hexNum(color));
   t.setPosition(x + 7, y + 6);
   const mine = scene.popup = scene.add.container(0, 0, [box, t]).setDepth(10);
   scene.time.delayedCall(4500, () => { if (scene.popup === mine) { mine.destroy(true); scene.popup = null; } });

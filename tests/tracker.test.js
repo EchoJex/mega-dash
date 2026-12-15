@@ -85,7 +85,7 @@ test('every slice carries an id stamp linking it to the code', () => {
     /**
      * THE PALETTE IS THREE FIELDS NOW, not three hexes in the meta strip.
      *
-     * It moved so the owner can edit a colour in the tracker app like any other
+     * It moved so the owner can edit a color in the tracker app like any other
      * design decision — a palette is exactly the kind of thing that moves as a
      * game finds itself, and it used to be the one part of a slice that needed
      * a commit to change. The `id` stays in the meta strip on purpose: it is the

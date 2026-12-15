@@ -258,7 +258,7 @@ function stepAir(e, player, groundY, held, slow) {
   e.x += e.vx * slow;
 
   // Gentle altitude tracking: enough to make ignoring one a mistake, capped so
-  // it arcs toward you and can be out-manoeuvred rather than simply landing on
+  // it arcs toward you and can be out-maneuvered rather than simply landing on
   // your head.
   const dy = laneTarget(e, player.y + 12, player) - (e.y + e.h / 2);
   const track = Math.max(-e.def.trackMax, Math.min(e.def.trackMax, dy * e.def.trackStrength));

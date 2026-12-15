@@ -47,9 +47,9 @@ Two notes on the copies:
   owner's request. B1, the pick, is `design/weapon-art/tsunami/b1-spritecook.png`.
 
 **Credit:** the round 2 waves on `WavesRound2` were drawn after a Japanese-style wave picture
-"designed by macrovector - Magnific.com", which its licence allows with that credit
+"designed by macrovector - Magnific.com", which its license allows with that credit
 (`assets/macrovector-japanese-waves-license.pdf`). None of it is in the game.
 
 Left out on purpose: the wave reference pictures the owner shared (two "anatomy of a wave"
 infographics and a Japanese-style wave picture licensed from Magnific/macrovector), which are other
-people's work. The Japanese-style picture's licence does not allow passing on its files.
+people's work. The Japanese-style picture's license does not allow passing on its files.

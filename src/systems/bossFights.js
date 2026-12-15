@@ -49,7 +49,7 @@ const SEC = 60;
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 
-/** Unit vector from a source toward the player's centre. */
+/** Unit vector from a source toward the player's center. */
 function aimAt(sx, sy, px, py) {
   const dx = px - sx, dy = py - sy;
   const d = Math.hypot(dx, dy) || 1;
@@ -81,9 +81,9 @@ const CORE = {
 
 /**
  * PROTO MK0'S SHOTS ARE THE BUNKER'S WARNING RED, WITH A DARK RIM — his own and
- * his turrets' alike. They used to be his grey and a lighter grey, and once his
- * room became a grey bunker they vanished into its walls (the owner, playing on
- * the phone, 5 Oct 2026). Red is the colour that room keeps for warnings, and
+ * his turrets' alike. They used to be his gray and a lighter gray, and once his
+ * room became a gray bunker they vanished into its walls (the owner, playing on
+ * the phone, 5 Oct 2026). Red is the color that room keeps for warnings, and
  * the rim is the art direction's outline on anything that can touch you.
  */
 const CORE_SHOT = { color: '#FF4A31', rim: '#080810', core: '#FFBDAD' };
@@ -259,7 +259,7 @@ const BLAZE = {
    * L1 has ONE, so the single fireball always arrives on the same arc and can
    * be learned. From L2 "the boss has multiple stem angle to choose from" and
    * picks one per volley at random, which is what stops a bounce pattern from
-   * being memorised once and answered forever.
+   * being memorized once and answered forever.
    *
    * This replaced a strict high/low alternation. Alternating is still a pattern
    * — the second volley is knowable from the first — and the field asks for a
@@ -478,12 +478,12 @@ function rockDropX(a, size) {
   for (let tries = 0; tries < 12; tries++) {
     const x = rnd(lo, hi);
     const pl = a.platforms.find((p) => x + size > p.x - 4 && x < p.x + p.w + 4);
-    if (!pl || hasSafeNeighbour(a, pl)) return x;
+    if (!pl || hasSafeNeighbor(a, pl)) return x;
   }
   return null;
 }
 
-function hasSafeNeighbour(a, pl) {
+function hasSafeNeighbor(a, pl) {
   const row = [...a.platforms].sort((p, q) => p.x - q.x);
   const i = row.indexOf(pl);
   return [row[i - 1], row[i + 1]].some((q) => q && q.on !== false && !q.hot
@@ -621,7 +621,7 @@ function blazeHazard(layer) {
  *
  * THE JETPACK IS STILL THE WEAPON. Its water shoves the player along its own
  * direction and eats player fire. It points down whenever it is holding him up
- * or setting him down, and behind him when he is travelling.
+ * or setting him down, and behind him when he is traveling.
  *
  * This replaces the Queen B dive pattern all three layers had until the
  * owner's rewrite of 14 Nov 2026.
@@ -1289,7 +1289,7 @@ const STRIKE_HAZ = {
    *
    * It used to be one at layer 1 and two above, and the layers were doing the
    * counting. They are not any more: layer 2 is "two bags on CROSSING PATHS"
-   * and layer 3 is the throw, so what the layers add is behaviour rather than
+   * and layer 3 is the throw, so what the layers add is behavior rather than
    * quantity. That is the better split anyway — a room whose furniture appears
    * a piece at a time is a room you have to relearn every layer.
    */
@@ -1733,7 +1733,7 @@ function strikeArea(b, name, t) {
 /**
  * WHICH WAY AN ENEMY FACES (owner, bug of build 1210): it keeps facing the way
  * it faces until the player's whole box is past its BACK edge, and only then
- * turns. Turning the moment the two centres crossed made Strike Man flip every
+ * turns. Turning the moment the two centers crossed made Strike Man flip every
  * step with the player standing inside him, and he stayed stuck there.
  * Any enemy that turns toward the player should ask this.
  */
@@ -2152,7 +2152,7 @@ const THORN_ATK = {
   tileFade: 30,
   kunai: { 2: 3, 3: 5 },
   kunaiSpeed: 2.8,
-  kunaiSpread: 0.28,       // radians between neighbours
+  kunaiSpread: 0.28,       // radians between neighbors
   kunaiSteep: 0.6,         // Poisoned: this much of the way to straight down
   kunaiDamage: 1,
   gravity: 0.3,
@@ -2282,7 +2282,7 @@ function thornAttack(layer) {
       case 'zip': {
         const at = fs.anchor;
         // Where his body ends up: feet on the floor, back to a wall, head to
-        // the ceiling, or hanging centred on a tile.
+        // the ceiling, or hanging centered on a tile.
         const tx = at.on === 'wallL' ? wallL : at.on === 'wallR' ? wallR - b.w : Math.max(wallL, Math.min(wallR - b.w, at.x - b.w / 2));
         const ty = at.on === 'floor' ? groundY : at.on === 'ceil' ? ceilY
           : Math.max(ceilY, Math.min(groundY, at.y - b.h / 2));
@@ -2502,7 +2502,7 @@ function thornHazard(layer) {
       }
       /**
        * Steered at the tallest tile still standing, not the nearest. Nearest
-       * makes the swarm dither between two neighbours it has already flattened;
+       * makes the swarm dither between two neighbors it has already flattened;
        * tallest makes it work the room, which is what "keeping ALL overgrowth
        * recessed" asks for. Ties break toward the closer one so it does not
        * cross the arena past something it could have finished.
@@ -2547,7 +2547,7 @@ function thornHazard(layer) {
       if (hot && c.grow > 0) {
         c.down = Math.max(c.down, THORN_HAZ.hold * THORN_HAZ.burn);
         c.floor = 0;
-        c.burnt = Math.max(c.burnt, THORN_HAZ.hold * THORN_HAZ.burn);
+        c.burned = Math.max(c.burned, THORN_HAZ.hold * THORN_HAZ.burn);
       }
 
       // THE SCARE. Every live player bullet, against every tile — eight tiles
@@ -2715,7 +2715,7 @@ function scare(c, layer, ctx, byBug, element) {
   c.since = 0;
 }
 
-/** The behaviour for a boss at a layer, or null if that layer is undesigned. */
+/** The behavior for a boss at a layer, or null if that layer is undesigned. */
 export const fightFor = (bossId, layer) => {
   const f = FIGHTS[bossId];
   if (!f) return { attack: null, hazard: null };

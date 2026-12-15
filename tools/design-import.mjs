@@ -129,10 +129,10 @@ export function describeChanges(oldDoc, newDoc) {
   const po = pal(oldDoc), pn = pal(newDoc);
   const added = [...pn.keys()].filter((k) => !po.has(k)).length;
   const gone = [...po.keys()].filter((k) => !pn.has(k)).length;
-  const recoloured = [...pn.keys()].filter((k) => po.has(k) && po.get(k) !== pn.get(k)).length;
-  if (added || gone || recoloured) {
-    lines.push(`colours: ${pn.size} in all (${[added && `${added} added`, gone && `${gone} removed`,
-      recoloured && `${recoloured} changed`].filter(Boolean).join(', ')})`);
+  const recolored = [...pn.keys()].filter((k) => po.has(k) && po.get(k) !== pn.get(k)).length;
+  if (added || gone || recolored) {
+    lines.push(`colors: ${pn.size} in all (${[added && `${added} added`, gone && `${gone} removed`,
+      recolored && `${recolored} changed`].filter(Boolean).join(', ')})`);
   }
   if (JSON.stringify(oldDoc.pivot) !== JSON.stringify(newDoc.pivot)) {
     lines.push(`the pivot (the pixel the game holds it by) moved from `
@@ -210,7 +210,7 @@ function main() {
     // Only the game can say a frame reached it: `ready` comes from sprites:ship.
     for (const fr of doc.frames) if (fr.status === 'ready') fr.status = 'draft';
     /**
-     * EVERY AI-MADE SPRITE IS LABELLED WHERE IT LIVES (CLAUDE.md). The note
+     * EVERY AI-MADE SPRITE IS LABELED WHERE IT LIVES (CLAUDE.md). The note
      * line is the one the editor keeps as written, so a redrawn sheet that
      * still carries the placeholder's note, or no label, gets the label here.
      */

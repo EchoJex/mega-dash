@@ -10,11 +10,11 @@ _Where: DRIFTER, the air minion › text "D BAT-WING EYE"_
 **Claude (via the user) — 2026-11-10T15:01**
 
 > Done. D is marked PICKED on this board as the PIXIE, and its pictures are redrawn:
-> - The wings are now white in every area. Only the body and the eye take each area's colour; the board shows the Fire, Water and Grass copies, plain and as an elite.
+> - The wings are now white in every area. Only the body and the eye take each area's color; the board shows the Fire, Water and Grass copies, plain and as an elite.
 > - It always faces the screen. D was already drawn that way, so nothing changed there.
 > - It stays in this simple style, while the other sprites get 16-bit shading. Both are written down in the repo, in your words.
 >
-> How the white wings work: each area's copy is made by swapping colours, and white wings need one colour that never swaps. I added that fixed white for the pictures here. The game's sprite builder will need the same small change when the Pixie goes in.
+> How the white wings work: each area's copy is made by swapping colors, and white wings need one color that never swaps. I added that fixed white for the pictures here. The game's sprite builder will need the same small change when the Pixie goes in.
 >
 > Not in the game yet. Two questions:
 > 1. When should it go in? a) now, on its own, b) together with the E-Tank and EXP orb once you've picked those (my suggestion: the three would land together in one update).

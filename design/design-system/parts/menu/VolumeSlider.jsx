@@ -4,7 +4,7 @@ import { Plate } from './Plate.jsx';
 
 /**
  * One row of the AUDIO screen (src/scenes/AudioScene.js): name, an ON/OFF switch for MUSIC and SFX,
- * a bar you touch or drag anywhere along, and the percentage. `cx` is the screen's centre.
+ * a bar you touch or drag anywhere along, and the percentage. `cx` is the screen's center.
  */
 export function VolumeSlider({ cx = 240, y = 66, name = 'MASTER', value = 1, on, cursored = false, onChange, onToggle }) {
   const live = on === undefined ? true : !!on;

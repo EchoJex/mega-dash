@@ -5,7 +5,7 @@ import { stroke, rect } from '../core/pixel.js';
 
 const CYAN = 'var(--ui-cyan)', GOLD = 'var(--ui-gold)', { MOD } = WHEEL;
 
-/** The sword watermark of an offensive module (UIScene drawSword), centred on cx, cy, s = 16. */
+/** The sword watermark of an offensive module (UIScene drawSword), centered on cx, cy, s = 16. */
 function sword(cx, cy, s, a) {
   const b = Math.round(s * 0.5);
   return [
@@ -30,7 +30,7 @@ function shield(cx, cy, s, a) {
   return out;
 }
 
-/** A padlock: shackle arch over a body with a keyhole (UIScene drawPadlock), centred on x, y. */
+/** A padlock: shackle arch over a body with a keyhole (UIScene drawPadlock), centered on x, y. */
 export function padlock(x, y, s, alpha = 1, key = 'lock') {
   const lw = Math.max(1, s * 0.15);
   return (

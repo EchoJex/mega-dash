@@ -7,7 +7,7 @@ the build, `npm test`), so by the owner's call it went straight in.
 
 - **weapon-quake_hammer-held**
   - 27 frames redrawn
-  - colours: 15 in all (10 added, 4 changed)
+  - colors: 15 in all (10 added, 4 changed)
   - jabTwo: its hit area reaches 1 px less far forward, 3 px higher at the top, 3 px lower at the bottom
   - jabThree: its hit area reaches 1 px less far forward, 3 px less far back, 3 px lower at the top
   - chargeFull: its spawn point moved -1, 0 px
@@ -27,10 +27,10 @@ the build, `npm test`), so by the owner's call it went straight in.
 > 
 > ## What the owner chose for it
 > 
-> - **The look (18 Oct 2026):** No. 6 of twelve concept mallets, "rope bound". It is a round wooden barrel head with plank seams and two bands of dark grey rope ("make the rope binding dark grey"), on a wooden handle with a sand-wrapped grip. It is the size the placeholder set: the head's middle sits 15.5 px from his hand, and its far edge about 21 px out.
-> - **How he holds it (23 Oct 2026):** "so far i dont picture the hammer needing more than the fist, so this weapon will handle body positioning the easy way as just a drawn fist, and whip will have developed body sprite art just for that weapon". Every frame draws his gripping fist over the handle: a white glove with a cyan cuff, in `player.sprite`'s own colours, covering the front of his arm. **The hammer has no body sheet.**
+> - **The look (18 Oct 2026):** No. 6 of twelve concept mallets, "rope bound". It is a round wooden barrel head with plank seams and two bands of dark gray rope ("make the rope binding dark gray"), on a wooden handle with a sand-wrapped grip. It is the size the placeholder set: the head's middle sits 15.5 px from his hand, and its far edge about 21 px out.
+> - **How he holds it (23 Oct 2026):** "so far i dont picture the hammer needing more than the fist, so this weapon will handle body positioning the easy way as just a drawn fist, and whip will have developed body sprite art just for that weapon". Every frame draws his gripping fist over the handle: a white glove with a cyan cuff, in `player.sprite`'s own colors, covering the front of his arm. **The hammer has no body sheet.**
 > - **Jab two's streaks (23 Oct 2026):** "when swinging upward shall have the same swing streaks as jab1". Jab two's rising frames carry long, bright streaks.
-> - **Colours:** 15, the most a sheet may have. Brown wood (Quake Man's primary in the middle of its ramp), dark grey rope, sand grip (the proposed new secondary, `#D9B56A`), white and pale streaks, and his glove's white, grey and cyan.
+> - **Colors:** 15, the most a sheet may have. Brown wood (Quake Man's primary in the middle of its ramp), dark gray rope, sand grip (the proposed new secondary, `#D9B56A`), white and pale streaks, and his glove's white, gray and cyan.
 > 
 > ## Changes to timing, hit areas, spawn points and the pivot
 > 

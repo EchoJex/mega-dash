@@ -103,7 +103,7 @@ export function jumpRise() {
  * Same 0.75 margin as `maxPitWidth`, for the same reason: the simulated reach
  * is the absolute best case, and a shelf that needs a frame-perfect apex double
  * jump is not a platform, it is a trick. The slack is what leaves room to be
- * slightly early, slightly late, or slightly off-centre and still make it.
+ * slightly early, slightly late, or slightly off-center and still make it.
  */
 export const maxPlatformHeight = () => Math.floor(jumpRise() * 0.75);
 
@@ -119,7 +119,7 @@ const PLAT_MIN = 26;
  * platforms — so approaching Gale Man feels airy and approaching Granite Man
  * feels like a slab, without needing any new art or any new mechanics.
  *
- * These are multipliers on the base numbers, deliberately mild: this is flavour,
+ * These are multipliers on the base numbers, deliberately mild: this is flavor,
  * and the traversability guarantee in generate() still binds absolutely. Nothing
  * here can produce a gap a jump cannot clear.
  *
@@ -154,7 +154,7 @@ const NEUTRAL = THEMES.proto;
  *
  * NOT EXPORTED, AND NOT CALLED `themeFor`. `arena.js` exports a `themeFor` too
  * and it answers a completely different question: the sealed room's BACKDROP
- * colour. Two exported functions with one name across two modules the same
+ * color. Two exported functions with one name across two modules the same
  * scene imports is a trap that costs nothing to avoid — `import { themeFor }`
  * from the wrong one type-checks, runs, and gives you a silently wrong world.
  * Nothing outside this file ever needed it.
@@ -263,7 +263,7 @@ export function generate(world, camX, viewW) {
   const th = world.theme || NEUTRAL;
   const rng = world.rng || Math.random;
   // Themed chances are clamped so no theme can push the world past what the
-  // generator's own guarantees assume — flavour never overrides traversability.
+  // generator's own guarantees assume — flavor never overrides traversability.
   const pitChance = Math.min(0.42, PIT_CHANCE * th.pit);
   const spikeChance = Math.min(0.6, SPIKE_CHANCE * th.spike);
   const platChance = Math.min(0.85, PLATFORM_CHANCE * th.plat);
@@ -300,7 +300,7 @@ export function generate(world, camX, viewW) {
     if (rng() < platChance) {
       const pw = rand(rng, 28, 52);
       // The theme biases the height WITHIN what a jump can reach; the cap binds
-      // absolutely, exactly like the pit-width guarantee above. Flavour never
+      // absolutely, exactly like the pit-width guarantee above. Flavor never
       // overrides reachability.
       const h = Math.min(platMax, rand(rng, PLAT_MIN, platMax) * th.high);
       world.platforms.push({

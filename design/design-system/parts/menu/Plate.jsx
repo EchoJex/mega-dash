@@ -4,7 +4,7 @@ import { stroke } from '../core/pixel.js';
 
 /**
  * A label on a filled plate — the game's one button treatment (src/systems/text.js plate()).
- * Give cx/cy to centre it on a game-pixel point, as the game does; leave them out for flow layout.
+ * Give cx/cy to center it on a game-pixel point, as the game does; leave them out for flow layout.
  */
 export function Plate({
   text, cx, cy, color = 'var(--ui-cyan)', bg = 'var(--ui-panel)', padX = 6, padY = 4, alpha = 1,

@@ -153,7 +153,7 @@ export function stage(scene, key, viewW) {
       return add(scene.add.tileSprite(x, y, w, h, S.tex(src)).setOrigin(0));
     },
 
-    /** A flat colour, for washes. */
+    /** A flat color, for washes. */
     rect(x, y, w, h, color, alpha = 1) {
       return add(scene.add.rectangle(x, y, w, h, color, alpha).setOrigin(0));
     },

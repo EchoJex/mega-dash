@@ -6,7 +6,7 @@
  * Drawn by Claude at the owner's request, 4 Oct 2026 (Claude Design, "Boss
  * Arenas 16-bit v2", room 2e), and approved by the owner the same day.
  *
- * The burnt look follows the furniture field's current wording, which is
+ * The burned look follows the furniture field's current wording, which is
  * still [wip]: "black with small red glowing embers", down three times as long.
  */
 import { H, OLc, hex, css, bayer, hash, rng, noise1, noise2, pick, Raster, rows, fill, dot, ramp, pieces, canvas } from './pixels.js';
@@ -141,7 +141,7 @@ export default function thorn(S, a, viewW) {
   });
 
   // ── the ground cover: a bramble per tile (it rises out of the soil, so the
-  // top rows show first), and the burnt tile's charred soil
+  // top rows show first), and the burned tile's charred soil
   // `H` is the picture's height: the tile's full height plus two, so the
   // brambles' tips stand just proud of what they hurt (the cover was 6 tall
   // with a 14-tall picture before the owner raised it, 3 Nov 2026).
@@ -161,7 +161,7 @@ export default function thorn(S, a, viewW) {
     r.outline(OLc);
     return r.flush();
   }
-  const burnt = (c) => {
+  const burned = (c) => {
     const cv = canvas(c.w, 4), ctx = cv.getContext('2d'), base = c.y + c.h;
     ctx.translate(-c.x, -(base - 3));
     for (let x = c.x; x < c.x + c.w; x++) for (let y = base - 3; y < base + 1; y++) dot(ctx, x, y, bayer(x, y) < 0.5 ? '#100808' : '#211810');
@@ -187,7 +187,7 @@ export default function thorn(S, a, viewW) {
   S.image(fl.flush(), 0, FLOOR);
 
   S.layer({ furn: true });
-  const char = a.cover.map((c) => S.image(burnt(c), c.x, c.y + c.h - 3).setVisible(false));
+  const char = a.cover.map((c) => S.image(burned(c), c.x, c.y + c.h - 3).setVisible(false));
   const embers = S.pool(bits);
   S.layer({ furn: true, front: true });
   const BH = a.cover[0].h + 2;
@@ -228,9 +228,9 @@ export default function thorn(S, a, viewW) {
       embers.begin();
       a.cover.forEach((c, i) => {
         const base = c.y + c.h;
-        char[i].setVisible(c.burnt > 0);
-        if (c.burnt > 0) {
-          const fade = Math.min(1, c.burnt / 60);
+        char[i].setVisible(c.burned > 0);
+        if (c.burned > 0) {
+          const fade = Math.min(1, c.burned / 60);
           for (let k = 0; k < 6; k++) {
             const ex = c.x + 2 + Math.floor(hash(c.x, k, 71) * (c.w - 4)), ey = base - 1 - Math.floor(hash(c.x, k, 72) * 2);
             const s = Math.sin(t * 0.2 + k * 2.3);

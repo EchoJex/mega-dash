@@ -8,7 +8,7 @@
  * overloading, Fighting's knockout) went with that rule. A weakness death is
  * added here the day its boss's notes are built.
  *
- * THE GENERIC DEATH: his idle picture flashes white and his primary colour,
+ * THE GENERIC DEATH: his idle picture flashes white and his primary color,
  * then fades out. No debris. A boss with a drawn sheet (Strike Man) flashes
  * his own idle sprite — GameScene draws that, using `look(d)` below; every
  * other boss is still a rectangle, so it is drawn here.
@@ -26,7 +26,7 @@ import { clipOf, cellAt, hasClip } from './frame-data.js';
 const DEATH_FRAMES = 100;
 /** He holds full strength this long, then fades over the rest. */
 const HOLD = 50;
-/** Steps per flash colour. */
+/** Steps per flash color. */
 const FLASH = 4;
 
 /**
@@ -35,7 +35,7 @@ const FLASH = 4;
  *
  *  ash    (Grass, Fire) "if off the ground return to ground level, then fall
  *         to his knees and otherwise limp. Frame by frame slowly fade all
- *         colors on the boss to ash grey, then blow away like grey cherry
+ *         colors on the boss to ash gray, then blow away like gray cherry
  *         blossom petals."
  *  leaves (Grass, Poison) "...fall to his knees and otherwise limp. Frame by
  *         frame slowly fade all greens on the boss to dry brown, then
@@ -45,8 +45,8 @@ const FLASH = 4;
  *
  * ON HIS DRAWN SHEET (9 Dec 2026): one picture of him on his knees (his sheet's
  * `kneel`, or his hunched `aim` pose until Claude Design draws it) is turned,
- * once, into FADE_STEPS pictures that step its colours toward ash grey or dry
- * brown, the SNES way (a palette changed a step at a time, each colour keeping
+ * once, into FADE_STEPS pictures that step its colors toward ash gray or dry
+ * brown, the SNES way (a palette changed a step at a time, each color keeping
  * its own light and dark), then BLOW_STEPS pictures that take him away a few
  * pixels at a time from the top: all of him for ash, only what was green for
  * leaves. `bakeDeath` makes them; GameScene shows one a step. A boss with no
@@ -127,13 +127,13 @@ export function stepDeath(d) {
   return d.t < d.max;
 }
 
-/** Mix two 0xRRGGBB colours, `k` of the way from a to b. */
+/** Mix two 0xRRGGBB colors, `k` of the way from a to b. */
 const mix = (a, b, k) => {
   const ch = (s) => snesLevel(((a >> s) & 255) + (((b >> s) & 255) - ((a >> s) & 255)) * k);
   return (ch(16) << 16) | (ch(8) << 8) | ch(0);
 };
 
-/** This step's flash colour and how solid he still is. */
+/** This step's flash color and how solid he still is. */
 export function look(d) {
   return {
     fill: Math.floor(d.t / FLASH) % 2 === 0 ? 0xFFFFFF : d.primary,
@@ -161,7 +161,7 @@ export function drawDeath(g, sx, d, sy = (v) => v, bodyDrawn = false) {
     if (d.t < d.down + WEAK.blowAt + bit.delay) continue;
     const bx = sx(d.x) + bit.x, by = sy(d.y) + bit.y;
     if (ash) {
-      // Grey cherry-blossom petals: a pale grey and a darker one.
+      // Gray cherry-blossom petals: a pale gray and a darker one.
       g.fillStyle(bit.ph % 3 ? 0xDEDEDE : 0xA5A5A5, 1 - blow * 0.6);
       g.fillRect(Math.round(bx), Math.round(by), 3, 2);
     } else {
@@ -174,7 +174,7 @@ export function drawDeath(g, sx, d, sy = (v) => v, bodyDrawn = false) {
 
 /** A boss with no sheet: his weakness death in plain shapes over his box. */
 function drawBox(g, sx, d, sy, fade, blow, ash) {
-  // Ash: every colour to grey. Leaves: only the greens (his primary) to brown.
+  // Ash: every color to gray. Leaves: only the greens (his primary) to brown.
   const prim = mix(d.primary, ash ? ASH : DRY, fade);
   const sec = ash ? mix(d.secondary, ASH, fade) : d.secondary;
   // On his knees: shorter, a little wider, slumped to one side.
@@ -208,11 +208,11 @@ const isGreen = (r, g, b) => g > r && g > b;
 /**
  * His weakness death, made once from one picture of him (`px`, RGBA, `w` x `h`).
  * Returns DEATH_CELLS pictures: him as drawn, then FADE_STEPS that step each
- * colour toward its own shade of ash grey (`ash`: every colour but the outline)
+ * color toward its own shade of ash gray (`ash`: every color but the outline)
  * or dry brown (`leaves`: the greens only), then BLOW_STEPS that each take a
  * few more of those pixels away, top first, in a fixed scatter. For leaves an
  * outline pixel goes once nothing it outlined is left, so what stays is a thin
- * trunk with clean edges. Every colour lands on the SNES grid.
+ * trunk with clean edges. Every color lands on the SNES grid.
  */
 export function bakeDeath(px, w, h, kind) {
   const ash = kind === 'ash';
@@ -225,7 +225,7 @@ export function bakeDeath(px, w, h, kind) {
     if (!px[o + 3] || rgb === OUTLINE_RGB) continue;
     changes[i] = ash || isGreen(px[o], px[o + 1], px[o + 2]);
   }
-  // Each changing colour's target: the base colour at that colour's own lightness.
+  // Each changing color's target: the base color at that color's own lightness.
   const target = (o) => {
     const k = luma(px[o], px[o + 1], px[o + 2]) / bl;
     return [base >> 16, (base >> 8) & 255, base & 255].map((c) => Math.min(255, c * k));

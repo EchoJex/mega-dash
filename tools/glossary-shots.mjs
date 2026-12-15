@@ -1,5 +1,5 @@
 /**
- * npm run glossary — re-render the two labelled screenshots in design/.
+ * npm run glossary — re-render the two labeled screenshots in design/.
  *
  * THE GLOSSARY POINTS AT REAL CONTROLS, so its pictures have to come from the
  * real apps. A hand-made diagram of a UI is a second copy of that UI, and the
@@ -16,7 +16,7 @@ const browser = await launchChromium('n/a');
 const R = (f) => readFileSync('/home/user/mega-dash/' + f, 'utf8');
 const b64 = (s) => Buffer.from(s, 'utf8').toString('base64');
 
-/** Draw a labelled callout pointing at a real element. */
+/** Draw a labeled callout pointing at a real element. */
 const LABEL = `(sel, text, side) => {
   const el = document.querySelector(sel);
   if (!el) return false;

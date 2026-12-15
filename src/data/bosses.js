@@ -3,16 +3,16 @@
  *
  * PALETTE RULE: primary, secondary, and a shared near-black outline are every
  * boss's identity. Placeholders and role-based sprites are drawn in exactly
- * those three plus transparency; 16-bit art may use up to 15 colours, built as
+ * those three plus transparency; 16-bit art may use up to 15 colors, built as
  * ramps from the primary and secondary, and keeps the shared outline. The
  * outline is what stops dark bosses (Eclipse) dissolving into the dark
  * background, and it is why sprites read as objects in front of a scene.
  *
- * The 17 primaries were optimised so the MINIMUM perceptual distance (CIELAB
+ * The 17 primaries were optimized so the MINIMUM perceptual distance (CIELAB
  * dE) between any two is ~27.7 - comfortably distinguishable at a glance -
  * while each still reads as its element.
  *
- * THE OPTIMISATION IS PAUSED until the game is far closer to finished — the
+ * THE OPTIMIZATION IS PAUSED until the game is far closer to finished — the
  * owner's call, and the reason is that re-running it on every edit turns each
  * palette into a seventeen-way negotiation before there is any art to judge the
  * result against. A primary may be changed on its own now and the set is allowed
@@ -66,13 +66,13 @@ export const BOSSES = [
   {
     id: 'tempest', name: 'TEMPEST MAN', element: 'Water',
     /**
-     * "Blue yellow guy with a large grey hydro jet pack."
+     * "Blue yellow guy with a large gray hydro jet pack."
      *
-     * The grey is NOT in the palette, and cannot be: a boss's identity palette
-     * is exactly three colours, and blue, yellow and the shared outline spend
+     * The gray is NOT in the palette, and cannot be: a boss's identity palette
+     * is exactly three colors, and blue, yellow and the shared outline spend
      * all three. The jetpack is a SEPARATE OBJECT attached to his back —
      * the same pattern as the weapon hardware drawn on the player — so it
-     * carries its own greys without costing him a palette slot. See
+     * carries its own grays without costing him a palette slot. See
      * `rig: 'jetpack'` below and drawBossRig in systems/assets.js.
      */
     primary: '#105ABD', secondary: '#F7C618', outline: '#080810',
@@ -192,7 +192,7 @@ export const BOSSES = [
 
 export const BOSS_BY_ID = Object.fromEntries(BOSSES.map((b) => [b.id, b]));
 
-/** Shared near-black used as the third colour on every sprite. */
+/** Shared near-black used as the third color on every sprite. */
 export const OUTLINE = '#080810';
 
 /**
@@ -207,7 +207,7 @@ export const OUTLINE = '#080810';
  *
  * `hasFight` is read from `systems/bossFights.js` rather than kept as a list here,
  * so a boss joins this roster on the day his attack loop lands and nobody has
- * to remember to add him. The same derivation the sim's catalogue uses.
+ * to remember to add him. The same derivation the sim's catalog uses.
  */
 export const PLAYABLE_BOSSES = () => BOSSES.filter((b) => hasFight(b.id));
 
@@ -236,7 +236,7 @@ export function makeBossBag(pool = BOSSES) {
  * A boss fights harder the more times you have beaten it *ever*, not within a
  * single run. 0 lifetime clears = layer 1, 1 = layer 2, 2+ = layer 3.
  *
- * Layers 2 and 3 currently resolve to the same (empty) behaviour because that
+ * Layers 2 and 3 currently resolve to the same (empty) behavior because that
  * content is not written for most bosses yet. The escalation plumbing is live
  * and ready - see the tracker for which bosses have layer 2/3 defined.
  *
@@ -258,7 +258,7 @@ export const MASTERY_CLEARS = 3;
  * kill of all bosses at level 1-3 is >0".
  *
  * DELIBERATELY ALL SEVENTEEN, not the playable subset. Twelve bosses have no
- * fight yet, so this cannot fire today, and that is the correct behaviour: the
+ * fight yet, so this cannot fire today, and that is the correct behavior: the
  * condition is "you have finished the game", and finishing it means all of it.
  * Deriving it from `PLAYABLE_BOSSES` would declare the game complete the moment
  * the few built fights were exhausted, which would be wrong now and would
@@ -270,7 +270,7 @@ export const allBossesMastered = (save) => BOSSES.every(
 
 export function bossLayer(save, id, cycle = false) {
   const clears = (save.bossKills && save.bossKills[id]) || 0;
-  // SHIPPED BEHAVIOUR: layers only ever go up, then stay at 3. A boss you have
+  // SHIPPED BEHAVIOR: layers only ever go up, then stay at 3. A boss you have
   // beaten five times must not become easy again — that would undo the meta
   // progression the layer system exists to provide.
   if (!cycle) return Math.max(1, Math.min(3, clears + 1));

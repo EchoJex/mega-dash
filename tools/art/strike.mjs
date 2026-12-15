@@ -89,7 +89,7 @@ export function rig() {
 export function constraints() {
   return [
     '**he stands on the pivot**, the floor under the middle of him. His collision box (what the player\'s shots '
-      + 'hit, and what hurts to touch) is 38 wide and 44 tall, centred on the pivot and standing on it; draw his '
+      + 'hit, and what hurts to touch) is 38 wide and 44 tall, centered on the pivot and standing on it; draw his '
       + 'body to fill about that, a heavyweight boxer, a little shorter and a bit wider than the old sumo build.',
     '**every jab reaches a player standing against him**: the `jab` hit area starts at or inside the front of '
       + 'his body, reaches at least 8 pixels past it, and covers part of 12 to 24 pixels above the floor — the '
@@ -105,7 +105,7 @@ export function constraints() {
     '**`down` ends in the limp 45° lean, treads planted**, and `dizzy` and `dizzyHard` (stage 2) loop in that lean. '
       + 'The stars (`dizzy`) and the birdies (`dizzyHard`) are drawn in the art, so they follow his head as he leans; '
       + 'the game draws none of its own.',
-    '**colours**: Strike Man\'s orange `#E76B31` and brown `#7B2910` with shades built from them, the near-black '
+    '**colors**: Strike Man\'s orange `#E76B31` and brown `#7B2910` with shades built from them, the near-black '
       + 'outline, and red boxing gloves.',
   ];
 }

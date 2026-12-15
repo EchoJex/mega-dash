@@ -63,12 +63,12 @@ test('every crack has the overhead swing first, then the crack, and the tip reac
   assert.ok(reach(1) < reach(3) && reach(3) < reach(6));
 });
 
-test('the body sheet is the whip\'s twin: same clips, frames and holds, in the player\'s own colours', () => {
+test('the body sheet is the whip\'s twin: same clips, frames and holds, in the player\'s own colors', () => {
   for (const name of WHIP_CLIPS) assert.deepEqual(clipOf(BODY, name).holds, clipOf(HELD, name).holds, name);
   const pal = (f) => parse(readFileSync(new URL(`../design/sprites/${f}.sprite`, import.meta.url), 'utf8'))
     .palette.map((p) => p.hex).sort();
   const own = new Set(pal('player'));
-  for (const hex of pal('weapon-simons_whip-body')) assert.ok(own.has(hex), `${hex} is not one of his colours`);
+  for (const hex of pal('weapon-simons_whip-body')) assert.ok(own.has(hex), `${hex} is not one of his colors`);
 });
 
 test('the swing hurts lightly behind him on its frame, and the crack hurts in front on its frame', () => {

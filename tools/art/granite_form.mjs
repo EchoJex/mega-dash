@@ -57,7 +57,7 @@ export function constraints() {
     '**the boulder** is about 29 pixels across (1.2 times his size), and its `roll` clip loops while it rolls.',
     '**nothing on these sheets hits by frame**: what the statue lands on and what the boulder rolls through is '
       + 'worked out from his body, so no frame carries a hit area.',
-    '**colours**: Granite Man\'s brown `#634239` and stone grey `#A5A594` with shades built from them, and the '
+    '**colors**: Granite Man\'s brown `#634239` and stone gray `#A5A594` with shades built from them, and the '
       + 'near-black outline.',
   ];
 }

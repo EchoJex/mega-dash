@@ -30,8 +30,8 @@ import { fitRects } from '../fit-rects.js';
  * A spike bed's one rectangle, in world pixels, by the owner's rule (11 Nov 2026): "Spikes may
  * come to be of variable widths, so a single rectangle from 5% above the base to 5% below the
  * tip, and from first tip to last tip". The bed is painted the way the area paints it (or as
- * the plain grey teeth, with nothing picked) and its tips are found in that picture: a tip is
- * a column that stands at least as tall as both its neighbours and at least half the tallest.
+ * the plain gray teeth, with nothing picked) and its tips are found in that picture: a tip is
+ * a column that stands at least as tall as both its neighbors and at least half the tallest.
  * Worked out once per bed and kept on it.
  */
 export function spikeShape(id, s) {
@@ -122,13 +122,13 @@ export function buildArea(S, id, viewW, room = false) {
   }
   const terrain = room ? null : S.layer({ depth: DEPTH.world - 0.5 });
   // Above every piece of ground, however late it was painted.
-  const sparks = room || !M.sparks ? null : (S.layer({ depth: DEPTH.world - 0.4 }), S.pool(pieces(M.sparks.colours)));
+  const sparks = room || !M.sparks ? null : (S.layer({ depth: DEPTH.world - 0.4 }), S.pool(pieces(M.sparks.colors)));
   const doorLayer = S.layer({ depth: DEPTH.world + 0.5 });
   const doorPic = (kind, off) => {
     const d = M.doorPicture(kind);
     if (!off) return d.flush();
     const r = new Raster(16, 28);
-    paintDoor(r, d, 0, 0, 'unarmed');   // grey and see-through: the door will not open yet
+    paintDoor(r, d, 0, 0, 'unarmed');   // gray and see-through: the door will not open yet
     return r.flush();
   };
   const doorSheet = pieces([['boss', doorPic('boss')], ['exit', doorPic('exit')], ['boss-off', doorPic('boss', true)], ['exit-off', doorPic('exit', true)]]);
@@ -207,7 +207,7 @@ export function buildArea(S, id, viewW, room = false) {
             M.spikes({ set: (x, y, col, al) => r.set(x - x0, y - (FLOOR - 9), col, al) }, s.x, s.w);
             return r;
           }, x0 - cam, FLOOR - 9).x = x0 - cam;
-          if (sparks) for (const [x, y, k] of M.sparks.at(s.x, s.w, t)) sparks.put(x - cam, y, M.sparks.colours[k]);
+          if (sparks) for (const [x, y, k] of M.sparks.at(s.x, s.w, t)) sparks.put(x - cam, y, M.sparks.colors[k]);
         }
         sparks?.end();
         forget(things, seen);

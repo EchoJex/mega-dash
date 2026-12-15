@@ -176,7 +176,7 @@ var PODS = [
   ['PINE CONE', function (G) { ell(G, 16, 18, 8.5, 12, 'B', 2); for (var r = 0; r < 7; r++) for (var c = 0; c < 5; c++) ell(G, 8 + c * 4 + (r % 2) * 2, 8 + r * 3.4, 1.8, 1.4, (r + c) % 3 === 0 ? 'L' : 'G', 2, 1); leaf(G, 16, 7, -1.57, 6, 2, 'L', 2.5, 'V'); }],
   ['GLOWING DOME', function (G, f) { var s = BREATH[f || 0], cy = 21 - s * 0.5, r = 9.5 + s * 0.45, glow = s > 0 ? 'E' : s < 0 ? 'V' : 'L'; ell(G, 16, cy, r, 9.5 + s * 0.5, 'G', 2); cap(G, 16, 12 - s, 16 + s * 0.4, 3 - s, 2.2, 0.3, 'G', 2); [-0.6, 0, 0.6].forEach(function (k) { seam(G, 16, cy, r, 9.5 + s * 0.5, k, f == null ? 'E' : glow); }); leaf(G, 16, 30, Math.PI + 0.9 + s * 0.06, 7, 2, 'V', 3); leaf(G, 16, 30, -0.9 - s * 0.06, 7, 2, 'V', 3); baseLeaves(G, 9, 2.5, s * 0.08); }],
 ];
-// ── seed pods, round 2: the egg grown into an upside-down strawberry. Its own 15 colours ──
+// ── seed pods, round 2: the egg grown into an upside-down strawberry. Its own 15 colors ──
 var POD_HOLD = 15;
 var PAL2 = { '0': '#0A0A12', '1': '#E8FFB0', '2': '#B6F27A', '3': '#5ED04A', '4': '#2AAB1C', '5': '#1C7A16', '6': '#0F4A12', '7': '#08300C',
   '8': '#F4ECC2', '9': '#C9B26A', 'a': '#FFF27A', 'b': '#E8A23A', 'c': '#8A6448', 'd': '#5C4033', 'e': '#3A281F' };
