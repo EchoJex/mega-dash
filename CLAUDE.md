@@ -499,10 +499,9 @@ owner's call (17 Oct 2026): it follows ordinary 2D practice (the design system's
 helmet fin. He has no arm cannon (owner, 18 Oct 2026): his front arm ends in a hand. His 12 colors are declared in `design/sprites/player.sprite`;
 `PLAYER_PALETTE` in `config/display.js` is only the placeholder fallback. He was blue for
 the whole placeholder era; the owner's sheet arrived white and **the art wins.**
-**New colors are decided, not drawn yet** (owner, 15 Dec 2026): a `#006BBD` blue takes the
-`#39BDFF` accent's place, the suit's white becomes `#F7F7F7`, and his headgear gets red
-(`#D63929`). The helmets drawn for them were turned down (17 Dec 2026, see below); until a new
-sheet arrives, the sheet and this rule keep `#39BDFF`.
+**His colors will follow the owner's new sprite** (owner, 17 Dec 2026: "Follow the new sprite's
+colors"), brought to 15 exact SNES colors; this replaces the `#006BBD` / `#F7F7F7` / `#D63929` set of
+15 Dec 2026. Until the redraw arrives, the sheet and this rule keep `#39BDFF`.
 
 **HANDS — offensive slot 1 is his RIGHT hand, slot 2 his LEFT**, by the owner's call
 (19 Oct 2026), even for a weapon that is not literally held. **His hands stay his own as he
@@ -517,8 +516,7 @@ Both hands are drawn from one point for now, so a hand never moves where a move 
 **HIS NEW LOOK IS THE OWNER'S OWN SPRITE** (17 Dec 2026). The owner turned down every helmet
 variant and gave a sprite of their own, asking for every picture of him to be redrawn from it:
 `design/player-art/new-look.md` is the brief and holds the Claude Design prompt. Until that
-redraw is handed back, the game keeps today's sheet. Whether his colors follow that sprite or the
-15 Dec set above is the owner's to say (asked 17 Dec 2026).
+redraw is handed back, the game keeps today's sheet. His colors follow that sprite (above).
 
 **Equipping a weapon never recolors him** — that was scrubbed and does not come back. What
 he carries is shown as weapon hardware drawn on him (so far the Nullfire Drone, the Torrent

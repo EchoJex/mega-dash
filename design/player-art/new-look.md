@@ -17,7 +17,8 @@ crest on top and a small antenna at his right side; a cyan visor across a dark s
 face plate below; blue chest armor with white and yellow details; gray arms with green bands at
 the wrists and one shoulder; dark legs and red-and-white boots.
 
-**It uses 18 colors**, three more than a sprite may have, and they are not all exact SNES colors.
+**His colors are the sprite's own** (owner, 17 Dec 2026: "Follow the new sprite's colors"), not the
+red, white and blue set of 15 Dec 2026. **It uses 18 colors**, three more than a sprite may have, and they are not all exact SNES colors.
 
 ## What to draw
 
