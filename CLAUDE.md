@@ -501,8 +501,8 @@ helmet fin. He has no arm cannon (owner, 18 Oct 2026): his front arm ends in a h
 the whole placeholder era; the owner's sheet arrived white and **the art wins.**
 **New colors are decided, not drawn yet** (owner, 15 Dec 2026): a `#006BBD` blue takes the
 `#39BDFF` accent's place, the suit's white becomes `#F7F7F7`, and his headgear gets red
-(`#D63929`). They arrive with the helmet Claude Design draws from `design/player-art/helmets.md`;
-until then the sheet and this rule keep `#39BDFF`.
+(`#D63929`). The helmets drawn for them were turned down (17 Dec 2026, see below); until a new
+sheet arrives, the sheet and this rule keep `#39BDFF`.
 
 **HANDS — offensive slot 1 is his RIGHT hand, slot 2 his LEFT**, by the owner's call
 (19 Oct 2026), even for a weapon that is not literally held. **His hands stay his own as he
@@ -514,9 +514,11 @@ also like the shadow on the far hand"). Only a LIVE weapon is in a hand. `handOf
 (the two weapons with a held sheet); each held weapon has a `rest` picture for between moves.
 Both hands are drawn from one point for now, so a hand never moves where a move hits.
 
-**No new look has been picked for him** (owner, 10 Dec 2026: "i never asserted a new player look, i
-only had variant art generated"). Look A was put on him on 9 Dec from an answer in a question batch
-and taken off the next day; the six variants in `design/player-art/` are for review only.
+**HIS NEW LOOK IS THE OWNER'S OWN SPRITE** (17 Dec 2026). The owner turned down every helmet
+variant and gave a sprite of their own, asking for every picture of him to be redrawn from it:
+`design/player-art/new-look.md` is the brief and holds the Claude Design prompt. Until that
+redraw is handed back, the game keeps today's sheet. Whether his colors follow that sprite or the
+15 Dec set above is the owner's to say (asked 17 Dec 2026).
 
 **Equipping a weapon never recolors him** — that was scrubbed and does not come back. What
 he carries is shown as weapon hardware drawn on him (so far the Nullfire Drone, the Torrent

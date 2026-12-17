@@ -1,5 +1,8 @@
 # The player's helmet and new colors — brief for Claude Design
 
+**Turned down, 17 Dec 2026.** The owner did not like any of the four helmets and gave a sprite of
+their own instead: `new-look.md` replaces this brief.
+
 **Asked for by the owner on 15 Dec 2026.** A canvas of helmet variants, each shown in a few
 looping animations, with the player's colors moved to the owner's new set. Nothing here goes into
 the game until the owner picks a helmet in its comment thread.
