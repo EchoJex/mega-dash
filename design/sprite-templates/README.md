@@ -14,7 +14,7 @@ out of the live source, so re-running this after a `scale` change updates it.
 
 | subject | sprite grid | collision box | box occupies |
 |---|---|---|---|
-| PLAYER | 24x24 | 12x22 | x 6..17, y 2..23 |
+| PLAYER | 24x32 | 12x29 | x 6..17, y 3..31 |
 | MINION | 16x16 | 14x14 | x 1..14, y 2..15 |
 | BOSS (AVERAGE) | 48x48 | 30x40 | x 9..38, y 8..47 |
 | BOSS (LARGEST) | 48x48 | 36x48 | x 6..41, y 0..47 |

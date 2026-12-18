@@ -13,6 +13,7 @@
  * checks is that the hammer obeys whatever they say. tests/weapons.test.js
  * already runs the weapon for thousands of steps.
  */
+import { PLAYER_SPRITE_H as PH } from '../src/config/display.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -30,7 +31,7 @@ function rig({ level = 1, onGround = true, over = true } = {}) {
     meleeArmor: 0, rootFrames: 0, moveScale: 1, planted: false, glideFall: null, airControl: 1,
     aggroFire: 1, aggroPause: null, wpLevels: { [ID]: level },
   };
-  const player = { x: 100, y: FLOOR - 24, vx: 0, vy: 0, facing: 1, onGround };
+  const player = { x: 100, y: FLOOR - PH, vx: 0, vy: 0, facing: 1, onGround };
   const mk = (x, y, extra = {}) => ({
     x, y, w: 12, h: 12, hp: 999, vy: 0, vx: 0, kbVx: 0, status: {}, ...extra,
   });
@@ -289,7 +290,7 @@ test('each jab still fits its chain window, and the swing its charge rules', () 
  * entirely over its head is a hammer that whiffs on the weather.
  */
 test('every jab and the swing reach a minion standing right against him, either way he faces', () => {
-  const p = { x: 100, y: FLOOR - 24 };
+  const p = { x: 100, y: FLOOR - PH };
   for (const facing of [1, -1]) {
     const g = { x: p.x + 12 + facing * 5, y: p.y + 12 };
     // His collision box is the middle 12 of his 24; the minion touches it.
@@ -449,7 +450,7 @@ test('a charge let go in the air dives, and the swing lands where the player doe
   assert.equal(r.st().act.move, 'swing', 'the swing plays out from its hit');
   const cloud = r.fx.dust.find(isCloud);
   assert.ok(cloud, 'it lands with a cloud');
-  assert.equal(cloud.y, r.player.y + 24, 'on the ground');
+  assert.equal(cloud.y, r.player.y + PH, 'on the ground');
   assert.ok(L.airDive);
 });
 

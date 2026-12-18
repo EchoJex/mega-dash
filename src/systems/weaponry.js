@@ -30,6 +30,7 @@
  * designing blind.
  */
 
+import { PLAYER_SPRITE_H as PH } from '../config/display.js';
 import { FEEL } from '../config/feel.js';
 import { BACK_SHADE } from '../config/display.js';
 import { ladderAt, damageAtLevel, weaponOf, DAMAGE_WORDS, elementOf } from '../data/weapons.js';
@@ -181,7 +182,7 @@ function stepEchoes(ctx) {
  * one of them being attached wrong.
  */
 function mountPoint(p, aheadX = 9, aboveY = -3) {
-  return { x: p.x + 12 + aheadX * p.facing, y: p.y + 6 + aboveY };
+  return { x: p.x + 12 + aheadX * p.facing, y: p.y + 6 * PH / 24 + aboveY };
 }
 
 // ── NULLFIRE DRONE — Typeless, defensive ─────────────────────────────
@@ -224,7 +225,7 @@ const drone = {
     // Clip size can change under us when the weapon levels mid-run.
     if (st.clip > L.clip) st.clip = L.clip;
 
-    const target = nearestEnemy(ctx, ctx.player.x + 12, ctx.player.y + 12);
+    const target = nearestEnemy(ctx, ctx.player.x + 12, ctx.player.y + PH / 2);
 
     // EMERGENCY RELOAD. Dark gray and silent until it completes, then full.
     if (st.reload > 0) {
@@ -436,7 +437,7 @@ const torrent = {
       p.vy = Math.min(p.vy, 0.1);          // held, not lifted
       if (ctx.run.frame % 4 === 0) {
         for (const side of [-5, 5]) {
-          jetHit(ctx, lv, p.x + 12 + side, p.y + 24, L.jetDamage, L.jetKnock);
+          jetHit(ctx, lv, p.x + 12 + side, p.y + PH, L.jetDamage, L.jetKnock);
         }
       }
       if (st.tank <= 0) st.hovering = 0;
@@ -477,7 +478,7 @@ const torrent = {
     if (!L.onJump || st.tank < L.burstCost) return;
     st.tank -= L.burstCost;
     st.idle = 0;
-    burst(ctx, lv, L, ctx.player.y + 24, 1);
+    burst(ctx, lv, L, ctx.player.y + PH, 1);
   },
 
   land(st, lv, ctx) {
@@ -492,7 +493,7 @@ const torrent = {
       tidalWave(ctx, lv, L, fuel);
       ctx.shake(2, 20);
       // The landing vent comes free with it: the dive IS an impact.
-      burst(ctx, lv, L, ctx.player.y + 24, 1.6);
+      burst(ctx, lv, L, ctx.player.y + PH, 1.6);
       return;
     }
 
@@ -500,7 +501,7 @@ const torrent = {
     const force = Math.min(1, Math.abs(ctx.landVy) / FEEL.maxFallSpeed);
     st.tank -= L.burstCost;
     st.idle = 0;
-    burst(ctx, lv, L, ctx.player.y + 24, 1 + force);
+    burst(ctx, lv, L, ctx.player.y + PH, 1 + force);
   },
 };
 
@@ -545,7 +546,7 @@ function tidalWave(ctx, lv, L, fuel) {
   for (const dir of [-1, 1]) {
     ctx.spawn({
       // Born on the surface he landed on — "on contact with a surface".
-      x: p.x + 12, y: p.y + 24 - 5,
+      x: p.x + 12, y: p.y + PH - 5,
       vx: dir * L.tidalSpeed, vy: 0,
       radius: r, damage: dmgOf('torrent_cannon', lv, ctx) * L.tidalDmgMult,
       color: '#5AADD6', shape: 'stream', weapon: 'torrent_cannon',
@@ -596,7 +597,7 @@ const volt = {
     ctx.sfx('zap', { pitch: 1.3 });
 
     const p = ctx.player;
-    const x0 = p.facing > 0 ? p.x + 14 : p.x + 10, y0 = p.y + 13;
+    const x0 = p.facing > 0 ? p.x + 14 : p.x + 10, y0 = p.y + 13 * PH / 24;
     const zap = { L, lv, prev: st.lastHits || new Set(), hits: new Set(), bolts: st.bolts || (st.bolts = []) };
     st.lastHits = zap.hits;
     zap.bolts.push(newBolt(ctx, zap, x0, y0, null, 0, p.facing));
@@ -798,7 +799,7 @@ function shieldBox(p, L, grown) {
   const h = Math.max(6, Math.round(L.h * grown));
   return {
     x: p.facing > 0 ? p.x + 18 : p.x + 6 - w,
-    y: p.y + 20 - h,
+    y: p.y + 20 * PH / 24 - h,
     w, h,
   };
 }
@@ -875,7 +876,7 @@ const strike = {
 };
 
 function punchBox(p, reach) {
-  return { x: p.facing > 0 ? p.x + 14 : p.x + 10 - reach, y: p.y + 4, w: reach, h: 18 };
+  return { x: p.facing > 0 ? p.x + 14 : p.x + 10 - reach, y: p.y + 4 * PH / 24, w: reach, h: 18 * PH / 24 };
 }
 
 function finisher(st, lv, ctx, L) {
@@ -902,7 +903,7 @@ function stepLunge(st, lv, ctx) {
   // Stop short of the lip: a pit edge, the end of the platform being stood on,
   // or a spike bed. Only on the ground — an air lunge is the player's risk.
   const probe = nx + (p.facing > 0 ? 20 : 4);
-  if (p.onGround && !ctx.safeGround(probe, p.y + 24)) { st.lunge = null; return; }
+  if (p.onGround && !ctx.safeGround(probe, p.y + PH)) { st.lunge = null; return; }
 
   p.x = nx;
   lunge.left -= step;
@@ -1013,7 +1014,7 @@ const cloudSize = (c, full) => (full ? 2 : c < 0.5 ? 0 : 1);
  * HIS HAND: 5 pixels in front of his middle, halfway down. The hammer sheet's
  * pivot goes here, and every hit area on that sheet is measured from it.
  */
-const gripOf = (p) => ({ x: p.x + 12 + p.facing * 5, y: p.y + 12 });
+const gripOf = (p) => ({ x: p.x + 12 + p.facing * 5, y: p.y + PH / 2 });
 
 /**
  * Which way the plain hammer points `t` steps into a move that hits on `hit`:
@@ -1207,7 +1208,7 @@ function landing(clip, ctx, struck) {
   const sp = clip.spawns.find((s) => s.frame === h.frame) ?? { x: h.x + h.w / 2, y: h.y + h.h };
   const head = pointAt(sp, g.x, g.y, p.facing);
   const ground = !!p.onGround && ctx.overGround(head.x);
-  if (ground) return { x: head.x, y: p.y + 24, ground };
+  if (ground) return { x: head.x, y: p.y + PH, ground };
   if (!struck.length) return null;
   // The cloud billows up from under whatever it hit.
   const e = struck[0];
@@ -1546,7 +1547,7 @@ const quake = {
 const DRAKE = { core: 0xEFEFFF, violet: 0x8C5AF7, indigo: 0x39298C, teal: 0x29D6BD };
 
 /** Where the breath leaves the cannon, and his middle. */
-const drakeMouth = (p) => ({ x: p.x + 12 + 17 * p.facing, y: p.y + 12 });
+const drakeMouth = (p) => ({ x: p.x + 12 + 17 * p.facing, y: p.y + PH / 2 });
 
 function drakeHits(ctx, st, box, dmg, opts, set) {
   for (const e of enemiesIn(ctx, box)) {
@@ -1597,7 +1598,7 @@ const drake = {
         st.fx.push({
           kind: 'puff', x: m.x, y: m.y, dir: p.facing, t: 0, life: Math.round(L.life * k),
           vx: L.speed * k * Math.cos(a), vy: L.speed * k * Math.sin(a),
-          ground: p.y + 24, r: L.r, roll: L.roll, dmg: L.breathDmg, set: new Set(),
+          ground: p.y + PH, r: L.r, roll: L.roll, dmg: L.breathDmg, set: new Set(),
         });
       }
     } else if (!st.down) st.fuel = Math.min(L.fuel, st.fuel + L.refill);
@@ -1685,9 +1686,9 @@ const drake = {
     const heldF = st.down ? st.heldF : held;
     st.down = false; st.heldF = 0;
     if (!L.wave) return true;
-    const m = drakeMouth(p), cy = p.y + 10, dir = p.facing;
+    const m = drakeMouth(p), cy = p.y + 10 * PH / 24, dir = p.facing;
     // The wave's height — and the beam's, which matches it.
-    const top = p.y - L.wave.above, bot = p.y + 24 + L.wave.below;
+    const top = p.y - L.wave.above, bot = p.y + PH + L.wave.below;
     // DUPLICATOR copies the wave and the fireball, above and below; the breath
     // and the beam stay single.
     const echoes = ctx.run.extraShots || 0;
@@ -1812,12 +1813,13 @@ export function drawDrakeStreak(g, x, y, dir, len, phase, a = 1) {
  * 2026): one per idle picture, and the stance. tests/draco-blaster.test.js
  * measures both from the drawings, so a redraw that moves his hand fails there.
  */
-export const DRAKE_HAND_DROP = { idle: [0, 0, 1, 0, 0, 0], stance: 1 };
+// 24x32 test: his idle is one picture held six times, so it does not bob (was [0, 0, 1, 0, 0, 0]).
+export const DRAKE_HAND_DROP = { idle: [0, 0, 0, 0, 0, 0], stance: 1 };
 
 /** Where his hand holds the cannon. `ctx.idlePic` is the idle picture he shows (-1 for none). */
 function drakeHand(p, pose, ctx) {
   const drop = pose.clip !== 'rest' ? DRAKE_HAND_DROP.stance : DRAKE_HAND_DROP.idle[ctx.idlePic] ?? 0;
-  return { x: p.x + 12 + 4 * p.facing, y: p.y + 11 + drop };
+  return { x: p.x + 12 + 4 * p.facing, y: p.y + 11 * PH / 24 + drop };
 }
 
 /** A pose's cell in `key` — the cannon and his stance share the clock. */
@@ -1942,7 +1944,7 @@ const swarm = {
       // the standing swarm, so the shield thins for as long as they are out —
       // the attack costs defense, which is what keeps it from being free.
       if (--st.kami <= 0) {
-        const target = nearestEnemy(ctx, ctx.player.x + 12, ctx.player.y + 12);
+        const target = nearestEnemy(ctx, ctx.player.x + 12, ctx.player.y + PH / 2);
         if (target) {
           st.kami = L.kamikazeFrames;
           for (const a of mine.filter((b) => b.role === 'shield').slice(0, L.kamikaze)) {
@@ -2004,7 +2006,7 @@ function makeBug(lv, ctx, L, role) {
   return {
     owner: 'swarm_caller',
     role,
-    x: ctx.player.x + 12, y: ctx.player.y + 6,
+    x: ctx.player.x + 12, y: ctx.player.y + 6 * PH / 24,
     w: 5, h: 5, vx: 0, vy: 0,
     // A standing swarm does not tick down; it is replaced when it dies. Nor
     // does one in a room that has asked them to stay — see `bugsPersist`.
@@ -2096,7 +2098,7 @@ export function stepAllies(ctx) {
       // this way is gone until the respawn timer replaces it.
       a.orbit += 0.09;
       tx = ctx.player.x + 12 + Math.cos(a.orbit) * 13;
-      ty = ctx.player.y + 12 + Math.sin(a.orbit) * 11;
+      ty = ctx.player.y + PH / 2 + Math.sin(a.orbit) * 11;
       const shot = nearestEnemyShot(ctx, a.x, a.y, 12);
       if (shot) { shot.life = -1; list.splice(i, 1); continue; }
     }
@@ -2191,7 +2193,7 @@ const psiOrb = {
 
   step(st, lv, ctx) {
     const L = ladderAt('psi_orb', lv);
-    const p = ctx.player, pcx = p.x + 12, pcy = p.y + 10;
+    const p = ctx.player, pcx = p.x + 12, pcy = p.y + 10 * PH / 24;
     while (st.orbs.length < L.orbs) st.orbs.push({ mode: 'orbit', x: pcx, y: pcy, cool: 0 });
     const t = ctx.run.frame || 0;
     const taken = new Set(st.orbs.map((o) => o.job?.it).filter(Boolean));
@@ -2608,7 +2610,7 @@ function thornProbe(st, lv, ctx, L, box) {
         || (tip.x <= pl.x + pl.w && tip.x >= pl.x + pl.w - lip);
       if (!nearEnd || tip.y < pl.y - 8 || tip.y > pl.y + 10) continue;
       p.x = tip.x - 12;
-      p.y = pl.y - 24;
+      p.y = pl.y - PH;
       p.vy = 0;
       ctx.sfx('select', { pitch: 1.2 });
       st.lash = null;
@@ -2660,7 +2662,7 @@ const gale = {
       st.gap = L.puffGap;
       st.glide = L.glideFrames;
       p.vy = p.vy * L.fallCut;
-      ctx.puff({ x: p.x + 12, y: p.y + 20, w: 14, life: 14, color: 0xF7F7FF });
+      ctx.puff({ x: p.x + 12, y: p.y + 20 * PH / 24, w: 14, life: 14, color: 0xF7F7FF });
       ctx.sfx('shoot', { pitch: 1.6 });
     }
 
@@ -2724,10 +2726,10 @@ function crush(st, L, lv, ctx, box, word) {
   }
 }
 
-const boulderBox = (p, L) => ({ x: p.x + 12 - L.boulderSize / 2, y: p.y + 24 - L.boulderSize, w: L.boulderSize, h: L.boulderSize });
+const boulderBox = (p, L) => ({ x: p.x + 12 - L.boulderSize / 2, y: p.y + PH - L.boulderSize, w: L.boulderSize, h: L.boulderSize });
 
 /** A puff big enough to hide him while the picture changes. */
-const morphPuff = (ctx, L) => ctx.puff({ x: ctx.player.x + 12, y: ctx.player.y + 12, w: 34, life: L.morphFrames + 4, fade: 4, color: 0xC6C6B5, cloud: true });
+const morphPuff = (ctx, L) => ctx.puff({ x: ctx.player.x + 12, y: ctx.player.y + PH / 2, w: 34, life: L.morphFrames + 4, fade: 4, color: 0xC6C6B5, cloud: true });
 
 /**
  * THE SPIN-UP (owner, 22 Oct 2026): the longer the boulder falls after the
@@ -2761,7 +2763,7 @@ function stepRoll(st, L, lv, ctx) {
   rl.t--;
   const nx = p.x + v;
   // Stop, and drop the form, short of a lip or spikes — the Strike lunge's probe.
-  if (!ctx.safeGround(nx + (v > 0 ? 20 : 4), p.y + 24)) { st.mode = null; return; }
+  if (!ctx.safeGround(nx + (v > 0 ? 20 : 4), p.y + PH)) { st.mode = null; return; }
   // A wall, an arena edge or a raised block ends the roll; the boulder stays.
   const box = { x: nx + 4, y: p.y, w: 16, h: 23 };
   const a = ctx.arena;
@@ -2901,7 +2903,7 @@ const granite = {
       if (st.stones.length < L.stoneMax) {
         const ox = STONE_SLOTS[st.stones.length];
         st.stones.push({
-          x: p.x + 12 - L.stoneSize / 2 + ox, y: p.y + 2, vx: Math.sign(ox) * 0.6, vy: -2,
+          x: p.x + 12 - L.stoneSize / 2 + ox, y: p.y + 2 * PH / 24, vx: Math.sign(ox) * 0.6, vy: -2,
           life: L.stoneLife, flying: false,
         });
       }
@@ -2916,7 +2918,7 @@ const granite = {
         for (let i = 0; i < L.shards; i++) {
           const a = -Math.PI / 2 + (i * 2 * Math.PI) / L.shards;
           shoot(ctx, {
-            x: p.x + 12, y: p.y + 12, vx: Math.cos(a) * L.shardSpeed, vy: Math.sin(a) * L.shardSpeed,
+            x: p.x + 12, y: p.y + PH / 2, vx: Math.cos(a) * L.shardSpeed, vy: Math.sin(a) * L.shardSpeed,
             radius: 3, damage: dmgOf('granite_form', lv, ctx) * DAMAGE_WORDS[L.shardDmg],
             color: '#A5A594', shape: 'rock', weapon: 'granite_form', stone: true, life: 40,
           });
@@ -2949,7 +2951,7 @@ const granite = {
       crush(st, L, lv, ctx, { x: p.x + 4, y: p.y, w: 16, h: 26 }, L.slamDmg);
       if (!p.onGround) return;
       ctx.shake(2, 8);
-      ctx.puff({ x: p.x + 12, y: p.y + 24, w: 30, life: 12, color: 0xA5A594 });
+      ctx.puff({ x: p.x + 12, y: p.y + PH, w: 30, life: 12, color: 0xA5A594 });
       st.mode = st.boulder ? 'roll' : 'stone';
       if (st.boulder) { st.roll = spinUp(st.spin, st.dir, L); p.facing = st.dir; }
       st.t = L.stoneFrames;
@@ -2978,7 +2980,7 @@ const granite = {
     } else if (st.picT > 0 && --st.picT === 0) st.pic = st.want;
     // The puff goes where he goes until the picture has changed, so a jump
     // out of the form cannot leave the old picture showing above it.
-    if (st.picT > 0 && st.cloud) { st.cloud.x = ctx.player.x + 12; st.cloud.y = ctx.player.y + 12; }
+    if (st.picT > 0 && st.cloud) { st.cloud.x = ctx.player.x + 12; st.cloud.y = ctx.player.y + PH / 2; }
   },
 };
 
@@ -3027,7 +3029,7 @@ const eclipse = {
     st.trail = L.trailGap;
     ctx.allies.push({
       owner: 'sinister_stare', role: 'trail',
-      x: p.x + 12, y: p.y + 12, w: 6, h: 6, vx: 0, vy: 0,
+      x: p.x + 12, y: p.y + PH / 2, w: 6, h: 6, vx: 0, vy: 0,
       life: L.trailLife, maxLife: L.trailLife,
       damage: dmgOf('sinister_stare', lv, ctx) * L.trailDmgMult,
       lifesteal: L.lifesteal,
@@ -3063,7 +3065,7 @@ const alloy = {
     const p = ctx.player;
     ctx.sfx('shoot', { pitch: 1.25 });
     shoot(ctx, {
-      x: p.x + 12 + 8 * p.facing, y: p.y + 12,
+      x: p.x + 12 + 8 * p.facing, y: p.y + PH / 2,
       vx: L.speed * p.facing, vy: 0,
       radius: 3, damage: dmgOf('alloy_blade', lv, ctx) * L.dmgMult,
       color: '#B5BDBD', shape: 'blade', weapon: 'alloy_blade',
@@ -3437,7 +3439,7 @@ export function bodyArt(ctx) {
     if (gr.pic === 'rocker') {
       const moving = Math.abs(p.vx) > 0.05, t = moving ? ctx.run.frame : 0, form = moving ? 'walk' : 'stand';
       return {
-        id: ROCKER, x: p.x + 12, y: p.y + 24, facing: p.facing,
+        id: ROCKER, x: p.x + 12, y: p.y + PH, facing: p.facing,
         cell: cellAt(clipOf(ROCKER, form), t, moving),
         shape: (g, x, y) => drawRockerShape(g, x, y, p.facing, t),
       };
@@ -3446,7 +3448,7 @@ export function bodyArt(ctx) {
     const t = rolling ? gr.spinT || 0 : 0;
     const form = rolling ? 'roll' : gr.shape;
     return {
-      id: rolling ? BOULDER : STATUE, x: p.x + 12, y: p.y + 24, facing: p.facing,
+      id: rolling ? BOULDER : STATUE, x: p.x + 12, y: p.y + PH, facing: p.facing,
       cell: cellAt(clipOf(rolling ? BOULDER : STATUE, form), t, rolling),
       shape: (g, x, y) => drawGraniteShape(g, x, y, p.facing, form, t),
     };
@@ -3455,7 +3457,7 @@ export function bodyArt(ctx) {
   const dk = ctx.equipped.includes('draco_blaster') && ctx.run.wstate.draco_blaster;
   if (dk) {
     const p = ctx.player, pose = drakePose(dk, drake.L(ctx.levelOf('draco_blaster'), ctx), ctx.run.frame);
-    if (pose.clip !== 'rest') return { id: D_BODY, x: p.x + 12, y: p.y + 24, facing: p.facing, cell: drakeCell(D_BODY, pose) };
+    if (pose.clip !== 'rest') return { id: D_BODY, x: p.x + 12, y: p.y + PH, facing: p.facing, cell: drakeCell(D_BODY, pose) };
   }
   const la = whipCracking(ctx);
   if (!la) return null;
@@ -3670,7 +3672,7 @@ export function drawWeaponry(g, sx, ctx) {
   // fill level, so the resource is read off the hardware rather than the HUD.
   const tc = run.wstate.torrent_cannon;
   if (tc && ctx.equipped.includes('torrent_cannon')) {
-    const bx = sx(p.x + 12 - p.facing * 9), by = p.y + 6;
+    const bx = sx(p.x + 12 - p.facing * 9), by = p.y + 6 * PH / 24;
     const L = ladderAt('torrent_cannon', ctx.levelOf('torrent_cannon'));
     g.fillStyle(0x6B7384, 1);
     g.fillRect(bx - 4, by, 8, 11);

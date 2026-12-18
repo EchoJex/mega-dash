@@ -17,6 +17,7 @@
  * multiply by a variable delta in here.
  */
 
+import { PLAYER_SPRITE_H as PH } from '../config/display.js';
 import { FEEL } from '../config/feel.js';
 
 /** Axis-aligned overlap test. */
@@ -411,7 +412,7 @@ export function stepClimbCamera(cam, p, viewW, world, viewH) {
     if (Math.abs(b.y + b.h - y) < 2 && y < c.reached) c.reached = y;
   }
   const tx = Math.max(0, Math.min(c.width - viewW, p.x + 12 - viewW / 2));
-  const ty = Math.max(c.top - world.groundY, Math.min(c.reached - world.groundY, p.y + 12 - viewH * 0.55));
+  const ty = Math.max(c.top - world.groundY, Math.min(c.reached - world.groundY, p.y + PH / 2 - viewH * 0.55));
   cam.x += (tx - cam.x) * FEEL.camLerp;
   cam.y = (cam.y || 0) + (ty - (cam.y || 0)) * FEEL.camLerp;
   return cam;

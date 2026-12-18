@@ -10,6 +10,7 @@
  * identical on 60Hz and 120Hz screens.
  */
 
+import { PLAYER_SPRITE_H as PH } from '../config/display.js';
 import Phaser from 'phaser';
 import {
   FIXED_DT, MAX_STEPS_PER_FRAME, VIEW_H, DEPTH, viewWidthOf, PLAYER_PALETTE, RENDER_SCALE,
@@ -501,7 +502,7 @@ export default class GameScene extends Phaser.Scene {
     this.world = Terrain.makeWorld(80, GROUND_Y, null, areaRng(this.seed, 0));
     this.cam = { x: 0, y: 0 };
     this.player = {
-      x: 80, y: GROUND_Y - 24, vx: 0, vy: 0, facing: 1,
+      x: 80, y: GROUND_Y - PH, vx: 0, vy: 0, facing: 1,
       onGround: true, sliding: false, slideTimer: 0,
       airActions: FEEL.maxAirActions, djPause: 0,
       jumpBuffer: 0, coyote: 0, jumpCut: false,
@@ -569,7 +570,7 @@ export default class GameScene extends Phaser.Scene {
     );
     this.cam = { x: 0, y: 0 };
     this.player.x = 80;
-    this.player.y = GROUND_Y - 24;
+    this.player.y = GROUND_Y - PH;
     this.player.vx = 0; this.player.vy = 0;
     this.bullets = [];
     this.minions = [];
@@ -708,7 +709,7 @@ export default class GameScene extends Phaser.Scene {
       this.deaths = [];
       this.world.doors = [];
       this.player.x = 24;
-      this.player.y = GROUND_Y - 24;
+      this.player.y = GROUND_Y - PH;
       this.player.vx = 0; this.player.vy = 0;
       this.spawnBoss(def, layer);
       this.music(TRACK.arena(def.id));
@@ -875,7 +876,7 @@ export default class GameScene extends Phaser.Scene {
     if (r.swim) p.coyote = FEEL.coyoteFrames;
     r.swim = false;
     if (r.heldActive && !p.beam) {
-      p.x = r.heldActive.x - 12; p.y = r.heldActive.y - 12;
+      p.x = r.heldActive.x - 12; p.y = r.heldActive.y - PH / 2;
       p.vx = 0; p.vy = 0; p.knockbackVx = 0; p.sliding = false;
     } else if (p.beam) {
       this.stepBeam();
@@ -1218,7 +1219,7 @@ export default class GameScene extends Phaser.Scene {
   /** His body for anything that would hurt him: the picture showing, 5% small. Movement keeps its own box. */
   playerHurt() {
     const p = this.player;
-    const box = { x: p.x, y: p.y + (p.sliding ? 12 : 0), w: 24, h: p.sliding ? 12 : 24 };
+    const box = { x: p.x, y: p.y + (p.sliding ? PH / 2 : 0), w: 24, h: p.sliding ? PH / 2 : PH };
     return Shapes.artRects('player', Shapes.frameAt('player', p.clipName, p.clipT || 0), { box, facing: p.facing }, Shapes.KIND)
       ?? Shapes.boxSet(Phys.hurtboxOf(p));
   }
@@ -1395,7 +1396,7 @@ export default class GameScene extends Phaser.Scene {
     if (charged) { dmg *= FEEL.chargedDamageMult; rad *= FEEL.chargedSizeMult; }
 
     const ox = p.facing > 0 ? p.x + 20 : p.x + 4;
-    const oy = p.y + 12;
+    const oy = p.y + PH / 2;
 
     // DUPLICATOR: each rank adds one echo of the whole volley, stacked
     // perpendicular to travel. Spacing comes from the shape's ACTUAL drawn
@@ -1445,7 +1446,7 @@ export default class GameScene extends Phaser.Scene {
     const q = this.arena?.liquid;
     if (!q || q.kind !== 'water' || q.h <= 0.5) return false;
     const p = this.player;
-    return p.onGround && p.y + 24 > this.arena.floorY - q.h;
+    return p.onGround && p.y + PH > this.arena.floorY - q.h;
   }
 
   /**
@@ -1678,7 +1679,7 @@ export default class GameScene extends Phaser.Scene {
 
   stepBullets() {
     const r = this.run;
-    const pcx = this.player.x + 12, pcy = this.player.y + 12;
+    const pcx = this.player.x + 12, pcy = this.player.y + PH / 2;
     const spawned = [];
     // Built ONCE. Seeking and splitting both need the enemy list, and building
     // a fresh context per bullet per frame was allocating a closure-heavy
@@ -2724,7 +2725,7 @@ export default class GameScene extends Phaser.Scene {
       return;
     }
     p.y += FEEL.beamSpeed;
-    const rest = GROUND_Y - 24;
+    const rest = GROUND_Y - PH;
     if (p.y >= rest) {                        // touchdown
       p.y = rest;
       p.vx = 0; p.vy = 0;
@@ -2767,7 +2768,7 @@ export default class GameScene extends Phaser.Scene {
   /** Would the player standing at this x be clear of ground gaps and spikes? */
   isSafeSpot(x) {
     const hb = FEEL.playerHitbox;
-    const box = { x: x + hb.offX, y: GROUND_Y - 24 + hb.offY, w: hb.w, h: hb.h };
+    const box = { x: x + hb.offX, y: GROUND_Y - PH + hb.offY, w: hb.w, h: hb.h };
     const inset = FEEL.groundProbeInset;
     if (!Phys.isOverGround(this.world, box.x + inset)) return false;
     if (!Phys.isOverGround(this.world, box.x + box.w - inset)) return false;
@@ -3372,8 +3373,8 @@ export default class GameScene extends Phaser.Scene {
         body.shape && ((g) => body.shape(g, sx(body.x), sy(body.y)))) || body.shape);
       const ps = !posed && L.player.draw({
         id: 'player',
-        x: sx(p.x), y: sy(p.y + (p.sliding ? 12 : 0)),
-        w: 24, h: p.sliding ? 12 : 24,
+        x: sx(p.x), y: sy(p.y + (p.sliding ? PH / 2 : 0)),
+        w: 24, h: p.sliding ? PH / 2 : PH,
         facing: p.facing,
         clip: p.clipName ?? playerClip(p), t: p.clipT || 0,
         // THE PLAYER IS ALWAYS THIS BLUE. Equipping a weapon used to recolor

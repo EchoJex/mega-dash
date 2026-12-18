@@ -17,6 +17,7 @@
  * including the thing trying to kill you.
  */
 
+import { PLAYER_SPRITE_H as PH } from '../config/display.js';
 import { FEEL } from '../config/feel.js';
 import { MINIONS, minionFor } from '../data/minions.js';
 import WEIGHTS from '../data/minion-weights.json' with { type: 'json' };
@@ -260,7 +261,7 @@ function stepAir(e, player, groundY, held, slow) {
   // Gentle altitude tracking: enough to make ignoring one a mistake, capped so
   // it arcs toward you and can be out-maneuvered rather than simply landing on
   // your head.
-  const dy = laneTarget(e, player.y + 12, player) - (e.y + e.h / 2);
+  const dy = laneTarget(e, player.y + PH / 2, player) - (e.y + e.h / 2);
   const track = Math.max(-e.def.trackMax, Math.min(e.def.trackMax, dy * e.def.trackStrength));
   e.y += (track + Math.sin(e.anim * e.def.bobRate) * e.def.bobAmp) * slow;
 
@@ -281,7 +282,7 @@ function stepAir(e, player, groundY, held, slow) {
  */
 function stepStopGo(e, player, groundY, slow) {
   const { moveFrames, stopFrames, speed, climb, turnWide } = e.def;
-  const touching = e.x < player.x + 24 && e.x + e.w > player.x && e.y < player.y + 24 && e.y + e.h > player.y;
+  const touching = e.x < player.x + 24 && e.x + e.w > player.x && e.y < player.y + PH && e.y + e.h > player.y;
   const cycle = moveFrames + stopFrames, at = e.anim % cycle;
   if (at >= moveFrames && !touching) {
     // Every `burstEvery`th stop it fires, `burstAt` steps in. It only says so (`e.burst`); the
@@ -290,7 +291,7 @@ function stepStopGo(e, player, groundY, slow) {
     if (at === moveFrames + e.def.burstAt && e.stops % e.def.burstEvery === 0) e.burst = true;
     return;
   }
-  const dx = player.x + 12 - (e.x + e.w / 2), dy = laneTarget(e, player.y + 12, player) - (e.y + e.h / 2);
+  const dx = player.x + 12 - (e.x + e.w / 2), dy = laneTarget(e, player.y + PH / 2, player) - (e.y + e.h / 2);
   if (!e.dir) e.dir = Math.sign(dx) || -1;
   const behind = dx !== 0 && Math.sign(dx) !== e.dir;      // he is behind it: it has gone through
   if (behind && Math.abs(dx) >= turnWide) e.dir = -e.dir;   // far enough past: come about

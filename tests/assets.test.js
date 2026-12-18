@@ -7,6 +7,7 @@
  * These tests drive ActorLayer against a stub scene with a temporary manifest so
  * both branches stay honest.
  */
+import { PLAYER_SPRITE_W, PLAYER_SPRITE_H } from '../src/config/display.js';
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { ActorLayer, MANIFEST, createAnims, preloadArt, hasArt } from '../src/systems/assets.js';
@@ -200,8 +201,8 @@ test('the player sheet covers every clip GameScene asks for', () => {
   const need = ['idle', 'run', 'slide', 'jumpRise', 'jumpApex', 'jumpFall'];
   const have = Object.keys(MANIFEST.player.anims);
   for (const c of need) assert.ok(have.includes(c), `player sheet is missing '${c}'`);
-  assert.equal(MANIFEST.player.frameW, 24);
-  assert.equal(MANIFEST.player.frameH, 24);
+  assert.equal(MANIFEST.player.frameW, PLAYER_SPRITE_W);
+  assert.equal(MANIFEST.player.frameH, PLAYER_SPRITE_H);
 });
 
 test('the overlay graphics stays above sprites added after it', () => {

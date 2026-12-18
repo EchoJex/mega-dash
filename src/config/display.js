@@ -113,7 +113,7 @@ export const MAX_STEPS_PER_FRAME = 5; // spiral-of-death guard after tab-out
 /** Sprite grid. The player is 24x24 like the NES original. */
 const TILE = 8;
 export const PLAYER_SPRITE_W = 24;
-export const PLAYER_SPRITE_H = 24;
+export const PLAYER_SPRITE_H = 32;   // 24 until the 24x32 test (owner, 18 Dec 2026)
 
 /**
  * THE PLAYER'S COLORS, FIXED FOREVER — the placeholder's three.
@@ -173,7 +173,7 @@ export const PLAYER_PALETTE = {
 export const SPRITE_CLASS = {
   minion:   { w: 16, h: 16 },
   player:   { w: PLAYER_SPRITE_W, h: PLAYER_SPRITE_H },
-  miniboss: { w: 32, h: 32 },
+  miniboss: { w: 40, h: 40 },   // 32 until the 24x32 player test; it must stay taller than him
   boss:     { w: 48, h: 48 },
   /**
    * NOT ACTORS, and their grids are ceilings with deliberate slack in them.

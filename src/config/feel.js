@@ -20,6 +20,9 @@
  * Physics never scale with screen size.
  */
 
+/** The 24x32 test's size factor: his height now over his height before. */
+const S = 32 / 24;
+
 export const FEEL = {
   // ── Horizontal movement ──────────────────────────────────────────────
   // Classic Mega Man has NO acceleration curve: you are at full speed on frame
@@ -30,7 +33,10 @@ export const FEEL = {
   // from that game's 8.8 fixed-point into px per 1/60s step. They replaced the
   // NES Mega Man ones (walk 1.375, jump 4.875, top fall 7.0) as the reference
   // feel to tune away from. Source: TASVideos' Mega Man X data pages.
-  moveSpeed: 1.5,          // 0x0180 — walk speed
+  // TEST BUILD test/player-24x32 (owner, 18 Dec 2026): he is 32 tall, not 24, and every
+  // distance and speed below that follows his size is X3's value x 4/3 (S). Times are unchanged,
+  // so the jump's arc keeps its shape and its length in steps, only bigger.
+  moveSpeed: 1.5 * S,      // 0x0180 — walk speed
   slideSpeedMult: 1.54,    // -> 2.31 px/step, NES Mega Man's slide (X3 has none)
   accel: 1.0,     // 1.0 = instant to full speed
   friction: 1.0,  // 1.0 = instant stop
@@ -41,9 +47,9 @@ export const FEEL = {
   // why both read as Mega Man, and why the jumps feel controllable rather than
   // twitchy. The lower top falling speed gives more time to see where a long
   // drop lands; an ordinary jump never reaches it.
-  gravity: 0.25,           // 0x0040, the same in both games
-  maxFallSpeed: 5.75,      // 0x05C0 — terminal velocity (NES: 7.0)
-  jumpVelocity: -5.0,      // 0x0500 (NES: 4.875)
+  gravity: 0.25 * S,       // 0x0040, the same in both games
+  maxFallSpeed: 5.75 * S,  // 0x05C0 — terminal velocity (NES: 7.0)
+  jumpVelocity: -5.0 * S,  // 0x0500 (NES: 4.875)
 
   // VARIABLE JUMP HEIGHT — a genre signature. Releasing the jump button early
   // cuts upward velocity, giving a short hop; holding gives full height. This
@@ -141,9 +147,9 @@ export const FEEL = {
   // shove of 138/256 px a step with a 2 px/step hop, and control back after
   // 32 steps — about 17px in all.
   flinchFrames: 32,
-  knockbackSpeed: 0.539,
+  knockbackSpeed: 0.539 * S,
   knockbackDecay: 1,
-  knockbackHop: 2,
+  knockbackHop: 2 * S,
   chargeFullMs: 550,
   chargedDamageMult: 2.0,
   chargedSizeMult: 1.5,
@@ -209,13 +215,14 @@ export const FEEL = {
   // vulnerability would change frame to frame — unlearnable, and it feels like
   // cheating. A stable box centered on the body means damage is predictable
   // (precise) and near-misses that clip the helmet visibly miss (fair).
-  playerHitbox:      { w: 12, h: 22, offX: 6, offY: 2 },
-  playerHitboxSlide: { w: 16, h: 11, offX: 4, offY: 13 },
+  // 24x32 test: heights x 4/3, widths kept (the drawing is still 24 wide).
+  playerHitbox:      { w: 12, h: 29, offX: 6, offY: 3 },
+  playerHitboxSlide: { w: 16, h: 15, offX: 4, offY: 17 },
   // The part of him that can be HURT is 2px shorter at the top than the box he
   // stands and lands with, so a shot that skims the helmet misses (owner's pick,
   // 2 Dec 2026: "Shorter hurt area: trim the helmet"). Same feet, same width.
   // Sliding uses the slide box for both.
-  playerHurtbox:     { w: 12, h: 20, offX: 6, offY: 4 },
+  playerHurtbox:     { w: 12, h: 27, offX: 6, offY: 5 },
 
   // Player shots get a slightly GENEROUS box so hits connect when they look
   // close. Enemy shots get a slightly STINGY one for the same reason, inverted.
@@ -239,7 +246,7 @@ export const FEEL = {
   // (2 Dec 2026): "Rank zero should be 3px, with no animation, and rank 1-3 will
   // unlock unique animations depending on how far from the corner you were".
   // Those animations wait for their art.
-  cliffGrabDepth: [3, 8, 16, 24],   // rank 0..3, in px (24 = one player height)
+  cliffGrabDepth: [4, 11, 21, 32],  // rank 0..3, in px (32 = one player height; x 4/3 for the 24x32 test)
   // Ranks 1-3 hang on the wall before hauling up, so a save READS as a save
   // rather than as the floor twitching. A quarter second, per the tracker.
   cliffStickFrames: 15,

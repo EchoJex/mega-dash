@@ -3,6 +3,7 @@
  * game reads are the tracker's, each refill rule fills the screen to the total
  * and never past it, the wait rule really waits, and an elite weighs double.
  */
+import { PLAYER_SPRITE_H as PH } from '../src/config/display.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -81,7 +82,7 @@ test('fliers never settle in the no-fly band above his standing shot line', asyn
   const M = await import('../src/systems/minions.js');
   for (const def of MINIONS.filter((d) => d.kind === 'air')) {
     assert.ok(def.noFlyMin < def.noFlyMax, `${def.id} has a band`);
-    // He stands with his shot line at 172 and his middle 10 px above it, inside the band
+    // He stands with his shot line at 172 and his middle 6 px above it, inside the band
     // (a small hop, or a step up). Start the flier at each height and let it settle.
     const player = { x: 400, y: 150, standY: 160, onGround: false };
     const shotY = 172, top = shotY - def.noFlyMax, bottom = shotY - def.noFlyMin;
@@ -100,6 +101,6 @@ test('fliers never settle in the no-fly band above his standing shot line', asyn
     const off = { ...def, noFlyMin: null, noFlyMax: null };
     const e = { def: off, x: 300, y: 100, w: def.w, h: def.h, vx: 0, vy: 0, kbVx: 0, anim: 0, status: {} };
     for (let i = 0; i < 900; i++) { M.stepMinions([e], { segments: [], platforms: [] }, player, 184); e.x = 300; }
-    assert.ok(Math.abs(e.y + e.h / 2 - 162) < 8, `${def.id} with the band off still tracks him`);
+    assert.ok(Math.abs(e.y + e.h / 2 - (150 + PH / 2)) < 8, `${def.id} with the band off still tracks him`);
   }
 });

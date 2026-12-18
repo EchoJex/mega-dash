@@ -1338,7 +1338,7 @@
   "player": {
     "file": "player.png",
     "frameW": 24,
-    "frameH": 24,
+    "frameH": 32,
     "anchor": "bottom",
     "tintable": false,
     "anims": {

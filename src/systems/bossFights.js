@@ -32,6 +32,7 @@
  * has not defined that layer; inventing content would mean designing blind.
  */
 
+import { PLAYER_SPRITE_H as PH } from '../config/display.js';
 import { FEEL } from '../config/feel.js';
 /**
  * ONE BEAT OF VOLT MAN'S ROOM (two seconds) — and it is the ARENA's number,
@@ -102,7 +103,7 @@ function coreAttack(layer) {
   return (ctx) => {
     const b = ctx.boss, p = ctx.player;
     const fs = b.fs || (b.fs = { mode: 'patrol', t: rnd(...CORE.restFrames), dir: -1 });
-    const pcx = p.x + 12, pcy = p.y + 12;
+    const pcx = p.x + 12, pcy = p.y + PH / 2;
 
     switch (fs.mode) {
       case 'patrol': {
@@ -186,7 +187,7 @@ function coreHazard(layer) {
     const hs = ctx.boss.hs || (ctx.boss.hs = { t: 150, left: 0, gap: 0, aim: [] });
     const p = ctx.player;
     const aimOf = (t) => {
-      const v = aimAt(t.x + t.w / 2, t.y + t.h, p.x + 12, p.y + 12);
+      const v = aimAt(t.x + t.w / 2, t.y + t.h, p.x + 12, p.y + PH / 2);
       return snapAngle(Math.atan2(v.y, v.x), CORE_HAZ.snap[layer]);
     };
     // He is down: a burst under way finishes, and no new one is started.
@@ -203,7 +204,7 @@ function coreHazard(layer) {
     a.turrets.forEach((t, i) => { t.aim = hs.left > 0 ? hs.aim[i] : aimOf(t); });
     a.burstIn = hs.left > 0 ? Infinity : hs.t;
     // Where the searchlights point in the 3 seconds before a burst.
-    a.target = { x: p.x + 12, y: p.y + 12 };
+    a.target = { x: p.x + 12, y: p.y + PH / 2 };
 
     if (hs.left > 0) {
       if (--hs.gap > 0) return;
@@ -408,7 +409,7 @@ function blazeAttack(layer) {
         const stems = BLAZE.stems[layer];
         const stem = stems[(Math.random() * stems.length) | 0];
         for (let i = 0; i < n; i++) {
-          const toP = aimAt(b.x + b.w / 2, b.y + b.h * 0.5, p.x + 12, p.y + 12);
+          const toP = aimAt(b.x + b.w / 2, b.y + b.h * 0.5, p.x + 12, p.y + PH / 2);
           const base = Math.atan2(toP.y, toP.x);
           const spread = n > 1 ? (i - (n - 1) / 2) * BLAZE.fan : 0;
           const th = base + stem + spread;
@@ -723,7 +724,7 @@ function tempestWaves(ctx) {
     if (!atWall) continue;
     w.crash = W.linger;
     if (inside && box.y + box.h - w.y > W.surface) {
-      w.pin = { x: w.dir > 0 ? ctx.bounds.x1 - 8 : ctx.bounds.x0 + 8, y: p.y + 12 };
+      w.pin = { x: w.dir > 0 ? ctx.bounds.x1 - 8 : ctx.bounds.x0 + 8, y: p.y + PH / 2 };
     }
   }
 }
@@ -1121,7 +1122,7 @@ function voltBolt(ctx, layer, th, shallow) {
 /** Somewhere in the room for him to arrive: anywhere, floor to near the ceiling, not on the player. */
 function voltSpot(ctx) {
   const b = ctx.boss, a = ctx.arena, p = ctx.player;
-  const pcx = p.x + 12, pcy = p.y + 12;
+  const pcx = p.x + 12, pcy = p.y + PH / 2;
   let spot = null;
   for (let k = 0; k < 30; k++) {
     const x = ctx.bounds.x0 + Math.random() * Math.max(1, ctx.bounds.x1 - b.w - ctx.bounds.x0);
@@ -1160,7 +1161,7 @@ function voltAttack(layer) {
 
     // THE BOLTS, on the beat after each move (the arrival beat counts too).
     const aim = () => {
-      const v = aimAt(b.x + b.w / 2, b.y + b.h * 0.45, ctx.player.x + 12, ctx.player.y + 12);
+      const v = aimAt(b.x + b.w / 2, b.y + b.h * 0.45, ctx.player.x + 12, ctx.player.y + PH / 2);
       return Math.atan2(v.y, v.x) + (Math.random() - 0.5) * 0.5;
     };
     if (onBeat && a.beatN % VOLT.every === 1 && fs.fired !== a.beatN) {
@@ -1494,7 +1495,7 @@ function strikeHazard(layer) {
           if (layer >= 3) {
             // THROWN, not dropped. Aimed at where the player is standing, with
             // real gravity on it, so it is a projectile you read off its arc.
-            const px = ctx.player.x + 12, py = ctx.player.y + 12;
+            const px = ctx.player.x + 12, py = ctx.player.y + PH / 2;
             const dx = px - (h.x + h.w / 2);
             const dy = py - (h.y + h.h / 2);
             const d = Math.max(1, Math.hypot(dx, dy));
@@ -1589,7 +1590,7 @@ function strikeHazard(layer) {
        * than re-derived, so the two can never disagree about what he is on.
        */
       const p = ctx.player;
-      const onTop = p.onGround && Math.abs((p.y + 24) - h.y) <= 2
+      const onTop = p.onGround && Math.abs((p.y + PH) - h.y) <= 2
         && p.x + 18 > h.x && p.x + 6 < h.x + h.w;
       if (!onTop) { h.stood = 0; h.warn = 0; continue; }
       h.stood++;
@@ -1781,7 +1782,7 @@ function strikeAttack(layer) {
     const toward = Math.sign(pcx - bcx) || 1;
     const gap = Math.abs(pcx - bcx);
     // Above him and close in x — the state that layer 2's anti-air punishes.
-    const overhead = (p.y + 24) < b.y + b.h * 0.4 && gap < STRIKE_ATK.reach * 1.4;
+    const overhead = (p.y + PH) < b.y + b.h * 0.4 && gap < STRIKE_ATK.reach * 1.4;
     const atWall = () => b.x <= ctx.bounds.x0 || b.x + b.w >= ctx.bounds.x1;
     const clamp = () => { b.x = Math.max(ctx.bounds.x0, Math.min(ctx.bounds.x1 - b.w, b.x)); };
     const go = (mode, clip, dir = fs.dir) => {
@@ -1976,7 +1977,7 @@ function strikeAttack(layer) {
         const sp = c.spawns[0];
         if (sp && t === (b.slow ? b.slow.len : sp.step)) {
           const o = pointAt(sp, bcx, b.y + b.h, face);
-          const v = aimAt(o.x, o.y, p.x + 12, p.y + 12);
+          const v = aimAt(o.x, o.y, p.x + 12, p.y + PH / 2);
           ctx.shoot({
             x: o.x, y: o.y,
             vx: v.x * STRIKE_ATK.blastSpeed, vy: v.y * STRIKE_ATK.blastSpeed,

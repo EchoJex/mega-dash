@@ -5,15 +5,15 @@
     "cls": "player",
     "grid": {
       "w": 24,
-      "h": 24
+      "h": 32
     },
     "box": {
       "w": 12,
-      "h": 22
+      "h": 29
     },
     "boxAlt": {
       "w": 16,
-      "h": 11,
+      "h": 15,
       "label": "SLIDE"
     },
     "frames": [

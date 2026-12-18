@@ -291,10 +291,10 @@ test('no sprite exceeds the SNES color limit, and every pixel is declared', () =
   }
 });
 
-test('the 16-bit player keeps the shared outline, his white and his accent', () => {
+// His white and #39BDFF accent are gone with the owner's new sprite (17 Dec 2026: "Follow the
+// new sprite's colors"); the outline is still the whole roster's.
+test('the 16-bit player keeps the shared outline', () => {
   const doc = parse(readFileSync(new URL('../design/sprites/player.sprite', import.meta.url), 'utf8'));
   const hex = Object.fromEntries(doc.palette.map((p) => [p.key, p.hex.toUpperCase()]));
   assert.equal(hex['0'], '#080810', 'the outline is shared by the whole roster');
-  assert.equal(hex['1'], '#FFFFFF', 'the suit is white');
-  assert.ok(Object.values(hex).includes('#39BDFF'), 'the visor, muzzle and fin accent');
 });

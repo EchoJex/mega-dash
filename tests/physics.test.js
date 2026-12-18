@@ -9,6 +9,7 @@
  * These assert BEHAVIOR, not tuning: which case applies, never how many pixels
  * a rank is worth. The depths in feel.js stay free to move.
  */
+import { PLAYER_SPRITE_H as PH } from '../src/config/display.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as Phys from '../src/systems/physics.js';
@@ -21,7 +22,7 @@ const GROUND_Y = 184;
 const world = () => ({ groundSpans: [{ x1: 0, x2: 200 }], platforms: [] });
 
 const player = (over) => ({
-  x: over, y: GROUND_Y - 24, vx: 0, vy: 0, facing: 1,
+  x: over, y: GROUND_Y - PH, vx: 0, vy: 0, facing: 1,
   onGround: true, sliding: false, slideTimer: 0,
   airActions: 1, djPause: 0, jumpBuffer: 0, coyote: 0, jumpCut: false,
   flinchTimer: 0, knockbackVx: 0,
@@ -37,7 +38,7 @@ const step = (p, w, input) => Phys.stepPlayer(p, w, input, GROUND_Y);
  */
 function tryGrab(rank, depth) {
   const p = player(100), w = world();
-  p.y = (GROUND_Y - 24) + depth;
+  p.y = (GROUND_Y - PH) + depth;
   p.onGround = false;
   const grab = FEEL.cliffGrabDepth[rank];
   const stick = rank > 0 ? FEEL.cliffStickFrames : 0;
@@ -93,7 +94,7 @@ test('the hold pins the height it caught at', () => {
     cliffGrab: FEEL.cliffGrabDepth[3],
     cliffStick: FEEL.cliffStickFrames,
   };
-  p.y = (GROUND_Y - 24) + FEEL.cliffGrabDepth[3] - 1;
+  p.y = (GROUND_Y - PH) + FEEL.cliffGrabDepth[3] - 1;
   p.onGround = false;
 
   step(p, w, opts);
@@ -153,7 +154,7 @@ test('the double jump reaches its stated fraction of the primary jump height', (
       best = Math.min(best, p.y);
       if (i > 20 && p.onGround) break;
     }
-    return (GROUND_Y - 24) - best;                   // rise above the start line
+    return (GROUND_Y - PH) - best;                   // rise above the start line
   };
   const single = peak(false);
   assert.ok(single > 40, `the primary jump should clear ~47px, got ${single.toFixed(1)}`);
@@ -263,9 +264,9 @@ test('a moving platform carries the player standing on it', () => {
   w.platforms = [pad];
 
   const p = player(100);
-  // The hitbox is inset (offY 2, h 22), so the feet sit at p.y + 24. Start one
+  // The hitbox is inset (FEEL.playerHitbox), so the feet sit at p.y + PH. Start one
   // step short of the surface so that this step is the landing step.
-  p.y = pad.y - 24;
+  p.y = pad.y - PH;
   p.vy = 2;
 
   const before = p.x;
@@ -282,7 +283,7 @@ test('a stationary platform does not move the player', () => {
   w.platforms = [pad];
 
   const p = player(100);
-  p.y = pad.y - 24;
+  p.y = pad.y - PH;
   p.vy = 2;
 
   const before = p.x;
@@ -351,7 +352,7 @@ test('the center dot + jump drops through a platform, never a walkway or the gro
   const plat = { x: 0, y: 140, w: 200, h: 5 };
   const w = { groundSpans: [{ x1: 0, x2: 200 }], platforms: [plat] };
   const p = player(100);
-  p.y = 140 - 24; p.onGround = false;
+  p.y = 140 - PH; p.onGround = false;
   for (let i = 0; i < 5; i++) step(p, w, { moveDir: 0 });
   assert.equal(p.standOn, plat, 'standing on the platform');
   assert.ok(Phys.dropThrough(p), 'a platform can be dropped through');
@@ -362,7 +363,7 @@ test('the center dot + jump drops through a platform, never a walkway or the gro
 
   const walk = { x: 0, y: 140, w: 200, h: 5, walk: true };
   const q = player(100);
-  q.y = 140 - 24; q.onGround = false;
+  q.y = 140 - PH; q.onGround = false;
   for (let i = 0; i < 5; i++) step(q, { groundSpans: [{ x1: 0, x2: 200 }], platforms: [walk] }, { moveDir: 0 });
   assert.equal(q.standOn, walk);
   assert.equal(Phys.dropThrough(q), false, 'a climb walkway stays solid');
