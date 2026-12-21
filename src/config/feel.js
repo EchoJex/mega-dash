@@ -388,6 +388,30 @@ export const FEEL = {
 };
 
 /**
+ * THE 24x32 TEST'S FEEL SWITCH (owner, 21 Dec 2026: "have a toggle for default feels and the
+ * test branches' feels"), in the pause menu by their pick. It changes his movement only: the
+ * X3 values below, or the same times 4/3. His boxes stay sized to the 32-tall drawing either way.
+ * Remembered on the device. Terrain already built keeps the pit widths it was built with, so the
+ * first screen or so after a switch can still be sized for the other setting.
+ */
+const X3 = {
+  moveSpeed: 1.5, gravity: 0.25, maxFallSpeed: 5.75, jumpVelocity: -5.0,
+  knockbackSpeed: 0.539, knockbackHop: 2, cliffGrabDepth: [3, 8, 16, 24],
+};
+const FEEL_KEY = 'megadash_feel_test_v1';
+export function setFeelTest(on) {
+  const k = on ? S : 1;
+  for (const [key, v] of Object.entries(X3)) {
+    FEEL[key] = Array.isArray(v) ? v.map((d) => Math.round(d * k)) : v * k;
+  }
+  FEEL.test = on;
+  try { globalThis.localStorage?.setItem(FEEL_KEY, on ? '1' : '0'); } catch { /* no storage: this session only */ }
+}
+let stored = null;
+try { stored = globalThis.localStorage?.getItem(FEEL_KEY); } catch { /* no storage */ }
+setFeelTest(stored !== '0');
+
+/**
  * Groupings for the debug overlay, so related values tune together.
  */
 export const FEEL_GROUPS = {

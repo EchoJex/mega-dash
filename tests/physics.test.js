@@ -368,3 +368,14 @@ test('the center dot + jump drops through a platform, never a walkway or the gro
   assert.equal(q.standOn, walk);
   assert.equal(Phys.dropThrough(q), false, 'a climb walkway stays solid');
 });
+
+test('the 24x32 feel switch goes between the X3 values and 4/3 of them, and back', async () => {
+  const { setFeelTest } = await import('../src/config/feel.js');
+  setFeelTest(false);
+  assert.equal(FEEL.moveSpeed, 1.5);
+  assert.deepEqual(FEEL.cliffGrabDepth, [3, 8, 16, 24]);
+  setFeelTest(true);
+  assert.equal(FEEL.moveSpeed, 2);
+  assert.ok(Math.abs(FEEL.jumpVelocity / -5 - 4 / 3) < 1e-9);
+  assert.deepEqual(FEEL.cliffGrabDepth, [4, 11, 21, 32]);
+});
