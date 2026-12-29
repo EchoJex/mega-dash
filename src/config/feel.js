@@ -143,6 +143,9 @@ export const FEEL = {
   flinchFrames: 32,
   knockbackSpeed: 0.539,
   knockbackDecay: 1,
+  // A MINION'S shove fades, so it needs its own number: sharing his steady 1 (2 to 29 Dec 2026)
+  // meant a shoved minion never stopped sliding.
+  minionKnockbackDecay: 0.86,
   knockbackHop: 2,
   chargeFullMs: 550,
   chargedDamageMult: 2.0,

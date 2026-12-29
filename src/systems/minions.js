@@ -188,7 +188,7 @@ export function stepMinions(list, world, player, groundY) {
     // is its patrol direction and blending the two would flip it permanently.
     if (Math.abs(e.kbVx) > 0.05) {
       e.x += e.kbVx;
-      e.kbVx *= FEEL.knockbackDecay;
+      e.kbVx *= FEEL.minionKnockbackDecay;
     } else {
       e.kbVx = 0;
     }

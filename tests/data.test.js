@@ -343,6 +343,16 @@ test('MASTERY_CLEARS is the clear count that reaches layer 3', () => {
   assert.deepEqual(seen, [1, 2, 3]);
 });
 
+// 2 to 29 Dec 2026: minions shared the player's steady knockback, so a shoved one slid forever.
+test('a shoved minion stops sliding', async () => {
+  const { stepMinions } = await import('../src/systems/minions.js');
+  for (const def of MINIONS) {
+    const e = { def, id: def.id, x: 300, y: 40, w: def.w, h: def.h, vx: 0, vy: 0, hp: 3, anim: 0, status: {}, kbVx: 4 };
+    for (let i = 0; i < 60; i++) stepMinions([e], { groundSpans: [{ x1: 0, x2: 900 }], platforms: [], hazards: [] }, { x: 100, y: 150 }, 200);
+    assert.equal(e.kbVx, 0, `${def.id} is still sliding a second after the blow`);
+  }
+});
+
 test('the Gunner moves for 3 seconds toward the player, then stops briefly', async () => {
   const { stepMinions } = await import('../src/systems/minions.js');
   const def = MINIONS.find((m) => m.id === 'gunner');
