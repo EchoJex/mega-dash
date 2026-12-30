@@ -20,9 +20,6 @@
  * Physics never scale with screen size.
  */
 
-/** The 24x32 test's size factor: his height now over his height before. */
-const S = 32 / 24;
-
 export const FEEL = {
   // ── Horizontal movement ──────────────────────────────────────────────
   // Classic Mega Man has NO acceleration curve: you are at full speed on frame
@@ -33,9 +30,8 @@ export const FEEL = {
   // from that game's 8.8 fixed-point into px per 1/60s step. They replaced the
   // NES Mega Man ones (walk 1.375, jump 4.875, top fall 7.0) as the reference
   // feel to tune away from. Source: TASVideos' Mega Man X data pages.
-  // TEST BUILD test/player-24x32: he is 32 tall, but his movement stays X3's (owner, 30 Dec
-  // 2026: "For base stats, I like the mmx3 feel, not the scaled one we tried"). The x 4/3
-  // version is still one tap away in the pause menu (setFeelTest, below).
+  // He is drawn 32 tall, but his movement stays X3's (owner, 30 Dec 2026, after trying it
+  // x 4/3 to match: "For base stats, I like the mmx3 feel, not the scaled one we tried").
   moveSpeed: 1.5,          // 0x0180 — walk speed
   slideSpeedMult: 1.54,    // -> 2.31 px/step, NES Mega Man's slide (X3 has none)
   accel: 1.0,     // 1.0 = instant to full speed
@@ -246,7 +242,7 @@ export const FEEL = {
   // (2 Dec 2026): "Rank zero should be 3px, with no animation, and rank 1-3 will
   // unlock unique animations depending on how far from the corner you were".
   // Those animations wait for their art.
-  cliffGrabDepth: [3, 8, 16, 24],   // rank 0..3, in px (X3 base; the pause menu's TEST feel makes it [4, 11, 21, 32])
+  cliffGrabDepth: [3, 8, 16, 24],   // rank 0..3, in px
   // Ranks 1-3 hang on the wall before hauling up, so a save READS as a save
   // rather than as the floor twitching. A quarter second, per the tracker.
   cliffStickFrames: 15,
@@ -386,31 +382,6 @@ export const FEEL = {
   slideTapFrames: 10,
   weaponDamagePerLevel: 0.12, // placeholder until real Lv1/3/6/10 ladders land
 };
-
-/**
- * THE 24x32 TEST'S FEEL SWITCH (owner, 21 Dec 2026: "have a toggle for default feels and the
- * test branches' feels"), in the pause menu by their pick. It changes his movement only: the
- * X3 values below, or the same times 4/3. His boxes stay sized to the 32-tall drawing either way.
- * Remembered on the device. Terrain already built keeps the pit widths it was built with, so the
- * first screen or so after a switch can still be sized for the other setting.
- */
-const X3 = {
-  moveSpeed: 1.5, gravity: 0.25, maxFallSpeed: 5.75, jumpVelocity: -5.0,
-  knockbackSpeed: 0.539, knockbackHop: 2, cliffGrabDepth: [3, 8, 16, 24],
-};
-// v2: every device starts again on the X3 base (owner, 30 Dec 2026); v1 had remembered TEST.
-const FEEL_KEY = 'megadash_feel_test_v2';
-export function setFeelTest(on) {
-  const k = on ? S : 1;
-  for (const [key, v] of Object.entries(X3)) {
-    FEEL[key] = Array.isArray(v) ? v.map((d) => Math.round(d * k)) : v * k;
-  }
-  FEEL.test = on;
-  try { globalThis.localStorage?.setItem(FEEL_KEY, on ? '1' : '0'); } catch { /* no storage: this session only */ }
-}
-let stored = null;
-try { stored = globalThis.localStorage?.getItem(FEEL_KEY); } catch { /* no storage */ }
-setFeelTest(stored === '1');
 
 /**
  * Groupings for the debug overlay, so related values tune together.

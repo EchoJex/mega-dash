@@ -123,7 +123,7 @@ import { VIEW_H, viewWidthOf, DISPLAY_DIAG, BUILD } from '../config/display.js';
 import { fitCamera, label, plate, inkFor } from '../systems/text.js';
 import { CELL_W } from '../systems/font.js';
 import { stickPart, STICK_DIRS, padsAt } from '../systems/stick.js';
-import { FEEL, setFeelTest } from '../config/feel.js';
+import { FEEL } from '../config/feel.js';
 import { parkMusic, unparkMusic, dropParkedMusic, TRACK } from '../systems/music.js';
 import {
   weaponOf, WHEEL_ORDER, SIDEARM_ID, OFFENSIVE, DEFENSIVE, specialsOfClass, classOf,
@@ -738,18 +738,6 @@ export default class UIScene extends Phaser.Scene {
     };
     btn('RESUME', '#5AADD6', () => this.closePause());
     btn('OPTIONS', '#5AADD6', () => this.scene.launch('Audio'));
-    // 24x32 TEST ONLY (owner's pick, 21 Dec 2026): the feel switch lives here so it can be
-    // flipped mid-run. The plate is sized for the longer word, so it never needs resizing.
-    const feelWord = () => (FEEL.test ? 'FEEL: TEST' : 'FEEL: DEFAULT');
-    btn('FEEL: DEFAULT', '#F7D629', () => {
-      setFeelTest(!FEEL.test);
-      this.feelTxt.setText(feelWord());
-      this.feelNote.setText(FEEL.test ? 'movement x 4/3' : 'Mega Man X3 movement');
-      sfx('select', { pitch: 1.1 });
-    });
-    this.feelTxt = this.pausePanel.list[this.pausePanel.list.length - 1].setText(feelWord());
-    note(FEEL.test ? 'movement x 4/3' : 'Mega Man X3 movement', '#6B6B5A');
-    this.feelNote = this.pausePanel.list[this.pausePanel.list.length - 1];
     btn('ABORT RUN', '#BD4242', () => this.abortRun());
     note('ends the run and banks your Chips', '#6B5A5A');
     // The route back to every dial there used to be a button for. Said out
