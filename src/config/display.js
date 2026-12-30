@@ -110,7 +110,7 @@ export const viewWidthOf = (scaleManager) =>
 export const FIXED_DT = 1000 / 60;
 export const MAX_STEPS_PER_FRAME = 5; // spiral-of-death guard after tab-out
 
-/** Sprite grid. The player is 24x24 like the NES original. */
+/** Sprite grid. The player is 24 wide and 32 tall (24x24, like the NES original, until 18 Dec 2026). */
 const TILE = 8;
 export const PLAYER_SPRITE_W = 24;
 export const PLAYER_SPRITE_H = 32;   // 24 until the 24x32 test (owner, 18 Dec 2026)
@@ -118,10 +118,10 @@ export const PLAYER_SPRITE_H = 32;   // 24 until the 24x32 test (owner, 18 Dec 2
 /**
  * THE PLAYER'S COLORS, FIXED FOREVER — the placeholder's three.
  *
- * The real sheet is 16-bit now: twelve colors declared in the palette lines of
+ * The real sheet is 16-bit now: fourteen colors declared in the palette lines of
  * `design/sprites/player.sprite` and baked into `public/sprites/player.png` —
- * a white suit, cool gray shading and a #39BDFF accent on the visor, muzzle and
- * fin. These three are the suit's white, its mid-gray and the shared outline, so
+ * since 17 Dec 2026 the owner's own sprite's colors (a white head with a red crest,
+ * a cyan visor, blue chest armor, green bands). These three are the suit's white, its mid-gray and the shared outline, so
  * the fallback still looks like him. The suit used to be recolored live from
  * whichever weapon was equipped; that is scrubbed, and a live recolor must
  * never come back — a Phaser tint multiplies a baked sprite and wrecks it, and

@@ -177,7 +177,7 @@ export const WEAPON_ART = {
       // place of him on the cannon's clock, so the clips are the cannon's
       // minus `rest`; it carries no hits.
       body: {
-        grid: { w: 24, h: 24 }, layer: 'player', heldBy: 'his feet — the floor under the middle of him',
+        grid: { w: 24, h: 32 }, layer: 'player', heldBy: 'his feet — the floor under the middle of him',  // 24x24 until the 24x32 player
         clips: { rear: 'once', breathe: 'loop', charge: 'loop', chargeFull: 'loop' },
       },
       // One Lv1 breath puff, teal at the mouth, violet in flight, indigo as it dies.

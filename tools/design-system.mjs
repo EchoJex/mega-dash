@@ -65,8 +65,8 @@ function colors() {
   c('warning-red', warn, "Proto Mk0's shots and his turrets' shots, always with a one-pixel outline rim; also the bunker's alarm light and warning marks. Red is kept for warnings in his room.");
   c('elite-outline', ELITE_OUTLINE, 'Replaces outline on an elite minion. The only thing that tells an elite from its base minion.');
 
-  // The player's sheet declares its own twelve colors; key 0 is the outline above.
-  const NAMES = { 1: 'white', 2: 'mid', 3: 'light', 4: 'shadow', 5: 'deep', 6: 'joint', 7: 'jointdark', 8: 'accentlight', 9: 'accent', a: 'accentshade', b: 'accentdim' };
+  // The player's sheet declares its own colors (the owner's new sprite's, 17 Dec 2026); key 0 is the outline above.
+  const NAMES = { 1: 'white', 2: 'light', 3: 'mid', 4: 'dark', 5: 'deep', 6: 'red', 7: 'redshade', 8: 'blue', 9: 'blueshade', a: 'visor', b: 'visorshine', c: 'green', d: 'greenshade' };
   for (const p of parse(text('design/sprites/player.sprite')).palette) {
     if (!NAMES[p.key]) continue;
     c(`player-${NAMES[p.key]}`, p.hex, `The player's ${p.name} (key ${p.key} in player.sprite). He is never tinted or recolored.`);

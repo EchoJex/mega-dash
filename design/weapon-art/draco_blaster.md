@@ -65,7 +65,7 @@ the game really plays.
 | file | size | pivot (the pixel the game holds it by) | drawn | clips |
 |---|---|---|---|---|
 | [`weapon-draco_blaster-held.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/weapon-draco_blaster-held.sprite) | 24×16 | 4, 9 — his hand, at the back of the cannon | in front of the player | rest, rear, breathe, charge, chargeFull |
-| [`weapon-draco_blaster-body.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/weapon-draco_blaster-body.sprite) | 24×24 | 12, 24 — his feet — the floor under the middle of him | in place of the player | rear, breathe, charge, chargeFull |
+| [`weapon-draco_blaster-body.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/weapon-draco_blaster-body.sprite) | 24×32 | 12, 32 — his feet — the floor under the middle of him | in place of the player | rear, breathe, charge, chargeFull |
 | [`weapon-draco_blaster-puff.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/weapon-draco_blaster-puff.sprite) | 16×16 | 8, 8 — its middle | behind the player | burn |
 | [`weapon-draco_blaster-wave.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/weapon-draco_blaster-wave.sprite) | 16×48 | 8, 46 — its foot, just below the floor | behind the player | travel |
 | [`weapon-draco_blaster-blast.sprite`](https://github.com/EchoJex/mega-dash/blob/main/design/sprites/weapon-draco_blaster-blast.sprite) | 16×16 | 8, 8 — its middle | behind the player | fly |

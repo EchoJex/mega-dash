@@ -1396,11 +1396,11 @@
   "weapon:draco_blaster:body": {
     "grid": {
       "w": 24,
-      "h": 24
+      "h": 32
     },
     "pivot": {
       "x": 12,
-      "y": 24
+      "y": 32
     },
     "clips": {
       "rear": {

@@ -3641,7 +3641,7 @@
       "layer": "player",
       "grid": {
         "w": 24,
-        "h": 24
+        "h": 32
       },
       "box": null,
       "clips": {

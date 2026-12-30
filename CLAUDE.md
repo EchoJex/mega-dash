@@ -484,7 +484,7 @@ Art is drawn at its **native size** aligned to the collision box — never stret
 it. That is the sprite-box/collision-box split from rule 4, enforced.
 
 **Sprite grid per class** — `SPRITE_CLASS` in `config/display.js`:
-`minion 16×16` · `player 24×24` (the classic Mega Man size) · `miniboss 32×32` (reserved) ·
+`minion 16×16` · `player 24×32` (24×24, the classic Mega Man size, until the owner's 24×32 trial of 18 Dec 2026; his movement stays X3's) · `miniboss 40×40` (reserved) ·
 `boss 48×48` · `shot 16×16` · `pickup 18×18` (the recommended most for a pickup, owner 10 Nov 2026; the heart and the big EXP orb fill it). Elites share the minion grid. These are
 ceilings, not collision boxes. The largest projectile the engine draws is an 8px ball and a
 pickup's collision is a flat 7×7 — the rest is room for a glow or a trail.
@@ -495,13 +495,13 @@ weapon's dust and debris (`effects`) draw behind. **Draw order is not a fixed ru
 owner's call (17 Oct 2026): it follows ordinary 2D practice (the design system's
 *Sizes and draw order*, `design/design-system/README.md`).
 
-**The player is a fixed white suit with a #39BDFF accent** on the visor and the
-helmet fin. He has no arm cannon (owner, 18 Oct 2026): his front arm ends in a hand. His 12 colors are declared in `design/sprites/player.sprite`;
+**The player wears the owner's own sprite's colors** (owner, 17 Dec 2026: "Follow the new sprite's
+colors"): a white robot head with a red crest, a cyan visor, blue chest armor and green bands, 14
+exact SNES colors with the roster's `#080810` outline. He has no arm cannon (owner, 18 Oct 2026): his front arm ends in a hand. His colors are declared in `design/sprites/player.sprite`;
 `PLAYER_PALETTE` in `config/display.js` is only the placeholder fallback. He was blue for
 the whole placeholder era; the owner's sheet arrived white and **the art wins.**
-**His colors will follow the owner's new sprite** (owner, 17 Dec 2026: "Follow the new sprite's
-colors"), brought to 15 exact SNES colors; this replaces the `#006BBD` / `#F7F7F7` / `#D63929` set of
-15 Dec 2026. Until the redraw arrives, the sheet and this rule keep `#39BDFF`.
+They replaced the white suit with a `#39BDFF` accent (and the `#006BBD` / `#F7F7F7` / `#D63929` set
+of 15 Dec 2026).
 
 **HANDS — offensive slot 1 is his RIGHT hand, slot 2 his LEFT**, by the owner's call
 (19 Oct 2026), even for a weapon that is not literally held. **His hands stay his own as he
@@ -515,8 +515,9 @@ Both hands are drawn from one point for now, so a hand never moves where a move 
 
 **HIS NEW LOOK IS THE OWNER'S OWN SPRITE** (17 Dec 2026). The owner turned down every helmet
 variant and gave a sprite of their own, asking for every picture of him to be redrawn from it:
-`design/player-art/new-look.md` is the brief and holds the Claude Design prompt. Until that
-redraw is handed back, the game keeps today's sheet. His colors follow that sprite (above).
+`design/player-art/new-look.md` is the brief and holds the Claude Design prompt. He is 24 × 32
+now: the first frame of each pose is in his sheet, repeated through each clip, and the in-betweens
+(and the whip's and Draco-Blaster's body sheets) wait on that redraw. His colors follow that sprite (above).
 
 **Equipping a weapon never recolors him** — that was scrubbed and does not come back. What
 he carries is shown as weapon hardware drawn on him (so far the Nullfire Drone, the Torrent
@@ -640,8 +641,8 @@ below is added in the commit that brings them in.
 How it is shaded and outlined is Claude Design's job now; what this repo holds is:
 
 - **Up to 15 colors plus transparency per sprite**, declared in the `.sprite` header.
-- **Identity colors still rule.** The player is a fixed white suit with a `#39BDFF`
-  accent and is never tinted. A boss's primary and secondary stay his identity; his
+- **Identity colors still rule.** The player keeps the owner's sprite's colors and is
+  never tinted. A boss's primary and secondary stay his identity; his
   16-bit shades are built from them.
 - **Every boss has a single eye**, the owner's rule (4 Nov 2026), in their words: "all
   bosses will have a common theme of a single 'eye'. This theme should be interpreted with
@@ -899,7 +900,7 @@ optimization is paused, by the owner's call**, until the game is far closer to f
 primary may be changed on its own and the set may drift. Re-run it as a LATE pass, when the
 sprites exist to judge it against. Do not re-tighten it early on your own initiative.
 
-`scale` is height relative to the 24px player, averaging 1.75× with ±0.3 for bulky vs
+`scale` is height relative to a 24px player (still 24 since he grew to 32: the bosses do not grow, owner 21 Dec 2026), averaging 1.75× with ±0.3 for bulky vs
 petite builds.
 
 ### Every boss has TWO concurrent danger sources

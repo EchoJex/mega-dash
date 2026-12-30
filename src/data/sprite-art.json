@@ -1934,11 +1934,11 @@
   "weapon:draco_blaster:body": {
     "file": "weapon-draco_blaster-body.png",
     "frameW": 24,
-    "frameH": 24,
+    "frameH": 32,
     "anchor": "pivot",
     "pivot": [
       12,
-      24
+      32
     ],
     "tintable": false,
     "anims": {
